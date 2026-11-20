@@ -37,7 +37,8 @@ func _ready() -> void:
 	shift_start_hour = GameSettings.get_value("shift", "start_hour")
 	shift_duration_seconds = GameSettings.get_value("shift", "length_seconds")
 	
-	start_shift(1)
+	# moved to cs_mgr.ready
+	#start_shift(1)
 
 	
 func _process(delta: float) -> void:

@@ -29,6 +29,10 @@ func _ready() -> void:
 	cutscene_ui = $CutsceneUI
 	ShiftMgr.shift_ended.connect(_on_shift_ended)
 	
+	#start on black screen, with hidden title
+	cutscene_ui.get_node("Fade").modulate.a =1.0
+	cutscene_ui.get_node("TitleCard").modulate.a= 0.0
+	
 	# load from json settings fole
 	bars_slide_time = GameSettings.get_value("cutscene", "bars_slide_time")
 	fade_time = GameSettings.get_value("cutscene", "fade_time")
@@ -38,9 +42,29 @@ func _ready() -> void:
 	timelapse_from_hour = fmod(GameSettings.get_value("shift", "start_hour") + GameSettings.get_value("shift", "length_hours"),24)
 	timelapse_to_hour = GameSettings.get_value("shift", "start_hour")
 	
-func _on_shift_ended(shift_no:int) -> void:
+	# wait for entire terrain scene to be ready
+	await owner.ready
 	
+	# load and run opening cutscene
+	var ctx := _build_ctx(0)
+	var commands:Array[CutsceneCommand] = _game_intro_cs_commands()
+	await runner.run(commands, ctx)
+	
+	ShiftMgr.start_shift(1)
+	
+func _on_shift_ended(shift_no:int) -> void:
 	# init cutscne context
+	var ctx := _build_ctx(shift_no)
+	
+	# set the cutscene commands
+	var commands:Array[CutsceneCommand] = _shift_end_cs_commands(shift_no)
+	
+	# wait for cutscene commadns to complet
+	await runner.run(commands, ctx)
+	
+	ShiftMgr.start_shift(shift_no + 1)
+
+func _build_ctx(shift_no:int) -> CutsceneContext:
 	var ctx := CutsceneContext.new()
 	ctx.host = self
 	ctx.camera = camera
@@ -54,9 +78,10 @@ func _on_shift_ended(shift_no:int) -> void:
 		"ClockShot":clock_shot,
 		"TimeLapseShot":timelapse_shot,
 	}
+	return ctx
 	
-	# set the cutscene commands
-	var commands:Array[CutsceneCommand]= [
+func _shift_end_cs_commands(shift_no:int) -> Array[CutsceneCommand]:
+	return [
 		LockPlayerCommand.new(true),
 		CinemaBarsCommand.new(true, bars_slide_time),
 		MoveCameraCommand.new("ClockShot"),
@@ -67,16 +92,36 @@ func _on_shift_ended(shift_no:int) -> void:
 		FadeCommand.new(false, fade_time),
 		TimeLapseCommand.new(timelapse_from_hour, timelapse_to_hour, timelapse_seconds),
 		FadeCommand.new(true, fade_time),
-		TitleCommand.new(title_hold_time, title_fade_time),
+		TitleCommand.new("NIGHT %d" % (shift_no + 1), title_hold_time, title_fade_time),
 		FadeCommand.new(false, 0),
 		MoveCameraCommand.new("ClockShot"),
 		ClockPressCommand.new("IN"),
+		# boss dialogue
 		CinemaBarsCommand.new(false, bars_slide_time),
 		MoveCameraCommand.new("Player"),
 		LockPlayerCommand.new(false),
 	]
-	
-	# wait for cutscene commadns to complet
-	await runner.run(commands, ctx)
-	
-	ShiftMgr.start_shift(shift_no + 1)
+
+func _game_intro_cs_commands() ->Array[CutsceneCommand]:
+	return [
+		LockPlayerCommand.new(true),
+		# move player command
+		# make sign visible
+		# make boss visible
+		SetTimeCommand.new(22.5),
+		MoveCameraCommand.new("TimeLapseShot"),
+		FadeCommand.new(false, fade_time),
+		# title screenn
+		CinemaBarsCommand.new(true, bars_slide_time),
+		# follow path command
+		# move camera to boss
+		# dialogue
+		MoveCameraCommand.new("ClockShot"),
+		# clock shows 10:30 PM
+		ClockPressCommand.new("IN"),
+		# hide boss
+		# hide sign
+		CinemaBarsCommand.new(false, bars_slide_time),
+		MoveCameraCommand.new("Player"),
+		LockPlayerCommand.new(false),
+	]
