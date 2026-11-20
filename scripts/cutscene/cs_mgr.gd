@@ -9,6 +9,7 @@ var play_button:Button
 @export var player: CharacterBody3D 
 @export var clock_shot:Marker3D
 @export var timelapse_shot: Marker3D
+@export var boss_shot:Marker3D
 @export var clock: WallClock
 @export var day_night: Node3D
 
@@ -41,6 +42,7 @@ func _ready() -> void:
 	fade_time = GameSettings.get_value("cutscene", "fade_time")
 	title_fade_time = GameSettings.get_value("cutscene", "title_fade_time")
 	title_hold_time = GameSettings.get_value("cutscene", "title_hold_time")
+	
 	timelapse_seconds = GameSettings.get_value("cutscene", "timelapse_seconds")
 	timelapse_from_hour = fmod(GameSettings.get_value("shift", "start_hour") + GameSettings.get_value("shift", "length_hours"),24)
 	timelapse_to_hour = GameSettings.get_value("shift", "start_hour")
@@ -88,6 +90,7 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 	ctx.camera_shots ={
 		"ClockShot":clock_shot,
 		"TimeLapseShot":timelapse_shot,
+		"BossShot":boss_shot,
 	}
 	return ctx
 	
@@ -132,6 +135,7 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 		FadeUICommand.new("TitleScreen", false, fade_time),
 		FadeCommand.new(false, fade_time),
 		# follow path command
+		MoveCameraCommand.new("BossShot"),
 		# move camera to boss
 		# dialogue
 		MoveCameraCommand.new("ClockShot"),

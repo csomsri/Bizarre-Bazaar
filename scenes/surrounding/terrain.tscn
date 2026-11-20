@@ -34,6 +34,7 @@
 [ext_resource type="PackedScene" uid="uid://b4mcfjpgqasmp" path="res://scenes/cutscene/clock.tscn" id="27_33h1p"]
 [ext_resource type="PackedScene" uid="uid://dhpykxlyuw2eg" path="res://scenes/inside_store_scene/furniture_area.tscn" id="29_pakul"]
 [ext_resource type="PackedScene" uid="uid://22rskam8jatr" path="res://scenes/inside_store_scene/camping_stuff_shelf.tscn" id="30_p3uv2"]
+[ext_resource type="FontFile" uid="uid://3rslrmsrjlrb" path="res://assets/fonts/Bangers-Regular.ttf" id="32_b23pr"]
 [ext_resource type="PackedScene" uid="uid://q0aqanits6by" path="res://scenes/inside_store_scene/col_of_lights.tscn" id="33_k5vog"]
 [ext_resource type="PackedScene" uid="uid://bulf42ba5082o" path="res://scenes/inside_store_scene/row_lights_comb.tscn" id="34_fw8jo"]
 [ext_resource type="PackedScene" uid="uid://chefy6lm4w8k" path="res://scenes/inside_store_scene/Camera/camera_mount.tscn" id="35_fw8jo"]
@@ -175,6 +176,11 @@ shader_parameter/vignette = 0.6
 
 [sub_resource type="QuadMesh" id="QuadMesh_tfao1"]
 size = Vector2(3, 3)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fbwfp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fbwfp"]
+albedo_color = Color(0.2901961, 0.26666668, 0.93333334, 1)
 
 [node name="Terrain" type="Node3D" unique_id=981345624]
 
@@ -393,10 +399,11 @@ transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 76.7
 [node name="CashierDesk" parent="." unique_id=1946154512 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.269938, 0.56941295, -15.573504)
 
-[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "clock", "day_night") instance=ExtResource("24_csmgr")]
+[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "clock", "day_night") instance=ExtResource("24_csmgr")]
 player = NodePath("../Player2")
 clock_shot = NodePath("../ClockShot")
 timelapse_shot = NodePath("../TimeLapseShot")
+boss_shot = NodePath("../BossShot")
 clock = NodePath("../Clock")
 day_night = NodePath("../DayNightCycleNode")
 
@@ -408,6 +415,21 @@ transform = Transform3D(0.9997216, 0.005088851, -0.02304108, 0, 0.97646797, 0.21
 
 [node name="TimeLapseShot" type="Marker3D" parent="." unique_id=737762239]
 transform = Transform3D(0.66619855, 0, -0.74577445, 0, 1, 0, 0.74577445, 0, 0.66619855, -88.77293, 18.134905, 57.533512)
+
+[node name="BossShot" type="Marker3D" parent="." unique_id=2122153906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1177716, 2.219242, -13.1442995)
+
+[node name="BossPLACEHOLDER" type="Node3D" parent="." unique_id=949024990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0120873, 1.7249279, -17.02356)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BossPLACEHOLDER" unique_id=406678048]
+mesh = SubResource("CapsuleMesh_fbwfp")
+surface_material_override/0 = SubResource("StandardMaterial3D_fbwfp")
+
+[node name="Boss" type="Label3D" parent="BossPLACEHOLDER" unique_id=706937965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5359204, 0.5030985)
+text = "BOSS"
+font = ExtResource("32_b23pr")
 
 [node name="CashierDesk2" parent="." unique_id=1114712716 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 76.39138, 0.56941295, 30.693718)
