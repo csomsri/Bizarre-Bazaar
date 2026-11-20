@@ -2,8 +2,21 @@
 
 [ext_resource type="Script" uid="uid://5twlpgmvv60l" path="res://scripts/cutscene/cs_mgr.gd" id="1_qhs6b"]
 [ext_resource type="Script" uid="uid://b1myeapdc68dh" path="res://scripts/cutscene/cs_runner.gd" id="2_euo0m"]
+[ext_resource type="FontFile" uid="uid://3rslrmsrjlrb" path="res://assets/fonts/Bangers-Regular.ttf" id="3_dicso"]
 [ext_resource type="AudioStream" uid="uid://d25m8xtygjslr" path="res://audio/cutscene/cinematic-boom.wav" id="3_nlmv1"]
 [ext_resource type="AudioStream" uid="uid://cfkb2d08fcfhw" path="res://audio/cutscene/birds-morning.wav" id="4_dicso"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_s3heg"]
+font = ExtResource("3_dicso")
+font_size = 120
+font_color = Color(0.9098039, 0.13725491, 0.12156863, 1)
+outline_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_75vkg"]
+font = ExtResource("3_dicso")
+font_size = 120
+font_color = Color(0.11764706, 0.49803922, 0.8784314, 1)
+outline_size = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_fbwfp"]
 font_size = 80
@@ -32,6 +45,46 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="TitleScreen" type="Control" parent="CutsceneUI" unique_id=470540113]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Logo" type="Control" parent="CutsceneUI/TitleScreen" unique_id=581377180]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Bizzare" type="Label" parent="CutsceneUI/TitleScreen/Logo" unique_id=1711646990]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 123.0
+offset_right = 545.0
+offset_bottom = 251.0
+text = "Bizzare"
+label_settings = SubResource("LabelSettings_s3heg")
+
+[node name="Bazaar" type="Label" parent="CutsceneUI/TitleScreen/Logo" unique_id=118326393]
+layout_mode = 0
+offset_left = 551.0
+offset_top = 171.0
+offset_right = 915.0
+offset_bottom = 299.0
+text = "Bazzaar"
+label_settings = SubResource("LabelSettings_75vkg")
+
+[node name="PlayButton" type="Button" parent="CutsceneUI/TitleScreen" unique_id=2005444861]
+layout_mode = 0
+offset_left = 574.0
+offset_top = 440.0
+offset_right = 665.0
+offset_bottom = 483.0
+theme_override_fonts/font = ExtResource("3_dicso")
+theme_override_font_sizes/font_size = 32
+text = "- PLAY -
+"
 
 [node name="TopBar" type="ColorRect" parent="CutsceneUI" unique_id=653699056]
 custom_minimum_size = Vector2(0, 80)

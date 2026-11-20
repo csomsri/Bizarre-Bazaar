@@ -4,6 +4,7 @@ extends Node3D
 var runner:CutsceneRunner
 var camera:Camera3D
 var cutscene_ui:CanvasLayer
+var play_button:Button
 
 @export var player: CharacterBody3D 
 @export var clock_shot:Marker3D
@@ -27,6 +28,8 @@ func _ready() -> void:
 	runner = $CutsceneRunner
 	camera = $CutsceneCamera
 	cutscene_ui = $CutsceneUI
+	play_button = $CutsceneUI/TitleScreen/PlayButton
+	
 	ShiftMgr.shift_ended.connect(_on_shift_ended)
 	
 	#start on black screen, with hidden title
@@ -45,9 +48,17 @@ func _ready() -> void:
 	# wait for entire terrain scene to be ready
 	await owner.ready
 	
-	# load and run opening cutscene
+	# load and run title screen
 	var ctx := _build_ctx(0)
-	var commands:Array[CutsceneCommand] = _game_intro_cs_commands()
+	var commands:Array[CutsceneCommand] = _title_screen_cs_commands()
+	await runner.run(commands, ctx)
+	
+	# wait for player to start the game
+	play_button.grab_focus()
+	await play_button.pressed
+	
+	# load and run opening cutscene
+	commands = _game_intro_cs_commands()
 	await runner.run(commands, ctx)
 	
 	ShiftMgr.start_shift(1)
@@ -102,7 +113,7 @@ func _shift_end_cs_commands(shift_no:int) -> Array[CutsceneCommand]:
 		LockPlayerCommand.new(false),
 	]
 
-func _game_intro_cs_commands() ->Array[CutsceneCommand]:
+func _title_screen_cs_commands() ->Array[CutsceneCommand]:
 	return [
 		LockPlayerCommand.new(true),
 		# move player command
@@ -110,9 +121,16 @@ func _game_intro_cs_commands() ->Array[CutsceneCommand]:
 		# make boss visible
 		SetTimeCommand.new(22.5),
 		MoveCameraCommand.new("TimeLapseShot"),
-		FadeCommand.new(false, fade_time),
-		# title screenn
+		#FadeCommand.new(false, fade_time),
+		FadeUICommand.new("TitleScreen", true, 0.5),
+		# show title screenn
+	]
+
+func _game_intro_cs_commands() -> Array[CutsceneCommand]:
+	return [
 		CinemaBarsCommand.new(true, bars_slide_time),
+		FadeUICommand.new("TitleScreen", false, fade_time),
+		FadeCommand.new(false, fade_time),
 		# follow path command
 		# move camera to boss
 		# dialogue
