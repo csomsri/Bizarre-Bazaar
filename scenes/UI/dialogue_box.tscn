@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dfg1yqw1y75pd"]
+
+[ext_resource type="Script" uid="uid://d22m3hc2jm40c" path="res://scripts/UI/dialogue_box.gd" id="1_0rkfd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fbwfp"]
+font_size = 32
+font_color = Color(1, 0.46666667, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3mf86"]
+font_size = 28
+font_color = Color(0.4, 1, 1, 1)
+
+[node name="DialogueBox" type="PanelContainer" unique_id=1760618677]
+script = ExtResource("1_0rkfd")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1159997954]
+layout_mode = 2
+
+[node name="NameTag" type="Label" parent="VBox" unique_id=2111082631]
+layout_mode = 2
+text = "BOSS"
+label_settings = SubResource("LabelSettings_fbwfp")
+
+[node name="Text" type="Label" parent="VBox" unique_id=2119316555]
+layout_mode = 2
+text = "Why are you late?"
+label_settings = SubResource("LabelSettings_3mf86")

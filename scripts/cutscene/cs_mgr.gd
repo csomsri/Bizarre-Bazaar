@@ -136,8 +136,7 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 		FadeCommand.new(false, fade_time),
 		# follow path command
 		MoveCameraCommand.new("BossShot"),
-		# move camera to boss
-		# dialogue
+		DialogueCommand.new("BOSS", "Why, why are you late"),
 		MoveCameraCommand.new("ClockShot"),
 		# clock shows 10:30 PM
 		ClockPressCommand.new("IN"),
