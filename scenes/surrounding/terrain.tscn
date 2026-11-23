@@ -399,13 +399,14 @@ transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 76.7
 [node name="CashierDesk" parent="." unique_id=1946154512 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.269938, 0.56941295, -15.573504)
 
-[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "clock", "day_night") instance=ExtResource("24_csmgr")]
+[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "clock", "day_night", "boss") instance=ExtResource("24_csmgr")]
 player = NodePath("../Player2")
 clock_shot = NodePath("../ClockShot")
 timelapse_shot = NodePath("../TimeLapseShot")
 boss_shot = NodePath("../BossShot")
 clock = NodePath("../Clock")
 day_night = NodePath("../DayNightCycleNode")
+boss = NodePath("../BossPLACEHOLDER")
 
 [node name="Clock" parent="." unique_id=677886854 instance=ExtResource("27_33h1p")]
 transform = Transform3D(0.02409853, 0, 0.9997097, 0, 1, 0, -0.9997097, 0, 0.02409853, -6.1731014, 2.2179248, -20.788094)
@@ -421,6 +422,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1177716, 2.219242, -13.144
 
 [node name="BossPLACEHOLDER" type="Node3D" parent="." unique_id=949024990]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0120873, 1.7249279, -17.02356)
+visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="BossPLACEHOLDER" unique_id=406678048]
 mesh = SubResource("CapsuleMesh_fbwfp")

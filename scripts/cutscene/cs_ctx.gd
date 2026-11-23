@@ -12,3 +12,4 @@ var clock:WallClock
 var shift:int
 var stats:Dictionary
 var day_night:Node3D
+var props:Dictionary

@@ -13,7 +13,9 @@ var play_button:Button
 @export var clock: WallClock
 @export var day_night: Node3D
 
-
+@export var boss:Node3D # TODO: placeholder
+	
+	
 var bars_slide_time:float
 
 var fade_time:float
@@ -24,6 +26,8 @@ var title_hold_time:float
 var timelapse_seconds:float
 var timelapse_from_hour:float
 var timelapse_to_hour:float
+
+
 
 func _ready() -> void:
 	runner = $CutsceneRunner
@@ -87,6 +91,9 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 	ctx.shift = shift_no
 	ctx.stats = ShiftMgr.get_player_stats()
 	ctx.day_night = day_night
+	ctx.props = {
+		"Boss":boss,
+	}
 	ctx.camera_shots ={
 		"ClockShot":clock_shot,
 		"TimeLapseShot":timelapse_shot,
@@ -121,8 +128,7 @@ func _title_screen_cs_commands() ->Array[CutsceneCommand]:
 		LockPlayerCommand.new(true),
 		# move player command
 		# make sign visible
-		# make boss visible
-		SetTimeCommand.new(22.5),
+		SetVisibleCommand.new("Boss", true),
 		MoveCameraCommand.new("TimeLapseShot"),
 		#FadeCommand.new(false, fade_time),
 		FadeUICommand.new("TitleScreen", true, 0.5),
@@ -138,9 +144,9 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 		MoveCameraCommand.new("BossShot"),
 		DialogueCommand.new("BOSS", "Why, why are you late"),
 		MoveCameraCommand.new("ClockShot"),
+		SetVisibleCommand.new("Boss", false),
 		# clock shows 10:30 PM
 		ClockPressCommand.new("IN"),
-		# hide boss
 		# hide sign
 		CinemaBarsCommand.new(false, bars_slide_time),
 		MoveCameraCommand.new("Player"),
