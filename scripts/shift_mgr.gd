@@ -55,13 +55,16 @@ func _process(delta: float) -> void:
 	if current_shift_elapsed >= shift_duration_seconds:
 		end_shift()
 	
-func start_shift(shift_no:int) -> void:
-	clock_running = true
+func start_shift(shift_no:int, hour:float=-1.0) -> void:
 	player_stats["thieves_caught"] = 0
 	player_stats["robbers_defeated"] = 0
 	current_shift = shift_no
 	current_shift_elapsed = 0
 	
+	if hour >= 0:
+		set_time(hour)
+		
+	clock_running = true
 	shift_started.emit(shift_no)
 	
 func end_shift() -> void:
@@ -109,3 +112,23 @@ func get_time_str() -> String:
 
 func get_player_stats() -> Dictionary:
 	return player_stats.duplicate()
+	
+	
+# set the ingame (military) time
+func set_time(hour:float) ->void:
+	var h := hour
+	if h < shift_start_hour: #hours after midnight
+		h += 24.0 
+	var hours_into_shift := h - shift_start_hour
+	
+	# must be within shift hours range (based on elapsed)
+	if hours_into_shift > shift_hours:
+		push_error("[ShiftManager] time outside the shift: %.2f" % hour)
+		return
+	
+	current_shift_elapsed = hours_into_shift / shift_hours * shift_duration_seconds
+
+	# signal time has changed (for clock display update)
+	time_changed.emit(get_hour(), get_minute())
+
+	

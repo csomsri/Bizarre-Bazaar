@@ -183,6 +183,13 @@ size = Vector2(3, 3)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fbwfp"]
 albedo_color = Color(0.2901961, 0.26666668, 0.93333334, 1)
 
+[sub_resource type="Curve3D" id="Curve3D_val52"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -88.773, 18.135, 57.534, 0, 0, 0, 0, 0, 0, -21.495, 2.184, -9.336),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
 [node name="Terrain" type="Node3D" unique_id=981345624]
 
 [node name="GameplayHUD" parent="." unique_id=1954678161 instance=ExtResource("17_2xvr7")]
@@ -400,27 +407,32 @@ transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 76.7
 [node name="CashierDesk" parent="." unique_id=1946154512 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.269938, 0.56941295, -15.573504)
 
-[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "clock", "day_night", "boss", "now_hiring_sign") instance=ExtResource("24_csmgr")]
+[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "door_shot", "clock", "day_night", "boss", "now_hiring_sign", "glide_path") instance=ExtResource("24_csmgr")]
 player = NodePath("../Player2")
 clock_shot = NodePath("../ClockShot")
 timelapse_shot = NodePath("../TimeLapseShot")
 boss_shot = NodePath("../BossShot")
+door_shot = NodePath("../DoorShot")
 clock = NodePath("../Clock")
 day_night = NodePath("../DayNightCycleNode")
 boss = NodePath("../BossPLACEHOLDER")
 now_hiring_sign = NodePath("../NowHiringSign")
+glide_path = NodePath("../IntroGlidePath")
 
 [node name="Clock" parent="." unique_id=677886854 instance=ExtResource("27_33h1p")]
-transform = Transform3D(0.02409853, 0, 0.9997097, 0, 1, 0, -0.9997097, 0, 0.02409853, -6.1731014, 2.2179248, -20.788094)
+transform = Transform3D(0.02409853, 0, 0.9997097, 0, 1, 0, -0.9997097, 0, 0.02409853, -6.1731014, 1.7819963, -20.788094)
 
 [node name="ClockShot" type="Marker3D" parent="." unique_id=1486215182]
-transform = Transform3D(0.9997216, 0.005088851, -0.02304108, 0, 0.97646797, 0.21566263, 0.02359635, -0.21560258, 0.9761961, -5.9775515, 2.582524, -18.89964)
+transform = Transform3D(0.9997216, 0.005088851, -0.02304108, 0, 0.97646797, 0.21566263, 0.02359635, -0.21560258, 0.9761961, -5.8659286, 2.167729, -18.89964)
 
 [node name="TimeLapseShot" type="Marker3D" parent="." unique_id=737762239]
 transform = Transform3D(0.66619855, 0, -0.74577445, 0, 1, 0, 0.74577445, 0, 0.66619855, -88.77293, 18.134905, 57.533512)
 
 [node name="BossShot" type="Marker3D" parent="." unique_id=2122153906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1177716, 2.219242, -13.1442995)
+
+[node name="DoorShot" type="Marker3D" parent="." unique_id=2098379732]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -21.495253, 2.184, -9.336341)
 
 [node name="BossPLACEHOLDER" type="Node3D" parent="." unique_id=949024990]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0120873, 1.7249279, -17.02356)
@@ -662,6 +674,13 @@ transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, -1
 [node name="HiringSignLight" type="SpotLight3D" parent="." unique_id=1965084558]
 transform = Transform3D(-0.009610906, 0, -0.9999538, 0, 1, 0, 0.9999538, 0, -0.009610906, -17.291075, 3.1408963, -4.816498)
 light_energy = 2.0
+
+[node name="IntroGlidePath" type="Path3D" parent="." unique_id=1479864013]
+curve = SubResource("Curve3D_val52")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="IntroGlidePath" unique_id=231050098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.773, 18.135, 57.534)
+rotation_mode = 0
 
 [editable path="DayNightCycleNode/SkyDayFair"]
 [editable path="Player2"]

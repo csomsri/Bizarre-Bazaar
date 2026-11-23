@@ -7,15 +7,20 @@ var cutscene_ui:CanvasLayer
 var play_button:Button
 
 @export var player: CharacterBody3D 
+
 @export var clock_shot:Marker3D
 @export var timelapse_shot: Marker3D
 @export var boss_shot:Marker3D
+@export var door_shot:Marker3D
+
 @export var clock: WallClock
 @export var day_night: Node3D
 
 @export var boss:Node3D # TODO: placeholder
 @export var now_hiring_sign:Node3D
 	
+@export var glide_path: Path3D
+
 var bars_slide_time:float
 
 var fade_time:float
@@ -53,6 +58,7 @@ func _ready() -> void:
 	
 	# wait for entire terrain scene to be ready
 	await owner.ready
+	ShiftMgr.set_time(22.5) # TODO: should be in spec
 	
 	# load and run title screen
 	var ctx := _build_ctx(0)
@@ -67,7 +73,7 @@ func _ready() -> void:
 	commands = _game_intro_cs_commands()
 	await runner.run(commands, ctx)
 	
-	ShiftMgr.start_shift(1)
+	ShiftMgr.start_shift(1, 22.5)
 	
 func _on_shift_ended(shift_no:int) -> void:
 	# init cutscne context
@@ -91,6 +97,9 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 	ctx.shift = shift_no
 	ctx.stats = ShiftMgr.get_player_stats()
 	ctx.day_night = day_night
+	ctx.paths = {
+		"IntroGlide": glide_path
+	}
 	ctx.props = {
 		"Boss":boss,
 		"NowHiringSign": now_hiring_sign,
@@ -99,6 +108,7 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 		"ClockShot":clock_shot,
 		"TimeLapseShot":timelapse_shot,
 		"BossShot":boss_shot,
+		"DoorShot":door_shot,
 	}
 	return ctx
 	
@@ -127,7 +137,7 @@ func _shift_end_cs_commands(shift_no:int) -> Array[CutsceneCommand]:
 func _title_screen_cs_commands() ->Array[CutsceneCommand]:
 	return [
 		LockPlayerCommand.new(true),
-		# move player command
+		MovePlayerCommand.new("DoorShot"),
 		SetVisibleCommand.new("NowHiringSign", true),
 		SetVisibleCommand.new("Boss", true),
 		MoveCameraCommand.new("TimeLapseShot"),
@@ -141,12 +151,11 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 		CinemaBarsCommand.new(true, bars_slide_time),
 		FadeUICommand.new("TitleScreen", false, fade_time),
 		FadeCommand.new(false, fade_time),
-		# follow path command
+		FollowPathCommand.new("IntroGlide", 6.0),
 		MoveCameraCommand.new("BossShot"),
 		DialogueCommand.new("BOSS", "Why, why are you late"),
-		MoveCameraCommand.new("ClockShot"),
 		SetVisibleCommand.new("Boss", false),
-		# clock shows 10:30 PM
+		MoveCameraCommand.new("ClockShot"),
 		ClockPressCommand.new("IN"),
 		SetVisibleCommand.new("NowHiringSign", false),
 		CinemaBarsCommand.new(false, bars_slide_time),
