@@ -120,13 +120,7 @@ vertical_alignment = 1
 
 [node name="DialogueBox" parent="CutsceneUI" unique_id=1760618677 instance=ExtResource("4_14c3p")]
 visible = false
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
 offset_top = -88.0
-grow_horizontal = 2
-grow_vertical = 0
 
 [node name="Sounds" type="Node" parent="." unique_id=704863793]
 
