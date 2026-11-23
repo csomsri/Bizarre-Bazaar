@@ -14,7 +14,7 @@ var play_button:Button
 @export var day_night: Node3D
 
 @export var boss:Node3D # TODO: placeholder
-	
+@export var now_hiring_sign:Node3D
 	
 var bars_slide_time:float
 
@@ -93,6 +93,7 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 	ctx.day_night = day_night
 	ctx.props = {
 		"Boss":boss,
+		"NowHiringSign": now_hiring_sign,
 	}
 	ctx.camera_shots ={
 		"ClockShot":clock_shot,
@@ -127,7 +128,7 @@ func _title_screen_cs_commands() ->Array[CutsceneCommand]:
 	return [
 		LockPlayerCommand.new(true),
 		# move player command
-		# make sign visible
+		SetVisibleCommand.new("NowHiringSign", true),
 		SetVisibleCommand.new("Boss", true),
 		MoveCameraCommand.new("TimeLapseShot"),
 		#FadeCommand.new(false, fade_time),
@@ -147,7 +148,7 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 		SetVisibleCommand.new("Boss", false),
 		# clock shows 10:30 PM
 		ClockPressCommand.new("IN"),
-		# hide sign
+		SetVisibleCommand.new("NowHiringSign", false),
 		CinemaBarsCommand.new(false, bars_slide_time),
 		MoveCameraCommand.new("Player"),
 		LockPlayerCommand.new(false),

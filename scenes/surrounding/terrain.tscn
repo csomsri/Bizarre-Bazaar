@@ -39,6 +39,7 @@
 [ext_resource type="PackedScene" uid="uid://bulf42ba5082o" path="res://scenes/inside_store_scene/row_lights_comb.tscn" id="34_fw8jo"]
 [ext_resource type="PackedScene" uid="uid://chefy6lm4w8k" path="res://scenes/inside_store_scene/Camera/camera_mount.tscn" id="35_fw8jo"]
 [ext_resource type="PackedScene" uid="uid://dilukwdoniv3n" path="res://scenes/inside_store_scene/camping_area.tscn" id="41_8xxp6"]
+[ext_resource type="PackedScene" uid="uid://b7460r2p3kioh" path="res://scenes/cutscene/now_hiring_sign.tscn" id="42_val52"]
 [ext_resource type="PackedScene" uid="uid://criddfrk6oj78" path="res://scenes/inside_store_scene/christmas_tree_decorated.tscn" id="67_5wby1"]
 [ext_resource type="PackedScene" uid="uid://cg70nmclh648b" path="res://scenes/inside_store_scene/light.tscn" id="68_b33ps"]
 
@@ -399,7 +400,7 @@ transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 76.7
 [node name="CashierDesk" parent="." unique_id=1946154512 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.269938, 0.56941295, -15.573504)
 
-[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "clock", "day_night", "boss") instance=ExtResource("24_csmgr")]
+[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "clock", "day_night", "boss", "now_hiring_sign") instance=ExtResource("24_csmgr")]
 player = NodePath("../Player2")
 clock_shot = NodePath("../ClockShot")
 timelapse_shot = NodePath("../TimeLapseShot")
@@ -407,6 +408,7 @@ boss_shot = NodePath("../BossShot")
 clock = NodePath("../Clock")
 day_night = NodePath("../DayNightCycleNode")
 boss = NodePath("../BossPLACEHOLDER")
+now_hiring_sign = NodePath("../NowHiringSign")
 
 [node name="Clock" parent="." unique_id=677886854 instance=ExtResource("27_33h1p")]
 transform = Transform3D(0.02409853, 0, 0.9997097, 0, 1, 0, -0.9997097, 0, 0.02409853, -6.1731014, 2.2179248, -20.788094)
@@ -653,6 +655,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.625296, 1.9885366, -10.097
 
 [node name="row_lights_comb" parent="." unique_id=519509646 instance=ExtResource("34_fw8jo")]
 transform = Transform3D(-1.4901161e-08, 1.4901161e-08, 0.99999994, 0, 0.99999994, 2.980232e-08, -1, 2.9802322e-08, 0, -7.344284, 1.9885399, 20.716682)
+
+[node name="NowHiringSign" parent="." unique_id=385824616 instance=ExtResource("42_val52")]
+transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, -14.644148, 3.0309799, -5.0313272)
+
+[node name="HiringSignLight" type="SpotLight3D" parent="." unique_id=1965084558]
+transform = Transform3D(-0.009610906, 0, -0.9999538, 0, 1, 0, 0.9999538, 0, -0.009610906, -17.291075, 3.1408963, -4.816498)
+light_energy = 2.0
 
 [editable path="DayNightCycleNode/SkyDayFair"]
 [editable path="Player2"]
