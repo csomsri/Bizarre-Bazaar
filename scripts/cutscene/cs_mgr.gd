@@ -20,6 +20,7 @@ var play_button:Button
 @export var now_hiring_sign:Node3D
 	
 @export var glide_path: Path3D
+@export var walk_path: Path3D
 
 var bars_slide_time:float
 
@@ -98,7 +99,8 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 	ctx.stats = ShiftMgr.get_player_stats()
 	ctx.day_night = day_night
 	ctx.paths = {
-		"IntroGlide": glide_path
+		"IntroGlide": glide_path,
+		"IntroWalk": walk_path,
 	}
 	ctx.props = {
 		"Boss":boss,
@@ -151,11 +153,13 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 		CinemaBarsCommand.new(true, bars_slide_time),
 		FadeUICommand.new("TitleScreen", false, fade_time),
 		FadeCommand.new(false, fade_time),
-		FollowPathCommand.new("IntroGlide", 6.0),
+		FollowPathCommand.new("IntroGlide", 6.0, "DoorShot", 0.995),
+		FollowPathCommand.new("IntroWalk", 3, "BossShot", 0.8, true),
 		MoveCameraCommand.new("BossShot"),
 		DialogueCommand.new("BOSS", "Why, why are you late"),
 		SetVisibleCommand.new("Boss", false),
-		MoveCameraCommand.new("ClockShot"),
+		MoveCameraCommand.new("ClockShot"), 
+		MovePlayerCommand.new("ClockShot"),
 		ClockPressCommand.new("IN"),
 		SetVisibleCommand.new("NowHiringSign", false),
 		CinemaBarsCommand.new(false, bars_slide_time),

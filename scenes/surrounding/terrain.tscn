@@ -190,6 +190,13 @@ _data = {
 }
 point_count = 2
 
+[sub_resource type="Curve3D" id="Curve3D_vqydq"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -21.495, 2.184, -9.336, 0, 0, 0, 0, 0, 0, -4.118, 2.219, -13.144),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
 [node name="Terrain" type="Node3D" unique_id=981345624]
 
 [node name="GameplayHUD" parent="." unique_id=1954678161 instance=ExtResource("17_2xvr7")]
@@ -407,7 +414,7 @@ transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 76.7
 [node name="CashierDesk" parent="." unique_id=1946154512 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.269938, 0.56941295, -15.573504)
 
-[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "door_shot", "clock", "day_night", "boss", "now_hiring_sign", "glide_path") instance=ExtResource("24_csmgr")]
+[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "door_shot", "clock", "day_night", "boss", "now_hiring_sign", "glide_path", "walk_path") instance=ExtResource("24_csmgr")]
 player = NodePath("../Player2")
 clock_shot = NodePath("../ClockShot")
 timelapse_shot = NodePath("../TimeLapseShot")
@@ -418,6 +425,7 @@ day_night = NodePath("../DayNightCycleNode")
 boss = NodePath("../BossPLACEHOLDER")
 now_hiring_sign = NodePath("../NowHiringSign")
 glide_path = NodePath("../IntroGlidePath")
+walk_path = NodePath("../IntroWalkPath")
 
 [node name="Clock" parent="." unique_id=677886854 instance=ExtResource("27_33h1p")]
 transform = Transform3D(0.02409853, 0, 0.9997097, 0, 1, 0, -0.9997097, 0, 0.02409853, -6.1731014, 1.7819963, -20.788094)
@@ -681,6 +689,12 @@ curve = SubResource("Curve3D_val52")
 [node name="PathFollow3D" type="PathFollow3D" parent="IntroGlidePath" unique_id=231050098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.773, 18.135, 57.534)
 rotation_mode = 0
+
+[node name="IntroWalkPath" type="Path3D" parent="." unique_id=79154393]
+curve = SubResource("Curve3D_vqydq")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="IntroWalkPath" unique_id=1287632918]
+transform = Transform3D(0.21406066, -0.0019218647, -0.9768185, 5.820766e-11, 0.9999981, -0.00196747, 0.9768201, 0.00042115795, 0.2140603, -21.495, 2.184, -9.336)
 
 [editable path="DayNightCycleNode/SkyDayFair"]
 [editable path="Player2"]
