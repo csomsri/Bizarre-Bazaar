@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://dxxmd15swigm7"]
 
 [ext_resource type="PackedScene" uid="uid://ci7yd7e5ruavl" path="res://scenes/inside_store_scene/items_for_sale/individual items/couch_2.tscn" id="1_ii6q2"]
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_t7dea"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0touu"]
 size = Vector3(4.0762024, 2.3256226, 0.586792)
 
 [node name="stack_of_couches" type="Node3D" unique_id=118074904]
+script = ExtResource("1_t7dea")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=777866587]
 

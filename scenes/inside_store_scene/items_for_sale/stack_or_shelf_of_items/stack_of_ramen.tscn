@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://b48rjqfxs53l3"]
 
 [ext_resource type="PackedScene" uid="uid://ch2ylt1lr1dh1" path="res://scenes/inside_store_scene/items_for_sale/individual items/ramen.tscn" id="1_u8w8o"]
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_un4ba"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xirjv"]
 size = Vector3(3.8957214, 2.2034607, 1.0947266)
 
 [node name="stack_of_ramen" type="Node3D" unique_id=221200234]
+script = ExtResource("1_un4ba")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1057527434]
 

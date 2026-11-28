@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://dl6vxvf10cn7m"]
 
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_5e7gp"]
 [ext_resource type="PackedScene" uid="uid://d0tlclpxrtjvh" path="res://scenes/inside_store_scene/items_for_sale/individual items/table_medium_long_2.tscn" id="1_6rq1a"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1p68u"]
 size = Vector3(3.495636, 2.5542603, 1.0615234)
 
 [node name="stack_of_dining_tables" type="Node3D" unique_id=1971391575]
+script = ExtResource("1_5e7gp")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1482356063]
 

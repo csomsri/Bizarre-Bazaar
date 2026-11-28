@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://dsb2df531i00x"]
 
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_8pkrv"]
 [ext_resource type="PackedScene" uid="uid://bthmsue2ishf5" path="res://scenes/inside_store_scene/items_for_sale/individual items/alfredo_pasta.tscn" id="1_ydhra"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6sknb"]
 size = Vector3(3.9471436, 2.4991455, 1.0947266)
 
 [node name="stack_of_alfredo_pasta" type="Node3D" unique_id=68723830]
+script = ExtResource("1_8pkrv")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1421699999]
 

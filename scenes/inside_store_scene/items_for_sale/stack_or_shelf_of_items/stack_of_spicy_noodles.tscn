@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bl4alhi4rt4pk"]
 
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_0dmix"]
 [ext_resource type="PackedScene" uid="uid://cfgkry41pkmkj" path="res://scenes/inside_store_scene/items_for_sale/individual items/spicy_noodles.tscn" id="1_01x48"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uuxyn"]
 size = Vector3(3.8293152, 2.2207642, 1.1499023)
 
 [node name="stack_of_spicy_noodles" type="Node3D" unique_id=514221469]
+script = ExtResource("1_0dmix")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=2057897754]
 

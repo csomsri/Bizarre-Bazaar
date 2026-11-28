@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://b4f1p83knlbf8"]
 
 [ext_resource type="PackedScene" uid="uid://bxuwudqjgoxpb" path="res://scenes/inside_store_scene/items_for_sale/individual items/cookies.tscn" id="1_jv44k"]
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_obop5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f1ivk"]
 size = Vector3(4.151581, 2.3121643, 0.82580566)
 
 [node name="stack_of_cookies" type="Node3D" unique_id=2080345650]
+script = ExtResource("1_obop5")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=501422552]
 

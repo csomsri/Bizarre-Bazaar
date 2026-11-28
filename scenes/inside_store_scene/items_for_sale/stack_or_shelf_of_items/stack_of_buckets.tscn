@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://d0q60isasqu8q"]
 
 [ext_resource type="PackedScene" uid="uid://8l3ywdqy3xti" path="res://scenes/inside_store_scene/items_for_sale/rows_of_some_items/row_of_buckets.tscn" id="1_m3mdc"]
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_sdjth"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sfdtm"]
 size = Vector3(4.2450867, 2.39505, 0.3232422)
 
 [node name="stack_of_buckets" type="Node3D" unique_id=2061482921]
+script = ExtResource("1_sdjth")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1140978328]
 

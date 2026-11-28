@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bgcen2qnlowp2"]
 
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_sh4kx"]
 [ext_resource type="PackedScene" uid="uid://2qpodocdayao" path="res://scenes/inside_store_scene/items_for_sale/individual items/cereal_three.tscn" id="1_t0bd8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t764l"]
 size = Vector3(4.1474915, 2.5153503, 1.0947266)
 
 [node name="stack_of_cereal_three" type="Node3D" unique_id=1720452324]
+script = ExtResource("1_sh4kx")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=518746375]
 

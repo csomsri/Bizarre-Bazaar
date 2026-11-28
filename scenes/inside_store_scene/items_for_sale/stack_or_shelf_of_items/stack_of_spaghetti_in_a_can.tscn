@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://ycly00pune68"]
 
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_e50lb"]
 [ext_resource type="PackedScene" uid="uid://cfid4sov1n20f" path="res://scenes/inside_store_scene/items_for_sale/individual items/spaghetti_in_a_can.tscn" id="1_eg38o"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7eoqg"]
 size = Vector3(3.9670105, 2.2109985, 1.0947266)
 
 [node name="stack_of_spaghetti_in_a_can" type="Node3D" unique_id=1728041906]
+script = ExtResource("1_e50lb")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1790515386]
 

@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://dx08aydasygse"]
 
 [ext_resource type="PackedScene" uid="uid://4v4r8hcskbhf" path="res://scenes/inside_store_scene/items_for_sale/individual items/black_coffee.tscn" id="1_0tene"]
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_sfdcs"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sivj0"]
 size = Vector3(75.221725, 20.380646, 47.636322)
 
 [node name="stack_of_coffees" type="Node3D" unique_id=1495088004]
 transform = Transform3D(-0.05, 7.54979e-09, 3.3001182e-16, 0, -2.1855695e-09, 0.05, 7.54979e-09, 0.05, 2.1855695e-09, 0, 0, 0)
+script = ExtResource("1_sfdcs")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=947107999]
 transform = Transform3D(1, 0, -4.2351647e-22, 0, 1, 0, -4.2351647e-22, 0, 1, 0, 0, 0)

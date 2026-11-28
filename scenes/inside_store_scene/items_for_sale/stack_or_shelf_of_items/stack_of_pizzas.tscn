@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://ctn7iv7x7cms6"]
 
 [ext_resource type="PackedScene" uid="uid://2mnyycrqqdn1" path="res://assets/items/food/Pizza.blend" id="1_3ehxf"]
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_rf837"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0nus5"]
 size = Vector3(37.077316, 33.70023, 8.274658)
 
 [node name="stack_of_pizzas" type="Node3D" unique_id=1071688775]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+script = ExtResource("1_rf837")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=610680030]
 transform = Transform3D(1, 0, 0, 0, 1, 8.881784e-16, 0, -8.881784e-16, 1, 0, 0, 0)

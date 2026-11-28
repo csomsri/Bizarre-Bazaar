@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://c80hy3c166qoi"]
 
 [ext_resource type="PackedScene" uid="uid://ba4bf16htdfey" path="res://scenes/inside_store_scene/items_for_sale/individual items/cup_of_noodles.tscn" id="1_47l8u"]
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_gnptl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_irxmd"]
 size = Vector3(4.076111, 2.2149048, 1.0947266)
 
 [node name="stack_of_cup_of_noodles" type="Node3D" unique_id=1857384561]
+script = ExtResource("1_gnptl")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=442482765]
 

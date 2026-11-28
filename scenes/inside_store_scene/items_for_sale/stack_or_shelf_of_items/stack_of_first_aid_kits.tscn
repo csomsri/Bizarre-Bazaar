@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://v54toob7jd6q"]
 
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_ek3p4"]
 [ext_resource type="PackedScene" uid="uid://c5r73rntm0ipr" path="res://scenes/inside_store_scene/items_for_sale/row_cols_for_some/row_cols_of_first_aid.tscn" id="1_t3lxd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tbqv7"]
 size = Vector3(3.9471436, 2.217987, 0.4968872)
 
 [node name="stack_of_first_aid_kits" type="Node3D" unique_id=1216562330]
+script = ExtResource("1_ek3p4")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=793526562]
 
