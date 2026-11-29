@@ -27,3 +27,5 @@ func can_interact() -> bool:
 func interact() -> void:
 	if interaction_target != null and interaction_target.has_method(interaction_method):
 		interaction_target.call(interaction_method)
+		
+		

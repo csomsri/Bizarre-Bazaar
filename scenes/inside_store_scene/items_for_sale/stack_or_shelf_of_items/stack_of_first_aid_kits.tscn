@@ -6,8 +6,9 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_tbqv7"]
 size = Vector3(3.9471436, 2.217987, 0.4968872)
 
-[node name="stack_of_first_aid_kits" type="Node3D" unique_id=1216562330]
+[node name="stack_of_first_aid_kits" type="Node3D" unique_id=1216562330 node_paths=PackedStringArray("collision_shape")]
 script = ExtResource("1_ek3p4")
+collision_shape = NodePath("Area3D/CollisionShape3D")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=793526562]
 

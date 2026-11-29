@@ -33,6 +33,7 @@ func restock():
 	pass
 
 func _ready() -> void:
+	setup_interaction()
 	call_deferred("initial_stock")
 
 func initial_stock() -> void:
@@ -53,5 +54,20 @@ func initial_stock() -> void:
 	else:
 		hide_product()
 		print("Failed to stock: ", item_id)
-		
+
+func setup_interaction() -> void:
+	var interactable: InteractableObject = null
 	
+	for child in get_children():
+		if child is InteractableObject:
+			interactable = child
+			break
+	
+	if interactable == null:
+		interactable = InteractableObject.new()
+		interactable.name = "interactable_object"
+		add_child(interactable)
+	
+	interactable.prompt_text = "Pick up " + item_id.capitalize()
+	interactable.interaction_target = self
+	interactable.interaction_method = "pickup"	

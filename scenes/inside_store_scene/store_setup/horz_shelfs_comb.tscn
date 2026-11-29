@@ -22,4 +22,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.526342, 0, 3.8146973e-06)
 [node name="horizontalRow6" parent="all_horizontal_shelfs2" index="5" unique_id=1257259825]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.866318, 0, 0)
 
+[editable path="all_horizontal_shelfs"]
+[editable path="all_horizontal_shelfs/horizontalRow4"]
 [editable path="all_horizontal_shelfs2"]
+[editable path="all_horizontal_shelfs2/horizontalRow4"]
+[editable path="all_horizontal_shelfs2/horizontalRow"]
+[editable path="all_horizontal_shelfs2/horizontalRow2"]
+[editable path="all_horizontal_shelfs2/horizontalRow3"]
+[editable path="all_horizontal_shelfs2/horizontalRow5"]
+[editable path="all_horizontal_shelfs2/horizontalRow6"]

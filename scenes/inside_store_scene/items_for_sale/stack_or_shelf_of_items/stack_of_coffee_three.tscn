@@ -6,9 +6,10 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_hbw0i"]
 size = Vector3(4.094208, 2.4705505, 0.94384766)
 
-[node name="stack_of_coffee_three" type="Node3D" unique_id=1094499142]
+[node name="stack_of_coffee_three" type="Node3D" unique_id=1094499142 node_paths=PackedStringArray("collision_shape")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, 0)
 script = ExtResource("1_off71")
+collision_shape = NodePath("Area3D/CollisionShape3D")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1210556197]
 

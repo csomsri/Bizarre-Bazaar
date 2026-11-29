@@ -20,3 +20,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.81852, 0, 0)
 
 [node name="horizontalRow6" parent="." unique_id=1257259825 instance=ExtResource("1_yuc51")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.350613, 0, 0)
+
+[editable path="horizontalRow4"]

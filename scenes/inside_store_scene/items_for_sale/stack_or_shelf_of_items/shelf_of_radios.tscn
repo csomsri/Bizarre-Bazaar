@@ -6,8 +6,9 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_6sknb"]
 size = Vector3(0.4663391, 2.301056, 4.029297)
 
-[node name="shelf_of_radios" type="Node3D" unique_id=237758063]
+[node name="shelf_of_radios" type="Node3D" unique_id=237758063 node_paths=PackedStringArray("collision_shape")]
 script = ExtResource("1_87guw")
+collision_shape = NodePath("Area3D/CollisionShape3D")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1569772687]
 

@@ -6,8 +6,9 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_i6nh1"]
 size = Vector3(4.108658, 2.1919556, 1.0523682)
 
-[node name="stack_of_beans" type="Node3D" unique_id=1483829085]
+[node name="stack_of_beans" type="Node3D" unique_id=1483829085 node_paths=PackedStringArray("collision_shape")]
 script = ExtResource("1_c226d")
+collision_shape = NodePath("Area3D/CollisionShape3D")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1294132349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.132568, 0, 6.6844177)

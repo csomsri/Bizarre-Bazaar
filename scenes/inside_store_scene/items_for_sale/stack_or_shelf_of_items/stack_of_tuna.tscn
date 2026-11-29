@@ -6,8 +6,9 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_gkgta"]
 size = Vector3(3.846405, 2.070984, 0.9749756)
 
-[node name="stack_of_tuna" type="Node3D" unique_id=897944584]
+[node name="stack_of_tuna" type="Node3D" unique_id=897944584 node_paths=PackedStringArray("collision_shape")]
 script = ExtResource("1_6xo1s")
+collision_shape = NodePath("Area3D/CollisionShape3D")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=670516352]
 

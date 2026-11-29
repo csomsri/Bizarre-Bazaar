@@ -184,10 +184,158 @@
 	  "price_per_unit": 4.99
 	},
 	{
-	  "name": "mint_oreo",
+	  "name": "oreo",
 	  "category": "candy",
 	  "quantity": 20,
 	  "unit": "box",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "tuna",
+	  "category": "can",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "sardines",
+	  "category": "can",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "pinapple",
+	  "category": "can",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "lawn_chair",
+	  "category": "furniture",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "chest",
+	  "category": "furniture",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "table",
+	  "category": "furniture",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "tent",
+	  "category": "outdoors",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "chair",
+	  "category": "furniture",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "couch",
+	  "category": "furniture",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "bench",
+	  "category": "outdoors",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "cooler",
+	  "category": "outdoors",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "stool",
+	  "category": "furniture",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "stove",
+	  "category": "outdoors",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "first_aid",
+	  "category": "outdoors",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "teapot",
+	  "category": "kitchen",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "flashlight",
+	  "category": "outdoors",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "bucket",
+	  "category": "outdoors",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "sleeping_bag",
+	  "category": "outdoors",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+
+	{
+	  "name": "radio",
+	  "category": "technology",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "jerry_can",
+	  "category": "outdoors",
+	  "quantity": 20,
+	  "unit": "each",
+	  "price_per_unit": 4.99
+	},
+	{
+	  "name": "rope",
+	  "category": "outdoors",
+	  "quantity": 20,
+	  "unit": "each",
 	  "price_per_unit": 4.99
 	},
 	{
