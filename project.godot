@@ -31,7 +31,8 @@ window/vsync/vsync_mode=0
 
 [editor]
 
-movie_writer/movie_file="/Users/santunovic/Developer/cutscene_demo.avi"
+movie_writer/movie_file="/Users/santunovic/Developer/intro_cutscene_demo2.avi"
+movie_writer/fps=30
 
 [input]
 

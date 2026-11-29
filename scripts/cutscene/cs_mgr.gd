@@ -22,6 +22,9 @@ var play_button:Button
 @export var glide_path: Path3D
 @export var walk_path: Path3D
 
+@export var sliding_door:Node3D
+@export var phone:Node3D
+
 var bars_slide_time:float
 
 var fade_time:float
@@ -103,8 +106,9 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 		"IntroWalk": walk_path,
 	}
 	ctx.props = {
-		"Boss":boss,
 		"NowHiringSign": now_hiring_sign,
+		"SlidingDoor": sliding_door,
+		"Phone":phone,
 	}
 	ctx.camera_shots ={
 		"ClockShot":clock_shot,
@@ -141,7 +145,7 @@ func _title_screen_cs_commands() ->Array[CutsceneCommand]:
 		LockPlayerCommand.new(true),
 		MovePlayerCommand.new("DoorShot"),
 		SetVisibleCommand.new("NowHiringSign", true),
-		SetVisibleCommand.new("Boss", true),
+		#SetVisibleCommand.new("Boss", true),
 		MoveCameraCommand.new("TimeLapseShot"),
 		#FadeCommand.new(false, fade_time),
 		FadeUICommand.new("TitleScreen", true, 0.5),
@@ -154,13 +158,17 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 		FadeUICommand.new("TitleScreen", false, fade_time),
 		FadeCommand.new(false, fade_time),
 		FollowPathCommand.new("IntroGlide", 6.0, "DoorShot", 0.995),
-		FollowPathCommand.new("IntroWalk", 3, "BossShot", 0.8, true),
+		OpenDoorCommand.new(true),
+		PhoneCommand.new(true),
+		FollowPathCommand.new("IntroWalk", 4, "BossShot", 0.8, true),
+		PhoneCommand.new(false),
 		MoveCameraCommand.new("BossShot"),
 		DialogueCommand.new("BOSS", "Why, why are you late"),
-		SetVisibleCommand.new("Boss", false),
+		#SetVisibleCommand.new("Boss", false),
 		MoveCameraCommand.new("ClockShot"), 
 		MovePlayerCommand.new("ClockShot"),
 		ClockPressCommand.new("IN"),
+		OpenDoorCommand.new(false),
 		SetVisibleCommand.new("NowHiringSign", false),
 		CinemaBarsCommand.new(false, bars_slide_time),
 		MoveCameraCommand.new("Player"),

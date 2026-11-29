@@ -1,7 +1,7 @@
 class_name FollowPathCommand
 extends CutsceneCommand
 
-const STEPS_PER_SECOND := 1 # for walk
+const STEPS_PER_SECOND := 2 # for walk
 const BOB_HEIGHT := 0.05 # for walk
 
 var path_name:String

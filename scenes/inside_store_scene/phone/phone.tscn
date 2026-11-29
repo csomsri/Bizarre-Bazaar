@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://csue5kxc8jhsd"]
+
+[ext_resource type="PackedScene" uid="uid://c6344284vlxjg" path="res://assets/inside_store/phone/Low poly phone by Anastasiia Ku - 5AzrLGsLUdj.glb" id="1_aqvbk"]
+[ext_resource type="Script" uid="uid://cc5jt764viums" path="res://scripts/phone.gd" id="1_jqgkh"]
+[ext_resource type="AudioStream" uid="uid://bcom3x6w7emyf" path="res://audio/cutscene/rotary-phone-ring-loopable.wav" id="3_8yx2j"]
+[ext_resource type="AudioStream" uid="uid://chr8116lol16y" path="res://audio/cutscene/phone_clank.wav" id="4_rc6q5"]
+
+[node name="Phone" type="Node3D" unique_id=2112466482 node_paths=PackedStringArray("handset")]
+script = ExtResource("1_jqgkh")
+handset = NodePath("PhoneModel/group374693254")
+
+[node name="PhoneModel" parent="." unique_id=1649928211 instance=ExtResource("1_aqvbk")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
+
+[node name="RingSound" type="AudioStreamPlayer3D" parent="." unique_id=734443555]
+stream = ExtResource("3_8yx2j")
+
+[node name="ClankSound" type="AudioStreamPlayer3D" parent="." unique_id=780041859]
+stream = ExtResource("4_rc6q5")
+
+[editable path="PhoneModel"]
