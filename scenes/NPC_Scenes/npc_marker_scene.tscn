@@ -1,0 +1,316 @@
+[gd_scene format=3 uid="uid://dfowvxu02w5qw"]
+
+[ext_resource type="PackedScene" uid="uid://bcxtfnpjsyms6" path="res://scenes/surrounding/terrain.tscn" id="1_5277d"]
+[ext_resource type="Script" uid="uid://36touk4wvxxm" path="res://scripts/store/aisle.gd" id="2_7ikco"]
+[ext_resource type="PackedScene" uid="uid://sna53sh5y8ur" path="res://scenes/characters/NPCs/Customer.tscn" id="3_x61et"]
+[ext_resource type="Script" uid="uid://vm22a0qpby74" path="res://scripts/store/aisle_route.gd" id="4_8wefl"]
+[ext_resource type="Script" uid="uid://bp23q5ah01fjj" path="res://scripts/characters/npcs/npc_spawner.gd" id="5_7ikco"]
+[ext_resource type="Script" uid="uid://bl30usma3a857" path="res://scripts/characters/npcs/npc_manager.gd" id="6_8wefl"]
+[ext_resource type="Script" uid="uid://cop70o8f63bbi" path="res://scripts/store/stock/store_manager.gd" id="7_hm3k6"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_kg2ys"]
+vertices = PackedVector3Array(-0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kg2ys"]
+
+[node name="NPC_Marker_Scene" type="Node3D" unique_id=1848153755]
+
+[node name="Terrain" parent="." unique_id=981345624 instance=ExtResource("1_5277d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6105617, 0.519933, -0.859699)
+
+[node name="Aisle" type="Node3D" parent="." unique_id=96945283]
+
+[node name="AisleA" type="Node3D" parent="Aisle" unique_id=1567302076 node_paths=PackedStringArray("start_marker", "end_marker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.948158, 0.67331624, -4.6411686)
+script = ExtResource("2_7ikco")
+start_marker = NodePath("AisleStart")
+end_marker = NodePath("AisleEnd")
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleA" unique_id=1037029265]
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleA" unique_id=1601333651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.82564, 0, 0)
+
+[node name="Browse Point" type="Marker3D" parent="Aisle/AisleA" unique_id=98209806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.805359, 0, 0)
+
+[node name="AisleB" type="Node3D" parent="Aisle" unique_id=298709696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2397099, 0.6813154, 2.0437334)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleB" unique_id=1088589754]
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleB" unique_id=409668028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.82564, 0, 0)
+
+[node name="AisleC" type="Node3D" parent="Aisle" unique_id=1586198764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4641223, 0.6662722, 6.840777)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleC" unique_id=1837949081]
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleC" unique_id=1360511482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.135382, 0, 0)
+
+[node name="AisleD" type="Node3D" parent="Aisle" unique_id=98487841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.914658, 0.68370223, 6.840777)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleD" unique_id=360254391]
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleD" unique_id=127193344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.135382, 0, 0)
+
+[node name="AisleE" type="Node3D" parent="Aisle" unique_id=1687331922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.914658, 0.7308394, 13.115498)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleE" unique_id=1254027295]
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleE" unique_id=292950679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.135382, 0, 0)
+
+[node name="AisleF" type="Node3D" parent="Aisle" unique_id=150661542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9282455, 0.6561394, 13.681554)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleF" unique_id=1367845139]
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleF" unique_id=639204600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.135382, 0, 0)
+
+[node name="AisleG" type="Node3D" parent="Aisle" unique_id=236501620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8268433, 0.8353112, 19.92374)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleG" unique_id=452075656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.686182)
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleG" unique_id=1741758863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.845018)
+
+[node name="AisleH" type="Node3D" parent="Aisle" unique_id=1049444231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7685382, 0.67239857, 19.473547)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleH" unique_id=553661524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.686182)
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleH" unique_id=2029391660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.845018)
+
+[node name="AisleI" type="Node3D" parent="Aisle" unique_id=1526667978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1721749, 0.6141217, 19.919407)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleI" unique_id=1401349969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.686182)
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleI" unique_id=1484639676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.845018)
+
+[node name="AisleJ" type="Node3D" parent="Aisle" unique_id=117593739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.577389, 0.39904618, 19.42596)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleJ" unique_id=940540782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.686182)
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleJ" unique_id=1404838268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.845018)
+
+[node name="AisleK" type="Node3D" parent="Aisle" unique_id=2048471114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.184933, 0.5810963, 19.619345)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleK" unique_id=1325344954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.686182)
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleK" unique_id=1076313376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.845018)
+
+[node name="AsleL" type="Node3D" parent="Aisle" unique_id=90577143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.768429, 0.7137511, 19.841204)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AsleL" unique_id=917732712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.686182)
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AsleL" unique_id=1236444677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.845018)
+
+[node name="AisleM" type="Node3D" parent="Aisle" unique_id=48785419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.179474, 0.7154063, 20.110567)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleM" unique_id=1148232163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.686182)
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleM" unique_id=1620265970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.845018)
+
+[node name="AisleN" type="Node3D" parent="Aisle" unique_id=1304211987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.240345, 0.6591461, 19.453304)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleN" unique_id=702786460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.686182)
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleN" unique_id=1147163660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.845018)
+
+[node name="AisleO" type="Node3D" parent="Aisle" unique_id=570461597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.13895, 0.6591461, 19.453304)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleO" unique_id=405239888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.686182)
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleO" unique_id=224122451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.845018)
+
+[node name="AisleP" type="Node3D" parent="Aisle" unique_id=1475495708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.065456, 0.6591461, 19.453304)
+
+[node name="AisleStart" type="Marker3D" parent="Aisle/AisleP" unique_id=918214955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.686182)
+
+[node name="AisleEnd" type="Marker3D" parent="Aisle/AisleP" unique_id=1697465315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.845018)
+
+[node name="ProduceAisle" type="Node3D" parent="Aisle" unique_id=1189069951]
+
+[node name="Marker3D" type="Marker3D" parent="Aisle/ProduceAisle" unique_id=1490292922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.603306, 0.60938, -18.594854)
+
+[node name="Marker3D2" type="Marker3D" parent="Aisle/ProduceAisle" unique_id=1795318181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.257082, 0.60938, -18.594854)
+
+[node name="Marker3D3" type="Marker3D" parent="Aisle/ProduceAisle" unique_id=16099480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.638771, 0.60938, -18.594854)
+
+[node name="Marker3D4" type="Marker3D" parent="Aisle/ProduceAisle" unique_id=1207395413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.440807, 0.60938, -18.594854)
+
+[node name="Marker3D5" type="Marker3D" parent="Aisle/ProduceAisle" unique_id=1621294720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.447044, 0.60938, -18.594854)
+
+[node name="Marker3D6" type="Marker3D" parent="Aisle/ProduceAisle" unique_id=1290468271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.28149, 0.60938, -18.594854)
+
+[node name="Marker3D7" type="Marker3D" parent="Aisle/ProduceAisle" unique_id=655574285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.321808, 0.60938, -18.594854)
+
+[node name="Marker3D8" type="Marker3D" parent="Aisle/ProduceAisle" unique_id=828043062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.360508, 0.60938, -18.594854)
+
+[node name="Marker3D9" type="Marker3D" parent="Aisle/ProduceAisle" unique_id=810812000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.941174, 0.60938, -18.594854)
+
+[node name="Marker3D10" type="Marker3D" parent="Aisle/ProduceAisle" unique_id=1892505045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.262314, 0.60938, -18.594854)
+
+[node name="Marker3D11" type="Marker3D" parent="Aisle/ProduceAisle" unique_id=2027862655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.066334, 0.60938, -18.594854)
+
+[node name="Marker3D12" type="Marker3D" parent="Aisle/ProduceAisle" unique_id=133503456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.51058, 0.60938, -18.594854)
+
+[node name="Marker3D13" type="Marker3D" parent="Aisle/ProduceAisle" unique_id=769820018]
+transform = Transform3D(0.99885356, 0.04787007, 0, -0.04787007, 0.99885356, 0, 0, 0, 1, 73.82731, 0.60938, -18.594854)
+
+[node name="Node3D" type="Node3D" parent="Aisle" unique_id=950018266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.099224, 0, 28.098612)
+
+[node name="Camp" type="Marker3D" parent="Aisle/Node3D" unique_id=1733233260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.722164, 0.724303, 2.7424564)
+
+[node name="Supplies" type="Marker3D" parent="Aisle/Node3D" unique_id=1019507511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33415985, 1.0067463, -2.6299648)
+
+[node name="Bed" type="Marker3D" parent="Aisle/Node3D" unique_id=1279159077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.254936, 4.7683716e-07, -7.2590275)
+
+[node name="WalkPoints" type="Node3D" parent="." unique_id=1480710848]
+
+[node name="OutsideOfStore" type="Marker3D" parent="." unique_id=1165928674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.469906, 0.7481849, -10.660104)
+
+[node name="EnterStore" type="Marker3D" parent="." unique_id=1763877861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.331998, 1.4963698, -9.900414)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1064513846]
+transform = Transform3D(200, 0, 0, 0, 200, 0, 0, 0, 200, 0, -98.873985, 13.666485)
+navigation_mesh = SubResource("NavigationMesh_kg2ys")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=562465861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41842574, 0)
+visible = false
+mesh = SubResource("PlaneMesh_kg2ys")
+
+[node name="Checkout" type="Marker3D" parent="." unique_id=580832080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8554919, 1.0097303, -13.251969)
+
+[node name="WalkWays" type="Node3D" parent="." unique_id=1599166157]
+
+[node name="FrontOfStore" type="Marker3D" parent="WalkWays" unique_id=1118846181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.333975, 0.60480976, 4.0581083)
+
+[node name="MiddleOfAisle" type="Marker3D" parent="WalkWays" unique_id=1912546452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0795937, 0.60480976, 16.617062)
+
+[node name="BackOfAisle" type="Marker3D" parent="WalkWays" unique_id=548650769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.997314, 0.60480976, 16.835613)
+
+[node name="TurnToProduce" type="Marker3D" parent="WalkWays" unique_id=107985828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.997314, 0.60480976, -4.8824224)
+
+[node name="MiddleOfProduce" type="Marker3D" parent="WalkWays" unique_id=52936474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.861496, 0.60480976, -4.8824224)
+
+[node name="MiddleOfProdce2" type="Marker3D" parent="WalkWays" unique_id=1342625647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.54341, 0.60480976, -4.3334646)
+
+[node name="BackToFront" type="Marker3D" parent="WalkWays" unique_id=1471651535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4430757, 0.60480976, -11.459327)
+
+[node name="CustomerRoute" type="Node3D" parent="." unique_id=927186592 node_paths=PackedStringArray("waypoints", "aisle_start", "aisle_end")]
+script = ExtResource("4_8wefl")
+waypoints = [NodePath("../OutsideOfStore"), NodePath("../EnterStore"), NodePath("../Aisle/AisleA/AisleStart"), NodePath("../Aisle/AisleA/AisleEnd"), NodePath("../WalkWays/TurnToProduce"), NodePath("../WalkWays/MiddleOfProduce")]
+aisle_start = NodePath("../Aisle/AisleA/AisleStart")
+aisle_end = NodePath("../Aisle/AisleA/AisleEnd")
+
+[node name="Spawner" type="Node3D" parent="." unique_id=377244498 node_paths=PackedStringArray("npc_container", "routes", "checkout_position", "exit_position")]
+script = ExtResource("5_7ikco")
+npc_scene = ExtResource("3_x61et")
+npc_container = NodePath("../Customers")
+routes = [NodePath("../CustomerRoute")]
+checkout_position = NodePath("../Checkout")
+exit_position = NodePath("SpawnPoint")
+
+[node name="NPCManager" type="Node" parent="Spawner" unique_id=1006962591]
+script = ExtResource("6_8wefl")
+
+[node name="SpawnPoint" type="Marker3D" parent="Spawner" unique_id=480749979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.20619, 0, -10.383949)
+
+[node name="StoreManager" type="Node3D" parent="Spawner" unique_id=1344629688 node_paths=PackedStringArray("shelves")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.015595436, 0, -1.176163)
+script = ExtResource("7_hm3k6")
+shelves = [NodePath("../../Terrain/DoubleShelfRow3/ShelfRow/tea"), NodePath("../../Terrain/DoubleShelfRow3/ShelfRow/tea2")]
+
+[node name="Customers" type="Node3D" parent="." unique_id=1093506538 groups=["entity"]]
+
+[editable path="Terrain"]
+[editable path="Terrain/DayNightCycleNode/SkyDayFair"]
+[editable path="Terrain/Player2"]
+[editable path="Terrain/Player2/Casual_2"]
+[editable path="Terrain/DoubleShelfRow3"]
+[editable path="Terrain/produce_rows"]
+[editable path="Terrain/produce_rows/Fridge3"]
+[editable path="Terrain/produce_rows/Fridge4"]
+[editable path="Terrain/produce_rows/ShelfIce3"]
+[editable path="Terrain/produce_rows/ShelfIce3/Pivot/GlassDoor/Glass"]
+[editable path="Terrain/produce_rows/food_bunch"]
+[editable path="Terrain/NewLevel"]
+[editable path="Terrain/christmas_tree_decorated"]
+[editable path="Terrain/col_of_lights4"]
+[editable path="Terrain/col_of_lights4/light"]
+[editable path="Terrain/col_of_lights4/light3"]
+[editable path="Terrain/col_of_lights4/light6"]
+[editable path="Terrain/col_of_lights4/light2"]
+[editable path="Terrain/col_of_lights4/light4"]
+[editable path="Terrain/col_of_lights4/light5"]
+[editable path="Terrain/back_light/light9"]
+[editable path="Terrain/back_light/light8"]
+[editable path="Terrain/back_light/light10"]
+[editable path="Terrain/back_light/light12"]
+[editable path="Terrain/back_light/light11"]
+[editable path="Terrain/back_light/light7"]

@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://bulf42ba5082o"]
+[gd_scene format=3 uid="uid://dbe6cf7ft21xf"]
 
-[ext_resource type="PackedScene" uid="uid://cg70nmclh648b" path="res://scenes/inside_store_scene/light.tscn" id="1_kcvj6"]
+[ext_resource type="PackedScene" uid="uid://b6nryhuwkbg83" path="res://scenes/inside_store_scene/light.tscn" id="1_kcvj6"]
 
 [node name="row_lights_comb" type="Node3D" unique_id=519509646]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://ciwv6aroyg62v"]
+
+[ext_resource type="PackedScene" uid="uid://r34bx86gy3kt" path="res://scenes/inside_store_scene/items_for_sale/rows_of_some_items/row_of_jerry_cans.tscn" id="1_o0njg"]
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_uqfcd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wvjor"]
+size = Vector3(3.6226501, 2.4998474, 0.48339844)
+
+[node name="stack_of_jerry_cans" type="Node3D" unique_id=1692845415 node_paths=PackedStringArray("collision_shape")]
+script = ExtResource("1_uqfcd")
+collision_shape = NodePath("Area3D/CollisionShape3D")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=813244764]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1805689495]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.044097185, 1.229363, -1.7252241)
+shape = SubResource("BoxShape3D_wvjor")
+
+[node name="interactable_object" type="Node3D" parent="." unique_id=866681934]
+
+[node name="row_of_jerrys" type="Node3D" parent="." unique_id=1656813047]
+
+[node name="row_of_jerry_cans" parent="row_of_jerrys" unique_id=794820028 instance=ExtResource("1_o0njg")]
+
+[node name="row_of_jerry_cans2" parent="row_of_jerrys" unique_id=1621292933 instance=ExtResource("1_o0njg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.0587502)
+
+[node name="row_of_jerrys2" type="Node3D" parent="." unique_id=1652083574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69534206, 0)
+
+[node name="row_of_jerry_cans" parent="row_of_jerrys2" unique_id=612737218 instance=ExtResource("1_o0njg")]
+
+[node name="row_of_jerry_cans2" parent="row_of_jerrys2" unique_id=1086371906 instance=ExtResource("1_o0njg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.0587502)
+
+[node name="row_of_jerrys3" type="Node3D" parent="." unique_id=1188716233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3499857, 0)
+
+[node name="row_of_jerry_cans" parent="row_of_jerrys3" unique_id=60878652 instance=ExtResource("1_o0njg")]
+
+[node name="row_of_jerry_cans2" parent="row_of_jerrys3" unique_id=271720776 instance=ExtResource("1_o0njg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.0587502)
+
+[node name="row_of_jerrys4" type="Node3D" parent="." unique_id=1470695033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9562194, 0)
+
+[node name="row_of_jerry_cans" parent="row_of_jerrys4" unique_id=102891066 instance=ExtResource("1_o0njg")]
+
+[node name="row_of_jerry_cans2" parent="row_of_jerrys4" unique_id=8133988 instance=ExtResource("1_o0njg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.0587502)

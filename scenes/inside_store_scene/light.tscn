@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://cg70nmclh648b"]
+[gd_scene format=3 uid="uid://b6nryhuwkbg83"]
 
 [ext_resource type="PackedScene" uid="uid://cdm7qefpxtgug" path="res://assets/inside_store/Lighting/light.blend" id="1_pbanf"]
-[ext_resource type="PackedScene" uid="uid://uq78ewtl58bw" path="res://scenes/inside_store_scene/glass.tscn" id="2_0n1sd"]
+[ext_resource type="PackedScene" uid="uid://bslgqmjcjftjs" path="res://scenes/inside_store_scene/glass.tscn" id="2_0n1sd"]
 
 [node name="light" unique_id=979051469 instance=ExtResource("1_pbanf")]
 

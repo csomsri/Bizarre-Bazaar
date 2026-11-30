@@ -1,9 +1,9 @@
+# UI/Input: Adaluz Henriquez Zetino
+# gameplay_hud.gd
 extends CanvasLayer
 class_name GameplayHUD
 
-# Use these functions in other scripts if you need to update the HUD
-
-# HUD Labels and Progress Bar 
+# HUD Labels and Progress Bars
 @onready var day_label: Label = $HUDRoot/MarginContainer/MainLayout/TopBar/DayPanel/DayLabel
 @onready var time_label: Label = $HUDRoot/MarginContainer/MainLayout/TopBar/TimePanel/TimeLabel
 @onready var money_label: Label = $HUDRoot/MarginContainer/MainLayout/TopBar/MoneyPanel/MoneyLabel
@@ -13,21 +13,44 @@ class_name GameplayHUD
 
 @onready var thieves_caught_label: Label = $HUDRoot/MarginContainer/MainLayout/BottomBar/StatsPanel/StatsLayout/ThievesCaughtLabel
 
+# Health Bar
+@onready var health_value: Label = $HUDRoot/MarginContainer/MainLayout/BottomBar/HealthPanel/HealthLayout/HealthHeader/HealthValue 
+@onready var health_bar: ProgressBar = $HUDRoot/MarginContainer/MainLayout/BottomBar/HealthPanel/HealthLayout/HealthProgressBar
+@onready var player = get_parent().get_node("Player2")
+
+# Interaction Prompt
 @onready var interaction_prompt: Label = $HUDRoot/InteractionPrompt
 
 # FUNCTIONS: Use these in scripts to update HUD
 func _ready() -> void:
-	# Temp values (for testing)
-	set_day(3)
-	set_time("8:10 AM")
+	# Weapons Controls Hidden
+	$HUDRoot/WeaponControls.hide()
+	
+	# Temp values on money,trust,thieves (for testing)
+	set_night(ShiftMgr.current_shift)
+	set_time(ShiftMgr.get_time_str())
 	set_money(420)
 	set_boss_trust(87)
-	set_thieves_caught(2)
+	set_thieves_caught(0)
+	
+	# Player Health
+	health_bar.value = player.health
+	health_value.text = "%d / 100" % int(player.health)
+	player.health_changed.connect(_on_player_health_changed)
+	
+	# Shift and Time
+	ShiftMgr.time_changed.connect(_on_time_changed)
+	ShiftMgr.shift_started.connect(_on_shift_started)
+
+# FUNC _on_player_health_changed: for updating health bar
+func _on_player_health_changed(current_health: float) -> void:
+	health_bar.value = current_health
+	health_value.text = "%d / 100" % int(current_health)
 
 
 # FUNC set_day: Updates current in-game day
-func set_day(day_number: int) -> void:
-	day_label.text = "DAY %02d" % day_number
+func set_night(night_number: int) -> void:
+	day_label.text = "NIGHT %02d" % night_number
 
 # FUNC set_time: Updates in-game clock
 func set_time(time_text: String) -> void:
@@ -59,3 +82,23 @@ func show_interaction_prompt(prompt_text: String) -> void:
 
 func hide_interaction_prompt() -> void:
 	interaction_prompt.hide()
+
+# SHIFT MANAGER UPDATES
+# FUNC _on_time_chaned: HUD updates whenever ShiftMgr emits time_changed
+func _on_time_changed(hour: int, minute: int) -> void:
+	var hour_12 := hour % 12
+	if hour_12 == 0:
+		hour_12 = 12
+	
+	var period := "AM" if hour < 12 else "PM"
+	set_time("%d:%02d %s" % [hour_12, minute, period])
+
+func _on_shift_started(shift_no: int) -> void:
+	set_night(shift_no)
+
+# WEAPON INTERACTIONS
+func show_weapon_controls() -> void:
+	$HUDRoot/WeaponControls.show()
+
+func hide_weapon_controls() -> void:
+	$HUDRoot/WeaponControls.hide()

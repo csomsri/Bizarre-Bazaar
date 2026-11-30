@@ -5,6 +5,8 @@ extends RigidBody3D
 signal fired
 signal reload_started
 signal reload_finished
+@onready var shot_sound: AudioStreamPlayer3D = get_node_or_null("Shot_sound")
+@onready var reload_sound: AudioStreamPlayer3D = get_node_or_null("reload_sound")
 
 #use for hud changed if we dispaly ammo/mag size
 signal current_ammo(current:int, mag_size: int)
@@ -39,6 +41,9 @@ func _ready() -> void:
 	org_collision_layer = collision_layer
 	org_collision_mask = collision_mask
 	
+	fired.connect(_play_shot_sound)
+	reload_started.connect(_play_reload_sound)
+	
 #handels shooting logic by checking the gun the gets player cam info to fire a ray
 func shoot(camera: Camera3D, exclude: Array[RID] = []) -> bool:
 	if reloading:
@@ -61,7 +66,16 @@ func shoot(camera: Camera3D, exclude: Array[RID] = []) -> bool:
 	fired.emit()
 	current_ammo.emit(ammo, mag_size)
 	return true
-	
+
+func _play_shot_sound() -> void:
+	if shot_sound:
+		shot_sound.play()
+
+func _play_reload_sound()-> void:
+	if reload_sound:
+		reload_sound.play()
+
+
 #begins relaod if allowed
 func reload() -> void:
 	if reloading or ammo== mag_size:
@@ -123,6 +137,19 @@ func _on_hit(hit: Dictionary)-> void:
 		target.take_damage(damage)
 		
 
+# UI/Interaction
+# FUNC can_pickup: checks if player can actually pick up weapon
+func can_pickup() -> bool:
+	if equipped or nearby_player == null:
+		return false
+	if global_position.distance_to(nearby_player.global_position) > pickup_range:
+		return false
+	if nearby_player.equipped_gun != null:
+		return false
+	
+	return true
+
+
 func pickup() -> void:
 	if equipped or nearby_player == null:
 		return
@@ -152,6 +179,8 @@ func pickup() -> void:
 	holder = nearby_player
 	holder.equipped_gun = self
 	equipped = true
+	# UI/Interaction
+	holder.gameplay_hud.show_weapon_controls()
 	
 
 func drop_gun() -> void:
@@ -165,16 +194,16 @@ func drop_gun() -> void:
 	freeze = false
 	
 	if holder:
+		# UI/Interaction
+		holder.gameplay_hud.hide_weapon_controls()
+		
 		holder.equipped_gun = null
 		holder = null
 	
 	equipped = false
 
 func _unhandled_input(event: InputEvent) -> void:
-	
-	if event.is_action_pressed("interact") && not equipped:
-		pickup()
-	elif event.is_action_pressed("drop") && equipped:
+	if event.is_action_pressed("drop") && equipped:
 		drop_gun()
 		
 	

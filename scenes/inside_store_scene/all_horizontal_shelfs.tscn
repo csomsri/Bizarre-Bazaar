@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://drh5u55ll7mxq"]
+[gd_scene format=3 uid="uid://cygbbx6ssdw3a"]
 
-[ext_resource type="PackedScene" uid="uid://bt2aec1frokcr" path="res://scenes/inside_store_scene/horizontal_row_shelf.tscn" id="1_1h08b"]
+[ext_resource type="PackedScene" uid="uid://bmpfqqhjvwwci" path="res://scenes/inside_store_scene/horizontal_row_shelf.tscn" id="1_1h08b"]
 
 [node name="all_horizontal_shelfs" type="Node3D" unique_id=1804548090]
 

@@ -12,7 +12,7 @@ extends CharacterBody3D
 @onready var body_mesh: Node3D = $Casual_2
 @onready var view_camera: Camera3D = $Camera3D
 var controls_enabled := true
-
+var money := 9999
 # UI/Interaction: Interaction Ray + HUD
 @onready var interaction_ray: RayCast3D = $Camera3D/InteractionRay
 var current_interactable: InteractableObject = null
@@ -20,10 +20,12 @@ var current_interactable: InteractableObject = null
 @onready var gameplay_hud: CanvasLayer = $"../GameplayHUD"
 
 
+var health = 100.0
+signal health_changed(current_health: float)
 
 var equipped_gun: RigidBody3D = null
 
-const SPEED = 50.0
+const SPEED = 10.0
 const JUMP_VELOCITY = 4.5
 
 func _ready() -> void:
@@ -56,6 +58,10 @@ func _physics_process(delta: float) -> void:
 	check_for_interactable()
 	if Input.is_action_just_pressed("interact") and current_interactable != null:
 		current_interactable.interact()
+	
+	# UI/Interaction: TEMP: Testing if player health bar works
+	if Input.is_action_just_pressed("test_damage"):
+		take_damage(10)
 	
 	if not controls_enabled:
 		return
@@ -127,11 +133,20 @@ func set_body_visible( can_see: bool) -> void:
 	if equipped_gun:
 		equipped_gun.visible = can_see
 	
+func take_damage(dmg: float)-> void:
+	health -= dmg
+	health = max(health, 0.0)
+	health_changed.emit(health)
+
+func spend_money(amount: int)-> void:
+	money -= amount
+
 
 # UI/Interaction
 # FUNC check_for_interaction: check if object is interactble when player looks at it
 func check_for_interactable() -> void:
 	current_interactable = null
+	gameplay_hud.hide_interaction_prompt()
 	
 	if interaction_ray.is_colliding():
 		var collider = interaction_ray.get_collider()
@@ -144,4 +159,3 @@ func check_for_interactable() -> void:
 					gameplay_hud.show_interaction_prompt(child.get_prompt_text())
 					return
 			current_node = current_node.get_parent()
-		gameplay_hud.hide_interaction_prompt()

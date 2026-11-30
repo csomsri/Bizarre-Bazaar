@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://q0aqanits6by"]
+[gd_scene format=3 uid="uid://c0dakpspixgnl"]
 
-[ext_resource type="PackedScene" uid="uid://cg70nmclh648b" path="res://scenes/inside_store_scene/light.tscn" id="1_3nwoy"]
+[ext_resource type="PackedScene" uid="uid://b6nryhuwkbg83" path="res://scenes/inside_store_scene/light.tscn" id="1_3nwoy"]
 
 [node name="col_of_lights" type="Node3D" unique_id=1550590380]
 

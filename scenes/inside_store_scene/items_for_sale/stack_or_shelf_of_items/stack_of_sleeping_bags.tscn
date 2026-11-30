@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dl17lpyybtkoj"]
+
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_2elhb"]
+[ext_resource type="PackedScene" uid="uid://t0stnqxs6iva" path="res://scenes/inside_store_scene/items_for_sale/rows_of_some_items/row_of_rolled_sleeping_bags.tscn" id="1_uc3db"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fx88d"]
+size = Vector3(4.1957397, 2.4991455, 0.5576172)
+
+[node name="stack_of_sleeping_bags" type="Node3D" unique_id=1357589628 node_paths=PackedStringArray("collision_shape")]
+script = ExtResource("1_2elhb")
+collision_shape = NodePath("Area3D/CollisionShape3D")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1885523406]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=277549066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.964163, -0.7350464, -41.017612)
+shape = SubResource("BoxShape3D_fx88d")
+
+[node name="interactable_object" type="Node3D" parent="." unique_id=247160818]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 41.017612, -0.7350464, 26.964165)
+
+[node name="row_of_sleeping_bags4" type="Node3D" parent="." unique_id=1523918109]
+
+[node name="row_of_rolled_sleeping_bags4" parent="row_of_sleeping_bags4" unique_id=1428448783 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 27.597868)
+
+[node name="row_of_rolled_sleeping_bags3" parent="row_of_sleeping_bags4" unique_id=907459510 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 26.734526)
+
+[node name="row_of_rolled_sleeping_bags" parent="row_of_sleeping_bags4" unique_id=512542514 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 25.013895)
+
+[node name="row_of_rolled_sleeping_bags2" parent="row_of_sleeping_bags4" unique_id=540153520 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 25.868654)
+
+[node name="row_of_rolled_sleeping_bags5" parent="row_of_sleeping_bags4" unique_id=485623481 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 28.438103)
+
+[node name="row_of_sleeping_bags" type="Node3D" parent="." unique_id=13025415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9268379, 0)
+
+[node name="row_of_rolled_sleeping_bags4" parent="row_of_sleeping_bags" unique_id=100993106 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 27.597868)
+
+[node name="row_of_rolled_sleeping_bags3" parent="row_of_sleeping_bags" unique_id=2080960873 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 26.734526)
+
+[node name="row_of_rolled_sleeping_bags" parent="row_of_sleeping_bags" unique_id=258690139 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 25.013895)
+
+[node name="row_of_rolled_sleeping_bags2" parent="row_of_sleeping_bags" unique_id=1011859918 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 25.868654)
+
+[node name="row_of_rolled_sleeping_bags5" parent="row_of_sleeping_bags" unique_id=2071990402 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 28.438103)
+
+[node name="row_of_sleeping_bags2" type="Node3D" parent="." unique_id=270678607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2177238, 0)
+
+[node name="row_of_rolled_sleeping_bags4" parent="row_of_sleeping_bags2" unique_id=1224985882 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 27.597868)
+
+[node name="row_of_rolled_sleeping_bags3" parent="row_of_sleeping_bags2" unique_id=1005970523 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 26.734526)
+
+[node name="row_of_rolled_sleeping_bags" parent="row_of_sleeping_bags2" unique_id=409866897 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 25.013895)
+
+[node name="row_of_rolled_sleeping_bags2" parent="row_of_sleeping_bags2" unique_id=315723788 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 25.868654)
+
+[node name="row_of_rolled_sleeping_bags5" parent="row_of_sleeping_bags2" unique_id=1225555803 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 28.438103)
+
+[node name="row_of_sleeping_bags3" type="Node3D" parent="." unique_id=718473840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5675993, 0)
+
+[node name="row_of_rolled_sleeping_bags4" parent="row_of_sleeping_bags3" unique_id=1956013034 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 27.597868)
+
+[node name="row_of_rolled_sleeping_bags3" parent="row_of_sleeping_bags3" unique_id=699577046 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 26.734526)
+
+[node name="row_of_rolled_sleeping_bags" parent="row_of_sleeping_bags3" unique_id=1581367608 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 25.013895)
+
+[node name="row_of_rolled_sleeping_bags2" parent="row_of_sleeping_bags3" unique_id=699206057 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 25.868654)
+
+[node name="row_of_rolled_sleeping_bags5" parent="row_of_sleeping_bags3" unique_id=1682167400 instance=ExtResource("1_uc3db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.045925, 0.08323121, 28.438103)

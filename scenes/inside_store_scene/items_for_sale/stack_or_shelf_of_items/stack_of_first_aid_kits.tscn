@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://v54toob7jd6q"]
+
+[ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_ek3p4"]
+[ext_resource type="PackedScene" uid="uid://c5r73rntm0ipr" path="res://scenes/inside_store_scene/items_for_sale/row_cols_for_some/row_cols_of_first_aid.tscn" id="1_t3lxd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tbqv7"]
+size = Vector3(3.9471436, 2.217987, 0.4968872)
+
+[node name="stack_of_first_aid_kits" type="Node3D" unique_id=1216562330 node_paths=PackedStringArray("collision_shape")]
+script = ExtResource("1_ek3p4")
+collision_shape = NodePath("Area3D/CollisionShape3D")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=793526562]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=359390761]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.25951, -0.7730446, 27.033445)
+shape = SubResource("BoxShape3D_tbqv7")
+
+[node name="interactable_object" type="Node3D" parent="." unique_id=1870293398]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.25951, -0.7730446, 27.033445)
+
+[node name="row_of_first_aid_kits3" type="Node3D" parent="." unique_id=1376786325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6290226, 0)
+
+[node name="row_cols_of_first_aid5" parent="row_of_first_aid_kits3" unique_id=1346751753 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 25.593283)
+
+[node name="row_cols_of_first_aid4" parent="row_of_first_aid_kits3" unique_id=296592597 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 26.414484)
+
+[node name="row_cols_of_first_aid3" parent="row_of_first_aid_kits3" unique_id=614720455 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 27.25185)
+
+[node name="row_cols_of_first_aid" parent="row_of_first_aid_kits3" unique_id=1654677047 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 28.856083)
+
+[node name="row_cols_of_first_aid2" parent="row_of_first_aid_kits3" unique_id=1177939555 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 28.052616)
+
+[node name="row_of_first_aid_kits" type="Node3D" parent="." unique_id=414436389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9543116, 0)
+
+[node name="row_cols_of_first_aid5" parent="row_of_first_aid_kits" unique_id=2063249584 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 25.593283)
+
+[node name="row_cols_of_first_aid4" parent="row_of_first_aid_kits" unique_id=566769414 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 26.414484)
+
+[node name="row_cols_of_first_aid3" parent="row_of_first_aid_kits" unique_id=1855939525 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 27.25185)
+
+[node name="row_cols_of_first_aid" parent="row_of_first_aid_kits" unique_id=2094796289 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 28.856083)
+
+[node name="row_cols_of_first_aid2" parent="row_of_first_aid_kits" unique_id=94987659 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 28.052616)
+
+[node name="row_of_first_aid_kits2" type="Node3D" parent="." unique_id=857832618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2593117, 0)
+
+[node name="row_cols_of_first_aid5" parent="row_of_first_aid_kits2" unique_id=1720602324 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 25.593283)
+
+[node name="row_cols_of_first_aid4" parent="row_of_first_aid_kits2" unique_id=463315882 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 26.414484)
+
+[node name="row_cols_of_first_aid3" parent="row_of_first_aid_kits2" unique_id=1540127820 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 27.25185)
+
+[node name="row_cols_of_first_aid" parent="row_of_first_aid_kits2" unique_id=287063854 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 28.856083)
+
+[node name="row_cols_of_first_aid2" parent="row_of_first_aid_kits2" unique_id=1811395974 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 28.052616)
+
+[node name="row_of_first_aid_kits4" type="Node3D" parent="." unique_id=1601804265]
+
+[node name="row_cols_of_first_aid5" parent="row_of_first_aid_kits4" unique_id=789019354 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 25.593283)
+
+[node name="row_cols_of_first_aid4" parent="row_of_first_aid_kits4" unique_id=305875106 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 26.414484)
+
+[node name="row_cols_of_first_aid3" parent="row_of_first_aid_kits4" unique_id=306673248 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 27.25185)
+
+[node name="row_cols_of_first_aid" parent="row_of_first_aid_kits4" unique_id=1268604324 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 28.856083)
+
+[node name="row_cols_of_first_aid2" parent="row_of_first_aid_kits4" unique_id=561068561 instance=ExtResource("1_t3lxd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.411613, 0.08323145, 28.052616)
