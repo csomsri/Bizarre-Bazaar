@@ -2,7 +2,7 @@
 # inventory_ui.gd
 extends Control
 
-@onready var inventory: Inventory = get_tree().current_scene.get_node("Inventory")
+@onready var inventory: Inventory = get_node("../Inventory") as Inventory
 @onready var item_list: VBoxContainer = $InventoryPanel/ItemList
 
 func _ready() -> void:

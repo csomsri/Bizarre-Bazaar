@@ -42,6 +42,7 @@ shape = SubResource("BoxShape3D_84dtn")
 
 [node name="DetectionArea" type="Area3D" parent="." unique_id=12338977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.558866, 0, 0)
+collision_mask = 257
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=1255013287]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.656173, 0, 0.09405208)

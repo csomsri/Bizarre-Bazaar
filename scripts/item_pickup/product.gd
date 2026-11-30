@@ -7,8 +7,9 @@ extends Node3D
 @export var collision_shape: CollisionShape3D 
 
 # UI/Interactions: products need access to inventory node
-@onready var inventory: Inventory = get_tree().current_scene.get_node("Inventory")
-
+@onready var inventory: Inventory = get_tree().current_scene.get_node("../characters/player/Inventory")
+# NEED TO FIX: Inventory node search by player, so it should be player.inventory?
+# 			   I don't know how this works
 
 
 # Called when the node enters the scene tree for the first time.

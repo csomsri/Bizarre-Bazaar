@@ -29,7 +29,7 @@ var walk_phase: float = 0.0
 
 var follow_route_command: FollowRouteCommand = FollowRouteCommand.new()
 var browse_command: BrowseCommand = BrowseCommand.new()
-var checkout_command: CheckoutCommand 
+var checkout_command := CheckoutCommand.new()
 # END OF WOBBLE
 
 @onready var navigation: NavigationAgent3D = $NavigationAgent3D
@@ -42,7 +42,7 @@ var browse_pending: bool = false
 var browse_trigger_distance: float = 0.0
 var wait_remaining: float = 0.0
 
-@export var store_manager: StoreManager
+var store_manager: StoreManager
 var shopping_list := ShoppingList.new()
 
 
