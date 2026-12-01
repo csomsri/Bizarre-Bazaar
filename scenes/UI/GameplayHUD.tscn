@@ -244,7 +244,7 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -205.0
-offset_top = -105.0
+offset_top = -121.0
 offset_right = -8.0
 offset_bottom = -9.0
 grow_horizontal = 0
@@ -274,3 +274,7 @@ text = "Shoot - Left Mouse Click"
 [node name="ReloadLabel" type="Label" parent="HUDRoot/WeaponControls/VBoxContainer" unique_id=183828231]
 layout_mode = 2
 text = "Reload - R"
+
+[node name="Label" type="Label" parent="HUDRoot/WeaponControls/VBoxContainer" unique_id=782568506]
+layout_mode = 2
+text = "Drop - G"
