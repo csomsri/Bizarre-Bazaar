@@ -297,7 +297,7 @@ mesh = SubResource("PlaneMesh_6sknb")
 [node name="Player2" parent="." unique_id=802949538 groups=["entity", "player"] instance=ExtResource("1_rbuof")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120.179245, 0.38915682, 1.3870258)
 
-[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1757425343) index="0" unique_id=1251531040]
+[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1783603034) index="0" unique_id=1419184622]
 bones/1/rotation = Quaternion(0, 0.23553045, 0, 0.97186697)
 bones/3/rotation = Quaternion(0.047781557, 4.300663e-07, 2.8134373e-08, 0.9988578)
 bones/4/rotation = Quaternion(0.085464716, -0.23748349, 0.0115781715, 0.96755534)
@@ -490,7 +490,7 @@ shape = SubResource("BoxShape3D_84dtn")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.37195, 1.2715864, 19.891117)
 script = ExtResource("18_giu2w")
 mirrors = [NodePath("../Convex mirror")]
-cams_for_sale = [NodePath("../Cam1"), NodePath("../Cam2"), NodePath("../Cam3")]
+cams_for_sale = [NodePath("../Cam1"), NodePath("../Cam2"), NodePath("../Cam3"), NodePath("../Cam4"), NodePath("../Cam5"), NodePath("../Cam6"), NodePath("../Cam7"), NodePath("../Cam8"), NodePath("../Cam9"), NodePath("../Cam10"), NodePath("../Cam14")]
 moniter = NodePath("../Camera System")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Shop" unique_id=1870160247]
@@ -507,29 +507,93 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -3.5401015, 0, 0)
 [node name="Wep_Pistol" parent="." unique_id=1225429796 instance=ExtResource("17_lk6ly")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 147.34471, 0, 0)
 
-[node name="Cam1" type="Camera3D" parent="." unique_id=1973099395]
+[node name="Cam14" type="Camera3D" parent="." unique_id=1973099395]
 transform = Transform3D(-0.03207879, 0.3669665, -0.92968094, 0.037085067, 0.92995614, 0.36579546, 0.9987971, -0.022743003, -0.043440867, 113.826004, 10.239052, 0)
 far = 87.56
 script = ExtResource("17_pakul")
 
-[node name="CameraMount" parent="Cam1" unique_id=584257037 instance=ExtResource("35_fw8jo")]
+[node name="CameraMount" parent="Cam14" unique_id=584257037 instance=ExtResource("35_fw8jo")]
 transform = Transform3D(-0.024049247, 0.007417012, 0.19841024, 0.07350806, 0.18599126, 0.0019571371, -0.18444021, 0.07315908, -0.025090825, 0.11513424, -0.56183624, 0.6777725)
 
-[node name="Cam2" type="Camera3D" parent="." unique_id=42271190]
-transform = Transform3D(-3.7096278e-08, 0.52893233, -0.8486641, 2.312037e-08, 0.8486641, 0.52893233, 1, -9.830617e-17, -4.3711395e-08, 113.90135, 4.863636, 21.568151)
-far = 67.22
+[node name="Cam1" type="Camera3D" parent="." unique_id=1060248191]
+transform = Transform3D(0.20107795, -0.33842513, 0.9192584, 0, 0.9384255, 0.34548151, -0.9795752, -0.069468714, 0.18869668, 89.633484, 5.47146, 5.693687)
+far = 87.56
 script = ExtResource("17_pakul")
 
-[node name="CameraMount2" parent="Cam2" unique_id=916683834 instance=ExtResource("35_fw8jo")]
-transform = Transform3D(-7.679636e-09, 4.1774078e-09, 0.2, 0.09556793, 0.17568949, -2.807025e-17, -0.17568943, 0.09556796, -8.742276e-09, -0.006000519, -0.6820984, 0.6401596)
+[node name="CameraMount" parent="Cam1" unique_id=1125205806 instance=ExtResource("35_fw8jo")]
+transform = Transform3D(-0.024049247, 0.007417012, 0.19841024, 0.07350806, 0.18599126, 0.0019571371, -0.18444021, 0.07315908, -0.025090825, 0.11513424, -0.56183624, 0.6777725)
 
-[node name="Cam3" type="Camera3D" parent="." unique_id=1256411502]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 138.07664, 8.223557, 15.946592)
-far = 7.41
+[node name="Cam2" type="Camera3D" parent="." unique_id=1931558955]
+transform = Transform3D(0.14435622, -0.3546142, 0.9238017, 0, 0.9335801, 0.3583679, -0.9895257, -0.051732633, 0.13476813, 89.63012, 5.698436, -4.869325)
+far = 87.56
 script = ExtResource("17_pakul")
 
-[node name="CameraMount3" parent="Cam3" unique_id=1712542440 instance=ExtResource("35_fw8jo")]
-transform = Transform3D(-8.742277e-09, 0, 0.2, 0, 0.19999997, 0, -0.19999999, 0, -8.742278e-09, 0.001914978, -0.21639729, 0.8616791)
+[node name="CameraMount" parent="Cam2" unique_id=1367188820 instance=ExtResource("35_fw8jo")]
+transform = Transform3D(-0.024049247, 0.007417012, 0.19841024, 0.07350806, 0.18599126, 0.0019571371, -0.18444021, 0.07315908, -0.025090825, 0.11513424, -0.56183624, 0.6777725)
+
+[node name="Cam3" type="Camera3D" parent="." unique_id=1284691540]
+transform = Transform3D(-0.9520778, -0.113942325, 0.28383932, -0.0048881928, 0.9335675, 0.35836792, -0.30581647, 0.3398067, -0.889386, 49.604004, 5.77488, -20.305477)
+far = 87.56
+script = ExtResource("17_pakul")
+
+[node name="CameraMount" parent="Cam3" unique_id=49356895 instance=ExtResource("35_fw8jo")]
+transform = Transform3D(-0.024049247, 0.007417012, 0.19841024, 0.07350806, 0.18599126, 0.0019571371, -0.18444021, 0.07315908, -0.025090825, 0.11513424, -0.56183624, 0.6777725)
+
+[node name="Cam4" type="Camera3D" parent="." unique_id=533235836]
+transform = Transform3D(-0.9997658, -0.012114632, 0.017922303, -0.0048881923, 0.9335674, 0.3583679, -0.02107318, 0.3581964, -0.93340814, -10.560415, 5.121338, -20.274109)
+far = 87.56
+script = ExtResource("17_pakul")
+
+[node name="CameraMount" parent="Cam4" unique_id=329421085 instance=ExtResource("35_fw8jo")]
+transform = Transform3D(-0.024049247, 0.007417012, 0.19841024, 0.07350806, 0.18599126, 0.0019571371, -0.18444021, 0.07315908, -0.025090825, 0.11513424, -0.56183624, 0.6777725)
+
+[node name="Cam5" type="Camera3D" parent="." unique_id=971064902]
+transform = Transform3D(-0.08561126, 0.35652304, -0.93035585, -0.052480727, 0.93087417, 0.36155093, 0.99494547, 0.07977858, -0.060982723, -12.232618, 5.394366, 6.9397964)
+far = 87.56
+script = ExtResource("17_pakul")
+
+[node name="CameraMount" parent="Cam5" unique_id=1834562450 instance=ExtResource("35_fw8jo")]
+transform = Transform3D(-0.024049247, 0.007417012, 0.19841024, 0.07350806, 0.18599126, 0.0019571371, -0.18444021, 0.07315908, -0.025090825, 0.11513424, -0.56183624, 0.6777725)
+
+[node name="Cam6" type="Camera3D" parent="." unique_id=1284455265]
+transform = Transform3D(0.99575084, 1.8626451e-09, -0.09208805, 0.0333013, 0.9323238, 0.36008796, 0.08585589, -0.36162457, 0.92836225, 7.934574, 5.548486, 36.91299)
+far = 87.56
+script = ExtResource("17_pakul")
+
+[node name="CameraMount" parent="Cam6" unique_id=165270404 instance=ExtResource("35_fw8jo")]
+transform = Transform3D(-0.024049247, 0.007417012, 0.19841024, 0.07350806, 0.18599126, 0.0019571371, -0.18444021, 0.07315908, -0.025090825, 0.11513424, -0.56183624, 0.6777725)
+
+[node name="Cam7" type="Camera3D" parent="." unique_id=856850277]
+transform = Transform3D(0.99575084, 1.8626451e-09, -0.09208805, 0.0333013, 0.9323238, 0.36008796, 0.08585589, -0.36162457, 0.92836225, 15.687606, 5.6490765, 36.917816)
+far = 87.56
+script = ExtResource("17_pakul")
+
+[node name="CameraMount" parent="Cam7" unique_id=1730765383 instance=ExtResource("35_fw8jo")]
+transform = Transform3D(-0.024049247, 0.007417012, 0.19841024, 0.07350806, 0.18599126, 0.0019571371, -0.18444021, 0.07315908, -0.025090825, 0.11513424, -0.56183624, 0.6777725)
+
+[node name="Cam8" type="Camera3D" parent="." unique_id=852185697]
+transform = Transform3D(0.99575084, 1.8626451e-09, -0.09208805, 0.0333013, 0.9323238, 0.36008796, 0.08585589, -0.36162457, 0.92836225, 26.5424, 5.761903, 36.89881)
+far = 87.56
+script = ExtResource("17_pakul")
+
+[node name="CameraMount" parent="Cam8" unique_id=1482754545 instance=ExtResource("35_fw8jo")]
+transform = Transform3D(-0.024049247, 0.007417012, 0.19841024, 0.07350806, 0.18599126, 0.0019571371, -0.18444021, 0.07315908, -0.025090825, 0.11513424, -0.56183624, 0.6777725)
+
+[node name="Cam9" type="Camera3D" parent="." unique_id=995910768]
+transform = Transform3D(0.99575084, 1.8626451e-09, -0.09208805, 0.0333013, 0.9323238, 0.36008796, 0.08585589, -0.36162457, 0.92836225, 50.98231, 5.7634764, 36.902866)
+far = 87.56
+script = ExtResource("17_pakul")
+
+[node name="CameraMount" parent="Cam9" unique_id=544160959 instance=ExtResource("35_fw8jo")]
+transform = Transform3D(-0.024049247, 0.007417012, 0.19841024, 0.07350806, 0.18599126, 0.0019571371, -0.18444021, 0.07315908, -0.025090825, 0.11513424, -0.56183624, 0.6777725)
+
+[node name="Cam10" type="Camera3D" parent="." unique_id=602766345]
+transform = Transform3D(0.99575084, 1.8626451e-09, -0.09208805, 0.0333013, 0.9323238, 0.36008796, 0.08585589, -0.36162457, 0.92836225, 0.06579841, 5.3823075, 36.912537)
+far = 87.56
+script = ExtResource("17_pakul")
+
+[node name="CameraMount" parent="Cam10" unique_id=1736202270 instance=ExtResource("35_fw8jo")]
+transform = Transform3D(-0.024049247, 0.007417012, 0.19841024, 0.07350806, 0.18599126, 0.0019571371, -0.18444021, 0.07315908, -0.025090825, 0.11513424, -0.56183624, 0.6777725)
 
 [node name="Convex mirror" type="Node3D" parent="." unique_id=1423678423]
 transform = Transform3D(0.11601685, 0, -0.99324733, 0, 1, 0, 0.99324733, 0, 0.11601685, 134.89937, 3.1482782, 33.212124)
