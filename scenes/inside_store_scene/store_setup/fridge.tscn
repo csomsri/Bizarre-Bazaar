@@ -51,7 +51,7 @@ transform = Transform3D(-0.0010115403, -30.137524, -0.017603971, -0.09620624, 0.
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cylinder/StaticBody3D" index="0" unique_id=1121448051]
 shape = SubResource("ConcavePolygonShape3D_gd2l7")
 
-[node name="InteractableObject" parent="Cylinder" index="2" unique_id=1726104701 node_paths=PackedStringArray("interaction_target") instance=ExtResource("4_s0lup")]
+[node name="InteractableObject" parent="Cylinder" index="2" unique_id=1104171069 node_paths=PackedStringArray("interaction_target") instance=ExtResource("4_s0lup")]
 prompt_text = "Open/Close Fridge"
 interaction_target = NodePath("..")
 
