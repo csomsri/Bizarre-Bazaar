@@ -43,8 +43,6 @@
 [ext_resource type="PackedScene" uid="uid://dilukwdoniv3n" path="res://scenes/inside_store_scene/store_setup/camping_area.tscn" id="41_8xxp6"]
 [ext_resource type="PackedScene" uid="uid://fpvccxlapt6w" path="res://assets/inside_store/camping_supplies/FBX/SM_Apple.fbx" id="41_vfanf"]
 [ext_resource type="PackedScene" uid="uid://c8yc6v2qogbl5" path="res://scenes/inside_store_scene/items_for_sale/row_cols_for_some/row_col_of_cartons.tscn" id="42_vfanf"]
-[ext_resource type="PackedScene" uid="uid://c8gk5burki2dg" path="res://assets/outside_store/cars/Car 01/Car.blend" id="43_an2nd"]
-[ext_resource type="PackedScene" uid="uid://bwlhyy2xb5j2m" path="res://assets/outside_store/cars/Car 05/Car5.blend" id="47_8xxp6"]
 [ext_resource type="PackedScene" uid="uid://ctn7iv7x7cms6" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_pizzas.tscn" id="48_cvjss"]
 [ext_resource type="PackedScene" uid="uid://dpnh40pbpxqu3" path="res://assets/items/food/Burger.blend" id="49_dy2nq"]
 [ext_resource type="PackedScene" uid="uid://bhvp2y8nbjb2x" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_other_pizzas.tscn" id="50_xu8c3"]
@@ -101,12 +99,10 @@
 [ext_resource type="PackedScene" uid="uid://0asoecimfmy1" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_folding_chairs.tscn" id="99_4lbus"]
 [ext_resource type="PackedScene" uid="uid://bag5gsn2x7iid" path="res://scenes/inside_store_scene/store_setup/double_swing_door.tscn" id="101_mgfdm"]
 [ext_resource type="PackedScene" uid="uid://chbgr7rxv3euw" path="res://scenes/outside_store/street_light.tscn" id="101_riju0"]
+[ext_resource type="PackedScene" uid="uid://bspjoitxkw2lo" path="res://scenes/outside_store/traffic_manager.tscn" id="102_7jib5"]
 [ext_resource type="Script" uid="uid://bfgubwhwi4600" path="res://scripts/characters/inventory.gd" id="102_j8hel"]
 [ext_resource type="PackedScene" uid="uid://drpdscq57ok6a" path="res://scenes/UI/InventoryInterface.tscn" id="103_75s2x"]
 [ext_resource type="PackedScene" uid="uid://ufxfqo66ksqo" path="res://assets/surrounding/Roads/fbx/Road2_T.fbx" id="107_8hxaa"]
-[ext_resource type="Script" uid="uid://crmadubyuntjd" path="res://scenes/surrounding/traffic_manager.gd" id="107_xshk7"]
-[ext_resource type="PackedScene" uid="uid://dd8be2enwnvgj" path="res://assets/outside_store/cars/Car 05/Car5_Police.blend" id="108_7jib5"]
-[ext_resource type="PackedScene" uid="uid://b5ghpxhgrcd3o" path="res://scenes/outside_store/traffic_car.tscn" id="108_8hxaa"]
 [ext_resource type="PackedScene" uid="uid://lmfoiuxpxss5" path="res://assets/inside_store/camping_supplies/FBX/SM_Oak_Tree.fbx" id="108_eq4f4"]
 [ext_resource type="PackedScene" uid="uid://c56pa0dvuik4r" path="res://assets/inside_store/camping_supplies/FBX/SM_Birch_Tree.fbx" id="109_1wh1l"]
 [ext_resource type="PackedScene" uid="uid://dw1jk15wqgd03" path="res://assets/inside_store/camping_supplies/FBX/SM_Bush_Green.fbx" id="110_44e8i"]
@@ -283,90 +279,6 @@ density = 0.02
 albedo = Color(0.97859293, 0.9868718, 0.9922816, 1)
 emission = Color(0.3791798, 0.3791798, 0.37917978, 1)
 edge_fade = 0.23784085
-
-[sub_resource type="Curve3D" id="Curve3D_giu2w"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 124.09624, 0, 0, 0, 0, 0, 0, 0, 0, -36.681732),
-"tilts": PackedFloat32Array(0, 0)
-}
-point_count = 2
-
-[sub_resource type="Curve3D" id="Curve3D_7jib5"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, -37.60588, 0, 0, 0, 0, 0, 0, 0, 0, 126.600204),
-"tilts": PackedFloat32Array(0, 0)
-}
-point_count = 2
-
-[sub_resource type="Curve3D" id="Curve3D_e0paw"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 84.22128, 0, 0, 0, 0, 0, 0, 0, 0, 0, -6.880806, 0.06910896, -0.46456528, 0, 0, 0, 13, 0, -8, 0, 0, 0, 0, 0, 0, 63.88538, 0.058728576, -7.529248, 1.8995514, 0.42856234, 7.092169, 0, 0, 0, 73.21207, 0.038578928, -13.442464, 0, 0, 0, 0, 0, 0, 73.10344, 0.06658918, -22.323278),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
-}
-point_count = 6
-
-[sub_resource type="Curve3D" id="Curve3D_xshk7"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 84.22128, 0, 0, 0, 0, 0, 0, 0, 0, 0, -6.880806, 0.06910896, -0.46456528, 0, 0, 0, 13, 0, -8, 0, 0, 0, 0, 0, 0, 36.962242, 0.027655654, -7.7783203, -0.8150101, 0.012451202, -4.425414, 0, 0, 0, 49.649292, 0.043073148, -3.4821997, 0, 0, 0, 0, 0, 0, 49.640064, 0.043897532, 5.493597),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
-}
-point_count = 6
-
-[sub_resource type="Curve3D" id="Curve3D_7qsy1"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 84.22128, 0, 0, 0, 0, 0, 0, 0, 0, 0, -6.880806, 0.06910896, -0.46456528, 0, 0, 0, 13, 0, -8, 0, 0, 0, 0, 0, 0, 36.962242, 0.027655654, -7.7783203, -0.8150101, 0.012451202, -4.425414, 0, 0, 0, 61.23241, 0.038248494, -3.828339, 0, 0, 0, 0, 0, 0, 61.283882, 0.022110598, 5.358641),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
-}
-point_count = 6
-
-[sub_resource type="Curve3D" id="Curve3D_eq4f4"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 84.22128, 0, 0, 0, 0, 0, 0, 0, 0, 0, -6.880806, 0.06910896, -0.46456528, 0, 0, 0, 13, 0, -8, 0, 0, 0, 0, 0, 0, 39.525784, 0.030614324, -7.7546043, -0.021331787, -0.036444753, 0.013311386, 0, 0, 0, 53.429474, 0.056622505, -8.772629, 0.55975723, 0.035108536, 5.789196, 0, 0, 0, 54.92765, 0.09356203, -20.738266),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
-}
-point_count = 6
-
-[sub_resource type="Curve3D" id="Curve3D_8hxaa"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 84.22128, 0, 0, 0, 0, 0, 0, 0, 0, 0, -6.880806, 0.06910896, -0.46456528, 0, 0, 0, 13, 0, -8, 0, 0, 0, 0, 0, 0, 70.77897, 0.0666847, -7.465475, -0.8150101, 0.012451202, -4.425414, 0, 0, 0, 79.02412, 0.70093757, -0.76688826, 0, 0, 0, 0, 0, 0, 78.80265, 0.27296835, 17.292566, 1.4122086, -0.24734199, -3.4077644, 0, 0, 0, 72.834145, 0.15439822, 23.575912, 0, 0, 0, 0, 0, 0, 72.81875, 0.22682114, 32.22454),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 8
-
-[sub_resource type="Curve3D" id="Curve3D_44e8i"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 84.22128, 0, 0, 0, 0, 0, 0, 0, 0, 0, -6.880806, 0.06910896, -0.46456528, 0, 0, 0, 13, 0, -8, 0, 0, 0, 0, 0, 0, 70.77897, 0.0666847, -7.465475, -0.8150101, 0.012451202, -4.425414, 0, 0, 0, 79.02412, 0.70093757, -0.76688826, 0, 0, 0, 0, 0, 0, 78.80265, 0.27296835, 17.292566, 1.4122086, -0.24734199, -3.4077644, 0, 0, 0, 67.11588, 0.120270394, 21.20869, 0, 0, 0, 0, 0, 0, 67.079926, 0.18576667, 32.05595),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 8
-
-[sub_resource type="Curve3D" id="Curve3D_ag43n"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 84.22128, 0, 0, 0, 0, 0, 0, 0, 0, 0, -6.880806, 0.06910896, -0.46456528, 0, 0, 0, 13, 0, -8, 0, 0, 0, 0, 0, 0, 70.77897, 0.0666847, -7.465475, -0.8150101, 0.012451202, -4.425414, 0, 0, 0, 79.02412, 0.70093757, -0.76688826, 0, 0, 0, 0, 0, 0, 78.763145, 0.19662175, 20.51424, 0.5322876, -0.036495827, 4.4772606, 0, 0, 0, 67.27126, 0.13217033, 17.350594, 0, 0, 0, 0, 0, 0, 67.31729, 0.0062807687, 6.746519),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 8
-
-[sub_resource type="Curve3D" id="Curve3D_1e8e0"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 84.22128, 0, 0, 0, 0, 0, 0, 0, 0, 0, -6.880806, 0.06910896, -0.46456528, 0, 0, 0, 13, 0, -8, 0, 0, 0, 0, 0, 0, 63.88614, 0.16497016, -7.529177, 2.128746, -0.32444957, 7.3869658, 0, 0, 0, 78.70283, 0.16782168, -13.452386, 0.008224487, 0.08167597, 0.21495056, -6.7401886, -0.08927015, 0.36212158, 78.847015, 0.118914165, -35.75289, 0, 0, 0, 0, 0, 0, 73.09247, 0.16689499, -49.19351),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 7
-
-[sub_resource type="Curve3D" id="Curve3D_1wh1l"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 84.22128, 0, 0, 0, 0, 0, 0, 0, 0, 0, -6.880806, 0.06910896, -0.46456528, 0, 0, 0, 13, 0, -8, 0, 0, 0, 0, 0, 0, 63.88614, 0.16497016, -7.529177, 2.128746, -0.32444957, 7.3869658, 0, 0, 0, 78.70283, 0.16782168, -13.452386, -0.04348755, 0.013292067, 0.027809143, 5.5519333, 0.22658011, 0.861763, 78.847015, 0.118914165, -35.75289, 0, 0, 0, 0, 0, 0, 61.35674, 0.20256078, -37.438416, -0.47748947, -0.3168484, 5.92844, 0, 0, 0, 61.153645, 0.1711775, -48.96076),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 8
-
-[sub_resource type="Curve3D" id="Curve3D_kug7w"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 84.22128, 0, 0, 0, 0, 0, 0, 0, 0, 0, -6.880806, 0.06910896, -0.46456528, 0, 0, 0, 13, 0, -8, 0, 0, 0, 0, 0, 0, 63.88614, 0.16497016, -7.529177, 2.128746, -0.32444957, 7.3869658, 0, 0, 0, 78.70283, 0.16782168, -13.452386, -0.04348755, 0.013292067, 0.027809143, -15.42001, -0.16103747, -1.5477562, 78.847015, 0.118914165, -35.75289, 0, 0, 0, -0.014892578, -0.03080684, -0.0013694763, 61.850098, 0.073239, -33.196976, 0.01461792, 0.0010905266, 0.0011882782, 0, 0, 0, 61.770992, 0.035546806, -23.364695),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 8
 
 [node name="Terrain" type="Node3D" unique_id=981345624]
 
@@ -2309,64 +2221,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.012203, 13.785721, -40.22
 size = Vector3(132.12999, 29.571442, 36.239624)
 material = SubResource("FogMaterial_84dtn")
 
-[node name="TrafficManager" type="Node3D" parent="." unique_id=413339792]
+[node name="TrafficManager" parent="." unique_id=1783671933 instance=ExtResource("102_7jib5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -103.69246, 0, 0)
-script = ExtResource("107_xshk7")
-traffic_car = ExtResource("108_8hxaa")
-car_assets = Array[PackedScene]([ExtResource("43_an2nd"), ExtResource("47_8xxp6"), ExtResource("108_7jib5")])
-speed = 25.0
-
-[node name="StraightPath1" type="Path3D" parent="TrafficManager" unique_id=2012543084]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9397583, 0, -14.182489)
-curve = SubResource("Curve3D_giu2w")
-
-[node name="StraightPath2" type="Path3D" parent="TrafficManager" unique_id=797640695]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9015274, 0, -14.182489)
-curve = SubResource("Curve3D_7jib5")
-
-[node name="ParkingPaths" type="Node3D" parent="TrafficManager" unique_id=1798492168]
-
-[node name="Path3D" type="Path3D" parent="TrafficManager/ParkingPaths" unique_id=2129804072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5463638, 0, 30.88058)
-curve = SubResource("Curve3D_e0paw")
-
-[node name="Path3D3" type="Path3D" parent="TrafficManager/ParkingPaths" unique_id=79387761]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5463638, 0, 30.88058)
-curve = SubResource("Curve3D_xshk7")
-
-[node name="Path3D10" type="Path3D" parent="TrafficManager/ParkingPaths" unique_id=2058574792]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5463638, 0, 30.88058)
-curve = SubResource("Curve3D_7qsy1")
-
-[node name="Path3D6" type="Path3D" parent="TrafficManager/ParkingPaths" unique_id=26081523]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5463638, 0, 30.88058)
-curve = SubResource("Curve3D_eq4f4")
-
-[node name="Path3D4" type="Path3D" parent="TrafficManager/ParkingPaths" unique_id=79164991]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6536789, 0, 30.88058)
-curve = SubResource("Curve3D_8hxaa")
-
-[node name="Path3D7" type="Path3D" parent="TrafficManager/ParkingPaths" unique_id=81128054]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6536789, 0, 30.88058)
-curve = SubResource("Curve3D_44e8i")
-
-[node name="Path3D8" type="Path3D" parent="TrafficManager/ParkingPaths" unique_id=221825390]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6536789, 0, 30.88058)
-curve = SubResource("Curve3D_ag43n")
-
-[node name="Path3D2" type="Path3D" parent="TrafficManager/ParkingPaths" unique_id=1815447891]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5463638, 0, 30.88058)
-curve = SubResource("Curve3D_1e8e0")
-
-[node name="Path3D5" type="Path3D" parent="TrafficManager/ParkingPaths" unique_id=1786039229]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5463638, 0, 30.88058)
-curve = SubResource("Curve3D_1wh1l")
-
-[node name="Path3D9" type="Path3D" parent="TrafficManager/ParkingPaths" unique_id=1586483234]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5463638, 0, 30.88058)
-curve = SubResource("Curve3D_kug7w")
-
-[node name="SpawnTimer" type="Timer" parent="TrafficManager" unique_id=376922874]
 
 [node name="Road2_T" parent="." unique_id=494574922 instance=ExtResource("107_8hxaa")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -103.90972, 0.0050050495, 27.869686)
@@ -9495,3 +9351,4 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 119.
 [editable path="back_light/light12"]
 [editable path="back_light/light11"]
 [editable path="back_light/light7"]
+[editable path="TrafficManager"]
