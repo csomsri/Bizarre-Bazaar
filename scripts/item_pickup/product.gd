@@ -3,13 +3,61 @@ extends Node3D
 @export var item_id: String
 @export var shelf : Shelf
 @export var store_manager: StoreManager
-#@export var initial_items: String
+
+# Initial Quantity in the Shelf, Make sure its less than JSON quantity
+@export var initial_shelf_quantity: int = 10
 @export var collision_shape: CollisionShape3D 
 
 # UI/Interactions: products need access to inventory node
-# Inventory is a direct child of Terrain (not Player)
-@onready var inventory: Inventory = get_tree().current_scene.get_node("Inventory")
 
+# Inventory is a direct child of Terrain (not Player)
+
+@onready var inventory: Inventory = _find_player_inventory()
+# NEED TO FIX: Inventory node search by player, so it should be player.inventory?
+# 			   I don't know how this works
+
+
+var stock_visuals: Array[Node3D] = []
+
+func _ready() -> void:
+	if not is_instance_valid(shelf) or item_id.is_empty():
+		return
+		
+	setup_interaction()
+	# Find what 3D item is supposed to render based via tree		
+	for child in find_children("*", "Node3D", true, false):
+		if child.is_in_group("stock_visual"):
+			stock_visuals.append(child as Node3D)
+			
+	shelf.stock_changed.connect(_shelf_stock_changed, CONNECT_DEFERRED)
+	_set_stock_visible()
+	call_deferred("initial_stock")
+
+func _shelf_stock_changed(changed_item_id: String) -> void:
+	if changed_item_id == item_id:
+		_set_stock_visible()
+
+# Once empty, sdisable
+func _set_stock_visible() -> void:
+	var quantity: int = shelf.shelf_items.get(item_id, 0)
+	for index in range(stock_visuals.size()):
+		stock_visuals[index].visible = index < quantity
+
+	visible = quantity > 0
+	if is_instance_valid(collision_shape):
+		collision_shape.set_deferred("disabled", quantity <= 0)
+
+func _find_player_inventory() -> Inventory:
+	var player_parent := get_parent()
+
+	while player_parent != null:
+		var found := player_parent.get_node_or_null("Inventory") as Inventory
+		if found != null:
+			return found
+
+		player_parent = player_parent.get_parent()
+
+	return null
 
 # Called when the node enters the scene tree for the first time.
 func pickup() -> void:
@@ -32,15 +80,11 @@ func hide_product():
 func restock():
 	pass
 
-func _ready() -> void:
-	setup_interaction()
-	call_deferred("initial_stock")
-
 func initial_stock() -> void:
 	if store_manager == null or shelf == null:
 		print("missing",get_path())
 		return
-	var quantity = store_manager.get_stock(item_id)
+	var quantity := mini(store_manager.get_stock(item_id), initial_shelf_quantity)
 	
 	print("Product: ", item_id)
 	print("Backroom quantity: ", quantity)

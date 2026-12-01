@@ -5,18 +5,23 @@ extends Node3D
 @export var waypoints: Array[Marker3D] = []
 
 # Aisles
-@export var aisle_start: Marker3D
-@export var aisle_end: Marker3D
+@export var aisles: Array[Aisle] = []
 
 
-func is_browsing_leg(destination_index: int) -> bool:
+func get_aisle_for_leg(destination_index: int) -> Aisle:
 	if destination_index <= 0 or destination_index >= waypoints.size():
-		return false
+		return null
 
-	if aisle_start == null or aisle_end == null:
-		return false
+	var from := waypoints[destination_index - 1]
+	var to := waypoints[destination_index]
 
-	return (
-		waypoints[destination_index - 1] == aisle_start
-		and waypoints[destination_index] == aisle_end
-	)
+	for aisle in aisles:
+		if aisle == null or aisle.start_marker == null or aisle.end_marker == null:
+			continue
+
+		if (from == aisle.start_marker and to == aisle.end_marker) or (
+			from == aisle.end_marker and to == aisle.start_marker
+		):
+			return aisle
+
+	return null

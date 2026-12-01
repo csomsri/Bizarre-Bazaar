@@ -1,6 +1,8 @@
 class_name Shelf
 extends Node3D
 
+# Update signal
+signal stock_changed(item_id: String)
 @export var shelf_id: int
 @export var shelf_capacity: int = 30
 @export var shelf_type: String = "two_shelf"
@@ -8,6 +10,21 @@ extends Node3D
 var shelf_items: Dictionary[String, int] = {}
 var items_on_shelf: int = 0
 
+var shelf_marker: Marker3D
+
+
+func _ready() -> void:
+	shelf_marker = Marker3D.new()
+	shelf_marker.name = "ShelfMarker"
+	add_child(shelf_marker)
+	shelf_marker.position = Vector3.ZERO
+
+
+func get_shelf_position() -> Vector3:
+	if is_instance_valid(shelf_marker):
+		return shelf_marker.global_position
+
+	return global_position
 
 func add_item(item_id: String, quantity: int = 1) -> bool:
 	if item_id.is_empty() or quantity <= 0:
@@ -18,6 +35,8 @@ func add_item(item_id: String, quantity: int = 1) -> bool:
 
 	shelf_items[item_id] = shelf_items.get(item_id, 0) + quantity
 	items_on_shelf += quantity
+	
+	stock_changed.emit(item_id)
 	return true
 
 
@@ -30,7 +49,8 @@ func take_item(item_id: String, quantity: int = 1) -> bool:
 
 	if shelf_items[item_id] == 0:
 		shelf_items.erase(item_id)
-
+	
+	stock_changed.emit(item_id)
 	return true
 
 

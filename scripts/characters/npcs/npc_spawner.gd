@@ -14,6 +14,8 @@ extends Node3D
 
 
 func _ready() -> void:
+	
+	# I think imma get rid of these, maybe not
 	if npc_scene == null or npc_container == null or routes.is_empty():
 		push_error("NPCSpawner needs a customer scene, container, and route.")
 		return
