@@ -278,3 +278,28 @@ text = "Reload - R"
 [node name="Label" type="Label" parent="HUDRoot/WeaponControls/VBoxContainer" unique_id=782568506]
 layout_mode = 2
 text = "Drop - G"
+
+[node name="RestockTasksPanel" type="PanelContainer" parent="HUDRoot" unique_id=567805270]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = -206.0
+offset_right = 366.0
+offset_bottom = 194.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUDRoot/RestockTasksPanel" unique_id=1082429752]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HUDRoot/RestockTasksPanel/VBoxContainer" unique_id=3998810]
+layout_mode = 2
+text = "RESTOCK  TASKS"
+
+[node name="Seperator" type="HBoxContainer" parent="HUDRoot/RestockTasksPanel/VBoxContainer" unique_id=1295157310]
+layout_mode = 2
+
+[node name="TaskList" type="VBoxContainer" parent="HUDRoot/RestockTasksPanel/VBoxContainer" unique_id=1592906480]
+layout_mode = 2

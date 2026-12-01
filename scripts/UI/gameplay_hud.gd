@@ -21,10 +21,14 @@ class_name GameplayHUD
 # Interaction Prompt
 @onready var interaction_prompt: Label = $HUDRoot/InteractionPrompt
 
+# Restock Tasks
+@onready var restock_tasks_panel: PanelContainer = $HUDRoot/RestockTasksPanel
+
 # FUNCTIONS: Use these in scripts to update HUD
 func _ready() -> void:
-	# Weapons Controls Hidden
+	# Weapons Controls + Restock Tasks Panel Hidden
 	$HUDRoot/WeaponControls.hide()
+	restock_tasks_panel.hide()
 	
 	# Temp values on money,trust,thieves (for testing)
 	set_night(ShiftMgr.current_shift)
@@ -102,3 +106,10 @@ func show_weapon_controls() -> void:
 
 func hide_weapon_controls() -> void:
 	$HUDRoot/WeaponControls.hide()
+
+
+# RESTOCK TASK LIST
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_restock_task"):
+		restock_tasks_panel.visible = not restock_tasks_panel.visible
+		get_viewport().set_input_as_handled()
