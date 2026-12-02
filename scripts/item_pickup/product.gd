@@ -62,23 +62,37 @@ func _find_player_inventory() -> Inventory:
 
 # Called when the node enters the scene tree for the first time.
 func pickup() -> void:
-	if(shelf.take_item(item_id,1)):
 		# Adding Inventory Access
-		if inventory != null:
-			inventory.add_item(item_id, 1)
+	if inventory == null:
+		print("Inventory not found!")
+		return
+	
+	# whether inventory can accept item
+	if not inventory.add_item(item_id, 1):
+		print("Inventory full or stack limit reached")
+		return
+	
+	# Remove item from shelf
+	if shelf.take_item(item_id, 1):
+		var quantity = shelf.shelf_items.get(item_id, 0)
+		print ("Items Remaining: ", quantity)
 		
-		var quantity = shelf.shelf_items.get(item_id,0)
-		print("Items Remaining: ", quantity)
-		
-		if(quantity <= 0):
+		if quantity <= 0:
 			hide_product()
-		var player := get_tree().get_first_node_in_group("player")
-		if player != null and item_to_hold != null:
-			player.call_deferred("show_item", item_to_hold, scale_item, _return_to_backroom)
+	
+	else: # Return item to players hands
+		inventory.remove_item(item_id, 1)
+		return
+	
+	var player := get_tree().get_first_node_in_group("player")
+	if player != null and item_to_hold != null:
+		player.call_deferred("show_item", item_to_hold, scale_item, _return_to_backroom)
 
 func hide_product():
 	hide()
-	collision_shape.set_deferred("disabled", true)
+	
+	if is_instance_valid(collision_shape):
+		collision_shape.set_deferred("disabled", true)
 
 func restock():
 	pass

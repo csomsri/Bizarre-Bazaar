@@ -27,6 +27,9 @@ class_name GameplayHUD
 @onready var inventory: Inventory = get_parent().get_node("Inventory")
 @onready var task_list: VBoxContainer = $HUDRoot/RestockTasksPanel/VBoxContainer/ScrollContainer/TaskList
 
+# Hotbar
+@onready var hotbar: HBoxContainer = $HUDRoot/HotBar
+
 # FUNCTIONS: Use these in scripts to update HUD
 func _ready() -> void:
 	# Weapons Controls + Restock Tasks Panel Hidden
@@ -56,6 +59,15 @@ func _ready() -> void:
 	for shelf in store_manager.shelves:
 		if shelf != null:
 			shelf.stock_changed.connect(_on_shelf_restock_changed)
+	
+	# Hotbar
+	inventory.inventory_changed.connect(update_hotbar)
+	update_hotbar()
+	
+	inventory.selection_changed.connect(update_hotbar_selection)
+	update_hotbar_selection()
+	
+	inventory.inventory_changed.connect(update_hotbar_selection)
 
 # FUNC _on_player_health_changed: for updating health bar
 func _on_player_health_changed(current_health: float) -> void:
@@ -170,3 +182,50 @@ func _on_restock_restock_changed(_item_id: String, _quantity: int) -> void:
 
 func _on_shelf_restock_changed(_item_id: String) -> void:
 	refresh_restock_tasks()
+
+
+# HOTBAR FUNCTIONS
+func update_hotbar() -> void:
+	for i in range(Inventory.MAX_SLOTS):
+		var slot = hotbar.get_child(i).get_child(1)
+		var item_id = inventory.slots[i]
+		
+		var item_quantity = slot.get_node("VBoxContainer/ItemQuantity")
+		
+		if item_id.is_empty():
+			item_quantity.text = ""
+		else:
+			item_quantity.text = str(inventory.items[item_id]) + "/15"
+
+func update_hotbar_selection() -> void:
+	for i in range(Inventory.MAX_SLOTS):
+		var slot_wrapper = hotbar.get_child(i)
+		var slot = slot_wrapper.get_child(1)
+		var item_id = inventory.slots[i]
+		
+		var item_name = slot_wrapper.get_node("ItemName")
+		
+		if i == inventory.selected_slot:
+			item_name.text = item_id.capitalize()
+			item_name.modulate.a = 1.0
+			slot.modulate = Color(1, 1, 0.5)
+		else:
+			item_name.text = " "
+			item_name.modulate.a = 0.0
+			slot.modulate = Color(1, 1, 1)
+			
+			
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_1:
+				inventory.select_slot(0)
+			KEY_2:
+				inventory.select_slot(1)
+			KEY_3:
+				inventory.select_slot(2)
+			KEY_4:
+				inventory.select_slot(3)
+			KEY_5:
+				inventory.select_slot(4)
