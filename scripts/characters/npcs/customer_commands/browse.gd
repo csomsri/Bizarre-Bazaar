@@ -8,7 +8,13 @@ extends Resource
 func execute() -> float:
 	var minimum := maxf(0.0, minimum_seconds)
 	var maximum := maxf(minimum, maximum_seconds)
-	return randf_range(minimum, maximum)
+	var duration := randf_range(minimum, maximum)
+	
+	# Random duration of when staying
+	if randf() < 0.25:
+		duration += randf_range(1.0, 2.5)
+
+	return duration
 
 # Find the item in the aisle and shelf
 func wants_to_browse(aisle: Aisle, shopping_list: ShoppingList) -> bool:
@@ -23,9 +29,20 @@ func wants_to_browse(aisle: Aisle, shopping_list: ShoppingList) -> bool:
 	return false
 
 # Find the shelf in shopping list
-func find_wanted_shelf(aisle: Aisle, shopping_list: ShoppingList) -> Shelf:
-	for shelf in aisle.shelves:
-		if shelf != null and shopping_list.find_match(shelf.shelf_items) != "":
-			return shelf
+func find_wanted_shelf(
+	aisle: Aisle,
+	shopping_list: ShoppingList,
+	attempted_shelves: Array[Shelf] = []
+) -> Shelf:
+	if not is_instance_valid(aisle):
+		return null
+
+	for item_id in shopping_list.get_remaining_items():
+		for shelf in aisle.shelves:
+			if not is_instance_valid(shelf) or attempted_shelves.has(shelf):
+				continue
+
+			if shelf.shelf_items.get(item_id, 0) > 0:
+				return shelf
 
 	return null

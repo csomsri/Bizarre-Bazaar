@@ -6,7 +6,9 @@ enum State {
 	FOLLOWING_ROUTE,
 	BROWSING,
 	WALKING_TO_CHECKOUT,
+	WAITING_IN_CHECKOUT_LINE,
 	CHECKING_OUT,
+	WALKING_TO_EXIT,
 	LEAVING,
 	CONFRONTED,
 	WALKING_TO_AISLE_ENTRANCE,
@@ -23,9 +25,13 @@ enum State {
 # 	Walk to Aisle and Back
 # 	Confrontation
 
+# NPC Routing
 @export var route: AisleRoute
 @export var checkout_position: Marker3D
 @export var exit_position: Marker3D
+var rejoining_walkway: bool = false
+
+# NPC Attributes
 @export var movement_speed: float = 3.0
 @export var turn_speed: float = 10.0
 
@@ -52,20 +58,34 @@ var browse_command: BrowseCommand = BrowseCommand.new()
 var checkout_command := CheckoutCommand.new()
 # END OF WOBBLE
 
+
+# Navigation
 @onready var navigation: NavigationAgent3D = $NavigationAgent3D
 @onready var resources: ResourceManager = $ResourceManager
 
+# Checking out
+var checkout_line: CheckoutLine
+var checkout_slot: int = -1
+
+# States
 var state: State = State.WAITING
 var state_before_confrontation: State = State.WAITING
+
+# Pathing
 var waypoint_index: int = 0
+var exit_approach: Marker3D
+
+# Browse
 var wait_remaining: float = 0.0
 
+# Shopping and Soter
 var store_manager: StoreManager
 var shopping_list := ShoppingList.new()
 
 # Temp variables for when going to an aisle
 var target_aisle: Aisle
 var target_shelf: Shelf
+var attempted_shelves: Array[Shelf] = []
 
 func _ready() -> void:
 	if route == null or route.waypoints.is_empty():
@@ -105,13 +125,23 @@ func _physics_process(delta: float) -> void:
 		State.BROWSING:
 			wait_remaining -= delta
 			if wait_remaining <= 0.0:
-				_collect_wanted_item()
-				go_to(aisle_entry.global_position, State.RETURNING_FROM_AISLE)
+					_finish_browse_stop()
+
+		State.WAITING_IN_CHECKOUT_LINE:
+			_update_checkout_slot()
+			if state == State.WAITING_IN_CHECKOUT_LINE:
+				_face_register(delta)
 
 		State.CHECKING_OUT:
-			wait_remaining -= delta
-			if wait_remaining <= 0.0:
-				go_to(exit_position.global_position, State.LEAVING)
+			_face_register(delta)
+			if not is_instance_valid(checkout_line) or checkout_line.counter == null:
+				wait_remaining -= delta
+				if wait_remaining <= 0.0:
+					complete_checkout()
+		
+		State.WALKING_TO_EXIT:
+			update_movement()
+			
 
 	move_and_slide()
 	_update_facing(delta)
@@ -129,6 +159,10 @@ func _go_to_waypoint() -> void:
 
 
 func _follow_route() -> void:
+	if rejoining_walkway:
+		update_movement()
+		return
+
 	if not _try_start_aisle_detour():
 		update_movement()
 
@@ -160,7 +194,7 @@ func _try_start_aisle_detour() -> bool:
 		if distance > closest_distance:
 			continue
 
-		var shelf = browse_command.find_wanted_shelf(aisle, shopping_list)
+		var shelf := browse_command.find_wanted_shelf(aisle, shopping_list)
 		if shelf == null:
 			continue
 
@@ -174,6 +208,7 @@ func _try_start_aisle_detour() -> bool:
 
 	target_aisle = closest_aisle
 	target_shelf = closest_shelf
+	attempted_shelves.clear()
 	aisle_entry = closest_entrance
 	visited_aisles.append(target_aisle)
 
@@ -214,6 +249,8 @@ func update_movement() -> void:
 func on_destination_reached() -> void:
 	match state:
 		State.FOLLOWING_ROUTE:
+			# Make sure to go back to the walkway
+			rejoining_walkway = false
 			waypoint_index += 1
 			if waypoint_index < route.waypoints.size():
 				_go_to_waypoint()
@@ -238,18 +275,71 @@ func on_destination_reached() -> void:
 			state = State.BROWSING
 
 		State.RETURNING_FROM_AISLE:
+			rejoining_walkway = true
 			_go_to_waypoint()
 
 		State.WALKING_TO_CHECKOUT:
-			wait_remaining = checkout_command.execute()
-			state = State.CHECKING_OUT
-
+			if not is_instance_valid(checkout_line) or checkout_line.counter == null:
+				wait_remaining = checkout_command.execute()
+				state = State.CHECKING_OUT
+			elif checkout_slot == 0:
+				state = State.CHECKING_OUT
+			else:
+				state = State.WAITING_IN_CHECKOUT_LINE
+				
+		State.WALKING_TO_EXIT:
+			go_to(exit_position.global_position, State.LEAVING)
+			
 		State.LEAVING:
 			queue_free()
 
 
 func finish_shopping() -> void:
-	go_to(checkout_position.global_position, State.WALKING_TO_CHECKOUT)
+	if not is_instance_valid(checkout_line) or checkout_line.counter == null:
+		go_to(checkout_position.global_position, State.WALKING_TO_CHECKOUT)
+		return
+
+	checkout_line.join(self)
+	_update_checkout_slot()
+
+
+func _update_checkout_slot() -> void:
+	if not is_instance_valid(checkout_line) or checkout_line.counter == null:
+		go_to(checkout_position.global_position, State.WALKING_TO_CHECKOUT)
+		return
+
+	var next_slot := checkout_line.get_spot(self)
+	if next_slot < 0 or next_slot == checkout_slot:
+		return
+
+	checkout_slot = next_slot
+	var destination := checkout_line.get_spot_position(checkout_slot)
+	go_to(destination, State.WALKING_TO_CHECKOUT)
+
+func is_ready_for_checkout() -> bool:
+	return state == State.CHECKING_OUT and checkout_slot == 0
+
+# Finish checking out then go to exit position
+func complete_checkout() -> void:
+	if state != State.CHECKING_OUT:
+		return
+
+	if is_instance_valid(exit_approach):
+		go_to(exit_approach.global_position, State.WALKING_TO_EXIT)
+		return
+
+	go_to(exit_position.global_position, State.LEAVING)
+
+
+func _face_register(delta: float) -> void:
+	var forward := -checkout_position.global_transform.basis.z
+	forward.y = 0.0
+	if forward.length_squared() < 0.01:
+		return
+
+	var target_yaw := atan2(-forward.x, -forward.z)
+	var weight := 1.0 - exp(-turn_speed * delta)
+	global_rotation.y = lerp_angle(global_rotation.y, target_yaw, weight)
 
 
 func confront() -> void:
@@ -313,6 +403,22 @@ func _update_facing(delta: float) -> void:
 	var turn_weight := 1.0 - exp(-turn_speed * delta)
 	global_rotation.y = lerp_angle(global_rotation.y, target_yaw, turn_weight)
 
+
+func _finish_browse_stop() -> void:
+	attempted_shelves.append(target_shelf)
+	_collect_wanted_item()
+
+	var next_shelf := browse_command.find_wanted_shelf(
+		target_aisle, shopping_list, attempted_shelves
+	)
+
+	if next_shelf == null:
+		go_to(aisle_entry.global_position, State.RETURNING_FROM_AISLE)
+		return
+
+	target_shelf = next_shelf
+	var standing_position := target_aisle.get_browse_position(target_shelf)
+	go_to(standing_position, State.WALKING_IN_AISLE)
 
 # Wobble for Snowman
 func _update_walk_wobble(delta: float) -> void:

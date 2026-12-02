@@ -1,17 +1,28 @@
 class_name NPCSpawner
 extends Node3D
 
+# NPC Containment and Managing
 @export var npc_scene: PackedScene
 @export var npc_container: Node3D
-@export var routes: Array[AisleRoute] = []
-@export var checkout_position: Marker3D
-@export var exit_position: Marker3D
 @export var store_manager: StoreManager
-@export_range(0.5, 60.0, 0.5) var spawn_interval: float = 5.0
 
+# NPC Pathing
+@export var routes: Array[AisleRoute] = []
+@export var exit_position: Marker3D
+
+# Checkout
+@export var checkout_position: Marker3D
+@export var checkout_line: CheckoutLine
+@export var exit_approach: Marker3D
+
+# Spawning
 @onready var spawn_point: Marker3D = $SpawnPoint
 @onready var npc_manager: NPCManager = $NPCManager
 
+# For Spawning Randomness
+@export var minimum_spawn_delay: float = 3.5
+@export var maximum_spawn_delay: float = 7.0
+var spawn_timer: Timer
 
 func _ready() -> void:
 	
@@ -29,15 +40,23 @@ func _ready() -> void:
 			push_error("NPCSpawner has an empty route.")
 			return
 
-	var spawn_timer := Timer.new()
-	spawn_timer.wait_time = spawn_interval
+	
+	spawn_timer = Timer.new()
+	spawn_timer.one_shot = true
 	spawn_timer.timeout.connect(_on_spawn_timeout)
 	add_child(spawn_timer)
-	spawn_timer.start()
+	_schedule_next_spawn()
+
+
+func _schedule_next_spawn() -> void:
+	var minimum := maxf(0.1, minimum_spawn_delay)
+	var maximum := maxf(minimum, maximum_spawn_delay)
+	spawn_timer.start(randf_range(minimum, maximum))
 
 
 func _on_spawn_timeout() -> void:
 	spawn_npc()
+	_schedule_next_spawn()
 
 
 func spawn_npc() -> Customer:
@@ -50,11 +69,9 @@ func spawn_npc() -> Customer:
 		push_error("NPCSpawner needs a scene with Customer on its root.")
 		instance.free()
 		return null
-
-	customer.route = routes.pick_random()
-	customer.store_manager = store_manager
-	customer.checkout_position = checkout_position
-	customer.exit_position = exit_position
+	
+	# Assign exports before spawning
+	_assign_exports(customer)
 
 	# Spawn Point Location next to Container
 	# Like relative to it so when placing the container (Node containing customers)
@@ -69,3 +86,18 @@ func spawn_npc() -> Customer:
 	
 	npc_container.add_child(customer)
 	return customer
+
+func _assign_exports(customer: Customer):
+	# Routes
+	customer.route = routes.pick_random()
+	
+	# Economy
+	customer.store_manager = store_manager
+	
+	# Positions
+	customer.checkout_position = checkout_position
+	customer.exit_position = exit_position
+	customer.checkout_line = checkout_line
+	customer.exit_approach = exit_approach
+	
+	return
