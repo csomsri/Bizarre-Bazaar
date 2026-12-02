@@ -44,8 +44,8 @@
 [ext_resource type="PackedScene" uid="uid://fpvccxlapt6w" path="res://assets/inside_store/camping_supplies/FBX/SM_Apple.fbx" id="41_vfanf"]
 [ext_resource type="PackedScene" uid="uid://b7460r2p3kioh" path="res://scenes/cutscene/now_hiring_sign.tscn" id="42_val52"]
 [ext_resource type="PackedScene" uid="uid://c8yc6v2qogbl5" path="res://scenes/inside_store_scene/items_for_sale/row_cols_for_some/row_col_of_cartons.tscn" id="42_vfanf"]
-[ext_resource type="PackedScene" uid="uid://ctn7iv7x7cms6" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_pizzas.tscn" id="48_cvjss"]
 [ext_resource type="PackedScene" uid="uid://csue5kxc8jhsd" path="res://scenes/inside_store_scene/phone/phone.tscn" id="43_vqydq"]
+[ext_resource type="PackedScene" uid="uid://ctn7iv7x7cms6" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_pizzas.tscn" id="48_cvjss"]
 [ext_resource type="PackedScene" uid="uid://dpnh40pbpxqu3" path="res://assets/items/food/Burger.blend" id="49_dy2nq"]
 [ext_resource type="PackedScene" uid="uid://bhvp2y8nbjb2x" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_other_pizzas.tscn" id="50_xu8c3"]
 [ext_resource type="PackedScene" uid="uid://4v4r8hcskbhf" path="res://scenes/inside_store_scene/items_for_sale/individual items/black_coffee.tscn" id="51_1wh1l"]
@@ -132,7 +132,7 @@
 [ext_resource type="PackedScene" uid="uid://ch2ylt1lr1dh1" path="res://scenes/inside_store_scene/items_for_sale/individual items/ramen.tscn" id="98_lyv7v"]
 [ext_resource type="PackedScene" uid="uid://0asoecimfmy1" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_folding_chairs.tscn" id="99_4lbus"]
 [ext_resource type="PackedScene" uid="uid://co8qqjxdymkuk" path="res://scenes/inside_store_scene/items_for_sale/individual items/noodles.tscn" id="100_7gei4"]
-[ext_resource type="PackedScene" uid="uid://bag5gsn2x7iid" path="res://scenes/inside_store_scene/store_setup/double_swing_door.tscn" id="101_mgfdm"]
+[ext_resource type="PackedScene" uid="uid://bag5gsn2x7iid" path="res://scenes/inside_store_scene/double_swing_door.tscn" id="101_mgfdm"]
 [ext_resource type="PackedScene" uid="uid://chbgr7rxv3euw" path="res://scenes/outside_store/street_light.tscn" id="101_riju0"]
 [ext_resource type="PackedScene" uid="uid://bspjoitxkw2lo" path="res://scenes/outside_store/traffic_manager.tscn" id="102_7jib5"]
 [ext_resource type="Script" uid="uid://bfgubwhwi4600" path="res://scripts/characters/inventory.gd" id="102_j8hel"]
@@ -375,7 +375,7 @@ mesh = SubResource("PlaneMesh_6sknb")
 [node name="Player2" parent="." unique_id=802949538 groups=["entity", "player"] instance=ExtResource("1_rbuof")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.327927, 0.38915682, 1.3870258)
 
-[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 406184878) index="0" unique_id=1278738672]
+[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1824977595) index="0" unique_id=1536125305]
 bones/6/rotation = Quaternion(0.03068587, 1.4249504e-06, -5.1671916e-09, 0.9995291)
 bones/7/rotation = Quaternion(-0.024510862, -0.00027539264, 0.00012030272, 0.99969953)
 bones/31/rotation = Quaternion(-0.45619923, 0.8402316, 0.106907494, 0.27288067)
@@ -585,7 +585,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.314393, 0.045807242, -9.7
 [node name="Dumpster3" parent="." unique_id=161248319 instance=ExtResource("16_h2q0o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136.259, 0, 14.52387)
 
-[node name="Light" parent="Dumpster3" index="5" unique_id=15390148]
+[node name="Light" parent="Dumpster3" index="5" unique_id=949319591]
 visible = false
 
 [node name="Camera System" type="Area3D" parent="." unique_id=1320865165]
@@ -1081,7 +1081,7 @@ visible = false
 [node name="CashierDesk" parent="." unique_id=1946154512 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.269938, 0.56941295, -15.573504)
 
-[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "door_shot", "clock", "day_night", "now_hiring_sign", "glide_path", "walk_path", "sliding_door", "phone") instance=ExtResource("24_csmgr")]
+[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "door_shot", "clock", "day_night", "now_hiring_sign", "glide_path", "walk_path", "sliding_door", "phone", "hud", "inventory_ui") instance=ExtResource("24_csmgr")]
 player = NodePath("../Player2")
 clock_shot = NodePath("../ClockShot")
 timelapse_shot = NodePath("../TimeLapseShot")
@@ -1094,6 +1094,8 @@ glide_path = NodePath("../IntroGlidePath")
 walk_path = NodePath("../IntroWalkPath")
 sliding_door = NodePath("../DoubleSlidingDoor")
 phone = NodePath("../Phone")
+hud = NodePath("../GameplayHUD")
+inventory_ui = NodePath("../InventoryInterface")
 
 [node name="Clock" parent="." unique_id=677886854 instance=ExtResource("27_33h1p")]
 transform = Transform3D(0.02409853, 0, 0.9997097, 0, 1, 0, -0.9997097, 0, 0.02409853, -6.5189815, 1.7819963, -20.788094)

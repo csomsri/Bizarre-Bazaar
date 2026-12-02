@@ -25,6 +25,9 @@ var play_button:Button
 @export var sliding_door:Node3D
 @export var phone:Node3D
 
+@export var hud: GameplayHUD
+@export var inventory_ui: Control
+
 var bars_slide_time:float
 
 var fade_time:float
@@ -36,6 +39,8 @@ var timelapse_seconds:float
 var timelapse_from_hour:float
 var timelapse_to_hour:float
 
+var _inventory_was_visible: bool
+var _inventory_process_mode: Node.ProcessMode
 
 
 func _ready() -> void:
@@ -62,6 +67,7 @@ func _ready() -> void:
 	
 	# wait for entire terrain scene to be ready
 	await owner.ready
+	_hide_gameplay_ui()
 	ShiftMgr.set_time(22.5) # TODO: should be in spec
 	
 	# load and run title screen
@@ -77,9 +83,11 @@ func _ready() -> void:
 	commands = _game_intro_cs_commands()
 	await runner.run(commands, ctx)
 	
+	_restore_gameplay_ui()
 	ShiftMgr.start_shift(1, 22.5)
 	
 func _on_shift_ended(shift_no:int) -> void:
+	_hide_gameplay_ui()
 	# init cutscne context
 	var ctx := _build_ctx(shift_no)
 	
@@ -89,6 +97,7 @@ func _on_shift_ended(shift_no:int) -> void:
 	# wait for cutscene commadns to complet
 	await runner.run(commands, ctx)
 	
+	_restore_gameplay_ui()
 	ShiftMgr.start_shift(shift_no + 1)
 
 func _build_ctx(shift_no:int) -> CutsceneContext:
@@ -117,6 +126,23 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 		"DoorShot":door_shot,
 	}
 	return ctx
+	
+func _hide_gameplay_ui() -> void:
+	hud.hide()
+	
+	# save the inventory statte before making it not visibke
+	_inventory_was_visible = inventory_ui.visible
+	_inventory_process_mode = inventory_ui.process_mode
+	
+	inventory_ui.hide()
+	# stop I key in process
+	inventory_ui.process_mode = Node.PROCESS_MODE_DISABLED
+	
+func _restore_gameplay_ui() -> void:
+	hud.show()
+	
+	inventory_ui.process_mode = _inventory_process_mode
+	inventory_ui.visible = _inventory_was_visible
 	
 func _shift_end_cs_commands(shift_no:int) -> Array[CutsceneCommand]:
 	return [
@@ -164,7 +190,6 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 		PhoneCommand.new(false),
 		MoveCameraCommand.new("BossShot"),
 		DialogueCommand.new("BOSS", "Why, why are you late"),
-		#SetVisibleCommand.new("Boss", false),
 		MoveCameraCommand.new("ClockShot"), 
 		MovePlayerCommand.new("ClockShot"),
 		ClockPressCommand.new("IN"),
