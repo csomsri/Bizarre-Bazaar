@@ -13,7 +13,7 @@ extends Node3D
 # Inventory is a direct child of Terrain (not Player)
 
 @onready var inventory: Inventory = _find_player_inventory()
-# NEED TO FIX: Inventory node search by player, so it should be player.inventory?
+# NEED TO FIX: Inventory node search by pl	ayer, so it should be player.inventory?
 # 			   I don't know how this works
 
 
