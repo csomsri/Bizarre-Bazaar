@@ -21,6 +21,8 @@ func _ready() -> void:
 	shelf_marker.name = "ShelfMarker"
 	add_child(shelf_marker)
 	shelf_marker.position = Vector3.ZERO
+	
+	setup_interaction()
 
 
 func get_shelf_position() -> Vector3:
@@ -59,3 +61,42 @@ func take_item(product_id: String, quantity: int = 1) -> bool:
 
 func is_full() -> bool:
 	return items_on_shelf >= shelf_capacity
+
+
+func setup_interaction() -> void:
+	var interactable: InteractableObject = null
+	
+	for child in get_children():
+		if child is InteractableObject:
+			interactable = child
+			break
+	
+	if interactable == null:
+		interactable = InteractableObject.new()
+		interactable.name = "InteractableObject"
+		add_child(interactable)
+	
+	interactable.prompt_text = "Restock " + item_id.capitalize()
+	interactable.interaction_target = self
+	interactable.interaction_method = "restock"
+
+func restock() -> void:
+	var inventory: Inventory = get_tree().current_scene.get_node_or_null("Inventory")
+	
+	if inventory == null:
+		print("Inventory not found!")
+		return
+	
+	if inventory.items.get(item_id, 0) <= 0:
+		print ("No ", item_id, " in inventory!")
+		return
+	
+	print("Inventory before restock: ", inventory.items)
+	
+	if not add_item(item_id, 1):
+		print("Shelf is full!")
+		return
+	
+	inventory.remove_item(item_id, 1)
+	print("Inventory after restock: ", inventory.items)
+	print("Restocked ", item_id)
