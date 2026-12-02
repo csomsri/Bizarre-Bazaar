@@ -12,3 +12,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.750454, 1.563844, 27.19751
 
 [node name="row of stoves3" parent="." unique_id=8556788 instance=ExtResource("1_u1lio")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.999844, 1.563844, 27.197512)
+
+[editable path="row of stoves3"]

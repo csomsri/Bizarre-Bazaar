@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b40ejiv6u6hcu"]
+
+[ext_resource type="PackedScene" uid="uid://p5hahb4kvmh1" path="res://assets/inside_store/camping_supplies/GLB/SM_Camping_Stove.glb" id="1_g1q3c"]
+
+[node name="SM_Camping_Stove2" unique_id=802667319 instance=ExtResource("1_g1q3c")]

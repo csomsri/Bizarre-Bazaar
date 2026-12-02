@@ -22,7 +22,7 @@ collide_with_areas = true
 
 [node name="Casual_2" parent="." unique_id=588809117 instance=ExtResource("2_7oglf")]
 
-[node name="Skeleton3D" parent="Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(588809117, 1783603034) index="0" unique_id=1419184622]
+[node name="Skeleton3D" parent="Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(588809117, 406184878) index="0" unique_id=1278738672]
 bones/1/rotation = Quaternion(0, 0.23553044, 0, 0.97186697)
 bones/3/rotation = Quaternion(0.04778156, 4.3005366e-07, 2.8440345e-08, 0.9988578)
 bones/4/rotation = Quaternion(0.08546471, -0.23748349, 0.011578166, 0.96755534)
@@ -72,12 +72,20 @@ bones/52/rotation = Quaternion(-0.17650434, 0.17617433, -0.31691, 0.91508305)
 bones/53/rotation = Quaternion(-0.088587746, 0.055602778, -0.12199228, 0.98700476)
 bones/54/rotation = Quaternion(-0.53561133, 0.021100987, 0.8356618, -0.11976969)
 bones/55/rotation = Quaternion(0.18682271, 0.6819807, -0.18682268, 0.6819801)
-bones/56/rotation = Quaternion(0.55498606, 0.12543464, 0.80481946, 0.16888553)
+bones/56/rotation = Quaternion(0.554986, 0.12543464, 0.80481946, 0.1688855)
 bones/57/rotation = Quaternion(0.16754268, -0.6869715, 0.16754264, 0.686971)
 bones/58/rotation = Quaternion(0.6144137, 0.3480438, -0.34615317, 0.6176887)
 bones/59/rotation = Quaternion(-0.0026737682, 3.3855315e-05, -9.0521596e-08, 0.9999964)
 bones/60/rotation = Quaternion(0.70403296, 0.040968824, -0.040789682, 0.7078103)
 bones/61/rotation = Quaternion(-0.0026737682, -3.4093737e-05, 9.115905e-08, 0.9999964)
+
+[node name="GroceryHandAttachment" type="BoneAttachment3D" parent="Casual_2/CharacterArmature/Skeleton3D" index="4" unique_id=919839868]
+transform = Transform3D(-0.17621696, -0.021228641, -0.9841223, -0.9834537, -0.038888264, 0.17693628, -0.04202684, 0.9990175, -0.014024729, -0.16070132, 1.3414828, 0.48801494)
+bone_name = "Wrist.R"
+bone_idx = 34
+
+[node name="GroceryHold" type="Marker3D" parent="Casual_2/CharacterArmature/Skeleton3D/GroceryHandAttachment" unique_id=1921911965]
+transform = Transform3D(1, 0, -4.3481123e-08, 3.7252903e-09, 1, -2.7939677e-09, 3.9872248e-08, 5.5879354e-09, 1, -0.012067437, 0.15922132, -0.032080293)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1291874348]
 

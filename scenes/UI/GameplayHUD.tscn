@@ -309,3 +309,190 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="HotBar" type="HBoxContainer" parent="HUDRoot" unique_id=1635875741]
+layout_mode = 0
+offset_left = 570.0
+offset_top = 538.0
+offset_right = 924.0
+offset_bottom = 647.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="SlotWrapper1" type="VBoxContainer" parent="HUDRoot/HotBar" unique_id=459463363]
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="HUDRoot/HotBar/SlotWrapper1" unique_id=1467326151]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Slot1" type="PanelContainer" parent="HUDRoot/HotBar/SlotWrapper1" unique_id=800469999]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUDRoot/HotBar/SlotWrapper1/Slot1" unique_id=1045567033]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="HUDRoot/HotBar/SlotWrapper1/Slot1/VBoxContainer" unique_id=975963101]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ItemQuantity" type="Label" parent="HUDRoot/HotBar/SlotWrapper1/Slot1/VBoxContainer" unique_id=256584481]
+layout_mode = 2
+text = "0/15"
+horizontal_alignment = 1
+
+[node name="SlotNumber" type="Label" parent="HUDRoot/HotBar/SlotWrapper1/Slot1/VBoxContainer" unique_id=1807038863]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="SlotWrapper2" type="VBoxContainer" parent="HUDRoot/HotBar" unique_id=1818840662]
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="HUDRoot/HotBar/SlotWrapper2" unique_id=249630540]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Slot2" type="PanelContainer" parent="HUDRoot/HotBar/SlotWrapper2" unique_id=1081088297]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUDRoot/HotBar/SlotWrapper2/Slot2" unique_id=201952953]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="HUDRoot/HotBar/SlotWrapper2/Slot2/VBoxContainer" unique_id=1859115787]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ItemQuantity" type="Label" parent="HUDRoot/HotBar/SlotWrapper2/Slot2/VBoxContainer" unique_id=627425113]
+layout_mode = 2
+text = "0/15"
+horizontal_alignment = 1
+
+[node name="SlotNumber" type="Label" parent="HUDRoot/HotBar/SlotWrapper2/Slot2/VBoxContainer" unique_id=1903695208]
+layout_mode = 2
+text = "2"
+horizontal_alignment = 1
+
+[node name="SlotWrapper3" type="VBoxContainer" parent="HUDRoot/HotBar" unique_id=1188501201]
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="HUDRoot/HotBar/SlotWrapper3" unique_id=246607989]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Slot3" type="PanelContainer" parent="HUDRoot/HotBar/SlotWrapper3" unique_id=1866656506]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUDRoot/HotBar/SlotWrapper3/Slot3" unique_id=1052686632]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="HUDRoot/HotBar/SlotWrapper3/Slot3/VBoxContainer" unique_id=1491864441]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ItemQuantity" type="Label" parent="HUDRoot/HotBar/SlotWrapper3/Slot3/VBoxContainer" unique_id=31413353]
+layout_mode = 2
+text = "0/15"
+horizontal_alignment = 1
+
+[node name="SlotNumber" type="Label" parent="HUDRoot/HotBar/SlotWrapper3/Slot3/VBoxContainer" unique_id=2025992094]
+layout_mode = 2
+text = "3"
+horizontal_alignment = 1
+
+[node name="SlotWrapper4" type="VBoxContainer" parent="HUDRoot/HotBar" unique_id=18768929]
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="HUDRoot/HotBar/SlotWrapper4" unique_id=1817818191]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Slot4" type="PanelContainer" parent="HUDRoot/HotBar/SlotWrapper4" unique_id=1397962722]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUDRoot/HotBar/SlotWrapper4/Slot4" unique_id=1855754027]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="HUDRoot/HotBar/SlotWrapper4/Slot4/VBoxContainer" unique_id=1054875349]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ItemQuantity" type="Label" parent="HUDRoot/HotBar/SlotWrapper4/Slot4/VBoxContainer" unique_id=87775603]
+layout_mode = 2
+text = "0/15"
+horizontal_alignment = 1
+
+[node name="SlotNumber" type="Label" parent="HUDRoot/HotBar/SlotWrapper4/Slot4/VBoxContainer" unique_id=928317047]
+layout_mode = 2
+text = "4"
+horizontal_alignment = 1
+
+[node name="SlotWrapper5" type="VBoxContainer" parent="HUDRoot/HotBar" unique_id=987498615]
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="HUDRoot/HotBar/SlotWrapper5" unique_id=721817489]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Slot5" type="PanelContainer" parent="HUDRoot/HotBar/SlotWrapper5" unique_id=187816445]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUDRoot/HotBar/SlotWrapper5/Slot5" unique_id=412490862]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="HUDRoot/HotBar/SlotWrapper5/Slot5/VBoxContainer" unique_id=2084760805]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ItemQuantity" type="Label" parent="HUDRoot/HotBar/SlotWrapper5/Slot5/VBoxContainer" unique_id=387940814]
+layout_mode = 2
+text = "0/15"
+horizontal_alignment = 1
+
+[node name="SlotNumber" type="Label" parent="HUDRoot/HotBar/SlotWrapper5/Slot5/VBoxContainer" unique_id=142834135]
+layout_mode = 2
+text = "5"
+horizontal_alignment = 1
+
+[node name="WeaponSlot" type="PanelContainer" parent="HUDRoot/HotBar" unique_id=1543428113]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUDRoot/HotBar/WeaponSlot" unique_id=249877491]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="WeaponIcon" type="TextureRect" parent="HUDRoot/HotBar/WeaponSlot/VBoxContainer" unique_id=1993556328]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Spacer" type="Label" parent="HUDRoot/HotBar/WeaponSlot/VBoxContainer" unique_id=145451298]
+layout_mode = 2
+
+[node name="WeaponName" type="Label" parent="HUDRoot/HotBar/WeaponSlot/VBoxContainer" unique_id=91696739]
+layout_mode = 2
+text = "Weapon"
+horizontal_alignment = 1

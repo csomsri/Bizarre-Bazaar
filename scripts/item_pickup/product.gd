@@ -3,7 +3,8 @@ extends Node3D
 @export var item_id: String
 @export var shelf : Shelf
 @export var store_manager: StoreManager
-
+@export var item_to_hold: PackedScene
+@export var scale_item: float = 1.0
 # Initial Quantity in the Shelf, Make sure its less than JSON quantity
 @export var initial_shelf_quantity: int = 10
 @export var collision_shape: CollisionShape3D 
@@ -20,6 +21,9 @@ extends Node3D
 var stock_visuals: Array[Node3D] = []
 
 func _ready() -> void:
+	# Hotbar
+	add_to_group("products")
+	
 	if not is_instance_valid(shelf) or item_id.is_empty():
 		return
 		
@@ -61,21 +65,37 @@ func _find_player_inventory() -> Inventory:
 
 # Called when the node enters the scene tree for the first time.
 func pickup() -> void:
-	if(shelf.take_item(item_id,1)):
 		# Adding Inventory Access
-		if inventory != null:
-			inventory.add_item(item_id, 1)
+	if inventory == null:
+		print("Inventory not found!")
+		return
+	
+	# whether inventory can accept item
+	if not inventory.add_item(item_id, 1):
+		print("Inventory full or stack limit reached")
+		return
+	
+	# Remove item from shelf
+	if shelf.take_item(item_id, 1):
+		var quantity = shelf.shelf_items.get(item_id, 0)
+		print ("Items Remaining: ", quantity)
 		
-		var quantity = shelf.shelf_items.get(item_id,0)
-		print("Items Remaining: ", quantity)
-		
-		if(quantity <= 0):
+		if quantity <= 0:
 			hide_product()
-			
+	
+	else: # Return item to players hands
+		inventory.remove_item(item_id, 1)
+		return
+	
+	var player := get_tree().get_first_node_in_group("player")
+	if player != null and item_to_hold != null:
+		player.call_deferred("show_item", item_to_hold, scale_item, _return_to_backroom)
 
 func hide_product():
 	hide()
-	collision_shape.set_deferred("disabled", true)
+	
+	if is_instance_valid(collision_shape):
+		collision_shape.set_deferred("disabled", true)
 
 func restock():
 	pass
@@ -98,7 +118,7 @@ func initial_stock() -> void:
 	else:
 		hide_product()
 		print("Failed to stock: ", item_id)
-
+	
 func setup_interaction() -> void:
 	var interactable: InteractableObject = null
 	
@@ -115,3 +135,16 @@ func setup_interaction() -> void:
 	interactable.prompt_text = "Pick up " + item_id.capitalize()
 	interactable.interaction_target = self
 	interactable.interaction_method = "pickup"	
+	
+func _return_to_backroom() -> bool:
+	if not is_instance_valid(inventory) or not is_instance_valid(store_manager):
+		return false
+
+	if not inventory.remove_item(item_id, 1):
+		return false
+
+	if store_manager.add_stock(item_id, 1):
+		return true
+
+	inventory.add_item(item_id, 1)
+	return false
