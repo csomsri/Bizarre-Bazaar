@@ -23,6 +23,12 @@ func _ready() -> void:
 	shelf_marker.position = Vector3.ZERO
 	
 	setup_interaction()
+	update_restock_prompt()
+	
+	# Restock Prompt changing based on inventory
+	var inventory: Inventory = get_tree().current_scene.get_node_or_null("Inventory")
+	if inventory != null:
+		inventory.inventory_changed.connect(update_restock_prompt)
 
 
 func get_shelf_position() -> Vector3:
@@ -42,6 +48,7 @@ func add_item(product_id: String, quantity: int = 1) -> bool:
 	items_on_shelf += quantity
 	
 	stock_changed.emit(product_id)
+	update_restock_prompt()
 	return true
 
 
@@ -56,6 +63,7 @@ func take_item(product_id: String, quantity: int = 1) -> bool:
 		shelf_items.erase(product_id)
 	
 	stock_changed.emit(product_id)
+	update_restock_prompt()
 	return true
 
 
@@ -76,9 +84,25 @@ func setup_interaction() -> void:
 		interactable.name = "InteractableObject"
 		add_child(interactable)
 	
-	interactable.prompt_text = "Restock " + item_id.capitalize()
 	interactable.interaction_target = self
 	interactable.interaction_method = "restock"
+	interactable.prompt_text = "Restock " + item_id.capitalize()
+	
+
+func update_restock_prompt() -> void:
+	var interactable: InteractableObject = get_node_or_null("InteractableObject")
+	
+	if interactable == null: return
+	
+	var inventory: Inventory = get_tree().current_scene.get_node_or_null("Inventory")
+	
+	if items_on_shelf >= shelf_capacity:
+		interactable.prompt_text = "Shelf Full"
+	elif inventory == null or inventory.items.get(item_id, 0) <=0:
+		interactable.prompt_text = "No " + item_id.capitalize() + " in Inventory"
+	else:
+		interactable.prompt_text = "Restock " + item_id.capitalize()
+
 
 func restock() -> void:
 	var inventory: Inventory = get_tree().current_scene.get_node_or_null("Inventory")
