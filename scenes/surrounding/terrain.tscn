@@ -58,6 +58,7 @@
 [ext_resource type="PackedScene" uid="uid://v54toob7jd6q" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_first_aid_kits.tscn" id="60_do4qx"]
 [ext_resource type="PackedScene" uid="uid://bka7tm1uakdf3" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_kettles.tscn" id="61_leog0"]
 [ext_resource type="PackedScene" uid="uid://dlll1sjmjdbx7" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_coffee_two.tscn" id="62_4krxi"]
+[ext_resource type="PackedScene" uid="uid://cyh2esgi77cap" path="res://scenes/inside_store_scene/items_for_sale/individual items/coffee_three.tscn" id="62_8hxaa"]
 [ext_resource type="PackedScene" uid="uid://dahkyr4nt621x" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_coffee_three.tscn" id="63_4krxi"]
 [ext_resource type="PackedScene" uid="uid://dhmjembxo4xyb" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_stools.tscn" id="64_5wby1"]
 [ext_resource type="PackedScene" uid="uid://c1gjagmjuntep" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_coolers.tscn" id="65_cme4b"]
@@ -368,6 +369,9 @@ bones/58/rotation = Quaternion(0.61441374, 0.34804377, -0.34615326, 0.61768866)
 bones/59/rotation = Quaternion(-0.0026737682, 3.385531e-05, -9.052159e-08, 0.9999964)
 bones/60/rotation = Quaternion(0.704033, 0.040968817, -0.040789682, 0.7078102)
 bones/61/rotation = Quaternion(-0.0026737682, -3.4093733e-05, 9.115904e-08, 0.9999964)
+
+[node name="GroceryHandAttachment" parent="Player2/Casual_2/CharacterArmature/Skeleton3D" index="4" unique_id=919839868]
+transform = Transform3D(-0.32974368, -0.002543753, -0.94406706, -0.3024843, -0.9469926, 0.10820323, -0.8942998, 0.32124466, 0.31149527, -0.21043275, 1.0236228, 0.1371654)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=886416080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.037, 0, 0)
@@ -712,28 +716,21 @@ item_id = "tea"
 [node name="tea2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="1" unique_id=557185087]
 item_id = "tea"
 
-[node name="coffee_three" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="2" unique_id=1783563518]
-item_id = "coffee"
-
 [node name="coffee_three2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="3" unique_id=386675844]
 shelf_id = 4
-item_id = "coffee"
+item_id = "light_roast_coffee"
 
 [node name="coffee_two" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="4" unique_id=3656557]
 shelf_id = 5
-item_id = "coffee"
 
 [node name="coffee_two2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="5" unique_id=347039049]
 shelf_id = 6
-item_id = "coffee"
 
 [node name="coffee" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="6" unique_id=607217867]
 shelf_id = 7
-item_id = "coffee"
 
 [node name="coffee2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="7" unique_id=882457142]
 shelf_id = 8
-item_id = "coffee"
 
 [node name="froot_loops" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="8" unique_id=1352161282]
 shelf_id = 9
@@ -1647,6 +1644,7 @@ transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 49.5
 item_id = "medium_roast_coffee"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/coffee_two2")
 store_manager = NodePath("../StoreManager")
+scale_item = 0.01
 
 [node name="stack_of_coffee_two2" parent="." unique_id=1497076091 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("62_4krxi")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 44.82551, -0.17730202, 22.133875)
@@ -1659,6 +1657,8 @@ transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 44.8
 item_id = "light_roast_coffee"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/coffee_three2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("62_8hxaa")
+scale_item = 0.01
 
 [node name="stack_of_coffee_three2" parent="." unique_id=2051122545 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("63_4krxi")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 40.341167, -0.17730202, 22.133875)

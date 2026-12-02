@@ -18,6 +18,8 @@ var current_interactable: InteractableObject = null
 
 @onready var gameplay_hud: CanvasLayer = $"../GameplayHUD"
 
+@onready var inventory: Inventory = get_parent().get_node("Inventory")
+
 
 var health = 100.0
 signal health_changed(current_health: float)
@@ -31,6 +33,9 @@ const JUMP_VELOCITY = 4.5
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	add_to_group("player")
+	
+	inventory.selection_changed.connect(update_held_item)
+	inventory.inventory_changed.connect(update_held_item)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -201,12 +206,44 @@ func show_item(item_scene: PackedScene, scale_multiplier: float = 1.0,return_to_
 	if found_mesh:
 		item_held.global_position += hold_position - bounds.get_center()
 
+func update_held_item() -> void:
+	var selected_item_id := inventory.get_selected_item_id()
+	
+	# Empty slot: hide held item
+	if selected_item_id.is_empty():
+		if is_instance_valid(item_held):
+			item_held.queue_free()
+			item_held = null
+		return
+	
+	for product in get_tree().get_nodes_in_group("products"):
+		if product.item_id == selected_item_id:
+			show_item(
+				product.item_to_hold,
+				product.scale_item,
+				product._return_to_backroom
+			)
+			return
+	
+	if is_instance_valid(item_held):
+		item_held.queue_free()
+		item_held = null
+
+
 func drop_held_item() -> void:
 	if not is_instance_valid(item_held) or not return_held_item.is_valid():
 		return
-	if not return_held_item.call():
-		return
-
-	item_held.queue_free()
+	
+	var item_to_drop = item_held
+	var return_callback = return_held_item
+	
 	item_held = null
 	return_held_item = Callable()
+	
+	if not return_callback.call():
+		item_held = item_to_drop
+		return_held_item = return_callback
+		return
+	
+	if is_instance_valid(item_to_drop):
+		item_to_drop.queue_free()

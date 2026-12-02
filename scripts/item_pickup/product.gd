@@ -21,6 +21,9 @@ extends Node3D
 var stock_visuals: Array[Node3D] = []
 
 func _ready() -> void:
+	# Hotbar
+	add_to_group("products")
+	
 	if not is_instance_valid(shelf) or item_id.is_empty():
 		return
 		
