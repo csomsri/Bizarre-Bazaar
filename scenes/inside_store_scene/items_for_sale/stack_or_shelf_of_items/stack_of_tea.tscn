@@ -10,6 +10,8 @@ size = Vector3(4.101959, 2.5297852, 1.1456299)
 [node name="stack_of_tea" type="Node3D" unique_id=34983746 node_paths=PackedStringArray("collision_shape")]
 script = ExtResource("1_w4lfl")
 item_id = "Tea"
+item_to_hold = ExtResource("1_ups2h")
+scale_item = 0.01
 collision_shape = NodePath("Area3D/CollisionShape3D")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=792261026]

@@ -5,9 +5,8 @@ extends CharacterBody3D
 @onready var camera_move: Camera3D = $Camera3D
 #@onready var gun_holder: Marker3D = $Casual_2/CharacterArmature/Camera3D/GunHolder
 @onready var gun_holder: Marker3D = $Camera3D/Gun # added thi intead above, it was breaking cutscene debug input
-
 @onready var animation_player: AnimationPlayer = $Casual_2/AnimationPlayer
-
+@onready var grocery_hold: Marker3D = $Casual_2/CharacterArmature/Skeleton3D/GroceryHandAttachment/GroceryHold
 #for camera system
 @onready var body_mesh: Node3D = $Casual_2
 @onready var view_camera: Camera3D = $Camera3D
@@ -24,13 +23,14 @@ var health = 100.0
 signal health_changed(current_health: float)
 
 var equipped_gun: RigidBody3D = null
-
+var item_held: Node3D
+var return_held_item: Callable
 const SPEED = 10.0
 const JUMP_VELOCITY = 4.5
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	
+	add_to_group("player")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -62,9 +62,13 @@ func _physics_process(delta: float) -> void:
 	# UI/Interaction: TEMP: Testing if player health bar works
 	if Input.is_action_just_pressed("test_damage"):
 		take_damage(10)
-	
 	if not controls_enabled:
 		return
+		
+	if Input.is_action_just_pressed("drop") and is_instance_valid(item_held):
+		drop_held_item()
+		
+	
 	# Add the gravity.
 	
 	if not is_on_floor():
@@ -85,9 +89,15 @@ func _physics_process(delta: float) -> void:
 	if(is_on_floor()):
 		if animation_player.current_animation != "Interact" or not animation_player.is_playing():
 			if input_dir.length() > 0:
-				animation_player.play("Walk")
+				if(is_instance_valid(item_held)):
+					animation_player.play("Run_Shoot")
+				else:
+					animation_player.play("Walk")
 			else:
-				animation_player.play("Idle")	
+				if(is_instance_valid(item_held)):
+					animation_player.play("Idle_Gun_Pointing")
+				else:
+					animation_player.play("Idle")	
 			
 	if direction:
 		velocity.x = direction.x * SPEED
@@ -159,3 +169,44 @@ func check_for_interactable() -> void:
 					gameplay_hud.show_interaction_prompt(child.get_prompt_text())
 					return
 			current_node = current_node.get_parent()
+			
+func show_item(item_scene: PackedScene, scale_multiplier: float = 1.0,return_to_stock: Callable = Callable()) -> void:
+	if item_scene == null:
+		return
+
+	if is_instance_valid(item_held):
+		item_held.queue_free()
+
+	item_held = item_scene.instantiate() as Node3D
+	grocery_hold.add_child(item_held)
+	return_held_item = return_to_stock
+	item_held.position = Vector3.ZERO
+	item_held.scale *= scale_multiplier
+
+	var hold_position := grocery_hold.global_position
+	item_held.global_position = hold_position
+
+	var bounds := AABB()
+	var found_mesh := false
+
+	for child in item_held.find_children("*", "MeshInstance3D", true, false):
+		var mesh := child as MeshInstance3D
+		if mesh.mesh == null:
+			continue
+
+		var mesh_bounds := mesh.global_transform * mesh.get_aabb()
+		bounds = bounds.merge(mesh_bounds) if found_mesh else mesh_bounds
+		found_mesh = true
+
+	if found_mesh:
+		item_held.global_position += hold_position - bounds.get_center()
+
+func drop_held_item() -> void:
+	if not is_instance_valid(item_held) or not return_held_item.is_valid():
+		return
+	if not return_held_item.call():
+		return
+
+	item_held.queue_free()
+	item_held = null
+	return_held_item = Callable()
