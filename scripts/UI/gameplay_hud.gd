@@ -21,10 +21,17 @@ class_name GameplayHUD
 # Interaction Prompt
 @onready var interaction_prompt: Label = $HUDRoot/InteractionPrompt
 
+# Restock Tasks
+@onready var restock_tasks_panel: PanelContainer = $HUDRoot/RestockTasksPanel
+@onready var store_manager: StoreManager = get_parent().get_node("StoreManager")
+@onready var inventory: Inventory = get_parent().get_node("Inventory")
+@onready var task_list: VBoxContainer = $HUDRoot/RestockTasksPanel/VBoxContainer/ScrollContainer/TaskList
+
 # FUNCTIONS: Use these in scripts to update HUD
 func _ready() -> void:
-	# Weapons Controls Hidden
+	# Weapons Controls + Restock Tasks Panel Hidden
 	$HUDRoot/WeaponControls.hide()
+	restock_tasks_panel.hide()
 	
 	# Temp values on money,trust,thieves (for testing)
 	set_night(ShiftMgr.current_shift)
@@ -41,6 +48,14 @@ func _ready() -> void:
 	# Shift and Time
 	ShiftMgr.time_changed.connect(_on_time_changed)
 	ShiftMgr.shift_started.connect(_on_shift_started)
+	
+	# Restock
+	inventory.inventory_changed.connect(refresh_restock_tasks)
+	store_manager.stock_changed.connect(_on_restock_restock_changed)
+	
+	for shelf in store_manager.shelves:
+		if shelf != null:
+			shelf.stock_changed.connect(_on_shelf_restock_changed)
 
 # FUNC _on_player_health_changed: for updating health bar
 func _on_player_health_changed(current_health: float) -> void:
@@ -102,3 +117,56 @@ func show_weapon_controls() -> void:
 
 func hide_weapon_controls() -> void:
 	$HUDRoot/WeaponControls.hide()
+
+
+# RESTOCK TASK LIST
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_restock_tasks"):
+		restock_tasks_panel.visible = not restock_tasks_panel.visible
+	
+		if restock_tasks_panel.visible:
+			refresh_restock_tasks()
+	
+		get_viewport().set_input_as_handled()
+
+func refresh_restock_tasks() -> void:
+	# Remove Old Task Entries
+	for child in task_list.get_children():
+		child.queue_free()
+	
+	# Create 1 task for each shelf
+	for shelf in store_manager.shelves:
+		if shelf == null: continue
+		
+		var item_id = shelf.item_id
+		if item_id.is_empty(): continue
+		
+		var shelf_quantity = shelf.shelf_items.get(item_id, 0)
+		var items_needed = shelf.shelf_capacity - shelf_quantity
+		if shelf_quantity >= shelf.shelf_capacity: continue
+		
+		var inventory_quantity = inventory.items.get(item_id, 0)
+		var backroom_quantity = store_manager.get_stock(item_id)
+		
+		var task_label = Label.new()
+		task_label.text = "%s (Shelf %d)\nShelf: %d / %d\nNeeds: %d\nInventory: %d\nBackroom: %d" % [
+			item_id.capitalize(),
+			shelf.shelf_id,
+			shelf_quantity,
+			shelf.shelf_capacity,
+			items_needed,
+			inventory_quantity,
+			backroom_quantity
+		]
+		task_list.add_child(task_label)
+		
+		var spacer = Control.new()
+		spacer.custom_minimum_size.y = 10
+		task_list.add_child(spacer)
+
+
+func _on_restock_restock_changed(_item_id: String, _quantity: int) -> void:
+	refresh_restock_tasks()
+
+func _on_shelf_restock_changed(_item_id: String) -> void:
+	refresh_restock_tasks()

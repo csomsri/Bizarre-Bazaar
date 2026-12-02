@@ -3,25 +3,32 @@ extends RefCounted
 
 var _remaining_items: Array[String] = []
 
-
-func generate(store_manager: StoreManager, max_items: int = 3) -> void:
+# Given the aisles and amount of items, generate a list of items
+# for the NPC to buy
+func generate(aisles: Array[Aisle], max_items: int = 3) -> void:
 	_remaining_items.clear()
 
-	if store_manager == null or max_items <= 0:
+	if max_items <= 0:
 		return
 
 	var candidates: Array[String] = []
-	for key in store_manager.stock:
-		var item_id := str(key)
-		if not item_id.is_empty() and store_manager.get_stock(item_id) > 0:
-			candidates.append(item_id)
+	for aisle in aisles:
+		if aisle == null:
+			continue
+
+		for shelf in aisle.shelves:
+			if shelf == null:
+				continue
+
+			for item_id in shelf.shelf_items:
+				if shelf.shelf_items[item_id] > 0 and not candidates.has(item_id):
+					candidates.append(item_id)
 
 	if candidates.is_empty():
 		return
 
 	candidates.shuffle()
 	var count := randi_range(1, mini(max_items, candidates.size()))
-
 	for index in range(count):
 		_remaining_items.append(candidates[index])
 
@@ -33,7 +40,7 @@ func find_match(shelf_items: Dictionary[String, int]) -> String:
 
 	return ""
 
-
+# Remove from vector
 func mark_collected(item_id: String) -> void:
 	_remaining_items.erase(item_id)
 
