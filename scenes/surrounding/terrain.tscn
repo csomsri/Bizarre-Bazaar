@@ -1081,7 +1081,7 @@ visible = false
 [node name="CashierDesk" parent="." unique_id=1946154512 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.269938, 0.56941295, -15.573504)
 
-[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "door_shot", "clock", "day_night", "now_hiring_sign", "glide_path", "walk_path", "sliding_door", "phone", "hud", "inventory_ui") instance=ExtResource("24_csmgr")]
+[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "door_shot", "clock", "day_night", "now_hiring_sign", "glide_path", "walk_path", "sliding_door", "phone", "hud", "inventory_ui", "fog_volumes") instance=ExtResource("24_csmgr")]
 player = NodePath("../Player2")
 clock_shot = NodePath("../ClockShot")
 timelapse_shot = NodePath("../TimeLapseShot")
@@ -1096,6 +1096,7 @@ sliding_door = NodePath("../DoubleSlidingDoor")
 phone = NodePath("../Phone")
 hud = NodePath("../GameplayHUD")
 inventory_ui = NodePath("../InventoryInterface")
+fog_volumes = [NodePath("../FogVolume"), NodePath("../FogVolume2"), NodePath("../FogVolume4"), NodePath("../FogVolume3"), NodePath("../FogVolume5"), NodePath("../FogVolume6"), NodePath("../FogVolume7"), NodePath("../FogVolume8")]
 
 [node name="Clock" parent="." unique_id=677886854 instance=ExtResource("27_33h1p")]
 transform = Transform3D(0.02409853, 0, 0.9997097, 0, 1, 0, -0.9997097, 0, 0.02409853, -6.5189815, 1.7819963, -20.788094)

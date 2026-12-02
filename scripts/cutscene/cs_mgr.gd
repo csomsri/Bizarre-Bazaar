@@ -27,6 +27,7 @@ var play_button:Button
 
 @export var hud: GameplayHUD
 @export var inventory_ui: Control
+@export var fog_volumes: Array[FogVolume]
 
 var bars_slide_time:float
 
@@ -42,6 +43,7 @@ var timelapse_to_hour:float
 var _inventory_was_visible: bool
 var _inventory_process_mode: Node.ProcessMode
 
+var fog_densities: Dictionary = {}
 
 func _ready() -> void:
 	runner = $CutsceneRunner
@@ -67,6 +69,13 @@ func _ready() -> void:
 	
 	# wait for entire terrain scene to be ready
 	await owner.ready
+	
+	# store fog densities (to hide during curscne)
+	for volume in fog_volumes:
+		var mat:= volume.material as FogMaterial
+		if mat !=null:
+			fog_densities[mat] = mat.density
+	
 	_hide_gameplay_ui()
 	ShiftMgr.set_time(22.5) # TODO: should be in spec
 	
@@ -125,6 +134,9 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 		"BossShot":boss_shot,
 		"DoorShot":door_shot,
 	}
+	ctx.fog_volumes = fog_volumes
+	ctx.fog_densities = fog_densities
+	
 	return ctx
 	
 func _hide_gameplay_ui() -> void:
@@ -151,9 +163,12 @@ func _shift_end_cs_commands(shift_no:int) -> Array[CutsceneCommand]:
 		MoveCameraCommand.new("ClockShot"),
 		ClockPressCommand.new("OUT"),
 		PrintReceiptCommand.new(),
+		FadeFogCommand.new(false, 0, 1),
 		FadeCommand.new(true, fade_time),
 		MoveCameraCommand.new("TimeLapseShot"),
+		
 		FadeCommand.new(false, fade_time),
+		FadeFogCommand.new(true, 3, 7),
 		TimeLapseCommand.new(timelapse_from_hour, timelapse_to_hour, timelapse_seconds),
 		FadeCommand.new(true, fade_time),
 		TitleCommand.new("NIGHT %d" % (shift_no + 1), title_hold_time, title_fade_time),
@@ -172,6 +187,7 @@ func _title_screen_cs_commands() ->Array[CutsceneCommand]:
 		MovePlayerCommand.new("DoorShot"),
 		SetVisibleCommand.new("NowHiringSign", true),
 		#SetVisibleCommand.new("Boss", true),
+		FadeFogCommand.new(false, 0),
 		MoveCameraCommand.new("TimeLapseShot"),
 		#FadeCommand.new(false, fade_time),
 		FadeUICommand.new("TitleScreen", true, 0.5),
@@ -183,6 +199,7 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 		CinemaBarsCommand.new(true, bars_slide_time),
 		FadeUICommand.new("TitleScreen", false, fade_time),
 		FadeCommand.new(false, fade_time),
+		FadeFogCommand.new(true, 6),
 		FollowPathCommand.new("IntroGlide", 6.0, "DoorShot", 0.995),
 		OpenDoorCommand.new(true),
 		PhoneCommand.new(true),
