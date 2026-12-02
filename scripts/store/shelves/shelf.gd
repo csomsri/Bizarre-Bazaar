@@ -7,6 +7,9 @@ signal stock_changed(item_id: String)
 @export var shelf_capacity: int = 30
 @export var shelf_type: String = "two_shelf"
 
+# UI/Interaction: Adding this for restock task list UI
+@export var item_id: String = ""
+
 var shelf_items: Dictionary[String, int] = {}
 var items_on_shelf: int = 0
 

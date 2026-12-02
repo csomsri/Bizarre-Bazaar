@@ -301,5 +301,11 @@ text = "RESTOCK  TASKS"
 [node name="Seperator" type="HBoxContainer" parent="HUDRoot/RestockTasksPanel/VBoxContainer" unique_id=1295157310]
 layout_mode = 2
 
-[node name="TaskList" type="VBoxContainer" parent="HUDRoot/RestockTasksPanel/VBoxContainer" unique_id=1592906480]
+[node name="ScrollContainer" type="ScrollContainer" parent="HUDRoot/RestockTasksPanel/VBoxContainer" unique_id=1479977571]
+custom_minimum_size = Vector2(300, 300)
 layout_mode = 2
+
+[node name="TaskList" type="VBoxContainer" parent="HUDRoot/RestockTasksPanel/VBoxContainer/ScrollContainer" unique_id=1592906480]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
