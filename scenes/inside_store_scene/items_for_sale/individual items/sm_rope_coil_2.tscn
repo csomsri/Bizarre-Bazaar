@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ciw17wtwoa5vn"]
+
+[ext_resource type="PackedScene" uid="uid://svau2oskfxcb" path="res://assets/inside_store/camping_supplies/GLB/SM_Rope_Coil.glb" id="1_wimsc"]
+
+[node name="SM_Rope_Coil2" unique_id=44198671 instance=ExtResource("1_wimsc")]

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bfw6kqdw7msg0"]
+
+[ext_resource type="PackedScene" uid="uid://dhxikmdbrhpci" path="res://assets/inside_store/camping_supplies/GLB/SM_First_Aid_Kit.glb" id="1_nk2x2"]
+
+[node name="SM_First_Aid_Kit2" unique_id=417200384 instance=ExtResource("1_nk2x2")]

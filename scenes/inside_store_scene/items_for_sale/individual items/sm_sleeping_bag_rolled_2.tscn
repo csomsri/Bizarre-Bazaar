@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cht4e0oqblqxf"]
+
+[ext_resource type="PackedScene" uid="uid://5i2u4n0e3fgg" path="res://assets/inside_store/camping_supplies/GLB/SM_SleepingBag_Rolled.glb" id="1_pw5yb"]
+
+[node name="SM_SleepingBag_Rolled2" unique_id=1255852471 instance=ExtResource("1_pw5yb")]

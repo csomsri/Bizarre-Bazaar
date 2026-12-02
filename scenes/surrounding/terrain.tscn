@@ -46,70 +46,116 @@
 [ext_resource type="PackedScene" uid="uid://ctn7iv7x7cms6" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_pizzas.tscn" id="48_cvjss"]
 [ext_resource type="PackedScene" uid="uid://dpnh40pbpxqu3" path="res://assets/items/food/Burger.blend" id="49_dy2nq"]
 [ext_resource type="PackedScene" uid="uid://bhvp2y8nbjb2x" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_other_pizzas.tscn" id="50_xu8c3"]
+[ext_resource type="PackedScene" uid="uid://4v4r8hcskbhf" path="res://scenes/inside_store_scene/items_for_sale/individual items/black_coffee.tscn" id="51_1wh1l"]
 [ext_resource type="PackedScene" uid="uid://dx08aydasygse" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_coffees.tscn" id="52_h42ym"]
 [ext_resource type="PackedScene" uid="uid://dvdis7s4grywt" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_burgers_2.tscn" id="53_giu2w"]
 [ext_resource type="PackedScene" uid="uid://dx2wqhoyehhv2" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/shelf_of_radios.tscn" id="53_i0xrs"]
+[ext_resource type="PackedScene" uid="uid://dx6y5wed0crfh" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_radio_2.tscn" id="53_ofltw"]
 [ext_resource type="PackedScene" uid="uid://ciwv6aroyg62v" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_jerry_cans.tscn" id="54_xhgqh"]
 [ext_resource type="PackedScene" uid="uid://dsrulpyix5t75" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_ropes.tscn" id="55_gy65h"]
+[ext_resource type="PackedScene" uid="uid://l8wxtt8hybmo" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_jerrycan_2.tscn" id="55_wgxy1"]
+[ext_resource type="PackedScene" uid="uid://di2saga4lr52g" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_flashlight_2.tscn" id="56_h5qie"]
+[ext_resource type="PackedScene" uid="uid://svau2oskfxcb" path="res://assets/inside_store/camping_supplies/GLB/SM_Rope_Coil.glb" id="57_lhr2b"]
 [ext_resource type="PackedScene" uid="uid://dl17lpyybtkoj" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_sleeping_bags.tscn" id="57_xhgqh"]
 [ext_resource type="PackedScene" uid="uid://danrvwfdgvk7q" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_flash_lights.tscn" id="58_giu2w"]
 [ext_resource type="PackedScene" uid="uid://d0q60isasqu8q" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_buckets.tscn" id="58_h42ym"]
+[ext_resource type="PackedScene" uid="uid://5i2u4n0e3fgg" path="res://assets/inside_store/camping_supplies/GLB/SM_SleepingBag_Rolled.glb" id="58_viimb"]
+[ext_resource type="PackedScene" uid="uid://b40ejiv6u6hcu" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_camping_stove_2.tscn" id="59_j4fpx"]
+[ext_resource type="PackedScene" uid="uid://bl4xtwgurvsdh" path="res://assets/inside_store/camping_supplies/GLB/SM_Bucket_Metal.glb" id="59_v85u3"]
 [ext_resource type="PackedScene" uid="uid://byaie43m36l0c" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_stoves.tscn" id="59_vf7b1"]
 [ext_resource type="PackedScene" uid="uid://v54toob7jd6q" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_first_aid_kits.tscn" id="60_do4qx"]
+[ext_resource type="PackedScene" uid="uid://l8vkngdjw5fr" path="res://scenes/inside_store_scene/items_for_sale/individual items/coffee_two.tscn" id="61_eq4f4"]
+[ext_resource type="PackedScene" uid="uid://bfw6kqdw7msg0" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_first_aid_kit_2.tscn" id="61_i5ojb"]
 [ext_resource type="PackedScene" uid="uid://bka7tm1uakdf3" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_kettles.tscn" id="61_leog0"]
 [ext_resource type="PackedScene" uid="uid://dlll1sjmjdbx7" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_coffee_two.tscn" id="62_4krxi"]
 [ext_resource type="PackedScene" uid="uid://cyh2esgi77cap" path="res://scenes/inside_store_scene/items_for_sale/individual items/coffee_three.tscn" id="62_8hxaa"]
 [ext_resource type="PackedScene" uid="uid://dahkyr4nt621x" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_coffee_three.tscn" id="63_4krxi"]
+[ext_resource type="PackedScene" uid="uid://c0j5a7gjulpwp" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_kettle_2.tscn" id="63_i5ojb"]
 [ext_resource type="PackedScene" uid="uid://dhmjembxo4xyb" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_stools.tscn" id="64_5wby1"]
 [ext_resource type="PackedScene" uid="uid://c1gjagmjuntep" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_coolers.tscn" id="65_cme4b"]
 [ext_resource type="PackedScene" uid="uid://cqt6p22ljo6hm" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_tea.tscn" id="66_c5qb7"]
+[ext_resource type="PackedScene" uid="uid://c7hkp8nrtx3c4" path="res://scenes/inside_store_scene/items_for_sale/individual items/chair_stool_2.tscn" id="66_t518t"]
 [ext_resource type="PackedScene" uid="uid://criddfrk6oj78" path="res://scenes/inside_store_scene/store_setup/christmas_tree_decorated.tscn" id="67_5wby1"]
 [ext_resource type="PackedScene" uid="uid://bkmxs7lw35ntj" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_cereal_1.tscn" id="67_cme4b"]
 [ext_resource type="PackedScene" uid="uid://lnf820b7dl0x" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_cereal_two (2).tscn" id="68_2cunl"]
 [ext_resource type="PackedScene" uid="uid://cg70nmclh648b" path="res://scenes/inside_store_scene/store_setup/light.tscn" id="68_b33ps"]
+[ext_resource type="PackedScene" uid="uid://drgumf8f0hhds" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_cooler_box_2.tscn" id="68_lfi6j"]
+[ext_resource type="PackedScene" uid="uid://bym27ss2hbt7p" path="res://scenes/inside_store_scene/items_for_sale/individual items/cereal_1.tscn" id="69_44e8i"]
 [ext_resource type="PackedScene" uid="uid://bgcen2qnlowp2" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_cereal_three.tscn" id="69_w58wy"]
 [ext_resource type="PackedScene" uid="uid://cd485540i4rub" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_nesquik.tscn" id="70_yuu6i"]
+[ext_resource type="PackedScene" uid="uid://pjexid0p3a4s" path="res://scenes/inside_store_scene/items_for_sale/individual items/cereal_two.tscn" id="71_ag43n"]
 [ext_resource type="PackedScene" uid="uid://gix0s4jl3ao5" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_log_benches.tscn" id="71_nddc1"]
 [ext_resource type="PackedScene" uid="uid://c6lxjvaa8jqlm" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_scooby_cereal.tscn" id="72_nddc1"]
 [ext_resource type="PackedScene" uid="uid://dxxmd15swigm7" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_couches.tscn" id="73_ign2b"]
+[ext_resource type="PackedScene" uid="uid://2qpodocdayao" path="res://scenes/inside_store_scene/items_for_sale/individual items/cereal_three.tscn" id="73_kug7w"]
 [ext_resource type="PackedScene" uid="uid://cbpag3t3nl52w" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_orange_tents.tscn" id="74_ljeee"]
 [ext_resource type="PackedScene" uid="uid://cy80ixclxesfv" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_chairs.tscn" id="75_4qs8r"]
+[ext_resource type="PackedScene" uid="uid://bpw655sgjsy1a" path="res://scenes/inside_store_scene/items_for_sale/individual items/nesquick.tscn" id="75_o5f6m"]
 [ext_resource type="PackedScene" uid="uid://dl6vxvf10cn7m" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_dining_tables.tscn" id="76_nuro3"]
 [ext_resource type="PackedScene" uid="uid://5i0u3mo0371r" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_mac_and_cheese.tscn" id="77_xu07i"]
+[ext_resource type="PackedScene" uid="uid://b5r8bw5mp1580" path="res://scenes/inside_store_scene/items_for_sale/individual items/scooby_food.tscn" id="78_kqtwr"]
 [ext_resource type="PackedScene" uid="uid://cw1ymspgrjorl" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_spaghetti.tscn" id="78_pqc8g"]
 [ext_resource type="PackedScene" uid="uid://ycly00pune68" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_spaghetti_in_a_can.tscn" id="79_i0hpd"]
+[ext_resource type="PackedScene" uid="uid://dmydvjjig8r5o" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_log_bench_2.tscn" id="79_j4fpx"]
 [ext_resource type="PackedScene" uid="uid://dsb2df531i00x" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_alfredo_pasta.tscn" id="80_om5ng"]
 [ext_resource type="PackedScene" uid="uid://b858lg6d3y56w" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_penne_pasta.tscn" id="81_nuro3"]
 [ext_resource type="PackedScene" uid="uid://c80hy3c166qoi" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_cup_of_noodles.tscn" id="82_xu07i"]
+[ext_resource type="PackedScene" uid="uid://ci7yd7e5ruavl" path="res://scenes/inside_store_scene/items_for_sale/individual items/couch_2.tscn" id="83_i5ojb"]
 [ext_resource type="PackedScene" uid="uid://bl4alhi4rt4pk" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_spicy_noodles.tscn" id="83_pqc8g"]
+[ext_resource type="PackedScene" uid="uid://dujaqsxeuvmjo" path="res://scenes/inside_store_scene/items_for_sale/individual items/mac_and_cheese.tscn" id="84_kqtwr"]
 [ext_resource type="PackedScene" uid="uid://b48rjqfxs53l3" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_ramen.tscn" id="84_om5ng"]
 [ext_resource type="PackedScene" uid="uid://cl7fsbf22p8cu" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_noodles.tscn" id="85_6xwda"]
+[ext_resource type="PackedScene" uid="uid://bmjf5a6tml1kx" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_tent_orange_2.tscn" id="85_h5qie"]
 [ext_resource type="PackedScene" uid="uid://bljitksr4qn8k" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_mustard.tscn" id="86_83ga0"]
+[ext_resource type="PackedScene" uid="uid://b2fk1f70dvubv" path="res://scenes/inside_store_scene/items_for_sale/individual items/spaghetti.tscn" id="86_wej3r"]
 [ext_resource type="PackedScene" uid="uid://cic80edv0wmho" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_ketchup.tscn" id="87_t3fjy"]
+[ext_resource type="PackedScene" uid="uid://d1vr3q5e1dbl4" path="res://scenes/inside_store_scene/items_for_sale/individual items/chair_b_2.tscn" id="87_v85u3"]
+[ext_resource type="PackedScene" uid="uid://cfid4sov1n20f" path="res://scenes/inside_store_scene/items_for_sale/individual items/spaghetti_in_a_can.tscn" id="88_erva6"]
 [ext_resource type="PackedScene" uid="uid://b4f1p83knlbf8" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_cookies.tscn" id="88_t3fjy"]
 [ext_resource type="PackedScene" uid="uid://bmyxe3nxc1lqg" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_choco_cookies.tscn" id="89_plhhj"]
+[ext_resource type="PackedScene" uid="uid://d0tlclpxrtjvh" path="res://scenes/inside_store_scene/items_for_sale/individual items/table_medium_long_2.tscn" id="89_viimb"]
 [ext_resource type="PackedScene" uid="uid://cw8v1cvo7tayr" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_beans.tscn" id="90_jdrrb"]
+[ext_resource type="PackedScene" uid="uid://bthmsue2ishf5" path="res://scenes/inside_store_scene/items_for_sale/individual items/alfredo_pasta.tscn" id="90_tlwt4"]
 [ext_resource type="PackedScene" uid="uid://0tcmvttwkgkk" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_meat_in_a_can.tscn" id="91_o1bpf"]
+[ext_resource type="PackedScene" uid="uid://d1iakxabefhk6" path="res://scenes/inside_store_scene/items_for_sale/individual items/penne_pasta.tscn" id="92_0qxf2"]
 [ext_resource type="PackedScene" uid="uid://b7ra1e8qubmnr" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_pinapple_in_a_can.tscn" id="92_g5cwk"]
 [ext_resource type="PackedScene" uid="uid://cqwyx33sy57iq" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_sardines.tscn" id="93_an363"]
 [ext_resource type="PackedScene" uid="uid://c15vkikysfrw7" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_tuna.tscn" id="94_57ctj"]
+[ext_resource type="PackedScene" uid="uid://ba4bf16htdfey" path="res://scenes/inside_store_scene/items_for_sale/individual items/cup_of_noodles.tscn" id="94_h70ph"]
 [ext_resource type="PackedScene" uid="uid://dxyetfxoc4qyv" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_oreo.tscn" id="95_4lbus"]
 [ext_resource type="PackedScene" uid="uid://bfy8blfdfft37" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_mint_oreo.tscn" id="96_fpnhi"]
+[ext_resource type="PackedScene" uid="uid://cfgkry41pkmkj" path="res://scenes/inside_store_scene/items_for_sale/individual items/spicy_noodles.tscn" id="96_sfb2u"]
 [ext_resource type="PackedScene" uid="uid://dhg2qdb15g66s" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_crackers.tscn" id="97_an363"]
 [ext_resource type="PackedScene" uid="uid://b6x5hk0sns4qe" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_chest.tscn" id="98_4lbus"]
+[ext_resource type="PackedScene" uid="uid://ch2ylt1lr1dh1" path="res://scenes/inside_store_scene/items_for_sale/individual items/ramen.tscn" id="98_lyv7v"]
 [ext_resource type="PackedScene" uid="uid://0asoecimfmy1" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_folding_chairs.tscn" id="99_4lbus"]
+[ext_resource type="PackedScene" uid="uid://co8qqjxdymkuk" path="res://scenes/inside_store_scene/items_for_sale/individual items/noodles.tscn" id="100_7gei4"]
 [ext_resource type="PackedScene" uid="uid://bag5gsn2x7iid" path="res://scenes/inside_store_scene/store_setup/double_swing_door.tscn" id="101_mgfdm"]
 [ext_resource type="PackedScene" uid="uid://chbgr7rxv3euw" path="res://scenes/outside_store/street_light.tscn" id="101_riju0"]
 [ext_resource type="PackedScene" uid="uid://bspjoitxkw2lo" path="res://scenes/outside_store/traffic_manager.tscn" id="102_7jib5"]
 [ext_resource type="Script" uid="uid://bfgubwhwi4600" path="res://scripts/characters/inventory.gd" id="102_j8hel"]
+[ext_resource type="PackedScene" uid="uid://b11f0h8wn8n3t" path="res://scenes/inside_store_scene/items_for_sale/individual items/mustard.tscn" id="102_xlmba"]
 [ext_resource type="PackedScene" uid="uid://drpdscq57ok6a" path="res://scenes/UI/InventoryInterface.tscn" id="103_75s2x"]
+[ext_resource type="PackedScene" uid="uid://6tnmfdnh2hxi" path="res://scenes/inside_store_scene/items_for_sale/individual items/ketchup.tscn" id="104_gn52n"]
+[ext_resource type="PackedScene" uid="uid://cvk2asihb27id" path="res://scenes/inside_store_scene/items_for_sale/individual items/beans.tscn" id="106_eewc5"]
+[ext_resource type="PackedScene" uid="uid://bxuwudqjgoxpb" path="res://scenes/inside_store_scene/items_for_sale/individual items/cookies.tscn" id="106_hrdvp"]
 [ext_resource type="PackedScene" uid="uid://ufxfqo66ksqo" path="res://assets/surrounding/Roads/fbx/Road2_T.fbx" id="107_8hxaa"]
+[ext_resource type="PackedScene" uid="uid://6wdjsj4yct8q" path="res://scenes/inside_store_scene/items_for_sale/individual items/meat_in_a_can.tscn" id="107_yrber"]
+[ext_resource type="PackedScene" uid="uid://btetp3w4rpy4t" path="res://scenes/inside_store_scene/items_for_sale/individual items/choco_cookies.tscn" id="108_6m31v"]
 [ext_resource type="PackedScene" uid="uid://lmfoiuxpxss5" path="res://assets/inside_store/camping_supplies/FBX/SM_Oak_Tree.fbx" id="108_eq4f4"]
 [ext_resource type="PackedScene" uid="uid://c56pa0dvuik4r" path="res://assets/inside_store/camping_supplies/FBX/SM_Birch_Tree.fbx" id="109_1wh1l"]
 [ext_resource type="PackedScene" uid="uid://dw1jk15wqgd03" path="res://assets/inside_store/camping_supplies/FBX/SM_Bush_Green.fbx" id="110_44e8i"]
 [ext_resource type="PackedScene" uid="uid://svaf7tgrpx40" path="res://assets/surrounding/Roads/fbx/Road6_End.fbx" id="111_44e8i"]
 [ext_resource type="PackedScene" uid="uid://bgrbyh5n2rp2" path="res://assets/surrounding/Roads/fbx/Road1.fbx" id="112_ag43n"]
 [ext_resource type="PackedScene" uid="uid://83br3aksqrk8" path="res://assets/surrounding/Roads/fbx/Road1_Curve3.fbx" id="113_kug7w"]
+[ext_resource type="PackedScene" uid="uid://hahs3u024g2p" path="res://scenes/inside_store_scene/items_for_sale/individual items/pinapple_in_a_can.tscn" id="114_ces13"]
+[ext_resource type="PackedScene" uid="uid://b4e1ln8u0uiaw" path="res://scenes/inside_store_scene/items_for_sale/individual items/sardines.tscn" id="116_ilcr7"]
+[ext_resource type="PackedScene" uid="uid://biy7ggah48a3a" path="res://scenes/inside_store_scene/items_for_sale/individual items/oreo.tscn" id="117_6m31v"]
+[ext_resource type="PackedScene" uid="uid://bjdvfft6ctbyb" path="res://scenes/inside_store_scene/items_for_sale/individual items/mint_oreo.tscn" id="118_hrdvp"]
+[ext_resource type="PackedScene" uid="uid://b08j87bgotrp" path="res://scenes/inside_store_scene/items_for_sale/individual items/tuna.tscn" id="118_jkhig"]
+[ext_resource type="PackedScene" uid="uid://c2r65hawofltj" path="res://scenes/inside_store_scene/items_for_sale/individual items/cracker.tscn" id="119_gn52n"]
+[ext_resource type="PackedScene" uid="uid://ckor6qs1sgyjx" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_folding_chair_2.tscn" id="127_u3xoj"]
+[ext_resource type="PackedScene" uid="uid://cdw1ujjrv242q" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_wooden_chest_2.tscn" id="133_ofltw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6sknb"]
 albedo_color = Color(1, 1, 1, 0.8039216)
@@ -313,65 +359,35 @@ mesh = SubResource("PlaneMesh_6sknb")
 [node name="Player2" parent="." unique_id=802949538 groups=["entity", "player"] instance=ExtResource("1_rbuof")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.327927, 0.38915682, 1.3870258)
 
-[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1046181657) index="0" unique_id=1236035886]
-bones/1/rotation = Quaternion(0, 0.23553045, 0, 0.97186697)
-bones/3/rotation = Quaternion(0.047781557, 4.300663e-07, 2.8134373e-08, 0.9988578)
-bones/4/rotation = Quaternion(0.085464716, -0.23748349, 0.0115781715, 0.96755534)
-bones/5/rotation = Quaternion(0.0036364882, 1.8286196e-10, -2.1104196e-09, 0.9999934)
-bones/6/rotation = Quaternion(-0.009471054, 6.7791893e-07, -8.911863e-10, 0.9999551)
-bones/7/rotation = Quaternion(-0.024510855, -0.00027539246, 0.00012030283, 0.99969953)
-bones/8/rotation = Quaternion(0.45619944, 0.8402314, 0.106907174, -0.27288118)
-bones/9/rotation = Quaternion(0.6749977, -0.40388396, -0.38777605, -0.4805056)
-bones/10/rotation = Quaternion(-0.12132824, -0.029565377, -0.18431334, 0.97490203)
-bones/11/rotation = Quaternion(0.011239722, 0.017744465, 0.010479176, 0.99972445)
-bones/13/rotation = Quaternion(-0.04089088, -0.032145634, 0.0670435, 0.9963934)
-bones/14/rotation = Quaternion(-0.07907353, 0.0116556715, 0.025053125, 0.9964857)
-bones/15/rotation = Quaternion(-0.0298723, 0.009780763, 0.004962076, 0.99949354)
-bones/17/rotation = Quaternion(-0.09355943, 0.02496333, 0.040087238, 0.99449307)
-bones/18/rotation = Quaternion(-0.12041011, 0.006238882, -0.018847277, 0.9925257)
-bones/19/rotation = Quaternion(-0.019045552, 0.009171966, -0.011120976, 0.9997147)
-bones/21/rotation = Quaternion(-0.081932895, 0.16051696, -0.03655427, 0.9829472)
-bones/22/rotation = Quaternion(-0.11816421, 0.04022637, -0.04146295, 0.9913122)
-bones/23/rotation = Quaternion(-0.07517976, 0.03008511, -0.007480247, 0.996688)
-bones/25/rotation = Quaternion(-0.12902914, 0.15721227, -0.06462152, 0.97696465)
-bones/26/rotation = Quaternion(-0.09079759, -0.056609496, -0.023062473, 0.9939916)
-bones/27/rotation = Quaternion(-0.11694976, -0.018361019, -0.0028988938, 0.99296385)
-bones/28/rotation = Quaternion(0.0038770048, 0.19860762, -0.34576175, 0.9170544)
-bones/29/rotation = Quaternion(0.0417278, -0.12201463, 0.08518156, 0.9879855)
-bones/30/rotation = Quaternion(-0.08858773, -0.055602815, 0.12199238, 0.98700476)
-bones/31/rotation = Quaternion(-0.45619926, 0.8402316, 0.10690752, 0.27288064)
-bones/32/rotation = Quaternion(-0.6268726, -0.3075339, -0.4393765, 0.5651566)
-bones/33/rotation = Quaternion(-0.205763, -0.19378637, 0.32395765, 0.9028621)
-bones/34/rotation = Quaternion(0.010541516, -0.021214288, -0.039322145, 0.9989458)
-bones/36/rotation = Quaternion(-0.05285718, 0.033640675, -0.06648864, 0.9958181)
-bones/37/rotation = Quaternion(-0.088783264, -0.011361805, -0.02474151, 0.9956788)
-bones/38/rotation = Quaternion(-0.0298723, -0.009780764, -0.0049620816, 0.99949354)
-bones/39/rotation = Quaternion(0.025722723, 0.019408805, -0.0169106, 0.9993376)
-bones/40/rotation = Quaternion(-0.10190419, -0.022827199, -0.021884639, 0.9942915)
-bones/41/rotation = Quaternion(-0.12041014, -0.006238883, 0.018847285, 0.9925257)
-bones/42/rotation = Quaternion(-0.019045586, -0.009171964, 0.011120988, 0.9997147)
-bones/43/rotation = Quaternion(0.009113172, 0.050340876, -0.12795733, 0.9904593)
-bones/44/rotation = Quaternion(-0.08193288, -0.16051695, 0.036554255, 0.9829472)
-bones/45/rotation = Quaternion(-0.11816424, -0.040226422, 0.041462947, 0.9913122)
-bones/46/rotation = Quaternion(-0.07517976, -0.030085104, 0.007480247, 0.996688)
-bones/47/rotation = Quaternion(0.01703254, 0.07191997, -0.22635883, 0.9712358)
-bones/48/rotation = Quaternion(-0.12658867, -0.17958416, 0.16197225, 0.96202385)
-bones/49/rotation = Quaternion(-0.09079761, 0.056609463, 0.023062497, 0.9939916)
-bones/50/rotation = Quaternion(-0.116949774, 0.018361052, 0.002898856, 0.99296385)
-bones/51/rotation = Quaternion(0.01955771, -0.18572314, 0.43515924, 0.8807729)
-bones/52/rotation = Quaternion(0.041727703, 0.122014694, -0.08518153, 0.9879855)
-bones/53/rotation = Quaternion(-0.08858774, 0.055602785, -0.12199225, 0.98700476)
-bones/54/rotation = Quaternion(-0.5356113, 0.021100845, 0.83566177, -0.11976945)
-bones/55/rotation = Quaternion(0.18682267, 0.6819807, -0.18682276, 0.6819801)
-bones/56/rotation = Quaternion(0.5549861, 0.12543432, 0.8048195, 0.16888508)
-bones/57/rotation = Quaternion(0.16754271, -0.68697155, 0.1675426, 0.68697095)
-bones/58/rotation = Quaternion(0.61441374, 0.34804377, -0.34615326, 0.61768866)
-bones/59/rotation = Quaternion(-0.0026737682, 3.385531e-05, -9.052159e-08, 0.9999964)
-bones/60/rotation = Quaternion(0.704033, 0.040968817, -0.040789682, 0.7078102)
-bones/61/rotation = Quaternion(-0.0026737682, -3.4093733e-05, 9.115904e-08, 0.9999964)
+[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 406184878) index="0" unique_id=1278738672]
+bones/6/rotation = Quaternion(0.03068587, 1.4249504e-06, -5.1671916e-09, 0.9995291)
+bones/7/rotation = Quaternion(-0.024510862, -0.00027539264, 0.00012030272, 0.99969953)
+bones/31/rotation = Quaternion(-0.45619923, 0.8402316, 0.106907494, 0.27288067)
+bones/32/rotation = Quaternion(-0.62687266, -0.30753386, -0.43937656, 0.5651565)
+bones/33/rotation = Quaternion(-0.20576297, -0.19378634, 0.32395762, 0.9028621)
+bones/34/rotation = Quaternion(0.010541516, -0.021214286, -0.039322145, 0.9989458)
+bones/36/rotation = Quaternion(-0.05285719, 0.03364068, -0.06648865, 0.9958182)
+bones/37/rotation = Quaternion(-0.08878326, -0.011361805, -0.024741508, 0.9956789)
+bones/38/rotation = Quaternion(-0.0298723, -0.009780764, -0.0049620834, 0.99949354)
+bones/39/rotation = Quaternion(0.025722723, 0.019408803, -0.0169106, 0.9993376)
+bones/40/rotation = Quaternion(-0.10439321, -0.026901947, -0.06901162, 0.9917741)
+bones/41/rotation = Quaternion(-0.12041013, -0.0062389025, 0.018847285, 0.9925257)
+bones/42/rotation = Quaternion(-0.019045576, -0.009171967, 0.011120977, 0.9997148)
+bones/43/rotation = Quaternion(0.009113171, 0.050340883, -0.1279573, 0.9904593)
+bones/44/rotation = Quaternion(-0.08193288, -0.16051693, 0.036554255, 0.9829472)
+bones/45/rotation = Quaternion(-0.11816423, -0.04022643, 0.041462943, 0.9913122)
+bones/46/rotation = Quaternion(-0.07517976, -0.030085107, 0.0074802483, 0.996688)
+bones/47/rotation = Quaternion(0.017032536, 0.071919955, -0.22635882, 0.9712359)
+bones/48/rotation = Quaternion(-0.1265887, -0.17958416, 0.16197224, 0.96202385)
+bones/49/rotation = Quaternion(-0.09079761, 0.056609467, 0.023062494, 0.9939916)
+bones/50/rotation = Quaternion(-0.11694979, 0.018361052, 0.0028988568, 0.99296385)
+bones/51/rotation = Quaternion(0.019557739, -0.18572313, 0.43515924, 0.8807729)
+bones/52/rotation = Quaternion(0.041727703, 0.122014694, -0.08518152, 0.9879855)
+bones/53/rotation = Quaternion(-0.088587746, 0.055602793, -0.12199227, 0.98700476)
+bones/56/rotation = Quaternion(0.554986, 0.12543464, 0.80481946, 0.16888553)
 
 [node name="GroceryHandAttachment" parent="Player2/Casual_2/CharacterArmature/Skeleton3D" index="4" unique_id=919839868]
-transform = Transform3D(-0.32974368, -0.002543753, -0.94406706, -0.3024843, -0.9469926, 0.10820323, -0.8942998, 0.32124466, 0.31149527, -0.21043275, 1.0236228, 0.1371654)
+transform = Transform3D(-0.32974347, -0.0025437605, -0.94406694, -0.30248427, -0.94699234, 0.108203255, -0.8942998, 0.32124475, 0.3114951, -0.21043274, 1.0236228, 0.13716543)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=886416080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.037, 0, 0)
@@ -553,7 +569,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.314393, 0.045807242, -9.7
 [node name="Dumpster3" parent="." unique_id=161248319 instance=ExtResource("16_h2q0o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136.259, 0, 14.52387)
 
-[node name="Light" parent="Dumpster3" index="5" unique_id=439340747]
+[node name="Light" parent="Dumpster3" index="5" unique_id=15390148]
 visible = false
 
 [node name="Camera System" type="Area3D" parent="." unique_id=1320865165]
@@ -1579,71 +1595,85 @@ transform = Transform3D(-0.05, 7.54979e-09, 3.3001182e-16, 0, -2.1855695e-09, 0.
 item_id = "dark_roast_coffee"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/coffee2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("51_1wh1l")
+scale_item = 0.01
 
 [node name="stack_of_coffees2" parent="." unique_id=1711819380 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("52_h42ym")]
 transform = Transform3D(-0.05, 7.54979e-09, 3.3001182e-16, 0, -2.1855695e-09, 0.05, 7.54979e-09, 0.05, 2.1855695e-09, 28.255825, 1.4507077, -1.2079597)
 item_id = "dark_roast_coffee"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/coffee")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("51_1wh1l")
+scale_item = 0.01
 
 [node name="shelf_of_radios" parent="." unique_id=237758063 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("53_i0xrs")]
 item_id = "radio"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow6/row8")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("53_ofltw")
 
 [node name="stack_of_jerry_cans" parent="." unique_id=1692845415 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("54_xhgqh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.584667, 0.08323121, 28.703136)
 item_id = "jerry_can"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow6/row7")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("55_wgxy1")
 
 [node name="stack_of_ropes" parent="." unique_id=991305595 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("55_gy65h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.576305, 2.0274591, 22.762682)
 item_id = "rope"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow6/row4")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("57_lhr2b")
 
 [node name="stack_of_flash_lights" parent="." unique_id=951441941 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("58_giu2w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.34022, 2.0297062, 20.277327)
 item_id = "flashlight"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow/row8")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("56_h5qie")
 
 [node name="stack_of_sleeping_bags" parent="." unique_id=1357589628 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("57_xhgqh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12299538, 1.9547706, 4.7218094)
 item_id = "sleeping_bag"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow/row4")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("58_viimb")
 
 [node name="stack_of_buckets" parent="." unique_id=2061482921 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("58_h42ym")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.928898, 2.0166748, 27.103582)
 item_id = "bucket"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow/row7")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("59_v85u3")
 
 [node name="stack_of_stoves" parent="." unique_id=1130113064 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("59_vf7b1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.451, -1.4547516, 6.349)
 item_id = "stove"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow5/row8")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("59_j4fpx")
 
 [node name="stack_of_first_aid_kits" parent="." unique_id=1216562330 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("60_do4qx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9543116, 0)
 item_id = "first_aid"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow5/row7")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("61_i5ojb")
 
 [node name="stack_of_kettles" parent="." unique_id=651159176 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("61_leog0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.202263, 2.028635, 22.617056)
 item_id = "teapot"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow5/row4")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("63_i5ojb")
 
 [node name="stack_of_coffee_two" parent="." unique_id=1087978178 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("62_4krxi")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 49.593903, -0.17730202, 22.133875)
 item_id = "medium_roast_coffee"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/coffee_two2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("61_eq4f4")
 scale_item = 0.01
 
 [node name="stack_of_coffee_two2" parent="." unique_id=1497076091 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("62_4krxi")]
@@ -1651,6 +1681,8 @@ transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 44.8
 item_id = "medium_roast_coffee"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/coffee_two")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("61_eq4f4")
+scale_item = 0.01
 
 [node name="stack_of_coffee_three" parent="." unique_id=1094499142 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("63_4krxi")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 44.82551, -0.17730202, 22.133875)
@@ -1665,42 +1697,50 @@ transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 40.3
 item_id = "light_roast_coffee"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/coffee_three")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("62_8hxaa")
+scale_item = 0.01
 
 [node name="stack_of_stools" parent="." unique_id=56206520 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("64_5wby1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.508247, 2.0428164, 24.058935)
 item_id = "stool"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow2/row8")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("66_t518t")
 
 [node name="stack_of_stools2" parent="." unique_id=611998681 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("64_5wby1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.508247, 2.0428164, 28.606955)
 item_id = "stool"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow2/row7")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("66_t518t")
 
 [node name="stack_of_stools3" parent="." unique_id=1301347865 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("64_5wby1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.508247, 2.0428164, 33.38871)
 item_id = "stool"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow2/row4")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("66_t518t")
 
 [node name="stack_of_coolers" parent="." unique_id=1545487489 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("65_cme4b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.508247, 2.0428164, 33.38871)
 item_id = "cooler"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow4/row4")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("68_lfi6j")
 
 [node name="stack_of_coolers2" parent="." unique_id=1275280227 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("65_cme4b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.508247, 2.0428164, 38.170135)
 item_id = "cooler"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow4/row7")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("68_lfi6j")
 
 [node name="stack_of_coolers3" parent="." unique_id=803489975 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("65_cme4b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.508247, 2.0428164, 42.77275)
 item_id = "cooler"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow4/row8")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("68_lfi6j")
 
 [node name="stack_of_tea" parent="." unique_id=34983746 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("66_c5qb7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.508247, 2.0428164, 42.77275)
@@ -1719,294 +1759,375 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.676926, 2.0428164, 42.7727
 item_id = "froot_loops"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/froot_loops")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("69_44e8i")
 
 [node name="stack_of_cereal_2" parent="." unique_id=850155955 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("67_cme4b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.23739, 2.0428164, 42.77275)
 item_id = "froot_loops"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/froot_loops2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("69_44e8i")
 
 [node name="stack_of_cereal_two" parent="." unique_id=341257734 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("68_2cunl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.23739, 2.0428164, 42.77275)
 item_id = "frosted_flakes"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/frosted_flakes")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("71_ag43n")
+scale_item = 0.01
 
 [node name="stack_of_cereal_two2" parent="." unique_id=1129331982 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("68_2cunl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.84391, 2.0428164, 42.77275)
 item_id = "frosted_flakes"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/frosted_flakes2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("71_ag43n")
+scale_item = 0.01
 
 [node name="stack_of_cereal_three" parent="." unique_id=1720452324 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("69_w58wy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.84391, 2.0428164, 42.77275)
 item_id = "corn_flakes"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/corn_flakes")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("73_kug7w")
+scale_item = 0.01
 
 [node name="stack_of_cereal_three2" parent="." unique_id=655586050 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("69_w58wy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.365124, 2.0428164, 42.77275)
 item_id = "corn_flakes"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/corn_flakes2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("73_kug7w")
+scale_item = 0.01
 
 [node name="stack_of_nesquik" parent="." unique_id=1986750440 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("70_yuu6i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.365124, 2.0428164, 42.77275)
 item_id = "nesquik"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/nesquik")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("75_o5f6m")
+scale_item = 0.01
 
 [node name="stack_of_nesquik2" parent="." unique_id=763325082 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("70_yuu6i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.194016, 2.0428164, 42.77275)
 item_id = "nesquik"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/nesquik2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("75_o5f6m")
+scale_item = 0.01
 
 [node name="stack_of_log_benches" parent="." unique_id=316891469 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("71_nddc1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.194016, 2.0428164, 42.77275)
 item_id = "bench"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow3/row8")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("79_j4fpx")
 
 [node name="stack_of_log_benches2" parent="." unique_id=1496612574 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("71_nddc1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.194016, 2.0428164, 47.384636)
 item_id = "bench"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow3/row7")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("79_j4fpx")
 
 [node name="stack_of_log_benches3" parent="." unique_id=1014475466 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("71_nddc1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.194016, 2.0428164, 52.380867)
 item_id = "bench"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow3/row4")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("79_j4fpx")
 
 [node name="stack_of_scooby_cereal" parent="." unique_id=1699306684 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("72_nddc1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.194016, 2.0428164, 52.380867)
 item_id = "scooby_doo"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/scooby_food")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("78_kqtwr")
+scale_item = 0.01
 
 [node name="stack_of_scooby_cereal2" parent="." unique_id=1404665423 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("72_nddc1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 52.380867)
 item_id = "scooby_doo"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow/scooby_food2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("78_kqtwr")
+scale_item = 0.01
 
 [node name="stack_of_couches" parent="." unique_id=118074904 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("73_ign2b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 52.380867)
 item_id = "couch"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow3/row8")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("83_i5ojb")
 
 [node name="stack_of_couches2" parent="." unique_id=1972950418 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("73_ign2b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 47.705795)
 item_id = "couch"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow3/row7")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("83_i5ojb")
 
 [node name="stack_of_couches3" parent="." unique_id=1262671273 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("73_ign2b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 42.772984)
 item_id = "couch"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow3/row4")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("83_i5ojb")
 
 [node name="stack_of_orange_tents" parent="." unique_id=1758075623 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("74_ljeee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 42.772984)
 item_id = "tent"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow2/row8")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("85_h5qie")
 
 [node name="stack_of_orange_tents2" parent="." unique_id=21557856 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("74_ljeee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 38.207752)
 item_id = "tent"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow2/row7")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("85_h5qie")
 
 [node name="stack_of_orange_tents3" parent="." unique_id=775977261 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("74_ljeee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 33.342773)
 item_id = "tent"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow2/row4")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("85_h5qie")
 
 [node name="stack_of_chairs" parent="." unique_id=251146957 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("75_4qs8r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 33.342773)
 item_id = "chair"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow4/row8")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("87_v85u3")
 
 [node name="stack_of_chairs3" parent="." unique_id=634593528 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("75_4qs8r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 38.01987)
 item_id = "chair"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow4/row7")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("87_v85u3")
 
 [node name="stack_of_chairs4" parent="." unique_id=1245654631 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("75_4qs8r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 42.715897)
 item_id = "chair"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow4/row4")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("87_v85u3")
 
 [node name="stack_of_dining_tables" parent="." unique_id=1971391575 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("76_nuro3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 42.715897)
 item_id = "table"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow5/row8")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("89_viimb")
 
 [node name="stack_of_dining_tables2" parent="." unique_id=226473809 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("76_nuro3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 47.67118)
 item_id = "table"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow5/row7")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("89_viimb")
 
 [node name="stack_of_dining_tables3" parent="." unique_id=856374186 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("76_nuro3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 52.19516)
 item_id = "table"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow5/row4")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("89_viimb")
 
 [node name="stack_of_mac_and_cheese" parent="." unique_id=2015257019 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("77_xu07i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 52.19516)
 item_id = "mac_and_cheese"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/mac_and_cheese")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("84_kqtwr")
+scale_item = 0.01
 
 [node name="stack_of_mac_and_cheese2" parent="." unique_id=729107843 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("77_xu07i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.159893, 2.0428164, 52.19516)
 item_id = "mac_and_cheese"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/mac_and_cheese2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("84_kqtwr")
+scale_item = 0.01
 
 [node name="stack_of_spaghetti" parent="." unique_id=1891672192 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("78_pqc8g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.159893, 2.0428164, 52.19516)
 item_id = "spaghetti"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/spaghetti")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("86_wej3r")
+scale_item = 0.01
 
 [node name="stack_of_spaghetti2" parent="." unique_id=341296297 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("78_pqc8g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.339607, 2.0428164, 52.19516)
 item_id = "spaghetti"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/spaghetti2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("86_wej3r")
+scale_item = 0.01
 
 [node name="stack_of_spaghetti_in_a_can" parent="." unique_id=1728041906 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("79_i0hpd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.339607, 2.0428164, 52.19516)
 item_id = "spaghetti_in_a_can"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/spaghetti_in_a_can")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("88_erva6")
+scale_item = 0.01
 
 [node name="stack_of_spaghetti_in_a_can2" parent="." unique_id=764171029 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("79_i0hpd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.907993, 2.0428164, 52.19516)
 item_id = "spaghetti_in_a_can"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/spaghetti_in_a_can2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("88_erva6")
+scale_item = 0.01
 
 [node name="stack_of_alfredo_pasta" parent="." unique_id=68723830 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("80_om5ng")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.907993, 2.0428164, 52.19516)
 item_id = "alfredo_pasta"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/alfredo_pasta")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("90_tlwt4")
+scale_item = 0.01
 
 [node name="stack_of_alfredo_pasta2" parent="." unique_id=2096057889 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("80_om5ng")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.283516, 2.0428164, 52.19516)
 item_id = "alfredo_pasta"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/alfredo_pasta2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("90_tlwt4")
+scale_item = 0.01
 
 [node name="stack_of_penne_pasta" parent="." unique_id=1687847434 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("81_nuro3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.283516, 2.0428164, 52.19516)
 item_id = "penne_pasta"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/penne_pasta")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("92_0qxf2")
+scale_item = 0.01
 
 [node name="stack_of_penne_pasta2" parent="." unique_id=1310538920 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("81_nuro3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.582943, 2.0428164, 52.19516)
 item_id = "penne_pasta"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/penne_pasta2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("92_0qxf2")
+scale_item = 0.01
 
 [node name="stack_of_cup_of_noodles" parent="." unique_id=1857384561 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("82_xu07i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.615, 2.051, 51.979)
 item_id = "cup_of_noodles"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/cup_of_noodles")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("94_h70ph")
+scale_item = 0.01
 
 [node name="stack_of_cup_of_noodles2" parent="." unique_id=1553128874 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("82_xu07i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.06273, 2.051, 51.979)
 item_id = "cup_of_noodles"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/cup_of_noodles2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("94_h70ph")
+scale_item = 0.01
 
 [node name="stack_of_spicy_noodles" parent="." unique_id=514221469 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("83_pqc8g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.06273, 2.051, 51.979)
 item_id = "spicy_noodles"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/spicy_noodles")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("96_sfb2u")
+scale_item = 0.01
 
 [node name="stack_of_spicy_noodles2" parent="." unique_id=1298870681 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("83_pqc8g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.362967, 2.051, 51.979)
 item_id = "spicy_noodles"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/spicy_noodles2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("96_sfb2u")
+scale_item = 0.01
 
 [node name="stack_of_ramen" parent="." unique_id=221200234 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("84_om5ng")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.362967, 2.051, 51.979)
 item_id = "ramen"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/ramen")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("98_lyv7v")
+scale_item = 0.01
 
 [node name="stack_of_ramen2" parent="." unique_id=739187021 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("84_om5ng")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.401695, 2.051, 51.979)
 item_id = "ramen"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/ramen2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("98_lyv7v")
+scale_item = 0.01
 
 [node name="stack_of_noodles" parent="." unique_id=246677812 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("85_6xwda")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.401695, 2.051, 51.979)
 item_id = "noodles"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/noodles")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("100_7gei4")
+scale_item = 0.01
 
 [node name="stack_of_noodles2" parent="." unique_id=247786334 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("85_6xwda")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.609463, 2.051, 51.979)
 item_id = "noodles"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/noodles2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("100_7gei4")
+scale_item = 0.01
 
 [node name="stack_of_mustard" parent="." unique_id=1141873016 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("86_83ga0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.609463, 2.051, 51.979)
 item_id = "mustard"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow/mustard2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("102_xlmba")
+scale_item = 0.01
 
 [node name="stack_of_mustard2" parent="." unique_id=203371960 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("86_83ga0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9929314, 2.051, 51.979)
 item_id = "mustard"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow/mustard")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("102_xlmba")
+scale_item = 0.01
 
 [node name="stack_of_ketchup" parent="." unique_id=1069061705 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("87_t3fjy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9929314, 2.051, 51.979)
 item_id = "ketchup"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow/ketchup2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("104_gn52n")
+scale_item = 0.01
 
 [node name="stack_of_ketchup2" parent="." unique_id=310695788 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("87_t3fjy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7215271, 2.051, 51.979)
 item_id = "ketchup"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow/ketchup")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("104_gn52n")
+scale_item = 0.01
 
 [node name="stack_of_cookies" parent="." unique_id=2080345650 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("88_t3fjy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7215271, 2.051, 51.979)
 item_id = "cookies"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow/cookies2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("106_hrdvp")
+scale_item = 0.01
 
 [node name="stack_of_cookies2" parent="." unique_id=377231894 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("88_t3fjy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1793747, 2.051, 51.979)
 item_id = "cookies"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow/cookies")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("106_hrdvp")
+scale_item = 0.01
 
 [node name="stack_of_choco_cookies" parent="." unique_id=1356503552 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("89_plhhj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1793747, 2.051, 51.979)
@@ -2019,138 +2140,178 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.941618, 2.051, 51.979)
 item_id = "choco_pie"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow/choco_pie")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("108_6m31v")
+scale_item = 0.01
 
 [node name="stack_of_beans" parent="." unique_id=1483829085 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("90_jdrrb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.941618, 2.051, 51.979)
 item_id = "beans"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow/beans2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("106_eewc5")
+scale_item = 0.01
 
 [node name="stack_of_beans2" parent="." unique_id=492940935 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("90_jdrrb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.953358, 2.051, 51.979)
 item_id = "beans"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow/beans")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("106_eewc5")
+scale_item = 0.01
 
 [node name="stack_of_meat_in_a_can" parent="." unique_id=1544951908 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("91_o1bpf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.953358, 2.051, 51.979)
 item_id = "meat_in_a_can"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow/meat_in_a_can2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("107_yrber")
+scale_item = 0.01
 
 [node name="stack_of_meat_in_a_can2" parent="." unique_id=1091240482 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("91_o1bpf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.68912, 2.051, 51.979)
 item_id = "meat_in_a_can"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow/meat_in_a_can")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("107_yrber")
+scale_item = 0.01
 
 [node name="stack_of_pinapple_in_a_can" parent="." unique_id=1196411453 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("92_g5cwk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.68912, 2.051, 51.979)
 item_id = "pinapple"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow2/pineapple2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("114_ces13")
+scale_item = 0.01
 
 [node name="stack_of_pinapple_in_a_can2" parent="." unique_id=331228998 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("92_g5cwk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.758264, 2.051, 51.979)
 item_id = "pinapple"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow2/pineapple")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("114_ces13")
+scale_item = 0.01
 
 [node name="stack_of_sardines" parent="." unique_id=827376207 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("93_an363")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.758264, 2.051, 51.979)
 item_id = "sardines"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow2/sardines2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("116_ilcr7")
+scale_item = 0.01
 
 [node name="stack_of_sardines2" parent="." unique_id=756515800 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("93_an363")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.166289, 2.051, 51.979)
 item_id = "sardines"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow2/sardines")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("116_ilcr7")
+scale_item = 0.01
 
 [node name="stack_of_tuna" parent="." unique_id=897944584 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("94_57ctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.166289, 2.051, 51.979)
 item_id = "tuna"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow2/tuna2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("118_jkhig")
+scale_item = 0.01
 
 [node name="stack_of_tuna2" parent="." unique_id=1487789762 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("94_57ctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.259406, 2.051, 51.979)
 item_id = "tuna"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow2/tuna")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("118_jkhig")
+scale_item = 0.01
 
 [node name="stack_of_oreo" parent="." unique_id=1785516153 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("95_4lbus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.259406, 2.051, 51.979)
 item_id = "oreo"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow2/oreos2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("117_6m31v")
+scale_item = 0.01
 
 [node name="stack_of_oreo2" parent="." unique_id=350117492 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("95_4lbus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62408733, 2.051, 51.979)
 item_id = "oreo"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow2/oreos")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("117_6m31v")
+scale_item = 0.01
 
 [node name="stack_of_mint_oreo" parent="." unique_id=941028617 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("96_fpnhi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62408733, 2.051, 51.979)
 item_id = "mint_oreo"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow2/mint_oreos2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("118_hrdvp")
+scale_item = 0.01
 
 [node name="stack_of_mint_oreo2" parent="." unique_id=1025937709 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("96_fpnhi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1740885, 2.051, 51.979)
 item_id = "mint_oreo"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow2/mint_oreos")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("118_hrdvp")
+scale_item = 0.01
 
 [node name="stack_of_crackers" parent="." unique_id=1667185085 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("97_an363")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1740885, 2.051, 51.979)
 item_id = "crackers"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow2/crackers2")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("119_gn52n")
+scale_item = 0.01
 
 [node name="stack_of_crackers2" parent="." unique_id=1742162667 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("97_an363")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.968488, 2.051, 51.979)
 item_id = "crackers"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow2/crackers")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("119_gn52n")
+scale_item = 0.01
 
 [node name="stack_of_chest" parent="." unique_id=44710518 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("98_4lbus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.968488, 2.051, 51.979)
 item_id = "chest"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow/row8")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("133_ofltw")
 
 [node name="stack_of_chest2" parent="." unique_id=2114315488 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("98_4lbus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.968488, 2.051, 46.93773)
 item_id = "chest"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow/row7")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("133_ofltw")
 
 [node name="stack_of_chest3" parent="." unique_id=1250316729 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("98_4lbus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.968488, 2.051, 42.200226)
 item_id = "chest"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow/row4")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("133_ofltw")
 
 [node name="stack_of_folding_chairs" parent="." unique_id=564623246 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("99_4lbus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.968488, 2.051, 42.200226)
 item_id = "lawn_chair"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6/row8")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("127_u3xoj")
 
 [node name="stack_of_folding_chairs2" parent="." unique_id=557477720 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("99_4lbus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.968488, 2.051, 46.848404)
 item_id = "lawn_chair"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6/row7")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("127_u3xoj")
 
 [node name="stack_of_folding_chairs3" parent="." unique_id=249597360 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("99_4lbus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.968488, 2.051, 51.637787)
 item_id = "lawn_chair"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6/row4")
 store_manager = NodePath("../StoreManager")
+item_to_hold = ExtResource("127_u3xoj")
 
 [node name="Node3D2" parent="." unique_id=45045043 instance=ExtResource("101_mgfdm")]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 102.53872, -0.26070094, 34.6368)

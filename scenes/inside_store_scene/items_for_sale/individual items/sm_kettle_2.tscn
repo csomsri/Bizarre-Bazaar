@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://c0j5a7gjulpwp"]
+
+[ext_resource type="PackedScene" uid="uid://dfy1p4m1qv6vg" path="res://assets/inside_store/camping_supplies/GLB/SM_Kettle.glb" id="1_p4mck"]
+
+[node name="SM_Kettle2" unique_id=1224369715 instance=ExtResource("1_p4mck")]

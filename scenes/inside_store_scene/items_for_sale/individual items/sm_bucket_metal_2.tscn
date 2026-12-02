@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://gfyp60qwe67m"]
+
+[ext_resource type="PackedScene" uid="uid://bl4xtwgurvsdh" path="res://assets/inside_store/camping_supplies/GLB/SM_Bucket_Metal.glb" id="1_lbgcc"]
+
+[node name="SM_Bucket_Metal2" unique_id=152459631 instance=ExtResource("1_lbgcc")]
