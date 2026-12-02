@@ -86,10 +86,6 @@ func pickup() -> void:
 	else: # Return item to players hands
 		inventory.remove_item(item_id, 1)
 		return
-	
-	var player := get_tree().get_first_node_in_group("player")
-	if player != null and item_to_hold != null:
-		player.call_deferred("show_item", item_to_hold, scale_item, _return_to_backroom)
 
 func hide_product():
 	hide()
