@@ -326,16 +326,24 @@ mouse_filter = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="SlotWrapper1" type="VBoxContainer" parent="HUDRoot/HotBar" unique_id=459463363]
+[node name="SlotWrapper1" type="Control" parent="HUDRoot/HotBar" unique_id=446246940]
+custom_minimum_size = Vector2(50, 70)
 layout_mode = 2
 
 [node name="ItemName" type="Label" parent="HUDRoot/HotBar/SlotWrapper1" unique_id=1467326151]
-layout_mode = 2
+layout_mode = 0
+offset_left = -35.0
+offset_right = 85.0
+offset_bottom = 23.0
+size_flags_horizontal = 4
 horizontal_alignment = 1
 
 [node name="Slot1" type="PanelContainer" parent="HUDRoot/HotBar/SlotWrapper1" unique_id=800469999]
 custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
+layout_mode = 0
+offset_top = 25.0
+offset_right = 50.0
+offset_bottom = 107.0
 mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HUDRoot/HotBar/SlotWrapper1/Slot1" unique_id=1045567033]
@@ -357,16 +365,24 @@ layout_mode = 2
 text = "1"
 horizontal_alignment = 1
 
-[node name="SlotWrapper2" type="VBoxContainer" parent="HUDRoot/HotBar" unique_id=1818840662]
+[node name="SlotWrapper2" type="Control" parent="HUDRoot/HotBar" unique_id=630413176]
+custom_minimum_size = Vector2(50, 70)
 layout_mode = 2
 
 [node name="ItemName" type="Label" parent="HUDRoot/HotBar/SlotWrapper2" unique_id=249630540]
-layout_mode = 2
+layout_mode = 0
+offset_left = -35.0
+offset_right = 85.0
+offset_bottom = 23.0
+size_flags_horizontal = 4
 horizontal_alignment = 1
 
 [node name="Slot2" type="PanelContainer" parent="HUDRoot/HotBar/SlotWrapper2" unique_id=1081088297]
 custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
+layout_mode = 0
+offset_top = 25.0
+offset_right = 50.0
+offset_bottom = 107.0
 mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HUDRoot/HotBar/SlotWrapper2/Slot2" unique_id=201952953]
@@ -388,16 +404,24 @@ layout_mode = 2
 text = "2"
 horizontal_alignment = 1
 
-[node name="SlotWrapper3" type="VBoxContainer" parent="HUDRoot/HotBar" unique_id=1188501201]
+[node name="SlotWrapper3" type="Control" parent="HUDRoot/HotBar" unique_id=2131376575]
+custom_minimum_size = Vector2(50, 70)
 layout_mode = 2
 
 [node name="ItemName" type="Label" parent="HUDRoot/HotBar/SlotWrapper3" unique_id=246607989]
-layout_mode = 2
+layout_mode = 0
+offset_left = -35.0
+offset_right = 85.0
+offset_bottom = 23.0
+size_flags_horizontal = 4
 horizontal_alignment = 1
 
 [node name="Slot3" type="PanelContainer" parent="HUDRoot/HotBar/SlotWrapper3" unique_id=1866656506]
 custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
+layout_mode = 0
+offset_top = 25.0
+offset_right = 50.0
+offset_bottom = 107.0
 mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HUDRoot/HotBar/SlotWrapper3/Slot3" unique_id=1052686632]
@@ -419,16 +443,24 @@ layout_mode = 2
 text = "3"
 horizontal_alignment = 1
 
-[node name="SlotWrapper4" type="VBoxContainer" parent="HUDRoot/HotBar" unique_id=18768929]
+[node name="SlotWrapper4" type="Control" parent="HUDRoot/HotBar" unique_id=581481986]
+custom_minimum_size = Vector2(50, 70)
 layout_mode = 2
 
 [node name="ItemName" type="Label" parent="HUDRoot/HotBar/SlotWrapper4" unique_id=1817818191]
-layout_mode = 2
+layout_mode = 0
+offset_left = -35.0
+offset_right = 85.0
+offset_bottom = 23.0
+size_flags_horizontal = 4
 horizontal_alignment = 1
 
 [node name="Slot4" type="PanelContainer" parent="HUDRoot/HotBar/SlotWrapper4" unique_id=1397962722]
 custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
+layout_mode = 0
+offset_top = 25.0
+offset_right = 50.0
+offset_bottom = 107.0
 mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HUDRoot/HotBar/SlotWrapper4/Slot4" unique_id=1855754027]
@@ -450,16 +482,24 @@ layout_mode = 2
 text = "4"
 horizontal_alignment = 1
 
-[node name="SlotWrapper5" type="VBoxContainer" parent="HUDRoot/HotBar" unique_id=987498615]
+[node name="SlotWrapper5" type="Control" parent="HUDRoot/HotBar" unique_id=1318011174]
+custom_minimum_size = Vector2(50, 70)
 layout_mode = 2
 
 [node name="ItemName" type="Label" parent="HUDRoot/HotBar/SlotWrapper5" unique_id=721817489]
-layout_mode = 2
+layout_mode = 0
+offset_left = -35.0
+offset_right = 85.0
+offset_bottom = 23.0
+size_flags_horizontal = 4
 horizontal_alignment = 1
 
 [node name="Slot5" type="PanelContainer" parent="HUDRoot/HotBar/SlotWrapper5" unique_id=187816445]
 custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
+layout_mode = 0
+offset_top = 25.0
+offset_right = 50.0
+offset_bottom = 107.0
 mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HUDRoot/HotBar/SlotWrapper5/Slot5" unique_id=412490862]

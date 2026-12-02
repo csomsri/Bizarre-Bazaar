@@ -229,3 +229,9 @@ func _input(event: InputEvent) -> void:
 				inventory.select_slot(3)
 			KEY_5:
 				inventory.select_slot(4)
+		
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			inventory.select_slot((inventory.selected_slot + 1) % Inventory.MAX_SLOTS) 
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			inventory.select_slot((inventory.selected_slot - 1 + Inventory.MAX_SLOTS) % Inventory.MAX_SLOTS) 
