@@ -1,20 +1,7 @@
-# TODO:
-	# controls how the world looks like at any given point during the day or night
-	# where the sun is
-	# how bright it iw
-	# what color the ligth iw
-	# which sky is showing
-	
 # CONNECTS to DayNightCycleNode
 extends Node3D
 
 @export var enabled := false
-
-# envs for diff part of the day
-# DELETE
-#@export var night_sky: Environment
-#@export var sunset_sky:Environment 
-#@export var day_sky: Environment 
 
 # skies used to smooth transitions with shader
 @export var night_sky: Texture2D 
@@ -107,7 +94,7 @@ func _update_sky(hour: float) -> void:
 			blend = (hour - w[0]) / (w[1] - w[0])
 			break
 
-	# apply shader blens between two skies
+	# apply shader blends between two skies
 	sky_mat.set_shader_parameter("sky_a", a)
 	sky_mat.set_shader_parameter("sky_b", b)
 	sky_mat.set_shader_parameter("blend", blend)

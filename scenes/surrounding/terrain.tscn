@@ -42,8 +42,10 @@
 [ext_resource type="PackedScene" uid="uid://chefy6lm4w8k" path="res://scenes/inside_store_scene/Camera/camera_mount.tscn" id="35_fw8jo"]
 [ext_resource type="PackedScene" uid="uid://dilukwdoniv3n" path="res://scenes/inside_store_scene/store_setup/camping_area.tscn" id="41_8xxp6"]
 [ext_resource type="PackedScene" uid="uid://fpvccxlapt6w" path="res://assets/inside_store/camping_supplies/FBX/SM_Apple.fbx" id="41_vfanf"]
+[ext_resource type="PackedScene" uid="uid://b7460r2p3kioh" path="res://scenes/cutscene/now_hiring_sign.tscn" id="42_val52"]
 [ext_resource type="PackedScene" uid="uid://c8yc6v2qogbl5" path="res://scenes/inside_store_scene/items_for_sale/row_cols_for_some/row_col_of_cartons.tscn" id="42_vfanf"]
 [ext_resource type="PackedScene" uid="uid://ctn7iv7x7cms6" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_pizzas.tscn" id="48_cvjss"]
+[ext_resource type="PackedScene" uid="uid://csue5kxc8jhsd" path="res://scenes/inside_store_scene/phone/phone.tscn" id="43_vqydq"]
 [ext_resource type="PackedScene" uid="uid://dpnh40pbpxqu3" path="res://assets/items/food/Burger.blend" id="49_dy2nq"]
 [ext_resource type="PackedScene" uid="uid://bhvp2y8nbjb2x" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_other_pizzas.tscn" id="50_xu8c3"]
 [ext_resource type="PackedScene" uid="uid://4v4r8hcskbhf" path="res://scenes/inside_store_scene/items_for_sale/individual items/black_coffee.tscn" id="51_1wh1l"]
@@ -308,6 +310,20 @@ size = Vector3(1.7004395, 15.6779785, 30.127113)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_eq4f4"]
 size = Vector3(1.7004395, 15.6779785, 78.82234)
+
+[sub_resource type="Curve3D" id="Curve3D_val52"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -88.773, 18.135, 57.534, 0, 0, 0, 0, 0, 0, -21.495, 2.184, -9.336),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_vqydq"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -21.495, 2.184, -9.336, 0, 0, 0, 0, 0, 0, -4.118, 2.219, -13.144),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
 
 [sub_resource type="FogMaterial" id="FogMaterial_84dtn"]
 density = 0.04
@@ -1065,21 +1081,34 @@ visible = false
 [node name="CashierDesk" parent="." unique_id=1946154512 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.269938, 0.56941295, -15.573504)
 
-[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "clock", "day_night") instance=ExtResource("24_csmgr")]
+[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "door_shot", "clock", "day_night", "now_hiring_sign", "glide_path", "walk_path", "sliding_door", "phone") instance=ExtResource("24_csmgr")]
 player = NodePath("../Player2")
 clock_shot = NodePath("../ClockShot")
 timelapse_shot = NodePath("../TimeLapseShot")
+boss_shot = NodePath("../BossShot")
+door_shot = NodePath("../DoorShot")
 clock = NodePath("../Clock")
 day_night = NodePath("../DayNightCycleNode")
+now_hiring_sign = NodePath("../NowHiringSign")
+glide_path = NodePath("../IntroGlidePath")
+walk_path = NodePath("../IntroWalkPath")
+sliding_door = NodePath("../DoubleSlidingDoor")
+phone = NodePath("../Phone")
 
 [node name="Clock" parent="." unique_id=677886854 instance=ExtResource("27_33h1p")]
-transform = Transform3D(0.02409853, 0, 0.9997097, 0, 1, 0, -0.9997097, 0, 0.02409853, -6.1731014, 2.2179248, -20.788094)
+transform = Transform3D(0.02409853, 0, 0.9997097, 0, 1, 0, -0.9997097, 0, 0.02409853, -6.5189815, 1.7819963, -20.788094)
 
 [node name="ClockShot" type="Marker3D" parent="." unique_id=1486215182]
-transform = Transform3D(0.9997216, 0.005088851, -0.02304108, 0, 0.97646797, 0.21566263, 0.02359635, -0.21560258, 0.9761961, -5.9775515, 2.582524, -18.89964)
+transform = Transform3D(0.9997216, 0.005088851, -0.02304108, 0, 0.97646797, 0.21566263, 0.02359635, -0.21560258, 0.9761961, -6.212944, 2.167729, -18.89964)
 
 [node name="TimeLapseShot" type="Marker3D" parent="." unique_id=737762239]
 transform = Transform3D(0.66619855, 0, -0.74577445, 0, 1, 0, 0.74577445, 0, 0.66619855, -88.77293, 18.134905, 57.533512)
+
+[node name="BossShot" type="Marker3D" parent="." unique_id=2122153906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1177716, 2.219242, -13.1442995)
+
+[node name="DoorShot" type="Marker3D" parent="." unique_id=2098379732]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -21.495253, 2.184, -9.336341)
 
 [node name="CashierDesk2" parent="." unique_id=1114712716 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 76.39138, 0.56941295, 30.693718)
@@ -1325,6 +1354,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.625296, 1.9885366, -10.097
 
 [node name="row_lights_comb" parent="." unique_id=519509646 instance=ExtResource("34_fw8jo")]
 transform = Transform3D(-1.4901161e-08, 1.4901161e-08, 0.99999994, 0, 0.99999994, 2.980232e-08, -1, 2.9802322e-08, 0, -7.344284, 1.9885399, 20.716682)
+
+[node name="NowHiringSign" parent="." unique_id=385824616 instance=ExtResource("42_val52")]
+transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, -14.74226, 3.0309799, -5.0313272)
+
+[node name="HiringSignLight" type="SpotLight3D" parent="." unique_id=1965084558]
+transform = Transform3D(-0.009610906, 0, -0.9999538, 0, 1, 0, 0.9999538, 0, -0.009610906, -17.291075, 3.1408963, -4.816498)
+light_energy = 2.0
+
+[node name="IntroGlidePath" type="Path3D" parent="." unique_id=1479864013]
+curve = SubResource("Curve3D_val52")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="IntroGlidePath" unique_id=231050098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.773, 18.135, 57.534)
+rotation_mode = 0
+
+[node name="IntroWalkPath" type="Path3D" parent="." unique_id=79154393]
+curve = SubResource("Curve3D_vqydq")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="IntroWalkPath" unique_id=1287632918]
+transform = Transform3D(0.21406066, -0.0019218647, -0.9768185, 5.820766e-11, 0.9999981, -0.00196747, 0.9768201, 0.00042115795, 0.2140603, -21.495, 2.184, -9.336)
+
+[node name="Phone" parent="." unique_id=2112466482 instance=ExtResource("43_vqydq")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.9543211, 1.9154677, -15.371751)
 
 [node name="SM_Apple" parent="." unique_id=430434701 instance=ExtResource("41_vfanf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.446503, 0.004999995, -18.810654)

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b7460r2p3kioh"]
+
+[ext_resource type="FontFile" uid="uid://3rslrmsrjlrb" path="res://assets/fonts/Bangers-Regular.ttf" id="1_xcf4b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvyxj"]
+metallic = 1.0
+metallic_specular = 0.47
+
+[sub_resource type="BoxMesh" id="BoxMesh_fbwfp"]
+material = SubResource("StandardMaterial3D_tvyxj")
+size = Vector3(0.9, 0.5, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3mf86"]
+albedo_color = Color(0.9098039, 0.1882353, 0.22745098, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_fbwfp"]
+material = SubResource("StandardMaterial3D_3mf86")
+size = Vector2(0.85, 0.45)
+
+[node name="NowHiringSign" type="Node3D" unique_id=385824616]
+
+[node name="Border" type="MeshInstance3D" parent="." unique_id=1006803077]
+mesh = SubResource("BoxMesh_fbwfp")
+
+[node name="Red" type="MeshInstance3D" parent="." unique_id=153641914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0019624531, 0.0021121204, 0.016330242)
+mesh = SubResource("QuadMesh_fbwfp")
+
+[node name="Text" type="Label3D" parent="." unique_id=920108212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016844213)
+pixel_size = 0.0025
+shaded = true
+modulate = Color(0.9537712, 0.9537712, 0.95377105, 1)
+text = "Now Hiring"
+font = ExtResource("1_xcf4b")
+font_size = 76
+outline_size = 2

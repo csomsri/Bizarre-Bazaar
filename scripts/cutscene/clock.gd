@@ -120,3 +120,5 @@ func hide_receipt() -> void:
 	receipt_text.text =""
 	
 	printer_sound.stop()
+	
+	
