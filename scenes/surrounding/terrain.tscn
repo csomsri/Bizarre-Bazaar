@@ -712,50 +712,68 @@ item_id = "tea"
 [node name="tea2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="1" unique_id=557185087]
 item_id = "tea"
 
+[node name="coffee_three" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="2" unique_id=1783563518]
+item_id = "coffee"
+
 [node name="coffee_three2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="3" unique_id=386675844]
 shelf_id = 4
+item_id = "coffee"
 
 [node name="coffee_two" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="4" unique_id=3656557]
 shelf_id = 5
+item_id = "coffee"
 
 [node name="coffee_two2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="5" unique_id=347039049]
 shelf_id = 6
+item_id = "coffee"
 
 [node name="coffee" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="6" unique_id=607217867]
 shelf_id = 7
+item_id = "coffee"
 
 [node name="coffee2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="7" unique_id=882457142]
 shelf_id = 8
+item_id = "coffee"
 
 [node name="froot_loops" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="8" unique_id=1352161282]
 shelf_id = 9
+item_id = "fruit_loops"
 
 [node name="froot_loops2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="9" unique_id=1126956548]
 shelf_id = 10
+item_id = "fruit_loops"
 
 [node name="frosted_flakes" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="10" unique_id=1813397354]
 shelf_id = 11
+item_id = "frosted_flakes"
 
 [node name="frosted_flakes2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="11" unique_id=2041054160]
 shelf_id = 12
+item_id = "frosted_flakes"
 
 [node name="corn_flakes" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="12" unique_id=1466168711]
 shelf_id = 13
+item_id = "corn_flakes"
 
 [node name="corn_flakes2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="13" unique_id=2020816821]
 shelf_id = 14
+item_id = "corn_flakes"
 
 [node name="nesquik" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="14" unique_id=1884451478]
 shelf_id = 15
+item_id = "nesquik"
 
 [node name="nesquik2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="15" unique_id=2128002848]
 shelf_id = 16
+item_id = "nesquik"
 
 [node name="scooby_food" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="16" unique_id=1831510149]
 shelf_id = 17
+item_id = "scooby_food"
 
 [node name="scooby_food2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="17" unique_id=876477015]
 shelf_id = 18
+item_id = "scooby_food"
 
 [node name="mac_and_cheese" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="0" unique_id=1595471506]
 shelf_id = 19

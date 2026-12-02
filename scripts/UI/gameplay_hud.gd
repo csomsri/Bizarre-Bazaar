@@ -142,21 +142,27 @@ func refresh_restock_tasks() -> void:
 		if item_id.is_empty(): continue
 		
 		var shelf_quantity = shelf.shelf_items.get(item_id, 0)
+		var items_needed = shelf.shelf_capacity - shelf_quantity
 		if shelf_quantity >= shelf.shelf_capacity: continue
 		
 		var inventory_quantity = inventory.items.get(item_id, 0)
 		var backroom_quantity = store_manager.get_stock(item_id)
 		
 		var task_label = Label.new()
-		task_label.text = "%s (Shelf %d)\nShelf: %d / %d\nInventory: %d\nBackroom: %d" % [
+		task_label.text = "%s (Shelf %d)\nShelf: %d / %d\nNeeds: %d\nInventory: %d\nBackroom: %d" % [
 			item_id.capitalize(),
 			shelf.shelf_id,
 			shelf_quantity,
 			shelf.shelf_capacity,
+			items_needed,
 			inventory_quantity,
 			backroom_quantity
 		]
 		task_list.add_child(task_label)
+		
+		var spacer = Control.new()
+		spacer.custom_minimum_size.y = 10
+		task_list.add_child(spacer)
 
 
 func _on_restock_restock_changed(_item_id: String, _quantity: int) -> void:
