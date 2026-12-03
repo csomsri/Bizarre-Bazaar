@@ -226,7 +226,7 @@ func update_hotbar_icon(slot_index: int) -> void:
 			preview_root.add_child(preview_model)
 			preview_model.add_child(preview)
 			
-			preview_model.rotation_degrees = Vector3(-75, 30, 0)
+			preview_model.rotation_degrees = Vector3(-90, 30, 0)
 			
 			# Scale Model
 			preview.scale = Vector3(0.15, 0.15, 0.15)

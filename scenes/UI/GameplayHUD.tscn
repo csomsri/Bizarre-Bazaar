@@ -318,8 +318,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -1.0
-offset_top = -109.0
+offset_top = -111.0
 offset_right = 353.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -350,7 +351,7 @@ mouse_filter = 2
 layout_mode = 2
 
 [node name="ItemIcon" type="SubViewportContainer" parent="HUDRoot/HotBar/SlotWrapper1/Slot1/VBoxContainer" unique_id=19985879]
-custom_minimum_size = Vector2(40, 30)
+custom_minimum_size = Vector2(40, 42)
 layout_mode = 2
 mouse_filter = 2
 stretch = true
@@ -358,7 +359,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="HUDRoot/HotBar/SlotWrapper1/Slot1/VBoxContainer/ItemIcon" unique_id=344355746]
 own_world_3d = true
 handle_input_locally = false
-size = Vector2i(50, 30)
+size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -375,11 +376,13 @@ far = 100.0
 
 [node name="ItemQuantity" type="Label" parent="HUDRoot/HotBar/SlotWrapper1/Slot1/VBoxContainer" unique_id=256584481]
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "0/15"
 horizontal_alignment = 1
 
 [node name="SlotNumber" type="Label" parent="HUDRoot/HotBar/SlotWrapper1/Slot1/VBoxContainer" unique_id=1807038863]
 layout_mode = 2
+theme_override_font_sizes/font_size = 13
 text = "1"
 horizontal_alignment = 1
 
@@ -407,14 +410,14 @@ mouse_filter = 2
 layout_mode = 2
 
 [node name="ItemIcon" type="SubViewportContainer" parent="HUDRoot/HotBar/SlotWrapper2/Slot2/VBoxContainer" unique_id=1401766978]
-custom_minimum_size = Vector2(40, 30)
+custom_minimum_size = Vector2(40, 42)
 layout_mode = 2
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="HUDRoot/HotBar/SlotWrapper2/Slot2/VBoxContainer/ItemIcon" unique_id=273064727]
 own_world_3d = true
 handle_input_locally = false
-size = Vector2i(50, 30)
+size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -431,11 +434,13 @@ far = 100.0
 
 [node name="ItemQuantity" type="Label" parent="HUDRoot/HotBar/SlotWrapper2/Slot2/VBoxContainer" unique_id=627425113]
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "0/15"
 horizontal_alignment = 1
 
 [node name="SlotNumber" type="Label" parent="HUDRoot/HotBar/SlotWrapper2/Slot2/VBoxContainer" unique_id=1903695208]
 layout_mode = 2
+theme_override_font_sizes/font_size = 13
 text = "2"
 horizontal_alignment = 1
 
@@ -463,14 +468,14 @@ mouse_filter = 2
 layout_mode = 2
 
 [node name="ItemIcon" type="SubViewportContainer" parent="HUDRoot/HotBar/SlotWrapper3/Slot3/VBoxContainer" unique_id=345379034]
-custom_minimum_size = Vector2(40, 30)
+custom_minimum_size = Vector2(40, 42)
 layout_mode = 2
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="HUDRoot/HotBar/SlotWrapper3/Slot3/VBoxContainer/ItemIcon" unique_id=1821887752]
 own_world_3d = true
 handle_input_locally = false
-size = Vector2i(50, 30)
+size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -487,11 +492,13 @@ far = 100.0
 
 [node name="ItemQuantity" type="Label" parent="HUDRoot/HotBar/SlotWrapper3/Slot3/VBoxContainer" unique_id=31413353]
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "0/15"
 horizontal_alignment = 1
 
 [node name="SlotNumber" type="Label" parent="HUDRoot/HotBar/SlotWrapper3/Slot3/VBoxContainer" unique_id=2025992094]
 layout_mode = 2
+theme_override_font_sizes/font_size = 13
 text = "3"
 horizontal_alignment = 1
 
@@ -519,14 +526,14 @@ mouse_filter = 2
 layout_mode = 2
 
 [node name="ItemIcon" type="SubViewportContainer" parent="HUDRoot/HotBar/SlotWrapper4/Slot4/VBoxContainer" unique_id=324855504]
-custom_minimum_size = Vector2(40, 30)
+custom_minimum_size = Vector2(40, 42)
 layout_mode = 2
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="HUDRoot/HotBar/SlotWrapper4/Slot4/VBoxContainer/ItemIcon" unique_id=43711206]
 own_world_3d = true
 handle_input_locally = false
-size = Vector2i(50, 30)
+size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -543,11 +550,13 @@ far = 100.0
 
 [node name="ItemQuantity" type="Label" parent="HUDRoot/HotBar/SlotWrapper4/Slot4/VBoxContainer" unique_id=87775603]
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "0/15"
 horizontal_alignment = 1
 
 [node name="SlotNumber" type="Label" parent="HUDRoot/HotBar/SlotWrapper4/Slot4/VBoxContainer" unique_id=928317047]
 layout_mode = 2
+theme_override_font_sizes/font_size = 13
 text = "4"
 horizontal_alignment = 1
 
@@ -575,14 +584,14 @@ mouse_filter = 2
 layout_mode = 2
 
 [node name="ItemIcon" type="SubViewportContainer" parent="HUDRoot/HotBar/SlotWrapper5/Slot5/VBoxContainer" unique_id=1169884221]
-custom_minimum_size = Vector2(40, 30)
+custom_minimum_size = Vector2(40, 42)
 layout_mode = 2
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="HUDRoot/HotBar/SlotWrapper5/Slot5/VBoxContainer/ItemIcon" unique_id=869962808]
 own_world_3d = true
 handle_input_locally = false
-size = Vector2i(50, 30)
+size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -599,11 +608,13 @@ far = 100.0
 
 [node name="ItemQuantity" type="Label" parent="HUDRoot/HotBar/SlotWrapper5/Slot5/VBoxContainer" unique_id=387940814]
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "0/15"
 horizontal_alignment = 1
 
 [node name="SlotNumber" type="Label" parent="HUDRoot/HotBar/SlotWrapper5/Slot5/VBoxContainer" unique_id=142834135]
 layout_mode = 2
+theme_override_font_sizes/font_size = 13
 text = "5"
 horizontal_alignment = 1
 
