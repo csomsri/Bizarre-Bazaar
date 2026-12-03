@@ -196,6 +196,62 @@ func update_hotbar() -> void:
 			item_quantity.text = ""
 		else:
 			item_quantity.text = str(inventory.items[item_id]) + "/15"
+		
+		update_hotbar_icon(i)
+
+func update_hotbar_icon(slot_index: int) -> void:
+	var slot_wrapper = hotbar.get_child(slot_index)
+	var slot = slot_wrapper.get_child(1)
+	var viewport: SubViewport = slot.get_node("VBoxContainer/ItemIcon/SubViewport")
+	var preview_root: Node3D = viewport.get_node("PreviewRoot")
+	var camera: Camera3D = preview_root.get_node("Camera3D")
+	
+	
+	# Remove previous preview
+	for child in preview_root.get_children():
+		if child is not Camera3D and child is not DirectionalLight3D:
+			child.queue_free()
+	
+	var item_id = inventory.slots[slot_index]
+	
+	if item_id.is_empty():
+		return
+	
+	# Find matching grocery product
+	for product in get_tree().get_nodes_in_group("products"):
+		if product.item_id == item_id and product.item_to_hold != null:
+			var preview = product.item_to_hold.instantiate()
+			
+			var preview_model := Node3D.new()
+			preview_root.add_child(preview_model)
+			preview_model.add_child(preview)
+			
+			preview_model.rotation_degrees = Vector3(-75, 30, 0)
+			
+			# Scale Model
+			preview.scale = Vector3(0.15, 0.15, 0.15)
+			
+			# Find Mesh
+			var meshes = preview.find_children("*", "MeshInstance3D", true, false)
+			if meshes.size() == 0:
+				return
+			
+			var mesh: MeshInstance3D = meshes[0]
+			var bounds = mesh.get_aabb()
+			
+			# Model center/size calculations
+			var center = bounds.get_center()
+			var size = bounds.size * 0.15
+			var largest_dimension = maxf(size.x, maxf(size.y, size.z))
+			
+			# center model
+			preview.position = -center * 0.15
+			
+			# Reposition camera based on model size
+			var distance = largest_dimension / (2.0 * tan(deg_to_rad(camera.fov / 2.0)))
+			camera.position = Vector3(distance * 0.8, distance * 0.8, distance * 1.2)
+			camera.look_at(Vector3.ZERO)
+			return
 
 func update_hotbar_selection() -> void:
 	for i in range(Inventory.MAX_SLOTS):
