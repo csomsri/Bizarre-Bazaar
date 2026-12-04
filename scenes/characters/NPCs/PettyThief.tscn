@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cv2p62sl6u7i5"]
+
+[ext_resource type="Script" uid="uid://b8istys2l4dd8" path="res://scripts/characters/npcs/petty_thief.gd" id="1_qqs54"]
+[ext_resource type="ArrayMesh" uid="uid://bgvydn88mtuq6" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/obj/snowman_A.obj" id="2_qqs54"]
+[ext_resource type="Script" uid="uid://ddrnxlbe14iwc" path="res://scripts/characters/resource_manager.gd" id="3_3hi33"]
+[ext_resource type="Script" uid="uid://bfgubwhwi4600" path="res://scripts/characters/inventory.gd" id="4_exkq7"]
+[ext_resource type="Script" uid="uid://cenqe01flanni" path="res://scripts/UI/interactable_object.gd" id="5_3hi33"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kg2ys"]
+
+[node name="PettyThief" type="CharacterBody3D" unique_id=1908997502]
+collision_layer = 256
+script = ExtResource("1_qqs54")
+aisle_entry_distance = 5.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=78538638]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+mesh = ExtResource("2_qqs54")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1003508923]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0.8989593, 0)
+shape = SubResource("CapsuleShape3D_kg2ys")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=49146654]
+
+[node name="ResourceManager" type="Node" parent="." unique_id=1804977897]
+script = ExtResource("3_3hi33")
+metadata/_custom_type_script = "uid://ddrnxlbe14iwc"
+
+[node name="Inventory" type="Node" parent="ResourceManager" unique_id=350093731]
+script = ExtResource("4_exkq7")
+metadata/_custom_type_script = "uid://bfgubwhwi4600"
+
+[node name="ConfrontationPrompt" type="Node3D" parent="." unique_id=1089616986 node_paths=PackedStringArray("interaction_target")]
+script = ExtResource("5_3hi33")
+prompt_text = "Confront about unpaid items"
+interaction_target = NodePath("..")
+interaction_method = "confront"
+metadata/_custom_type_script = "uid://cenqe01flanni"

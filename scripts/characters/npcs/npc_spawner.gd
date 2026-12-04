@@ -15,6 +15,10 @@ extends Node3D
 @export var checkout_line: CheckoutLine
 @export var exit_approach: Marker3D
 
+# NPC Type
+@export var thief_scene: PackedScene
+@export_range(0.0, 1.0, 0.01) var thief_chance: float = 0.10	
+
 # Spawning
 @onready var spawn_point: Marker3D = $SpawnPoint
 @onready var npc_manager: NPCManager = $NPCManager
@@ -63,7 +67,11 @@ func spawn_npc() -> Customer:
 	if not npc_manager.can_spawn():
 		return null
 
-	var instance := npc_scene.instantiate()
+	var selected_scene := npc_scene
+	if thief_scene != null and randf() < thief_chance:
+		selected_scene = thief_scene
+
+	var instance := selected_scene.instantiate()
 	var customer := instance as Customer
 	if customer == null:
 		push_error("NPCSpawner needs a scene with Customer on its root.")
@@ -90,6 +98,8 @@ func spawn_npc() -> Customer:
 func _assign_exports(customer: Customer):
 	# Routes
 	customer.route = routes.pick_random()
+	# Over or under for reverse order
+	customer.route_progress.reverse_order = randf() < 0.5
 	
 	# Economy
 	customer.store_manager = store_manager
@@ -102,5 +112,10 @@ func _assign_exports(customer: Customer):
 	customer.exit_position = exit_position
 	customer.checkout_line = checkout_line
 	customer.exit_approach = exit_approach
+	
+	# Thief
+	if customer is PettyThief:
+		var thief := customer as PettyThief
+		thief.is_complacent = randf() < 0.75
 	
 	return

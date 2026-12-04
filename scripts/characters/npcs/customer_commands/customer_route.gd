@@ -11,14 +11,22 @@ class AisleDetour:
 var waypoint_index: int = 0
 var completed_laps: int = 0
 var rejoining_walkway: bool = false
+var reverse_order: bool = false
 var visited_aisles: Array[Aisle] = []
 
 
 func get_waypoint(route: AisleRoute) -> Marker3D:
-	if waypoint_index >= route.waypoints.size():
+	var waypoint_count := route.waypoints.size()
+	if waypoint_index < 0 or waypoint_index >= waypoint_count:
 		return null
+	
+	var marker_index := waypoint_index
+	
+	# Change in reverse order
+	if reverse_order and waypoint_index > 0:
+		marker_index = waypoint_count - waypoint_index
 
-	return route.waypoints[waypoint_index]
+	return route.waypoints[marker_index]
 
 
 func advance(route: AisleRoute, shopping_complete: bool, max_laps: int) -> bool:
