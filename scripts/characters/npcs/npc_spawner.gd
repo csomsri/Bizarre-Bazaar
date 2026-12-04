@@ -93,6 +93,9 @@ func _assign_exports(customer: Customer):
 	
 	# Economy
 	customer.store_manager = store_manager
+	var customer_resources := customer.get_node("ResourceManager") as ResourceManager
+	# This is money in cents BTW
+	customer_resources.start_money = float(randi_range(800, 2000)) / 100.0
 	
 	# Positions
 	customer.checkout_position = checkout_position

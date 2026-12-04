@@ -46,3 +46,24 @@ func find_wanted_shelf(
 				return shelf
 
 	return null
+
+# Once finding the item, collect it
+func collect_wanted_item(
+	shelf: Shelf,
+	shopping_list: ShoppingList,
+	inventory: Inventory
+) -> String:
+	if not is_instance_valid(shelf) or not is_instance_valid(inventory):
+		return ""
+
+	var item_id := shopping_list.find_match(shelf.shelf_items)
+	if item_id.is_empty() or not shelf.take_item(item_id, 1):
+		return ""
+
+	if not inventory.add_item(item_id, 1):
+		shelf.add_item(item_id, 1)
+		push_warning("Browse: Customer inventory rejected " + item_id + ". Returned to shelf.")
+		return ""
+
+	shopping_list.mark_collected(item_id)
+	return item_id
