@@ -4,8 +4,28 @@
 [ext_resource type="ArrayMesh" uid="uid://bgvydn88mtuq6" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/obj/snowman_A.obj" id="2_76rpl"]
 [ext_resource type="Script" uid="uid://ddrnxlbe14iwc" path="res://scripts/characters/resource_manager.gd" id="3_2kv2r"]
 [ext_resource type="Script" uid="uid://bfgubwhwi4600" path="res://scripts/characters/inventory.gd" id="4_e83rn"]
+[ext_resource type="PackedScene" uid="uid://mccj3e7nireu" path="res://scenes/UI/hot_bar.tscn" id="5_e83rn"]
+[ext_resource type="Script" uid="uid://dd4ppqrfeup4b" path="res://scripts/characters/npcs/hud_updates.gd" id="5_km0sj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kg2ys"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e83rn"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14509805, 0.16862746, 0.19607843, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23921569, 0.2784314, 0.30980393, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_km0sj"]
+bg_color = Color(0.44705883, 0.8392157, 0.6039216, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_6sknb"]
+viewport_path = NodePath("inventory_display/SubViewport")
 
 [node name="Customer" type="CharacterBody3D" unique_id=1908997502]
 collision_layer = 256
@@ -29,3 +49,88 @@ metadata/_custom_type_script = "uid://ddrnxlbe14iwc"
 [node name="Inventory" type="Node" parent="ResourceManager" unique_id=350093731]
 script = ExtResource("4_e83rn")
 metadata/_custom_type_script = "uid://bfgubwhwi4600"
+
+[node name="inventory_display" type="Node3D" parent="." unique_id=536740733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+
+[node name="SubViewport" type="SubViewport" parent="inventory_display" unique_id=58168626 node_paths=PackedStringArray("resources")]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(800, 200)
+render_target_update_mode = 4
+script = ExtResource("5_km0sj")
+resources = NodePath("../../ResourceManager")
+
+[node name="HotBar" parent="inventory_display/SubViewport" unique_id=2141379013 instance=ExtResource("5_e83rn")]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -177.0
+offset_top = -54.5
+offset_right = 177.0
+offset_bottom = 54.5
+grow_vertical = 2
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper1/Slot1/VBoxContainer/ItemIcon" parent_id_path=PackedInt32Array(2141379013, 309176089) index="0" unique_id=353996574]
+size = Vector2i(50, 42)
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper2/Slot2/VBoxContainer/ItemIcon" parent_id_path=PackedInt32Array(2141379013, 481870786) index="0" unique_id=1719202972]
+size = Vector2i(50, 42)
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper3/Slot3/VBoxContainer/ItemIcon" parent_id_path=PackedInt32Array(2141379013, 584445046) index="0" unique_id=583328186]
+size = Vector2i(50, 42)
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper4/Slot4/VBoxContainer/ItemIcon" parent_id_path=PackedInt32Array(2141379013, 1886591620) index="0" unique_id=1930336815]
+size = Vector2i(50, 42)
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper5/Slot5/VBoxContainer/ItemIcon" parent_id_path=PackedInt32Array(2141379013, 134145754) index="0" unique_id=1784764696]
+size = Vector2i(50, 42)
+
+[node name="WeaponSlot" parent="inventory_display/SubViewport/HotBar" index="5" unique_id=2112399311]
+visible = false
+
+[node name="HealthPanel" type="PanelContainer" parent="inventory_display/SubViewport" unique_id=699434199]
+custom_minimum_size = Vector2(200, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e83rn")
+
+[node name="HealthLayout" type="VBoxContainer" parent="inventory_display/SubViewport/HealthPanel" unique_id=504935436]
+layout_mode = 2
+
+[node name="HealthHeader" type="HBoxContainer" parent="inventory_display/SubViewport/HealthPanel/HealthLayout" unique_id=921375217]
+layout_mode = 2
+
+[node name="HealthLabel" type="Label" parent="inventory_display/SubViewport/HealthPanel/HealthLayout/HealthHeader" unique_id=391785017]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6768507, 0.72618836, 0.76610327, 1)
+text = "HEALTH"
+
+[node name="HealthValue" type="Label" parent="inventory_display/SubViewport/HealthPanel/HealthLayout/HealthHeader" unique_id=1204006161]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100/100"
+
+[node name="HealthProgressBar" type="ProgressBar" parent="inventory_display/SubViewport/HealthPanel/HealthLayout" unique_id=383425350]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.14278495, 0.33661562, 0.2238529, 1)
+theme_override_styles/fill = SubResource("StyleBoxFlat_km0sj")
+value = 100.0
+show_percentage = false
+
+[node name="Sprite2D" type="Sprite3D" parent="inventory_display" unique_id=536600953]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0)
+pixel_size = 0.005
+billboard = 1
+texture = SubResource("ViewportTexture_6sknb")
+
+[editable path="inventory_display/SubViewport/HotBar"]

@@ -26,6 +26,21 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.23921569, 0.2784314, 0.30980393, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rhy7b"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14509805, 0.16862746, 0.19607843, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23921569, 0.2784314, 0.30980393, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21mc2"]
+bg_color = Color(0.44705883, 0.8392157, 0.6039216, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xv2uf"]
 content_margin_left = 12.0
 content_margin_top = 12.0
@@ -52,21 +67,6 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.23921569, 0.2784314, 0.30980393, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rhy7b"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
-bg_color = Color(0.14509805, 0.16862746, 0.19607843, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.23921569, 0.2784314, 0.30980393, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21mc2"]
-bg_color = Color(0.44705883, 0.8392157, 0.6039216, 1)
 
 [node name="GameplayHUD" type="CanvasLayer" unique_id=1954678161]
 follow_viewport_enabled = true
@@ -139,54 +139,6 @@ mouse_filter = 2
 [node name="BottomBar" type="HBoxContainer" parent="HUDRoot/MarginContainer/MainLayout" unique_id=2025075814]
 layout_mode = 2
 mouse_filter = 2
-
-[node name="TrustPanel" type="PanelContainer" parent="HUDRoot/MarginContainer/MainLayout/BottomBar" unique_id=2046647552]
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_xv2uf")
-
-[node name="TrustLayout" type="VBoxContainer" parent="HUDRoot/MarginContainer/MainLayout/BottomBar/TrustPanel" unique_id=1647722682]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="TrustHeader" type="HBoxContainer" parent="HUDRoot/MarginContainer/MainLayout/BottomBar/TrustPanel/TrustLayout" unique_id=2102748367]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="TrustLabel" type="Label" parent="HUDRoot/MarginContainer/MainLayout/BottomBar/TrustPanel/TrustLayout/TrustHeader" unique_id=371861808]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6768507, 0.72618836, 0.76610327, 1)
-theme_override_font_sizes/font_size = 16
-text = "BOSS TRUST"
-
-[node name="TrustValue" type="Label" parent="HUDRoot/MarginContainer/MainLayout/BottomBar/TrustPanel/TrustLayout/TrustHeader" unique_id=400442778]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "70/100"
-
-[node name="TrustProgressBar" type="ProgressBar" parent="HUDRoot/MarginContainer/MainLayout/BottomBar/TrustPanel/TrustLayout" unique_id=1388494799]
-custom_minimum_size = Vector2(15, 15)
-layout_mode = 2
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.14278495, 0.33661562, 0.2238529, 1)
-theme_override_styles/fill = SubResource("StyleBoxFlat_jrgql")
-value = 70.0
-show_percentage = false
-
-[node name="StatsPanel" type="PanelContainer" parent="HUDRoot/MarginContainer/MainLayout/BottomBar" unique_id=2048115128]
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_esywu")
-
-[node name="StatsLayout" type="VBoxContainer" parent="HUDRoot/MarginContainer/MainLayout/BottomBar/StatsPanel" unique_id=34607711]
-layout_mode = 2
-mouse_filter = 2
-alignment = 1
-
-[node name="ThievesCaughtLabel" type="Label" parent="HUDRoot/MarginContainer/MainLayout/BottomBar/StatsPanel/StatsLayout" unique_id=597819938]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "THIEVES CAUGHT: 0"
 
 [node name="HealthPanel" type="PanelContainer" parent="HUDRoot/MarginContainer/MainLayout/BottomBar" unique_id=1500406523]
 custom_minimum_size = Vector2(200, 0)
@@ -310,6 +262,62 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
+[node name="status" type="VBoxContainer" parent="HUDRoot" unique_id=796752902]
+layout_mode = 0
+offset_left = 805.0
+offset_top = 1.0
+offset_right = 1155.0
+offset_bottom = 401.0
+
+[node name="TrustPanel" type="PanelContainer" parent="HUDRoot/status" unique_id=2046647552]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xv2uf")
+
+[node name="TrustLayout" type="VBoxContainer" parent="HUDRoot/status/TrustPanel" unique_id=1647722682]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TrustHeader" type="HBoxContainer" parent="HUDRoot/status/TrustPanel/TrustLayout" unique_id=2102748367]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TrustLabel" type="Label" parent="HUDRoot/status/TrustPanel/TrustLayout/TrustHeader" unique_id=371861808]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6768507, 0.72618836, 0.76610327, 1)
+theme_override_font_sizes/font_size = 16
+text = "BOSS TRUST"
+
+[node name="TrustValue" type="Label" parent="HUDRoot/status/TrustPanel/TrustLayout/TrustHeader" unique_id=400442778]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "70/100"
+
+[node name="TrustProgressBar" type="ProgressBar" parent="HUDRoot/status/TrustPanel/TrustLayout" unique_id=1388494799]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.14278495, 0.33661562, 0.2238529, 1)
+theme_override_styles/fill = SubResource("StyleBoxFlat_jrgql")
+value = 70.0
+show_percentage = false
+
+[node name="StatsPanel" type="PanelContainer" parent="HUDRoot/status" unique_id=2048115128]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_esywu")
+
+[node name="StatsLayout" type="VBoxContainer" parent="HUDRoot/status/StatsPanel" unique_id=34607711]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ThievesCaughtLabel" type="Label" parent="HUDRoot/status/StatsPanel/StatsLayout" unique_id=597819938]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "THIEVES CAUGHT: 0"
+
 [node name="HotBar" type="HBoxContainer" parent="HUDRoot" unique_id=1635875741]
 layout_mode = 1
 anchors_preset = 7
@@ -317,9 +325,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -1.0
+offset_left = -180.0
 offset_top = -111.0
-offset_right = 353.0
+offset_right = 174.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 0

@@ -22,12 +22,18 @@ var current_interactable: InteractableObject = null
 
 
 var health = 100.0
+var stamina = 100.0
+var max_stamina = 100.0
+var running = false
+
 signal health_changed(current_health: float)
 
 var equipped_gun: RigidBody3D = null
 var item_held: Node3D
 var return_held_item: Callable
-const SPEED = 10.0
+var SPEED = 10.0
+const SPRINT_SPEED = 15.0
+const BASE_SPEED = 10.0
 const JUMP_VELOCITY = 4.5
 
 func _ready() -> void:
@@ -94,6 +100,11 @@ func _physics_process(delta: float) -> void:
 	if(is_on_floor()):
 		if animation_player.current_animation != "Interact" or not animation_player.is_playing():
 			if input_dir.length() > 0:
+				if(Input.is_action_pressed("sprint") and stamina > 0):
+					SPEED = SPRINT_SPEED
+					stamina -= 1 * delta
+				else:
+					SPEED = BASE_SPEED
 				if(is_instance_valid(item_held)):
 					animation_player.play("Run_Shoot")
 				else:

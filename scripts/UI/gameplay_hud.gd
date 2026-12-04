@@ -8,10 +8,10 @@ class_name GameplayHUD
 @onready var time_label: Label = $HUDRoot/MarginContainer/MainLayout/TopBar/TimePanel/TimeLabel
 @onready var money_label: Label = $HUDRoot/MarginContainer/MainLayout/TopBar/MoneyPanel/MoneyLabel
 
-@onready var trust_value: Label = $HUDRoot/MarginContainer/MainLayout/BottomBar/TrustPanel/TrustLayout/TrustHeader/TrustValue
-@onready var trust_bar: ProgressBar = $HUDRoot/MarginContainer/MainLayout/BottomBar/TrustPanel/TrustLayout/TrustProgressBar
+@onready var trust_value: Label = $HUDRoot/status/TrustPanel/TrustLayout/TrustHeader/TrustValue
+@onready var trust_bar: ProgressBar = $HUDRoot/status/TrustPanel/TrustLayout/TrustProgressBar
 
-@onready var thieves_caught_label: Label = $HUDRoot/MarginContainer/MainLayout/BottomBar/StatsPanel/StatsLayout/ThievesCaughtLabel
+@onready var thieves_caught_label: Label = %ThievesCaughtLabel
 
 # Health Bar
 @onready var health_value: Label = $HUDRoot/MarginContainer/MainLayout/BottomBar/HealthPanel/HealthLayout/HealthHeader/HealthValue 

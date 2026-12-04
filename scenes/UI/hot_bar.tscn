@@ -1,0 +1,330 @@
+[gd_scene format=3 uid="uid://mccj3e7nireu"]
+
+[node name="HotBar" type="HBoxContainer" unique_id=2141379013]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -111.0
+offset_right = 353.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="SlotWrapper1" type="Control" parent="." unique_id=1823033364]
+custom_minimum_size = Vector2(50, 70)
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="SlotWrapper1" unique_id=327467969]
+layout_mode = 0
+offset_left = -35.0
+offset_right = 85.0
+offset_bottom = 23.0
+size_flags_horizontal = 4
+horizontal_alignment = 1
+
+[node name="Slot1" type="PanelContainer" parent="SlotWrapper1" unique_id=465103111]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_top = 25.0
+offset_right = 50.0
+offset_bottom = 107.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SlotWrapper1/Slot1" unique_id=1887153619]
+layout_mode = 2
+
+[node name="ItemIcon" type="SubViewportContainer" parent="SlotWrapper1/Slot1/VBoxContainer" unique_id=309176089]
+custom_minimum_size = Vector2(40, 42)
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SlotWrapper1/Slot1/VBoxContainer/ItemIcon" unique_id=353996574]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(2, 2)
+size_2d_override = Vector2i(128, 128)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="PreviewRoot" type="Node3D" parent="SlotWrapper1/Slot1/VBoxContainer/ItemIcon/SubViewport" unique_id=1107272613]
+
+[node name="Camera3D" type="Camera3D" parent="SlotWrapper1/Slot1/VBoxContainer/ItemIcon/SubViewport/PreviewRoot" unique_id=1381053042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+current = true
+fov = 40.0
+far = 100.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SlotWrapper1/Slot1/VBoxContainer/ItemIcon/SubViewport/PreviewRoot" unique_id=1578064554]
+
+[node name="ItemQuantity" type="Label" parent="SlotWrapper1/Slot1/VBoxContainer" unique_id=1155840319]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "0/15"
+horizontal_alignment = 1
+
+[node name="SlotNumber" type="Label" parent="SlotWrapper1/Slot1/VBoxContainer" unique_id=1286382665]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "1"
+horizontal_alignment = 1
+
+[node name="SlotWrapper2" type="Control" parent="." unique_id=1603974948]
+custom_minimum_size = Vector2(50, 70)
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="SlotWrapper2" unique_id=2016845239]
+layout_mode = 0
+offset_left = -35.0
+offset_right = 85.0
+offset_bottom = 23.0
+size_flags_horizontal = 4
+horizontal_alignment = 1
+
+[node name="Slot2" type="PanelContainer" parent="SlotWrapper2" unique_id=1683937983]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_top = 25.0
+offset_right = 50.0
+offset_bottom = 107.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SlotWrapper2/Slot2" unique_id=1532189223]
+layout_mode = 2
+
+[node name="ItemIcon" type="SubViewportContainer" parent="SlotWrapper2/Slot2/VBoxContainer" unique_id=481870786]
+custom_minimum_size = Vector2(40, 42)
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SlotWrapper2/Slot2/VBoxContainer/ItemIcon" unique_id=1719202972]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(2, 2)
+size_2d_override = Vector2i(128, 128)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="PreviewRoot" type="Node3D" parent="SlotWrapper2/Slot2/VBoxContainer/ItemIcon/SubViewport" unique_id=558116573]
+
+[node name="Camera3D" type="Camera3D" parent="SlotWrapper2/Slot2/VBoxContainer/ItemIcon/SubViewport/PreviewRoot" unique_id=1824783341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+current = true
+fov = 40.0
+far = 100.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SlotWrapper2/Slot2/VBoxContainer/ItemIcon/SubViewport/PreviewRoot" unique_id=1307871064]
+
+[node name="ItemQuantity" type="Label" parent="SlotWrapper2/Slot2/VBoxContainer" unique_id=750073878]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "0/15"
+horizontal_alignment = 1
+
+[node name="SlotNumber" type="Label" parent="SlotWrapper2/Slot2/VBoxContainer" unique_id=685472922]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "2"
+horizontal_alignment = 1
+
+[node name="SlotWrapper3" type="Control" parent="." unique_id=2026850197]
+custom_minimum_size = Vector2(50, 70)
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="SlotWrapper3" unique_id=1444480155]
+layout_mode = 0
+offset_left = -35.0
+offset_right = 85.0
+offset_bottom = 23.0
+size_flags_horizontal = 4
+horizontal_alignment = 1
+
+[node name="Slot3" type="PanelContainer" parent="SlotWrapper3" unique_id=1402698226]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_top = 25.0
+offset_right = 50.0
+offset_bottom = 107.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SlotWrapper3/Slot3" unique_id=1138460691]
+layout_mode = 2
+
+[node name="ItemIcon" type="SubViewportContainer" parent="SlotWrapper3/Slot3/VBoxContainer" unique_id=584445046]
+custom_minimum_size = Vector2(40, 42)
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SlotWrapper3/Slot3/VBoxContainer/ItemIcon" unique_id=583328186]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(2, 2)
+size_2d_override = Vector2i(128, 128)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="PreviewRoot" type="Node3D" parent="SlotWrapper3/Slot3/VBoxContainer/ItemIcon/SubViewport" unique_id=583882918]
+
+[node name="Camera3D" type="Camera3D" parent="SlotWrapper3/Slot3/VBoxContainer/ItemIcon/SubViewport/PreviewRoot" unique_id=386004791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+current = true
+fov = 40.0
+far = 100.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SlotWrapper3/Slot3/VBoxContainer/ItemIcon/SubViewport/PreviewRoot" unique_id=147900554]
+
+[node name="ItemQuantity" type="Label" parent="SlotWrapper3/Slot3/VBoxContainer" unique_id=35830212]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "0/15"
+horizontal_alignment = 1
+
+[node name="SlotNumber" type="Label" parent="SlotWrapper3/Slot3/VBoxContainer" unique_id=1063832760]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "3"
+horizontal_alignment = 1
+
+[node name="SlotWrapper4" type="Control" parent="." unique_id=1497978075]
+custom_minimum_size = Vector2(50, 70)
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="SlotWrapper4" unique_id=635396814]
+layout_mode = 0
+offset_left = -35.0
+offset_right = 85.0
+offset_bottom = 23.0
+size_flags_horizontal = 4
+horizontal_alignment = 1
+
+[node name="Slot4" type="PanelContainer" parent="SlotWrapper4" unique_id=684178290]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_top = 25.0
+offset_right = 50.0
+offset_bottom = 107.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SlotWrapper4/Slot4" unique_id=197940502]
+layout_mode = 2
+
+[node name="ItemIcon" type="SubViewportContainer" parent="SlotWrapper4/Slot4/VBoxContainer" unique_id=1886591620]
+custom_minimum_size = Vector2(40, 42)
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SlotWrapper4/Slot4/VBoxContainer/ItemIcon" unique_id=1930336815]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(2, 2)
+size_2d_override = Vector2i(128, 128)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="PreviewRoot" type="Node3D" parent="SlotWrapper4/Slot4/VBoxContainer/ItemIcon/SubViewport" unique_id=499432452]
+
+[node name="Camera3D" type="Camera3D" parent="SlotWrapper4/Slot4/VBoxContainer/ItemIcon/SubViewport/PreviewRoot" unique_id=1592490527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+current = true
+fov = 40.0
+far = 100.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SlotWrapper4/Slot4/VBoxContainer/ItemIcon/SubViewport/PreviewRoot" unique_id=1713310079]
+
+[node name="ItemQuantity" type="Label" parent="SlotWrapper4/Slot4/VBoxContainer" unique_id=590609487]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "0/15"
+horizontal_alignment = 1
+
+[node name="SlotNumber" type="Label" parent="SlotWrapper4/Slot4/VBoxContainer" unique_id=799949240]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "4"
+horizontal_alignment = 1
+
+[node name="SlotWrapper5" type="Control" parent="." unique_id=2031984149]
+custom_minimum_size = Vector2(50, 70)
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="SlotWrapper5" unique_id=718794963]
+layout_mode = 0
+offset_left = -35.0
+offset_right = 85.0
+offset_bottom = 23.0
+size_flags_horizontal = 4
+horizontal_alignment = 1
+
+[node name="Slot5" type="PanelContainer" parent="SlotWrapper5" unique_id=386310037]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_top = 25.0
+offset_right = 50.0
+offset_bottom = 107.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SlotWrapper5/Slot5" unique_id=808179314]
+layout_mode = 2
+
+[node name="ItemIcon" type="SubViewportContainer" parent="SlotWrapper5/Slot5/VBoxContainer" unique_id=134145754]
+custom_minimum_size = Vector2(40, 42)
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SlotWrapper5/Slot5/VBoxContainer/ItemIcon" unique_id=1784764696]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(2, 2)
+size_2d_override = Vector2i(128, 128)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="PreviewRoot" type="Node3D" parent="SlotWrapper5/Slot5/VBoxContainer/ItemIcon/SubViewport" unique_id=1591974609]
+
+[node name="Camera3D" type="Camera3D" parent="SlotWrapper5/Slot5/VBoxContainer/ItemIcon/SubViewport/PreviewRoot" unique_id=2066757094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+current = true
+fov = 40.0
+far = 100.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SlotWrapper5/Slot5/VBoxContainer/ItemIcon/SubViewport/PreviewRoot" unique_id=117534111]
+
+[node name="ItemQuantity" type="Label" parent="SlotWrapper5/Slot5/VBoxContainer" unique_id=5452594]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "0/15"
+horizontal_alignment = 1
+
+[node name="SlotNumber" type="Label" parent="SlotWrapper5/Slot5/VBoxContainer" unique_id=1033352550]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "5"
+horizontal_alignment = 1
+
+[node name="WeaponSlot" type="PanelContainer" parent="." unique_id=2112399311]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WeaponSlot" unique_id=1743693446]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="WeaponIcon" type="TextureRect" parent="WeaponSlot/VBoxContainer" unique_id=1660891935]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Spacer" type="Label" parent="WeaponSlot/VBoxContainer" unique_id=2131407618]
+layout_mode = 2
+
+[node name="WeaponName" type="Label" parent="WeaponSlot/VBoxContainer" unique_id=482184041]
+layout_mode = 2
+text = "Weapon"
+horizontal_alignment = 1
