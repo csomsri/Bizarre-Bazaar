@@ -3,7 +3,7 @@
 		"total_shifts": 4,
 		"start_hour": 22,
 		"length_hours": 8,
-		"length_seconds": 60.0
+		"length_seconds": 300.0
 	},
 	"clock": {
 		"press_depth": 0.05,

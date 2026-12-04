@@ -2,7 +2,15 @@
 
 [ext_resource type="Script" uid="uid://5vkstjf8ab1a" path="res://scripts/characters/player/player.gd" id="1_lpr2q"]
 [ext_resource type="PackedScene" uid="uid://ueriul7i44i1" path="res://assets/characters/players/Casual_2.gltf" id="2_7oglf"]
+[ext_resource type="Animation" path="res://Idle_Box.tres" id="3_0dk7t"]
 [ext_resource type="Script" uid="uid://dlxwtusn8l6gj" path="res://scenes/characters/center_container.gd" id="3_s2d2d"]
+[ext_resource type="Animation" path="res://Walk_Box.tres" id="4_ofvhd"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lpr2q"]
+_data = {
+&"Idle_Box": ExtResource("3_0dk7t"),
+&"Walk_Box": ExtResource("4_ofvhd")
+}
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6sknb"]
 
@@ -22,7 +30,7 @@ collide_with_areas = true
 
 [node name="Casual_2" parent="." unique_id=588809117 instance=ExtResource("2_7oglf")]
 
-[node name="Skeleton3D" parent="Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(588809117, 406184878) index="0" unique_id=1278738672]
+[node name="Skeleton3D" parent="Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(588809117, 1783603034) index="0" unique_id=1419184622]
 bones/1/rotation = Quaternion(0, 0.23553044, 0, 0.97186697)
 bones/3/rotation = Quaternion(0.04778156, 4.3005366e-07, 2.8440345e-08, 0.9988578)
 bones/4/rotation = Quaternion(0.08546471, -0.23748349, 0.011578166, 0.96755534)
@@ -86,6 +94,17 @@ bone_idx = 34
 
 [node name="GroceryHold" type="Marker3D" parent="Casual_2/CharacterArmature/Skeleton3D/GroceryHandAttachment" unique_id=1921911965]
 transform = Transform3D(1, 0, -4.3481123e-08, 3.7252903e-09, 1, -2.7939677e-09, 3.9872248e-08, 5.5879354e-09, 1, -0.012067437, 0.15922132, -0.032080293)
+
+[node name="BoxAttachment" type="BoneAttachment3D" parent="Casual_2/CharacterArmature/Skeleton3D" index="5" unique_id=1412318881]
+transform = Transform3D(0.99998754, -0.0024660805, -0.004293918, 0.0018402331, 0.9901367, -0.14009356, 0.0045972154, 0.14008388, 0.9901289, 0.004415447, 1.338954, 0.065881744)
+bone_name = "Chest"
+bone_idx = 5
+
+[node name="BoxHold" type="Marker3D" parent="Casual_2/CharacterArmature/Skeleton3D/BoxAttachment" unique_id=236704794]
+transform = Transform3D(1, 1.4370016e-10, 0, 4.5474735e-12, 1, 9.313226e-09, 1.4551915e-10, 0, 1, -0.0001854652, -0.2214464, 0.47460434)
+
+[node name="AnimationPlayer" parent="Casual_2" index="1" unique_id=1604871210]
+libraries/custom = SubResource("AnimationLibrary_lpr2q")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1291874348]
 

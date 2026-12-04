@@ -95,6 +95,7 @@ script = ExtResource("1_5x035")
 traffic_car = ExtResource("2_2o3to")
 car_assets = Array[PackedScene]([ExtResource("3_qt5uc"), ExtResource("4_t1ry6"), ExtResource("5_mwu6i")])
 speed = 25.0
+parking_chance = 0.4
 
 [node name="StraightPath1" type="Path3D" parent="." unique_id=1064036575]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9397583, 0, -14.182489)

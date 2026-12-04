@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cgaijbmkgb1ex"]
+
+[ext_resource type="Texture2D" uid="uid://xtarqltl3cjg" path="res://assets/store_shelves/Paper005.png" id="1_mvxix"]
+
+[resource]
+cull_mode = 2
+albedo_color = Color(0.8379242, 0.7644541, 0.34792843, 1)
+albedo_texture = ExtResource("1_mvxix")
+roughness_texture_channel = 4
+normal_enabled = true
+heightmap_enabled = true
+heightmap_scale = 1.0
+uv1_scale = Vector3(0.89, 0.89, 0.89)
+uv1_triplanar_sharpness = 24.740623

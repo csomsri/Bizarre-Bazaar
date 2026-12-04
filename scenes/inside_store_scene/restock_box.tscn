@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ckr8qfn0t5yka"]
+
+[ext_resource type="PackedScene" uid="uid://ch34u6l5utlfg" path="res://assets/store_shelves/box.blend" id="1_vimum"]
+[ext_resource type="Texture2D" uid="uid://xtarqltl3cjg" path="res://assets/store_shelves/Paper005.png" id="2_vimum"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3m0aq"]
+cull_mode = 2
+albedo_texture = ExtResource("2_vimum")
+albedo_texture_force_srgb = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1adk"]
+cull_mode = 2
+albedo_texture = ExtResource("2_vimum")
+albedo_texture_force_srgb = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_e0paw"]
+size = Vector3(1.99, 0.01, 0.162)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7nkh1"]
+cull_mode = 2
+albedo_texture = ExtResource("2_vimum")
+albedo_texture_force_srgb = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_84dtn"]
+size = Vector3(3.1533813, 2.1684036, 3.1624756)
+
+[node name="RestockBox" type="RigidBody3D" unique_id=353111110]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mass = 2.0
+
+[node name="box" parent="." unique_id=806382233 instance=ExtResource("1_vimum")]
+
+[node name="Cube" parent="box" index="0" unique_id=1697265791]
+material_override = SubResource("StandardMaterial3D_3m0aq")
+
+[node name="Cube_001" parent="box" index="1" unique_id=547981376]
+material_override = SubResource("StandardMaterial3D_g1adk")
+
+[node name="TapeLeft" type="MeshInstance3D" parent="box/Cube_001" index="0" unique_id=709125932]
+transform = Transform3D(0.99999166, 0, 0, 0, 0.99999964, 0, 0, 0, 0.99999166, 0.02458305, 0, -0.95512724)
+mesh = SubResource("BoxMesh_e0paw")
+
+[node name="Cube_003" parent="box" index="2" unique_id=1498197183]
+material_override = SubResource("StandardMaterial3D_7nkh1")
+
+[node name="TapeRight" type="MeshInstance3D" parent="box/Cube_003" index="0" unique_id=436182331]
+transform = Transform3D(0.9999916, 0, 0, 0, 0.99999964, 0, 0, 0, 0.9999916, -0.11982323, 0.0026994348, 0.8727218)
+mesh = SubResource("BoxMesh_e0paw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1409982663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0033874512, -0.0008907318, 0.004211426)
+shape = SubResource("BoxShape3D_84dtn")
+
+[editable path="box"]
