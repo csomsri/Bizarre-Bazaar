@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cv2p62sl6u7i5"]
 
 [ext_resource type="Script" uid="uid://b8istys2l4dd8" path="res://scripts/characters/npcs/petty_thief.gd" id="1_qqs54"]
+[ext_resource type="PackedScene" uid="uid://bel2ml7rhesls" path="res://assets/characters/Casual_Hoodie.gltf" id="2_3hi33"]
 [ext_resource type="ArrayMesh" uid="uid://bgvydn88mtuq6" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/obj/snowman_A.obj" id="2_qqs54"]
 [ext_resource type="Script" uid="uid://ddrnxlbe14iwc" path="res://scripts/characters/resource_manager.gd" id="3_3hi33"]
 [ext_resource type="Script" uid="uid://bfgubwhwi4600" path="res://scripts/characters/inventory.gd" id="4_exkq7"]
@@ -13,8 +14,11 @@ collision_layer = 256
 script = ExtResource("1_qqs54")
 aisle_entry_distance = 5.0
 
+[node name="Casual_Hoodie" parent="." unique_id=792331654 instance=ExtResource("2_3hi33")]
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=78538638]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+visible = false
 mesh = ExtResource("2_qqs54")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1003508923]

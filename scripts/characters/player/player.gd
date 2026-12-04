@@ -24,8 +24,16 @@ var current_interactable: InteractableObject = null
 var health = 100.0
 var stamina = 100.0
 var max_stamina = 100.0
+var stamina_recovery = 5.0
+var regen = false
+var regen_delay = 2.5
+var regen_timer = 0.0
+var min_stamina = 15.0
+var depleted = false 
 var running = false
-
+var player_fov = 75.0
+var player_sprint_fov = 90.0
+var player_change_fov = 5.0
 signal health_changed(current_health: float)
 
 var equipped_gun: RigidBody3D = null
@@ -97,14 +105,32 @@ func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("right", "left", "backward", "forward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	#
+	running = Input.is_action_pressed("sprint") and stamina > 0 and depleted == false and input_dir.length() > 0
+	if(stamina <= 0.0):
+		depleted = true
+	elif(stamina >= min_stamina):
+		depleted = false
+	if(running):
+		SPEED = SPRINT_SPEED
+		stamina = maxf(stamina - 1 * delta, 0.0)
+		if(stamina > 0.0):
+			camera_move.fov = lerpf(camera_move.fov, player_sprint_fov, delta * player_change_fov)
+		else:
+			camera_move.fov = lerpf(camera_move.fov, player_fov, delta * player_change_fov)
+		regen = false
+		regen_timer = 0.0
+	else:
+		SPEED = BASE_SPEED
+		camera_move.fov = lerpf(camera_move.fov, player_fov, delta * player_change_fov)
+		regen_timer += delta
+		if(regen_timer >= regen_delay):
+			regen = true
+		if(regen):
+			stamina = minf(stamina + stamina_recovery * delta, max_stamina)
 	if(is_on_floor()):
 		if animation_player.current_animation != "Interact" or not animation_player.is_playing():
 			if input_dir.length() > 0:
-				if(Input.is_action_pressed("sprint") and stamina > 0):
-					SPEED = SPRINT_SPEED
-					stamina -= 1 * delta
-				else:
-					SPEED = BASE_SPEED
+				
 				if(is_instance_valid(item_held)):
 					animation_player.play("Run_Shoot")
 				else:
