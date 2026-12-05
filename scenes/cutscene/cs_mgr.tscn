@@ -2,10 +2,14 @@
 
 [ext_resource type="Script" uid="uid://5twlpgmvv60l" path="res://scripts/cutscene/cs_mgr.gd" id="1_qhs6b"]
 [ext_resource type="Script" uid="uid://b1myeapdc68dh" path="res://scripts/cutscene/cs_runner.gd" id="2_euo0m"]
+[ext_resource type="PackedScene" uid="uid://bfyl6gapn67vg" path="res://audio/cutscene/title_items.tscn" id="3_d43ub"]
 [ext_resource type="FontFile" uid="uid://3rslrmsrjlrb" path="res://assets/fonts/Bangers-Regular.ttf" id="3_dicso"]
 [ext_resource type="AudioStream" uid="uid://d25m8xtygjslr" path="res://audio/cutscene/cinematic-boom.wav" id="3_nlmv1"]
 [ext_resource type="PackedScene" uid="uid://dfg1yqw1y75pd" path="res://scenes/UI/dialogue_box.tscn" id="4_14c3p"]
 [ext_resource type="AudioStream" uid="uid://cfkb2d08fcfhw" path="res://audio/cutscene/birds-morning.wav" id="4_dicso"]
+[ext_resource type="FontFile" uid="uid://bbct26204xllb" path="res://assets/fonts/VT323-Regular.ttf" id="5_4pueq"]
+[ext_resource type="Script" uid="uid://c11tm4wy1k2gs" path="res://scripts/cutscene/tagline_flicker.gd" id="6_e7jsx"]
+[ext_resource type="AudioStream" uid="uid://jljkh3iocwcm" path="res://audio/cutscene/title_song.mp3" id="10_xy7b8"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_s3heg"]
 font = ExtResource("3_dicso")
@@ -18,6 +22,14 @@ font = ExtResource("3_dicso")
 font_size = 120
 font_color = Color(0.11764706, 0.49803922, 0.8784314, 1)
 outline_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_e7jsx"]
+font = ExtResource("5_4pueq")
+font_size = 32
+font_color = Color(0.49019608, 1, 0.61960787, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0.49019608, 1, 0.61960787, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_fbwfp"]
 font_size = 80
@@ -49,29 +61,57 @@ color = Color(0, 0, 0, 1)
 
 [node name="TitleScreen" type="Control" parent="CutsceneUI" unique_id=470540113]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ItemsView" type="SubViewportContainer" parent="CutsceneUI/TitleScreen" unique_id=451330153]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="CutsceneUI/TitleScreen/ItemsView" unique_id=1184900423]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="CutsceneUI/TitleScreen/ItemsView/SubViewport" unique_id=1752073448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="CutsceneUI/TitleScreen/ItemsView/SubViewport" unique_id=472218297]
+
+[node name="Items" parent="CutsceneUI/TitleScreen/ItemsView/SubViewport" unique_id=1272318694 instance=ExtResource("3_d43ub")]
 
 [node name="Logo" type="Control" parent="CutsceneUI/TitleScreen" unique_id=581377180]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("6_e7jsx")
+min_wait = 2.0
+dim_alpha = 0.1
 
 [node name="Bizzare" type="Label" parent="CutsceneUI/TitleScreen/Logo" unique_id=1711646990]
 layout_mode = 0
-offset_left = 220.0
+offset_left = 240.0
 offset_top = 123.0
-offset_right = 545.0
+offset_right = 565.0
 offset_bottom = 251.0
 text = "Bizzare"
 label_settings = SubResource("LabelSettings_s3heg")
 
 [node name="Bazaar" type="Label" parent="CutsceneUI/TitleScreen/Logo" unique_id=118326393]
 layout_mode = 0
-offset_left = 551.0
+offset_left = 571.0
 offset_top = 171.0
-offset_right = 915.0
+offset_right = 935.0
 offset_bottom = 299.0
 text = "Bazaar"
 label_settings = SubResource("LabelSettings_75vkg")
@@ -83,16 +123,36 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 493.0
-offset_top = 388.0
-offset_right = 584.0
-offset_bottom = 431.0
+offset_left = -45.5
+offset_top = 98.5
+offset_right = 45.5
+offset_bottom = 141.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_dicso")
 theme_override_font_sizes/font_size = 32
 text = "- PLAY -
 "
+
+[node name="TagLine" type="Label" parent="CutsceneUI/TitleScreen" unique_id=95378115]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -237.5
+offset_top = 13.5
+offset_right = 237.5
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.49019608, 1, 0.61960787, 1)
+theme_override_fonts/font = ExtResource("5_4pueq")
+theme_override_font_sizes/font_size = 32
+text = "NOW HIRING · NIGHT SHIFT · ASK INSIDE"
+label_settings = SubResource("LabelSettings_e7jsx")
+script = ExtResource("6_e7jsx")
 
 [node name="TopBar" type="ColorRect" parent="CutsceneUI" unique_id=653699056]
 custom_minimum_size = Vector2(0, 80)
@@ -120,6 +180,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.49019608, 1, 0.61960787, 1)
+theme_override_colors/font_shadow_color = Color(0.49019608, 1, 0.61960787, 1)
 text = "NIGHT 2"
 label_settings = SubResource("LabelSettings_fbwfp")
 horizontal_alignment = 1
@@ -136,3 +198,6 @@ stream = ExtResource("4_dicso")
 
 [node name="TitleSound" type="AudioStreamPlayer" parent="Sounds" unique_id=658733079]
 stream = ExtResource("3_nlmv1")
+
+[node name="TitleMusic" type="AudioStreamPlayer" parent="Sounds" unique_id=821641894]
+stream = ExtResource("10_xy7b8")

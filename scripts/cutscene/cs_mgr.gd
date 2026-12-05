@@ -67,6 +67,7 @@ func _ready() -> void:
 	timelapse_from_hour = fmod(GameSettings.get_value("shift", "start_hour") + GameSettings.get_value("shift", "length_hours"),24)
 	timelapse_to_hour = GameSettings.get_value("shift", "start_hour")
 	
+	print("cs_mgr at: ", get_path(), " | owner: ", owner, " | scene: ", get_tree().current_scene) # DELETE
 	# wait for entire terrain scene to be ready
 	await owner.ready
 	
@@ -83,10 +84,12 @@ func _ready() -> void:
 	var ctx := _build_ctx(0)
 	var commands:Array[CutsceneCommand] = _title_screen_cs_commands()
 	await runner.run(commands, ctx)
+	$Sounds/TitleMusic.play()
 	
 	# wait for player to start the game
 	play_button.grab_focus()
 	await play_button.pressed
+	_fade_out_sound($Sounds/TitleMusic, 2.0)
 	
 	# load and run opening cutscene
 	commands = _game_intro_cs_commands()
@@ -95,6 +98,13 @@ func _ready() -> void:
 	_restore_gameplay_ui()
 	ShiftMgr.start_shift(1, 22.5)
 	
+func _fade_out_sound(player: AudioStreamPlayer, duration: float) -> void:
+	var start_db := player.volume_db
+	var tween := create_tween()
+	tween.tween_property(player, "volume_db", -60.0, duration)
+	tween.tween_callback(player.stop)
+	tween.tween_callback(func(): player.volume_db = start_db)	
+		
 func _on_shift_ended(shift_no:int) -> void:
 	_hide_gameplay_ui()
 	# init cutscne context
