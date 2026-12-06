@@ -25,7 +25,7 @@ albedo_texture_force_srgb = true
 size = Vector3(3.1533813, 2.1684036, 3.1624756)
 
 [node name="RestockBox" type="RigidBody3D" unique_id=353111110]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 mass = 2.0
 
 [node name="box" parent="." unique_id=806382233 instance=ExtResource("1_vimum")]
