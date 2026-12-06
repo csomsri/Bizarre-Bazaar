@@ -8,6 +8,11 @@ class AisleDetour:
 	var shelf: Shelf
 
 
+# This is so that when customers enter the store
+# They will go at the reverse order not including the
+# outside point
+const FIXED_START_COUNT: int = 3
+
 var waypoint_index: int = 0
 var completed_laps: int = 0
 var rejoining_walkway: bool = false
@@ -16,15 +21,13 @@ var visited_aisles: Array[Aisle] = []
 
 
 func get_waypoint(route: AisleRoute) -> Marker3D:
-	var waypoint_count := route.waypoints.size()
-	if waypoint_index < 0 or waypoint_index >= waypoint_count:
+	var count := route.waypoints.size()
+	if waypoint_index < 0 or waypoint_index >= count:
 		return null
-	
+
 	var marker_index := waypoint_index
-	
-	# Change in reverse order
-	if reverse_order and waypoint_index > 0:
-		marker_index = waypoint_count - waypoint_index
+	if reverse_order and waypoint_index >= FIXED_START_COUNT:
+		marker_index = count - 1 - (waypoint_index - FIXED_START_COUNT)
 
 	return route.waypoints[marker_index]
 
@@ -39,7 +42,7 @@ func advance(route: AisleRoute, shopping_complete: bool, max_laps: int) -> bool:
 	if shopping_complete or completed_laps >= max_laps:
 		return false
 
-	waypoint_index = 0
+	waypoint_index = FIXED_START_COUNT - 1
 	visited_aisles.clear()
 	return true
 

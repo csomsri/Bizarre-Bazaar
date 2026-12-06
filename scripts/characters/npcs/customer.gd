@@ -320,6 +320,11 @@ func confront() -> void:
 	confrontation()
 
 
+# Confronts the customer
+func can_pickup() -> bool:
+	return state != State.CONFRONTED and not is_queued_for_deletion()
+
+
 func confrontation() -> void:
 
 	var customer_dialogues: Array[String] = [
@@ -367,6 +372,17 @@ func confrontation() -> void:
 	player.view_camera.transform = original_camera_transform
 	player.controls_enabled = true
 
+
+# Dialogue option once confronted
+func show_dialogue(speaker: String, text: String) -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	if not is_instance_valid(player):
+		return
+	
+	# Maybe need to fix
+	var hud := player.get_node_or_null("../GameplayHUD") as GameplayHUD
+	if is_instance_valid(hud):
+		await hud.show_customer_dialogue(speaker, text)
 
 func _stop_with_error(message: String) -> void:
 	push_warning(message)

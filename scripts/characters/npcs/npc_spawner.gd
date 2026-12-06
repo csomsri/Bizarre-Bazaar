@@ -117,7 +117,7 @@ func spawn_npc(arrival_marker: Marker3D = null) -> Customer:
 	if is_instance_valid(arrival_marker):
 		marker = arrival_marker
 		customer.parked_car_marker = arrival_marker
-		customer.arrival_pause = randf_range(0.6, 1.2)
+		customer.arrival_pause = randf_range(1.0, 3.0)
 		
 		if is_instance_valid(traffic_manager):
 			var release_car := Callable(traffic_manager, "free_parked_car")

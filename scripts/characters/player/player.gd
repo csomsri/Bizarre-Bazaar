@@ -73,9 +73,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	# UI/Interaction: Checking for if object is interactable
+	# 				  also checks if already in dialogue or not
+	if gameplay_hud.customer_dialogue_active:
+		return
+
 	check_for_interactable()
 	if Input.is_action_just_pressed("interact") and current_interactable != null:
 		current_interactable.interact()
+		if gameplay_hud.customer_dialogue_active:
+			return
 	
 	# UI/Interaction: TEMP: Testing if player health bar works
 	if Input.is_action_just_pressed("test_damage"):

@@ -30,6 +30,11 @@ class_name GameplayHUD
 # Hotbar
 @onready var hotbar: HBoxContainer = $HUDRoot/HotBar
 
+# Customer
+@onready var customer_dialogue := get_node_or_null("CustomerDialogue") as DialogueBox
+var customer_dialogue_active: bool = false
+
+
 # FUNCTIONS: Use these in scripts to update HUD
 func _ready() -> void:
 	# Weapons Controls + Restock Tasks Panel Hidden
@@ -277,6 +282,30 @@ func update_hotbar_selection() -> void:
 			slot.modulate = Color(1, 1, 1)
 			
 			
+
+# NPC Confrontation Section
+func show_customer_dialogue(speaker: String, text: String) -> void:
+	if not is_instance_valid(customer_dialogue):
+		push_warning("GameplayHUD: Add a CustomerDialogue child.")
+		return
+
+	if customer_dialogue_active:
+		return
+
+	customer_dialogue_active = true
+	hide_interaction_prompt()
+
+	customer_dialogue.show_box()
+	customer_dialogue.show_line(speaker, text)
+	await customer_dialogue.continue_pressed
+	customer_dialogue.hide_box()
+
+	# Stop other interactions
+	while Input.is_action_pressed("interact"):
+		await get_tree().process_frame
+
+	customer_dialogue_active = false
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:

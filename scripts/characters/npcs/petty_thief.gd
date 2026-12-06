@@ -23,24 +23,30 @@ func confront() -> void:
 
 
 func confrontation() -> void:
+	if has_confronted or not resources.inventory.has_unpaid_items():
+		await super.confrontation()
+		return
+
+	# Now we confront
+	has_confronted = true
 	if is_complacent:
-		complacent_thief()
+		await show_dialogue("Customer", "Chill gonk, its only a snack.")
 		return_unpaid_items()
 	else:
-		aggresive_thief()
-	
+		await show_dialogue("Customer", "These hot fries are mine!!!")
+
 	leave_through_exit()
 	
 
-# Dialogue Options
+# Dialogue Options THIEF CACTIONS ADD LATER
 func complacent_thief() -> void:
-	print("Chill Choom, it's only a KitKat")
+	
 	# DIALOGUE BOX:
 	return
 	
 	
 func aggresive_thief() -> void:
-	print("These hot fries mean everything to me!!")
+	await show_dialogue("Customer", "These hotfries are mine!!")
 	return
 
 
