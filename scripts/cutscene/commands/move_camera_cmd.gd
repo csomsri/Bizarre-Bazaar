@@ -16,6 +16,11 @@ func execute(ctx: CutsceneContext) -> void:
 		
 	# move the camera to the position, and switch to it
 	var marker = ctx.camera_shots[cam_shot]
+	
+	print("Camera: ", ctx.camera)
+	print("Marker: ", marker)
+	print("Camera shots: ", ctx.camera_shots)
+
 	ctx.camera.global_transform = marker.global_transform
 	ctx.camera.make_current()
 	

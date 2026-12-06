@@ -27,6 +27,9 @@ bg_color = Color(0.44705883, 0.8392157, 0.6039216, 1)
 [sub_resource type="ViewportTexture" id="ViewportTexture_6sknb"]
 viewport_path = NodePath("inventory_display/SubViewport")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_84dtn"]
+size = Vector3(1, 1.355957, 1.9897308)
+
 [node name="Customer" type="CharacterBody3D" unique_id=1908997502]
 collision_layer = 256
 script = ExtResource("1_h8lsi")
@@ -147,5 +150,15 @@ transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0,
 pixel_size = 0.005
 billboard = 1
 texture = SubResource("ViewportTexture_6sknb")
+
+[node name="CustomerConfrontMarker" type="Marker3D" parent="." unique_id=21672865]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1.5570886, -1.1603607)
+
+[node name="Confront_Zone" type="Area3D" parent="." unique_id=1817588577]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Confront_Zone" unique_id=583561441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17797852, -1.0812912)
+shape = SubResource("BoxShape3D_84dtn")
 
 [editable path="inventory_display/SubViewport/HotBar"]

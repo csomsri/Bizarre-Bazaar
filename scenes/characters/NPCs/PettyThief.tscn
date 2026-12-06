@@ -9,6 +9,9 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kg2ys"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_3hi33"]
+size = Vector3(1, 1.355957, 1.9897308)
+
 [node name="PettyThief" type="CharacterBody3D" unique_id=1908997502]
 collision_layer = 256
 script = ExtResource("1_qqs54")
@@ -42,3 +45,9 @@ prompt_text = "Confront about unpaid items"
 interaction_target = NodePath("..")
 interaction_method = "confront"
 metadata/_custom_type_script = "uid://cenqe01flanni"
+
+[node name="Confront_Zone" type="Area3D" parent="." unique_id=1853352067]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Confront_Zone" unique_id=2083758348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17797852, -1.0812912)
+shape = SubResource("BoxShape3D_3hi33")

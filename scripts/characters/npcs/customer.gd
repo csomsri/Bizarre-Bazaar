@@ -1,6 +1,44 @@
 class_name Customer
 extends CharacterBody3D
 
+var customer_names: Array[String] = [
+	"Arthur Morgan",
+	"Bob Baboy",
+	"Emily Winters",
+	"Walter White",
+	"Freddy Harar",
+	"Susan Miller",
+	"Greg Normalman",
+	"Barry Flashmann",
+	"Kanna Beans",
+	"Bean San Toast",
+	"David Martinez",
+	"Margaret Ta",
+	"Peter Pancakes",
+	"George Ordinary",
+	"Frank Nobody",
+	"Todd Mahkar",
+	"Ronald Burger",
+	"Jerry Milkman",
+	"Eugene Butterscotch",
+	"Steve Stevenson",
+	"Sir Loin",
+	"Al B. Back",
+	"Bill O'Rights",
+	"Hugh Mann",
+	"Anita Discount",
+	"Chick N. Joe Key",
+	"Unpaid Intern"
+]
+
+# for dialogue
+var customer_name: String
+var original_camera_transform: Transform3D
+var dialogue_ctx: CutsceneContext
+@onready var dialogue_shot: Marker3D = %CustomerConfrontMarker
+var player: CharacterBody3D
+@onready var customer_confr_area: Area3D = $Confront_Zone
+
 # State defined
 const State = CustomerStates.State
 
@@ -64,6 +102,7 @@ var stuck_elapsed: float = 0.0
 var last_position: Vector3
 
 func _ready() -> void:
+	customer_name = customer_names.pick_random()
 	if route == null or route.waypoints.is_empty():
 		_stop_with_error("Customer: Customer needs route waypoints.")
 		return
@@ -282,8 +321,51 @@ func confront() -> void:
 
 
 func confrontation() -> void:
-	print("Customer: Just shopping choom")
+
+	var customer_dialogues: Array[String] = [
+	"Is there a problem?",
+	"Can I help you?",
+	"You come here often?",
+	"Do you work here?",
+	"I haven't done anything wrong.",
+	"Is this about the expired coupon?",
+	"Ya'll heard about the Hamburgler?",
+	"I would like to speak to your manager.",
+	"Is staring at customers part of your job?",
+	"I have places to be.",
+	"This is why I usually shop online.",
+	"It wasn't me who parked sideways, trust me please",
+	"Can we make this quick?",
+	"You met me at a very chinese time in my life.",
+	"I literally just got here."
+]
+	var dialog_option = customer_dialogues.pick_random()
+	original_camera_transform = player.view_camera.transform
+	dialogue_ctx = CutsceneContext.new()
+	dialogue_ctx.player = player
+	dialogue_ctx.camera = player.view_camera
+	dialogue_ctx.cutscene_ui = get_tree().root.find_child("CutsceneUI", true, false)
+
+	print("Cutscene UI: ", dialogue_ctx.cutscene_ui)
+
+	if dialogue_ctx.cutscene_ui == null:
+		push_warning("Could not find CutsceneUI")
+		state = state_before_confrontation
+		return
+
+	dialogue_ctx.camera_shots = {
+		"DialogueShot": dialogue_shot
+	}
+
+	player.controls_enabled = false
+
+	MoveCameraCommand.new("DialogueShot").execute(dialogue_ctx)
+
+	await DialogueCommand.new(customer_name, dialog_option).execute(dialogue_ctx)
+
 	state = state_before_confrontation
+	player.view_camera.transform = original_camera_transform
+	player.controls_enabled = true
 
 
 func _stop_with_error(message: String) -> void:
@@ -303,3 +385,17 @@ func _update_orientation(delta: float) -> void:
 	orientation.update_walk_wobble(
 		travel, walk_wobble_degrees, walk_wobble_cycles_per_meter, delta
 	)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("confront"):
+		player = get_tree().get_first_node_in_group("player")
+
+		if player == null:
+			return
+
+		if not player.controls_enabled:
+			return
+
+		if customer_confr_area.overlaps_body(player):
+			confront()
+			get_viewport().set_input_as_handled()
