@@ -45,6 +45,10 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("debug_end_shift"):
 		print("debugging")
 		end_shift()
+	
+	if Input.is_action_just_pressed("debug_win"):
+		print("debugging")
+		end_game()
 		
 	if not clock_running:
 		return
@@ -76,9 +80,11 @@ func end_shift() -> void:
 		shift_ended.emit(current_shift)
 		return
 	
-	# end of the game 
-	game_ended.emit()
+	end_game()
 	
+func end_game() -> void:
+	clock_running = false
+	game_ended.emit()
 	
 func get_minute() -> int:
 	return get_minutes_of_day() %60

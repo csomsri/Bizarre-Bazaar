@@ -44,6 +44,7 @@ var _inventory_was_visible: bool
 var _inventory_process_mode: Node.ProcessMode
 
 var fog_densities: Dictionary = {}
+var _ending_started := false
 
 func _ready() -> void:
 	runner = $CutsceneRunner
@@ -52,6 +53,7 @@ func _ready() -> void:
 	play_button = $CutsceneUI/TitleScreen/PlayButton
 	
 	ShiftMgr.shift_ended.connect(_on_shift_ended)
+	ShiftMgr.game_ended.connect(func(): play_ending("win"))
 	
 	#start on black screen, with hidden title
 	cutscene_ui.get_node("Fade").modulate.a =1.0
@@ -67,7 +69,6 @@ func _ready() -> void:
 	timelapse_from_hour = fmod(GameSettings.get_value("shift", "start_hour") + GameSettings.get_value("shift", "length_hours"),24)
 	timelapse_to_hour = GameSettings.get_value("shift", "start_hour")
 	
-	print("cs_mgr at: ", get_path(), " | owner: ", owner, " | scene: ", get_tree().current_scene) # DELETE
 	# wait for entire terrain scene to be ready
 	await owner.ready
 	
@@ -226,3 +227,42 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 		MoveCameraCommand.new("Player"),
 		LockPlayerCommand.new(false),
 	]
+
+func _win_cs_commands() -> Array[CutsceneCommand]:
+		return [
+		LockPlayerCommand.new(true),
+		FadeFogCommand.new(false, 2.0),
+		CinemaBarsCommand.new(true, bars_slide_time),
+		MoveCameraCommand.new("ClockShot"),
+		ClockPressCommand.new("OUT"),
+		PrintReceiptCommand.new(),
+		FadeCommand.new(true, fade_time),
+	]
+	
+#func _process(_delta: float) -> void:
+	#if Input.is_action_just_pressed("debug_win"):
+		#play_ending("won")
+		
+func play_ending(reason: String) ->void:
+	# no double ending
+	if _ending_started:
+		return
+	_ending_started = true
+	
+	_hide_gameplay_ui()
+	
+	var ctx := _build_ctx(ShiftMgr.current_shift)
+	
+	var cmds:Array[CutsceneCommand]
+	if reason == "win":
+		cmds = _win_cs_commands()
+	else:
+		push_error("[CutsceneManager] unknown ending: %s" % reason)
+		return
+	# TODO: fired 
+	# TODO: killed
+	# TODO: arrested
+		
+	await runner.run(cmds, ctx)
+	
+	
