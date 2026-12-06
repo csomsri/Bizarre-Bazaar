@@ -72,19 +72,34 @@ offset_right = 177.0
 offset_bottom = 54.5
 grow_vertical = 2
 
-[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper1/Slot1/VBoxContainer/ItemIcon" parent_id_path=PackedInt32Array(2141379013, 309176089) index="0" unique_id=353996574]
+[node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper1/Slot1/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 1887153619) index="0" unique_id=309176089]
+stretch = false
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper1/Slot1/VBoxContainer/ItemIcon" index="0" unique_id=353996574]
 size = Vector2i(50, 42)
 
-[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper2/Slot2/VBoxContainer/ItemIcon" parent_id_path=PackedInt32Array(2141379013, 481870786) index="0" unique_id=1719202972]
+[node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper2/Slot2/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 1532189223) index="0" unique_id=481870786]
+stretch = false
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper2/Slot2/VBoxContainer/ItemIcon" index="0" unique_id=1719202972]
 size = Vector2i(50, 42)
 
-[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper3/Slot3/VBoxContainer/ItemIcon" parent_id_path=PackedInt32Array(2141379013, 584445046) index="0" unique_id=583328186]
+[node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper3/Slot3/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 1138460691) index="0" unique_id=584445046]
+stretch = false
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper3/Slot3/VBoxContainer/ItemIcon" index="0" unique_id=583328186]
 size = Vector2i(50, 42)
 
-[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper4/Slot4/VBoxContainer/ItemIcon" parent_id_path=PackedInt32Array(2141379013, 1886591620) index="0" unique_id=1930336815]
+[node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper4/Slot4/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 197940502) index="0" unique_id=1886591620]
+stretch = false
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper4/Slot4/VBoxContainer/ItemIcon" index="0" unique_id=1930336815]
 size = Vector2i(50, 42)
 
-[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper5/Slot5/VBoxContainer/ItemIcon" parent_id_path=PackedInt32Array(2141379013, 134145754) index="0" unique_id=1784764696]
+[node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper5/Slot5/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 808179314) index="0" unique_id=134145754]
+stretch = false
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper5/Slot5/VBoxContainer/ItemIcon" index="0" unique_id=1784764696]
 size = Vector2i(50, 42)
 
 [node name="WeaponSlot" parent="inventory_display/SubViewport/HotBar" index="5" unique_id=2112399311]
