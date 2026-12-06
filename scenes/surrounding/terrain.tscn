@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dpjgljw6oxwbl" path="res://assets/surrounding/Skies/addons/low_poly_skies/skies/day_fair.png" id="5_moeno"]
 [ext_resource type="Texture2D" uid="uid://b0jqlgkycjfug" path="res://assets/textures/sand_dirt.jpeg" id="5_qn42m"]
 [ext_resource type="Environment" uid="uid://dim7eoel71d45" path="res://assets/surrounding/Skies/blended_sky.tres" id="7_0cmad"]
+[ext_resource type="PackedScene" uid="uid://ueriul7i44i1" path="res://assets/characters/players/Casual_2.gltf" id="8_p4kim"]
 [ext_resource type="PackedScene" path="res://assets/surrounding/Skies/addons/low_poly_skies/skies/day_fair.tscn" id="8_pxm62"]
 [ext_resource type="PackedScene" uid="uid://wq31gfohppjf" path="res://scenes/inside_store_scene/store_setup/double_sliding_door.tscn" id="11_2xvr7"]
 [ext_resource type="ArrayMesh" uid="uid://b4qxjwke2q34k" path="res://assets/surrounding/Roads/obj/road_barier_2b.obj" id="12_75s2x"]
@@ -299,6 +300,29 @@ shader_parameter/vignette = 0.6
 [sub_resource type="QuadMesh" id="QuadMesh_tfao1"]
 size = Vector2(3, 3)
 
+[sub_resource type="Curve3D" id="Curve3D_fbwfp"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -6.21, 2.184, -18.9, 0, 0, 0, 0, 0, 0, 1.47, 2.184, -18.345),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+up_vector_enabled = false
+
+[sub_resource type="Curve3D" id="Curve3D_p4kim"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1.47, 2.18, -18.345, 0, 0, 0, 0, 0, 0, 1.47, 2.184, -10.861),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+up_vector_enabled = false
+
+[sub_resource type="Curve3D" id="Curve3D_vqsrt"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1.47, 2.18, -10.861, 0, 0, 0, 0, 0, 0, -13.241, 2.18, -9.584),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_j8hel"]
 size = Vector3(1.7004395, 15.6779785, 85.48007)
 
@@ -364,6 +388,9 @@ environment = ExtResource("7_0cmad")
 
 [node name="Sun" parent="DayNightCycleNode/SkyDayFair" index="1"]
 visible = false
+
+[node name="NewEmployeeCS" parent="." unique_id=1098222616 instance=ExtResource("8_p4kim")]
+transform = Transform3D(0.2392436, 0.040894665, 1.2771415, -0.012795711, 1.2993456, -0.039208665, -1.2777319, -0.005355007, 0.23952569, -19.130037, 0.06206143, -9.409672)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1409957492]
 transform = Transform3D(500, 0, 0, 0, 500, 0, 0, 0, 500, -18.632626, 4.7683716e-06, 0.4214115)
@@ -1081,7 +1108,7 @@ visible = false
 [node name="CashierDesk" parent="." unique_id=1946154512 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.269938, 0.56941295, -15.573504)
 
-[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "door_shot", "clock", "day_night", "now_hiring_sign", "glide_path", "walk_path", "sliding_door", "phone", "hud", "inventory_ui", "fog_volumes") instance=ExtResource("24_csmgr")]
+[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "door_shot", "clock", "day_night", "now_hiring_sign", "glide_path", "walk_path", "sliding_door", "phone", "hud", "inventory_ui", "fog_volumes", "door_inside_shot", "new_employee", "exit_walk_path1", "exit_walk_p1", "exit_walk_path2", "exit_walk_p2", "exit_walk_path3") instance=ExtResource("24_csmgr")]
 player = NodePath("../Player2")
 clock_shot = NodePath("../ClockShot")
 timelapse_shot = NodePath("../TimeLapseShot")
@@ -1097,6 +1124,13 @@ phone = NodePath("../Phone")
 hud = NodePath("../GameplayHUD")
 inventory_ui = NodePath("../InventoryInterface")
 fog_volumes = [NodePath("../FogVolume"), NodePath("../FogVolume2"), NodePath("../FogVolume4"), NodePath("../FogVolume3"), NodePath("../FogVolume5"), NodePath("../FogVolume6"), NodePath("../FogVolume7"), NodePath("../FogVolume8")]
+door_inside_shot = NodePath("../InsideDoorShot")
+new_employee = NodePath("../NewEmployeeCS")
+exit_walk_path1 = NodePath("../ExitWalkPath1")
+exit_walk_p1 = NodePath("../ExitWalkP1")
+exit_walk_path2 = NodePath("../ExitWalkPath2")
+exit_walk_p2 = NodePath("../ExitWalkP2")
+exit_walk_path3 = NodePath("../ExitWalkPath3")
 
 [node name="Clock" parent="." unique_id=677886854 instance=ExtResource("27_33h1p")]
 transform = Transform3D(0.02409853, 0, 0.9997097, 0, 1, 0, -0.9997097, 0, 0.02409853, -6.5189815, 1.7819963, -20.788094)
@@ -1112,6 +1146,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1177716, 2.219242, -13.144
 
 [node name="DoorShot" type="Marker3D" parent="." unique_id=2098379732]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -21.495253, 2.184, -9.336341)
+
+[node name="ExitWalkP1" type="Marker3D" parent="." unique_id=1397991863]
+transform = Transform3D(-0.99999964, 0, 8.742277e-08, 0, 0.9999997, 0, -8.742275e-08, 0, -0.9999999, 1.4703693, 2.184, -18.345024)
+
+[node name="ExitWalkP2" type="Marker3D" parent="." unique_id=590889199]
+transform = Transform3D(-4.3711374e-08, 0, 0.9999999, 0, 0.9999997, 0, -0.99999964, 0, -4.3711385e-08, 1.4703693, 2.184, -10.860678)
+
+[node name="InsideDoorShot" type="Marker3D" parent="." unique_id=2091530307]
+transform = Transform3D(-4.371139e-09, 0, 0.1, 0, 0.1, 0, -0.1, 0, -4.371139e-09, -13.241074, 1.6572878, -9.583895)
+
+[node name="ExitWalkPath1" type="Path3D" parent="." unique_id=1752194319]
+curve = SubResource("Curve3D_fbwfp")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="ExitWalkPath1" unique_id=506980545]
+transform = Transform3D(-0.07207768, 0, -0.9973988, 0, 0.9999997, 0, 0.9973986, 0, -0.07207769, -6.21, 2.184, -18.9)
+
+[node name="ExitWalkPath2" type="Path3D" parent="." unique_id=1165351009]
+curve = SubResource("Curve3D_p4kim")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="ExitWalkPath2" unique_id=317416895]
+transform = Transform3D(-0.99999976, 8.070223e-11, 1.5099575e-07, 0, 0.9999999, -0.0005344666, -1.5099576e-07, -0.0005344667, -0.99999964, 1.47, 2.18, -18.345)
+
+[node name="ExitWalkPath3" type="Path3D" parent="." unique_id=744262692]
+curve = SubResource("Curve3D_vqsrt")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="ExitWalkPath3" unique_id=1523375900]
+transform = Transform3D(-0.086480744, 0, 0.99625343, 0, 0.99999994, 0, -0.99625355, 0, -0.08648074, 1.47, 2.18, -10.861)
 
 [node name="CashierDesk2" parent="." unique_id=1114712716 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 76.39138, 0.56941295, 30.693718)

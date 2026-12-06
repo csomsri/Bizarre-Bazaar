@@ -29,6 +29,14 @@ var play_button:Button
 @export var inventory_ui: Control
 @export var fog_volumes: Array[FogVolume]
 
+@export var door_inside_shot: Marker3D
+@export var new_employee: Node3D
+@export var exit_walk_path1:Path3D
+@export var exit_walk_p1: Marker3D
+@export var exit_walk_path2:Path3D
+@export var exit_walk_p2: Marker3D
+@export var exit_walk_path3:Path3D
+
 var bars_slide_time:float
 
 var fade_time:float
@@ -133,17 +141,24 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 	ctx.paths = {
 		"IntroGlide": glide_path,
 		"IntroWalk": walk_path,
+		"ExitWalk1": exit_walk_path1,
+		"ExitWalk2":exit_walk_path2,
+		"ExitWalk3":exit_walk_path3,
 	}
 	ctx.props = {
 		"NowHiringSign": now_hiring_sign,
 		"SlidingDoor": sliding_door,
 		"Phone":phone,
+		"NewEmployee":new_employee,
 	}
 	ctx.camera_shots ={
 		"ClockShot":clock_shot,
 		"TimeLapseShot":timelapse_shot,
 		"BossShot":boss_shot,
 		"DoorShot":door_shot,
+		"DoorInsideShot": door_inside_shot,
+		"ExitWalkP1": exit_walk_p1,
+		"ExitWalkP2":exit_walk_p2,
 	}
 	ctx.fog_volumes = fog_volumes
 	ctx.fog_densities = fog_densities
@@ -197,6 +212,7 @@ func _title_screen_cs_commands() ->Array[CutsceneCommand]:
 		LockPlayerCommand.new(true),
 		MovePlayerCommand.new("DoorShot"),
 		SetVisibleCommand.new("NowHiringSign", true),
+		SetVisibleCommand.new("NewEmployee", false),
 		#SetVisibleCommand.new("Boss", true),
 		FadeFogCommand.new(false, 0),
 		MoveCameraCommand.new("TimeLapseShot"),
@@ -229,14 +245,24 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 	]
 
 func _win_cs_commands() -> Array[CutsceneCommand]:
-		return [
+	return [
 		LockPlayerCommand.new(true),
 		FadeFogCommand.new(false, 2.0),
 		CinemaBarsCommand.new(true, bars_slide_time),
 		MoveCameraCommand.new("ClockShot"),
 		ClockPressCommand.new("OUT"),
 		PrintReceiptCommand.new(),
+		SetVisibleCommand.new("NewEmployee", true),
+		TurnCameraCommand.new(-90, 0.5),
+		FollowPathCommand.new("ExitWalk1", 2, "ExitWalkP1", 0.8, true),
+		FollowPathCommand.new("ExitWalk2", 2, "ExitWalkP2", 0.8, true),
+		FollowPathCommand.new("ExitWalk3", 3, "DoorInsideShot", 0.8, true),
+		OpenDoorCommand.new(true),
+		DialogueCommand.new("NEW EMPLOYEE", "Hi, i'm new employee, sorry i'm 30 min late"),
+		#MoveCameraCommand.new("DoorInsideShot"),
 		FadeCommand.new(true, fade_time),
+		PhoneCommand.new(true),
+		#FadeCommand.new(false, fade_time),
 	]
 	
 #func _process(_delta: float) -> void:
