@@ -249,6 +249,7 @@ func _win_cs_commands() -> Array[CutsceneCommand]:
 		LockPlayerCommand.new(true),
 		FadeFogCommand.new(false, 2.0),
 		CinemaBarsCommand.new(true, bars_slide_time),
+		ClockBlinkCommand.new(true, ["YOU WON!", "6:30 AM"]),
 		MoveCameraCommand.new("ClockShot"),
 		ClockPressCommand.new("OUT"),
 		PrintReceiptCommand.new(),
@@ -262,6 +263,7 @@ func _win_cs_commands() -> Array[CutsceneCommand]:
 		#MoveCameraCommand.new("DoorInsideShot"),
 		FadeCommand.new(true, fade_time),
 		PhoneCommand.new(true),
+		ClockBlinkCommand.new(false),
 		#FadeCommand.new(false, fade_time),
 	]
 	

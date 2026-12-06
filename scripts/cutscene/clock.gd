@@ -19,6 +19,11 @@ var clock_display:Label3D
 var clock_in_button:MeshInstance3D
 var clock_out_button:MeshInstance3D
 
+# clock blinking(win cutscene)
+var _blinking :=false
+var _default_color:Color
+@export var _blink_color:Color = Color(1.0, 0.25,0.15)
+
 #receipt
 var receipt:Node3D
 var receipt_text:Label3D
@@ -57,7 +62,8 @@ func _ready() -> void:
 	
 # display time on the clock
 func _on_time_changed(_hour:int, _minute:int) -> void:
-	clock_display.text = ShiftMgr.get_time_str()
+	if not _blinking:
+		clock_display.text = ShiftMgr.get_time_str()
 
 # for pressed button, smoothly move/change its x position
 func press(btn:String) -> void:
@@ -121,4 +127,38 @@ func hide_receipt() -> void:
 	
 	printer_sound.stop()
 	
+func start_blink(display_text:Array[String], interval:float=0.3) ->void:
+	if _blinking:
+		return
+	_blinking = true
+	
+	
+	_default_color = clock_display.modulate
+	clock_display.modulate = _blink_color
+	var txt_no := 0
+	
+	# similar to logo blink
+	while is_inside_tree() and _blinking:
+		clock_display.text = display_text[txt_no]
+		txt_no +=1
+		if txt_no > len(display_text)-1:
+			txt_no = 0
+			
+		await get_tree().create_timer(interval).timeout
+		
+		# stutter
+		clock_display.modulate.a = 0
+		await get_tree().create_timer(interval).timeout
+		
+		# turingin it off
+		clock_display.modulate.a = 1.0
+
+	#cleanup
+	clock_display.modulate = _default_color
+	clock_display.text = ShiftMgr.get_time_str()
+	
+func end_blink() ->void:
+	if not _blinking:
+		return
+	_blinking = false
 	

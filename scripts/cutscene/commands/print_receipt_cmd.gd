@@ -31,7 +31,7 @@ func _row(text:String, val:String) -> String:
 	
 # centered title via adding 1/2 the gap to the left, e.g. Bizzare bazzar
 func _center(text:String) -> String:
-	var left := (MAX_LINE_WIDTH - text.length()) / 2
+	var left := (MAX_LINE_WIDTH-text.length()) /2
 	return " ".repeat(left) + text
 	
 # dashed vidivider
