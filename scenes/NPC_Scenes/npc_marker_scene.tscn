@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://vm22a0qpby74" path="res://scripts/store/aisle_route.gd" id="4_8wefl"]
 [ext_resource type="Script" uid="uid://bp23q5ah01fjj" path="res://scripts/characters/npcs/npc_spawner.gd" id="5_7ikco"]
 [ext_resource type="Script" uid="uid://bl30usma3a857" path="res://scripts/characters/npcs/npc_manager.gd" id="6_8wefl"]
+[ext_resource type="PackedScene" uid="uid://cv2p62sl6u7i5" path="res://scenes/characters/NPCs/PettyThief.tscn" id="6_y1t7g"]
 [ext_resource type="Script" uid="uid://cop70o8f63bbi" path="res://scripts/store/stock/store_manager.gd" id="7_hm3k6"]
 [ext_resource type="Script" uid="uid://bn0ey25wb32bt" path="res://scripts/characters/npcs/checkout_line.gd" id="8_j7fdp"]
 [ext_resource type="Script" uid="uid://cenqe01flanni" path="res://scripts/UI/interactable_object.gd" id="9_y1t7g"]
@@ -385,7 +386,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.037069, 0.74316716, -10.70
 [node name="WalkWays" type="Node3D" parent="." unique_id=1599166157]
 
 [node name="OutsideFrontOfStore" type="Marker3D" parent="WalkWays" unique_id=1768341893]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.425499, 0.60480976, -9.779369)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.425499, 0.60480976, -10.458361)
 
 [node name="FrontOfStore" type="Marker3D" parent="WalkWays" unique_id=1118846181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.123203, 0.60480976, -9.779369)
@@ -426,6 +427,7 @@ exit_position = NodePath("../WalkWays/OutsideFrontOfStore")
 checkout_position = NodePath("../Checkout")
 checkout_line = NodePath("../CheckoutLine")
 exit_approach = NodePath("../EnterStore")
+thief_scene = ExtResource("6_y1t7g")
 traffic_manager = NodePath("../Terrain/TrafficManager")
 minimum_spawn_delay = 3.85
 maximum_spawn_delay = 10.095

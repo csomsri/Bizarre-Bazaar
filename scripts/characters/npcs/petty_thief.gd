@@ -25,6 +25,7 @@ func confront() -> void:
 func confrontation() -> void:
 	if is_complacent:
 		complacent_thief()
+		return_unpaid_items()
 	else:
 		aggresive_thief()
 	
