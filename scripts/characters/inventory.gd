@@ -17,6 +17,10 @@ var slots: Array[String] = ["", "", "", "", ""]
 # Currently selected grocery slot (slot 1)
 var selected_slot: int = 0
 
+# Shopping Cart
+var basket_paid: bool = false
+
+
 func add_item(item_id: String, quantity: int = 1) -> bool:
 	if item_id.is_empty() or quantity <= 0:
 		return false
@@ -69,6 +73,7 @@ func remove_item(item_id: String, quantity: int = 1) -> bool:
 	inventory_changed.emit()
 	return true
 
+
 func select_slot(slot_index: int) -> void:
 	if slot_index < 0 or slot_index >= MAX_SLOTS:
 		return
@@ -76,5 +81,10 @@ func select_slot(slot_index: int) -> void:
 	selected_slot = slot_index
 	selection_changed.emit()
 
+
 func get_selected_item_id() -> String:
 	return slots[selected_slot]
+
+
+func has_unpaid_items() -> bool:
+	return not basket_paid and not items.is_empty()

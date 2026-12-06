@@ -15,13 +15,17 @@ extends Node3D
 @export var checkout_line: CheckoutLine
 @export var exit_approach: Marker3D
 
-# NPC Type
+
+# NPC Type PLESAE CHANGE
 @export var thief_scene: PackedScene
 @export_range(0.0, 1.0, 0.01) var thief_chance: float = 0.10	
 
 # Spawning
 @onready var spawn_point: Marker3D = $SpawnPoint
 @onready var npc_manager: NPCManager = $NPCManager
+@export var traffic_manager: Node
+# List of waiting to be spawned
+var pending_arrivals: Array[Marker3D] = []
 
 # For Spawning Randomness
 @export var minimum_spawn_delay: float = 3.5
@@ -49,7 +53,11 @@ func _ready() -> void:
 	spawn_timer.one_shot = true
 	spawn_timer.timeout.connect(_on_spawn_timeout)
 	add_child(spawn_timer)
-	_schedule_next_spawn()
+	if is_instance_valid(traffic_manager):
+		traffic_manager.connect("car_parked", _car_parked)
+	else:
+		_schedule_next_spawn()
+
 
 
 func _schedule_next_spawn() -> void:
@@ -59,11 +67,32 @@ func _schedule_next_spawn() -> void:
 
 
 func _on_spawn_timeout() -> void:
-	spawn_npc()
-	_schedule_next_spawn()
+	if not is_instance_valid(traffic_manager):
+		spawn_npc()
+		_schedule_next_spawn()
+		return
+
+	while not pending_arrivals.is_empty():
+		var marker := pending_arrivals[0]
+		if not is_instance_valid(marker):
+			pending_arrivals.pop_front()
+			continue
+
+		if spawn_npc(marker) == null:
+			# Keep this arrival pending while all NPC slots are occupied.
+			_schedule_next_spawn()
+			return
+
+		pending_arrivals.pop_front()
 
 
-func spawn_npc() -> Customer:
+func _car_parked(marker: Marker3D) -> void:
+	pending_arrivals.append(marker)
+	if spawn_timer.is_stopped():
+		_on_spawn_timeout()
+		
+		
+func spawn_npc(arrival_marker: Marker3D = null) -> Customer:
 	if not npc_manager.can_spawn():
 		return null
 
@@ -80,15 +109,27 @@ func spawn_npc() -> Customer:
 	
 	# Assign exports before spawning
 	_assign_exports(customer)
-
+	
 	# Spawn Point Location next to Container
 	# Like relative to it so when placing the container (Node containing customers)
 	# Make sure to put it somewhere good
+	var marker := spawn_point
+	if is_instance_valid(arrival_marker):
+		marker = arrival_marker
+		customer.parked_car_marker = arrival_marker
+		customer.arrival_pause = randf_range(0.6, 1.2)
+		
+		if is_instance_valid(traffic_manager):
+			var release_car := Callable(traffic_manager, "free_parked_car")
+			customer.reached_exit.connect(
+				release_car.bind(arrival_marker),
+				CONNECT_ONE_SHOT
+			)
+
 	customer.transform = (
 		npc_container.global_transform.affine_inverse()
-		* spawn_point.global_transform
+		* marker.global_transform
 	)
-
 	npc_manager.register_npc(customer)
 	customer.add_to_group("entity")
 	

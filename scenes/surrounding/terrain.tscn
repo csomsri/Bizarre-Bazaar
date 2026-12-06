@@ -370,8 +370,6 @@ transform = Transform3D(500, 0, 0, 0, 500, 0, 0, 0, 500, -18.632626, 4.7683716e-
 material_override = SubResource("StandardMaterial3D_6sknb")
 mesh = SubResource("PlaneMesh_6sknb")
 
-[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="MeshInstance3D" unique_id=1599912115]
-
 [node name="Player2" parent="." unique_id=802949538 groups=["entity", "player"] instance=ExtResource("1_rbuof")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.327927, 0.38915682, 1.3870258)
 

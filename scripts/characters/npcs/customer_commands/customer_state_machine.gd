@@ -57,4 +57,12 @@ func on_destination_reached(customer) -> void:
 			customer.go_to(customer.exit_position.global_position, State.LEAVING)
 
 		State.LEAVING:
-			customer.queue_free()
+			var car_marker: Marker3D = customer.parked_car_marker
+			
+			# :eave and then go to parked car
+			if is_instance_valid(car_marker):
+				customer.parked_car_marker = null
+				customer.go_to(car_marker.global_position, State.LEAVING)
+				return
+
+			customer.finish_exit()

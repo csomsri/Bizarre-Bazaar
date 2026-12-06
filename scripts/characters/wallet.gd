@@ -2,6 +2,7 @@ class_name Wallet
 extends RefCounted
 
 # Money
+signal balance_changed(amount: float)
 var balance_in_cents: int
 
 # Once
@@ -33,6 +34,7 @@ func _add_money(amount: float) -> bool:
 		return false
 		
 	balance_in_cents += _to_cents(amount)
+	balance_changed.emit(check_balance())
 	return true
 
 
@@ -48,6 +50,7 @@ func _give_money(amount: float) -> bool:
 		return false
 	
 	balance_in_cents -= cost_in_cents
+	balance_changed.emit(check_balance())
 	return true
 		
 		
@@ -58,6 +61,7 @@ func check_balance() -> float:
 func give_all_balance() -> float:
 	var amount := check_balance()
 	balance_in_cents = 0
+	balance_changed.emit(check_balance())
 	return amount
 	
 	

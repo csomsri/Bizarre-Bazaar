@@ -1,7 +1,9 @@
 class_name CheckoutLine
 extends StaticBody3D
 
+# Queue Entry Spot
 @export var counter: Marker3D
+@export var queue_entry: Marker3D
 @export var spacing: float = 1.5
 @export var clear_distance: float = 1.25
 
@@ -51,12 +53,21 @@ func can_pickup() -> bool:
 func serve_next_customer() -> void:
 	if not can_pickup():
 		return
+	
+	# Customer is at the front of the line
+	var customer := line[0]
+	if customer.call("pay_for_checkout") != true:
+		return
 
-	leaving_customer = line[0]
-	leaving_customer.call("complete_checkout")
+	leaving_customer = customer
+	customer.call("complete_checkout")
 
 
 func remove_customer(customer: Node3D) -> void:
 	line.erase(customer)
 	if leaving_customer == customer:
 		leaving_customer = null
+		
+		
+func get_entry_position() -> Vector3:
+	return get_spot_position(line.size())

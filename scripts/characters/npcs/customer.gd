@@ -16,6 +16,7 @@ const State = CustomerStates.State
 # Routing Decisions
 @export var aisle_entry_distance: float = 2.0
 @export var max_tour_laps: int = 2
+var arrival_pause: float = 0.0
 
 # Orientation
 @export var walk_wobble_degrees: float = 5.0
@@ -48,6 +49,8 @@ var store_manager: StoreManager
 var checkout_line: CheckoutLine
 var checkout_slot: int = -1
 var exit_approach: Marker3D
+var parked_car_marker: Marker3D
+signal reached_exit
 
 # Browinsg
 var aisle_detour: CustomerRoute.AisleDetour
@@ -55,6 +58,10 @@ var target_shelf: Shelf
 var attempted_shelves: Array[Shelf] = []
 var wait_remaining: float = 0.0
 
+# Stuck in case
+@export var stuck_timeout: float = 30.0
+var stuck_elapsed: float = 0.0
+var last_position: Vector3
 
 func _ready() -> void:
 	if route == null or route.waypoints.is_empty():
@@ -68,8 +75,18 @@ func _ready() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	
+	# Pause the NPC to make it look like they locking the door
+	if arrival_pause > 0.0:
+		await get_tree().create_timer(arrival_pause).timeout
+		if is_queued_for_deletion():
+			return
+	
 	print(name, " budget: $%.2f" % resources.wallet.check_balance())
-	shopping_list.generate(route.aisles)
+	shopping_list.generate(
+		route.aisles,
+		store_manager,
+		resources.wallet.check_balance()
+	)
 	print(name, " wants: ", shopping_list.get_remaining_items())
 	_go_to_waypoint()
 
@@ -83,6 +100,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	move_and_slide()
+	check_if_stuck(delta)
 	_update_orientation(delta)
 
 
@@ -90,9 +108,19 @@ func _physics_process(delta: float) -> void:
 func go_to(destination: Vector3, next_state: CustomerStates.State) -> void:
 	navigation.target_position = destination
 	state = next_state
+	stuck_elapsed = 0.0
+	last_position = global_position
 
 
 func update_movement() -> void:
+	if state == State.LEAVING:
+		var offset := navigation.target_position - global_position
+		offset.y = 0.0
+
+		if offset.length() <= 0.4:
+			on_destination_reached()
+			return
+			
 	var next_position := navigation.get_next_path_position()
 	if navigation.is_navigation_finished():
 		if state == State.CONFRONTED:
@@ -100,8 +128,10 @@ func update_movement() -> void:
 
 		if navigation.is_target_reached():
 			on_destination_reached()
-		else:
-			_stop_with_error("Customer: Could not reach position %s." % navigation.target_position)
+		elif not is_walking_to_shop():
+			_stop_with_error(
+				"Customer: Could not reach position %s." % navigation.target_position
+			)
 		return
 
 
@@ -174,7 +204,51 @@ func _collect_wanted_item() -> void:
 		" == shelf stock: ", stock_after + 1, " -> ", stock_after
 	)
 
+func is_walking_to_shop() -> bool:
+	match state:
+		State.FOLLOWING_ROUTE, State.WALKING_TO_AISLE_ENTRANCE, \
+		State.WALKING_IN_AISLE, State.RETURNING_FROM_AISLE:
+			return true
 
+	return false
+
+
+func check_if_stuck(delta: float) -> void:
+	if not is_walking_to_shop():
+		stuck_elapsed = 0.0
+		return
+
+	var progress := global_position - last_position
+	progress.y = 0.0
+
+	if progress.length_squared() >= 0.04:
+		last_position = global_position
+		stuck_elapsed = 0.0
+		return
+
+	stuck_elapsed += delta
+	if stuck_elapsed < stuck_timeout:
+		return
+
+	stuck_elapsed = 0.0
+	print(
+		"Customer: Stuck | ", name,
+		" | state: ", CustomerStates.State.keys()[state],
+		" | target: ", navigation.target_position
+	)
+
+	aisle_detour = null
+	target_shelf = null
+	attempted_shelves.clear()
+
+	if state == State.FOLLOWING_ROUTE and route_progress.rejoining_walkway:
+		# The same tour waypoint stayed blocked after a retry. Try the next one.
+		on_destination_reached()
+		return
+
+	route_progress.rejoining_walkway = true
+	_go_to_waypoint()
+# Once done with shopping
 func finish_shopping() -> void:
 	checkout_command.start_checkout(self)
 
@@ -183,9 +257,18 @@ func is_ready_for_checkout() -> bool:
 	return checkout_command.is_ready(self)
 
 
+func pay_for_checkout() -> bool:
+	return checkout_command.pay(self)
+	
+
 func complete_checkout() -> void:
 	checkout_command.complete(self)
 
+
+func finish_exit() -> void:
+	print("Customer reached exit: ", name)
+	reached_exit.emit()
+	queue_free()
 
 # Confrontation, override based on class 
 func confront() -> void:

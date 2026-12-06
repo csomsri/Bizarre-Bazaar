@@ -24,6 +24,8 @@ var parked_cars = {}
 
 var active_cars: Array[Dictionary] = []
 
+# Used to update when NPCS can also spawn
+signal car_parked(customer_marker: Marker3D)
 
 func _ready():
 	spawn_timer.one_shot = true
@@ -124,5 +126,20 @@ func park_car(data):
 	var marker = data["car"].customer_marker
 
 	parked_cars[marker] = data
-
+	car_parked.emit(marker)
 	print("Parked at: ", data["path"].name)
+	
+func free_parked_car(marker: Marker3D) -> void:
+	if not is_instance_valid(marker) or not parked_cars.has(marker):
+		return
+
+	var data: Dictionary = parked_cars[marker]
+	parked_cars.erase(marker)
+	occupied_spots.erase(data["path"])
+
+	var follower: PathFollow3D = data["follower"]
+	if is_instance_valid(follower):
+		follower.queue_free()
+
+	print("Parking spot released: ", data["path"].name)
+	

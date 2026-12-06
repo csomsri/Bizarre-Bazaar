@@ -39,7 +39,12 @@ func _ready() -> void:
 	# Temp values on money,trust,thieves (for testing)
 	set_night(ShiftMgr.current_shift)
 	set_time(ShiftMgr.get_time_str())
-	set_money(420)
+	
+	# Money
+	store_manager.store_wallet.balance_changed.connect(set_money)
+	set_money(store_manager.store_wallet.check_balance())
+	
+	# Status
 	set_boss_trust(87)
 	set_thieves_caught(0)
 	
@@ -84,8 +89,9 @@ func set_time(time_text: String) -> void:
 	time_label.text = time_text
 
 # FUNC set_money: Updates player's money
-func set_money(amount: int) -> void:
-	money_label.text = "$" + str(amount)
+#	   amount is stored in cents
+func set_money(amount: float) -> void:
+	money_label.text = "$%.2f" % amount
 
 # FUNC set_boss_trust: Updates boss trust level and progress bar
 func set_boss_trust(amount: int) -> void:
