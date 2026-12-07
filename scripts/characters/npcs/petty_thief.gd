@@ -13,7 +13,6 @@ var leaving_without_paying: bool = false
 var has_confronted: bool = false
 var is_fighting: bool = false
 
-
 func _physics_process(delta: float) -> void:
 	if not is_fighting:
 		super._physics_process(delta)
@@ -58,6 +57,7 @@ func confrontation() -> void:
 
 # Dialogue Options THIEF CACTIONS ADD LATER
 func complacent_thief() -> void:
+	var player := get_tree().get_first_node_in_group("player")
 	var dialogues: Array[String] = [
 		"Alright, choom. I'll go back and pay.",
 		"Fine. Whatever.",
@@ -69,7 +69,33 @@ func complacent_thief() -> void:
 		"In this economy? Really?"
 	]
 
-	await show_dialogue(customer_name, dialogues.pick_random())
+	var dialog_option = dialogues.pick_random()
+	original_camera_transform = player.view_camera.transform
+	dialogue_ctx = CutsceneContext.new()
+	dialogue_ctx.player = player
+	dialogue_ctx.camera = player.view_camera
+	dialogue_ctx.cutscene_ui = get_tree().root.find_child("CutsceneUI", true, false)
+
+	print("Cutscene UI: ", dialogue_ctx.cutscene_ui)
+
+	if dialogue_ctx.cutscene_ui == null:
+		push_warning("Could not find CutsceneUI")
+		state = state_before_confrontation
+		return
+
+	dialogue_ctx.camera_shots = {
+		"DialogueShot": dialogue_shot
+	}
+
+	player.controls_enabled = false
+
+	MoveCameraCommand.new("DialogueShot").execute(dialogue_ctx)
+
+	await DialogueCommand.new(customer_name, dialog_option).execute(dialogue_ctx)
+
+	state = state_before_confrontation
+	player.view_camera.transform = original_camera_transform
+	player.controls_enabled = true
 
 	leaving_without_paying = false
 	movement_speed_multiplier = 1.0
@@ -81,6 +107,7 @@ func complacent_thief() -> void:
 # OR make a run and then the player has to kill them
 # for them to drop the item and money
 func aggresive_thief() -> void:
+	var player := get_tree().get_first_node_in_group("player")
 	var dialogues: Array[String] = [
 		"These hotfries are mine!!",
 		"You're gonna make me pay?",
@@ -91,7 +118,33 @@ func aggresive_thief() -> void:
 		"You're not getting paid enough for this."
 	]
 
-	await show_dialogue(customer_name, dialogues.pick_random())
+	var dialog_option = dialogues.pick_random()
+	original_camera_transform = player.view_camera.transform
+	dialogue_ctx = CutsceneContext.new()
+	dialogue_ctx.player = player
+	dialogue_ctx.camera = player.view_camera
+	dialogue_ctx.cutscene_ui = get_tree().root.find_child("CutsceneUI", true, false)
+
+	print("Cutscene UI: ", dialogue_ctx.cutscene_ui)
+
+	if dialogue_ctx.cutscene_ui == null:
+		push_warning("Could not find CutsceneUI")
+		state = state_before_confrontation
+		return
+
+	dialogue_ctx.camera_shots = {
+		"DialogueShot": dialogue_shot
+	}
+
+	player.controls_enabled = false
+
+	MoveCameraCommand.new("DialogueShot").execute(dialogue_ctx)
+
+	await DialogueCommand.new(customer_name, dialog_option).execute(dialogue_ctx)
+
+	state = state_before_confrontation
+	player.view_camera.transform = original_camera_transform
+	player.controls_enabled = true
 
 	if not is_instance_valid(aggressive_behavior.animation_player):
 		aggressive_behavior.animation_player = locomotion_player
