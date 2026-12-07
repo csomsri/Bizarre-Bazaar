@@ -1,5 +1,5 @@
 class_name CustomerLoot
-extends StaticBody3D
+extends Area3D
 
 var items: Dictionary[String, int] = {}
 var money: float = 0.0

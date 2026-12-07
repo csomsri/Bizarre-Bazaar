@@ -7,7 +7,7 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_lvvxn"]
 
-[node name="Loot" type="StaticBody3D" unique_id=864224778]
+[node name="Loot" type="Area3D" unique_id=144225468]
 script = ExtResource("1_w4rbj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=342456817]
@@ -19,6 +19,6 @@ mesh = SubResource("BoxMesh_lvvxn")
 [node name="InteractableObject" type="Node3D" parent="." unique_id=505125524 node_paths=PackedStringArray("interaction_target")]
 script = ExtResource("2_udkaa")
 prompt_text = "Pick up loot"
-interaction_target = NodePath("..")
+interaction_target = NodePath("")
 interaction_method = "collect"
 metadata/_custom_type_script = "uid://cenqe01flanni"

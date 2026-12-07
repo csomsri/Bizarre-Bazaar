@@ -50,6 +50,10 @@ const State = CustomerStates.State
 # Attributes
 @export var movement_speed: float = 3.0
 @export var turn_speed: float = 10.0
+@export var run_animation_threshold: float = 4.0
+
+var movement_speed_multiplier: float = 1.0
+var locomotion_player: AnimationPlayer
 
 # Routing Decisions
 @export var aisle_entry_distance: float = 2.0
@@ -59,6 +63,7 @@ var arrival_pause: float = 0.0
 # Orientation
 @export var walk_wobble_degrees: float = 5.0
 @export var walk_wobble_cycles_per_meter: float = 0.8
+var use_walk_wobble: bool = false
 
 # Identity
 @export_enum("Outstanding_Citizen", "Thief", "Criminal")
@@ -101,6 +106,7 @@ var aisle_detour: CustomerRoute.AisleDetour
 var target_shelf: Shelf
 var attempted_shelves: Array[Shelf] = []
 var wait_remaining: float = 0.0
+var shelf_reach_playing: bool = false
 
 # Stuck in case
 @export var stuck_timeout: float = 30.0
@@ -113,6 +119,8 @@ var wallet_loot_scene: PackedScene
 
 func _ready() -> void:
 	randomize_model()
+	if is_instance_valid(model_holder):
+		locomotion_player = model_holder.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	customer_name = customer_names.pick_random()
 	if route == null or route.waypoints.is_empty():
 		_stop_with_error("Customer: Customer needs route waypoints.")
@@ -150,6 +158,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	move_and_slide()
+	_update_locomotion_animation()
 	check_if_stuck(delta)
 	_update_orientation(delta)
 
@@ -188,7 +197,7 @@ func update_movement() -> void:
 
 	var direction := next_position - global_position
 	direction.y = 0.0
-	velocity = direction.normalized() * movement_speed
+	velocity = direction.normalized() * movement_speed * movement_speed_multiplier
 
 
 func on_destination_reached() -> void:
@@ -225,8 +234,15 @@ func _go_to_target_shelf() -> void:
 
 
 func _finish_browse_stop() -> void:
+	if shelf_reach_playing:
+		return
+
+	await browse_command.collect_with_reach(self)
+
+	if state != State.BROWSING or is_queued_for_deletion():
+		return
+
 	attempted_shelves.append(target_shelf)
-	_collect_wanted_item()
 
 	var next_shelf := browse_command.find_wanted_shelf(
 		aisle_detour.aisle, shopping_list, attempted_shelves
@@ -442,6 +458,25 @@ func _stop_with_error(message: String) -> void:
 	velocity = Vector3.ZERO
 	state = State.WAITING
 
+func _update_locomotion_animation() -> void:
+	if shelf_reach_playing or not is_instance_valid(locomotion_player):
+		return
+
+	var travel := get_real_velocity()
+	travel.y = 0.0
+	var speed := travel.length()
+
+	var clip: StringName = &"Idle"
+	if speed >= run_animation_threshold:
+		clip = &"Run"
+	elif speed > 0.1:
+		clip = &"Walk"
+
+	if not locomotion_player.has_animation(clip):
+		return
+
+	if locomotion_player.current_animation != clip or not locomotion_player.is_playing():
+		locomotion_player.play(clip, 0.12)
 
 func _update_orientation(delta: float) -> void:
 	var travel := get_real_velocity()
@@ -453,9 +488,11 @@ func _update_orientation(delta: float) -> void:
 		facing = -checkout_position.global_transform.basis.z
 
 	orientation.turn_toward(facing, turn_speed, delta)
-	orientation.update_walk_wobble(
-		travel, walk_wobble_degrees, walk_wobble_cycles_per_meter, delta
-	)
+
+	if use_walk_wobble:
+		orientation.update_walk_wobble(
+			travel, walk_wobble_degrees, walk_wobble_cycles_per_meter, delta
+		)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("confront"):
@@ -479,6 +516,9 @@ func randomize_model() -> void:
 
 	if selected_model == null:
 		return
+		
+	var model_file := selected_model.resource_path.get_file().to_lower()
+	use_walk_wobble = model_file.begins_with("snowman_")		
 
 	for child in model_holder.get_children():
 		model_holder.remove_child(child)

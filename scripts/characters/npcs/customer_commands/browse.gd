@@ -67,3 +67,41 @@ func collect_wanted_item(
 
 	shopping_list.mark_collected(item_id)
 	return item_id
+	
+func collect_with_reach(customer) -> void:
+	var animation_player: AnimationPlayer = customer.locomotion_player
+	if customer.use_walk_wobble or not is_instance_valid(animation_player):
+		customer._collect_wanted_item()
+		return
+
+	var clip: StringName = &"Interact"
+	if not animation_player.has_animation(clip):
+		customer._collect_wanted_item()
+		return
+
+	var reach := animation_player.get_animation(clip)
+	if reach.loop_mode != Animation.LOOP_NONE:
+		customer._collect_wanted_item()
+		return
+
+	var pickup_time := reach.length * 0.55
+	var picked_up := false
+
+	customer.shelf_reach_playing = true
+	animation_player.play(clip, 0.1)
+
+	while customer.state == CustomerStates.State.BROWSING and not customer.is_queued_for_deletion():
+		if animation_player.current_animation != clip or not animation_player.is_playing():
+			break
+
+		if not picked_up and animation_player.current_animation_position >= pickup_time:
+			customer._collect_wanted_item()
+			picked_up = true
+
+		await customer.get_tree().physics_frame
+
+	if not picked_up and customer.state == CustomerStates.State.BROWSING \
+			and not customer.is_queued_for_deletion():
+		customer._collect_wanted_item()
+
+	customer.shelf_reach_playing = false

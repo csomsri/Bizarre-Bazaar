@@ -37,6 +37,7 @@ viewport_path = NodePath("inventory_display/SubViewport")
 size = Vector3(1, 1.355957, 1.9897308)
 
 [node name="Customer" type="CharacterBody3D" unique_id=1908997502]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 collision_layer = 256
 script = ExtResource("1_h8lsi")
 aisle_entry_distance = 5.0
@@ -168,7 +169,7 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 5.52
 [node name="Confront_Zone" type="Area3D" parent="." unique_id=1817588577]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Confront_Zone" unique_id=583561441]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17797852, -1.0812912)
+transform = Transform3D(2, 0, 0, 0, 1.2, 0, 0, 0, 1.1, 0, 0.7112479, -0.019552073)
 shape = SubResource("BoxShape3D_84dtn")
 
 [editable path="inventory_display/SubViewport/HotBar"]

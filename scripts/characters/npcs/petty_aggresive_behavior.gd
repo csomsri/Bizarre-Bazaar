@@ -11,8 +11,10 @@ extends Node3D
 @onready var punch_area: Area3D = $PunchArea
 @onready var punch_flash := punch_area.get_node_or_null("Flash") as MeshInstance3D
 
+@export var chase_speed_multiplier: float = 1.5
 var will_run: bool = randf() < 0.5
 var chasing: bool = false
+var chase_timed_out: bool = false
 
 var _player: Node3D
 var _hit_window_open: bool = false
@@ -30,6 +32,7 @@ func reached_low_health() -> bool:
 
 func fight_sequence() -> void:
 	_player = get_tree().get_first_node_in_group("player") as Node3D
+	chase_timed_out = false
 	var moves: Array[Callable] = [
 		left_punch, right_punch, roll, left_kick, right_kick
 	]
@@ -55,6 +58,7 @@ func walk_towards_player() -> bool:
 		await get_tree().physics_frame
 		elapsed += get_physics_process_delta_time()
 		if elapsed >= chase_timeout:
+			chase_timed_out = _can_fight() and _distance_to_player() > attack_range
 			break
 
 	chasing = false
@@ -70,6 +74,7 @@ func update_chase() -> void:
 		thief.navigation.target_position = _player.global_position
 
 	thief.update_movement()
+	thief.velocity *= chase_speed_multiplier
 	_face_player()
 
 
@@ -109,8 +114,24 @@ func _play_clip(clip: StringName) -> bool:
 	_hit_player = false
 	close_punch_window()
 
+	var clip_length := animation_player.get_animation(clip).length
+	var can_hit := clip != &"Roll"
 	animation_player.play(clip)
-	await animation_player.animation_finished
+
+	while animation_player.is_playing() and animation_player.current_animation == clip:
+		if not _can_fight():
+			animation_player.stop()
+			break
+
+		var progress := animation_player.current_animation_position / maxf(clip_length, 0.001)
+		var should_open := can_hit and progress >= 0.35 and progress < 0.60
+
+		if should_open and not _hit_window_open:
+			open_punch_window()
+		elif not should_open and _hit_window_open:
+			close_punch_window()
+
+		await get_tree().physics_frame
 
 	close_punch_window()
 	return _can_fight()

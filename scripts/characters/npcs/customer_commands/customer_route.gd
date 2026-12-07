@@ -42,7 +42,7 @@ func advance(route: AisleRoute, shopping_complete: bool, max_laps: int) -> bool:
 	if shopping_complete or completed_laps >= max_laps:
 		return false
 
-	waypoint_index = FIXED_START_COUNT - 1
+	waypoint_index = FIXED_START_COUNT
 	visited_aisles.clear()
 	return true
 
