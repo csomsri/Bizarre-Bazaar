@@ -32,6 +32,9 @@ surface_material_override/0 = null
 surface_material_override/1 = null
 surface_material_override/2 = null
 
+[node name="StoreManager" parent="Terrain" index="26" unique_id=1100996459]
+stock_path = null
+
 [node name="meat_in_a_can" parent="Terrain/DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(981345624, 862730865, 1393077686) index="0" unique_id=2006240251]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.5784707, -0.17435054, 0)
 
@@ -388,7 +391,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.037069, 0.74316716, -10.70
 [node name="WalkWays" type="Node3D" parent="." unique_id=1599166157]
 
 [node name="OutsideFrontOfStore" type="Marker3D" parent="WalkWays" unique_id=1768341893]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.425499, 0.60480976, -10.458361)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.425499, 0.60480976, -10.689145)
 
 [node name="FrontOfStore" type="Marker3D" parent="WalkWays" unique_id=1118846181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.123203, 0.60480976, -9.779369)
@@ -445,6 +448,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.967083, 0, -9.900086)
 [node name="StoreManager" type="Node3D" parent="Spawner" unique_id=1344629688 node_paths=PackedStringArray("shelves")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.015595436, 0, -1.176163)
 script = ExtResource("7_hm3k6")
+stock_path = null
 shelves = [NodePath("../../Terrain/DoubleShelfRow3/ShelfRow/tea"), NodePath("../../Terrain/DoubleShelfRow3/ShelfRow/tea2")]
 
 [node name="ExitStore" type="Marker3D" parent="Spawner" unique_id=1175916476]
@@ -462,7 +466,7 @@ spacing = 3.0
 clear_distance = 3.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CheckoutLine" unique_id=268034804]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 1.0070801, 0.60424805, -2.0892258)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 1.0070801, 0.60424805, -2.2824287)
 shape = SubResource("BoxShape3D_kg2ys")
 
 [node name="InteractableObject" type="Node3D" parent="CheckoutLine" unique_id=1338822291 node_paths=PackedStringArray("interaction_target")]
@@ -471,6 +475,13 @@ prompt_text = "Take Customer"
 interaction_target = NodePath("..")
 interaction_method = "serve_next_customer"
 metadata/_custom_type_script = "uid://cenqe01flanni"
+
+[node name="CustomerConfrontMarker" type="Marker3D" parent="." unique_id=759193213]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.236273e-08, 1.5570886, -2.1024804)
+
+[node name="CustomerConfrontMarker" type="Marker3D" parent="CustomerConfrontMarker" unique_id=87263980]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.236273e-08, 1.5570886, -2.1024804)
 
 [editable path="Terrain"]
 [editable path="Terrain/DayNightCycleNode/SkyDayFair"]

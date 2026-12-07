@@ -51,7 +51,8 @@ func _ready() -> void:
 	
 	# Status
 	set_boss_trust(87)
-	set_thieves_caught(0)
+	store_manager.thieves_caught_changed.connect(set_thieves_caught)
+	set_thieves_caught(store_manager.thieves_caught)
 	
 	# Player Health
 	health_bar.value = player.health
@@ -96,7 +97,12 @@ func set_time(time_text: String) -> void:
 # FUNC set_money: Updates player's money
 #	   amount is stored in cents
 func set_money(amount: float) -> void:
-	money_label.text = "$%.2f" % amount
+	if amount < 0.0:
+		money_label.text = "-$%.2f" % absf(amount)
+		money_label.add_theme_color_override("font_color", Color("#ff6666"))
+	else:
+		money_label.text = "$%.2f" % amount
+		money_label.add_theme_color_override("font_color", Color("#72d69a"))
 
 # FUNC set_boss_trust: Updates boss trust level and progress bar
 func set_boss_trust(amount: int) -> void:

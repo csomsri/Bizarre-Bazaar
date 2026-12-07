@@ -74,5 +74,5 @@ interaction_target = NodePath("..")
 interaction_method = "pickup"
 metadata/_custom_type_script = "uid://cenqe01flanni"
 
-[node name="ProductVisuals" type="MultiMeshInstance3D" parent="." unique_id=678158780]
+[node name="ProductVisuals" type="MultiMeshInstance3D" parent="." unique_id=592819771]
 multimesh = SubResource("MultiMesh_ue4vl")

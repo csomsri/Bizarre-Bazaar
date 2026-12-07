@@ -28,6 +28,7 @@ var _wind_up_left := 0.0
 var _cooldown := 0.0
 var _next_hit := 0.0
 
+
 #skips chekout goes right to the exit
 func finish_shopping() -> void:
 	go_to(exit_position.global_position, State.LEAVING)

@@ -68,5 +68,5 @@ shape = SubResource("BoxShape3D_c3nlh")
 [node name="interactable_object" type="Node3D" parent="." unique_id=984162281]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.157846, -0.78364563, -11.154548)
 
-[node name="ProductVisuals" type="MultiMeshInstance3D" parent="." unique_id=446713504]
+[node name="ProductVisuals" type="MultiMeshInstance3D" parent="." unique_id=1411196630]
 multimesh = SubResource("MultiMesh_lis66")
