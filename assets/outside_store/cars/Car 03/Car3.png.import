@@ -11,7 +11,7 @@ metadata={
 
 [deps]
 
-source_file="res://assets/outside_store/cars/Car 03/car3.png"
+source_file="res://assets/outside_store/cars/Car 03/Car3.png"
 dest_files=["res://.godot/imported/car3.png-510e97e2fedccf5d27fac8bba95064cb.s3tc.ctex"]
 
 [params]
