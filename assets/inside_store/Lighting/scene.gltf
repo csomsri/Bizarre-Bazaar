@@ -1,0 +1,1173 @@
+{
+  "accessors": [
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 268,
+      "max": [
+        0.05296372249722481,
+        0.6358854174613953,
+        0.63588547706604
+      ],
+      "min": [
+        -0.1476796269416809,
+        -0.6358854174613953,
+        -0.63588547706604
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 3216,
+      "componentType": 5126,
+      "count": 268,
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 268,
+      "max": [
+        0.9963977336883545,
+        0.9763613939285278
+      ],
+      "min": [
+        0.00360223650932312,
+        0.00360223650932312
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "componentType": 5125,
+      "count": 531,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 6432,
+      "componentType": 5126,
+      "count": 376,
+      "max": [
+        0.19068655371665955,
+        -0.49829933047294617,
+        5.7709736824035645
+      ],
+      "min": [
+        -0.21663478016853333,
+        -2.4982991218566895,
+        -4.629025936126709
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 10944,
+      "componentType": 5126,
+      "count": 376,
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 2144,
+      "componentType": 5126,
+      "count": 376,
+      "max": [
+        0.9821723699569702,
+        0.9843335747718811
+      ],
+      "min": [
+        0.007958590984344482,
+        0.007958590984344482
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 2124,
+      "componentType": 5125,
+      "count": 660,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 15456,
+      "componentType": 5126,
+      "count": 94,
+      "max": [
+        3.370922803878784,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -2.4569742679595947,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 16584,
+      "componentType": 5126,
+      "count": 94,
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 5152,
+      "componentType": 5126,
+      "count": 94,
+      "max": [
+        0.9965119957923889,
+        0.9817152619361877
+      ],
+      "min": [
+        0.0034879446029663086,
+        0.003488004207611084
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 4764,
+      "componentType": 5125,
+      "count": 138,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 17712,
+      "componentType": 5126,
+      "count": 120,
+      "max": [
+        0.22818362712860107,
+        0.8707425594329834,
+        9.515897750854492
+      ],
+      "min": [
+        -0.22818362712860107,
+        -0.8707433938980103,
+        -9.515896797180176
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 19152,
+      "componentType": 5126,
+      "count": 120,
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 5904,
+      "componentType": 5126,
+      "count": 120,
+      "max": [
+        0.6088427901268005,
+        0.7338428497314453
+      ],
+      "min": [
+        0.3911571800708771,
+        0.5161571502685547
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 5316,
+      "componentType": 5125,
+      "count": 180,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 20592,
+      "componentType": 5126,
+      "count": 272,
+      "max": [
+        1.0000001192092896,
+        0.9999923706054688,
+        16.320114135742188
+      ],
+      "min": [
+        -0.9999998807907104,
+        -1.0000076293945313,
+        -16.31997299194336
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 23856,
+      "componentType": 5126,
+      "count": 272,
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 6864,
+      "componentType": 5126,
+      "count": 272,
+      "max": [
+        0.9969305396080017,
+        0.8765983581542969
+      ],
+      "min": [
+        0.0030694007873535156,
+        0.0030689239501953125
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 6036,
+      "componentType": 5125,
+      "count": 744,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 27120,
+      "componentType": 5126,
+      "count": 1948,
+      "max": [
+        29.418201446533203,
+        22.19465446472168,
+        0.36399954557418823
+      ],
+      "min": [
+        -29.418195724487305,
+        -22.194658279418945,
+        -0.6167902946472168
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 50496,
+      "componentType": 5126,
+      "count": 1948,
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 9040,
+      "componentType": 5126,
+      "count": 1948,
+      "max": [
+        0.9717965126037598,
+        0.9947547912597656
+      ],
+      "min": [
+        0.005245208740234375,
+        0.005245208740234375
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 9012,
+      "componentType": 5125,
+      "count": 7080,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 73872,
+      "componentType": 5126,
+      "count": 56,
+      "max": [
+        0.04217715933918953,
+        9.313225746154785e-10,
+        0.4408392906188965
+      ],
+      "min": [
+        -1.862645149230957e-08,
+        -0.7335494756698608,
+        -0.4408392906188965
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 74544,
+      "componentType": 5126,
+      "count": 56,
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 24624,
+      "componentType": 5126,
+      "count": 56,
+      "max": [
+        1.0,
+        0.9999999403953552
+      ],
+      "min": [
+        0.0,
+        0.0
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 37332,
+      "componentType": 5125,
+      "count": 84,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 75216,
+      "componentType": 5126,
+      "count": 144,
+      "max": [
+        0.22818362712860107,
+        0.8707428574562073,
+        11.691222190856934
+      ],
+      "min": [
+        -0.22818362712860107,
+        -0.8707427978515625,
+        -11.691349029541016
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 76944,
+      "componentType": 5126,
+      "count": 144,
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 25072,
+      "componentType": 5126,
+      "count": 144,
+      "max": [
+        0.6088427901268005,
+        0.7338428497314453
+      ],
+      "min": [
+        0.3911571800708771,
+        0.5161571502685547
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 37668,
+      "componentType": 5125,
+      "count": 216,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 78672,
+      "componentType": 5126,
+      "count": 24,
+      "max": [
+        0.22818362712860107,
+        0.8707420825958252,
+        0.9166641235351563
+      ],
+      "min": [
+        -0.22818362712860107,
+        -0.8707420825958252,
+        -0.9166641235351563
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 78960,
+      "componentType": 5126,
+      "count": 24,
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 26224,
+      "componentType": 5126,
+      "count": 24,
+      "max": [
+        0.6088427901268005,
+        0.7338428497314453
+      ],
+      "min": [
+        0.3911571800708771,
+        0.5161571502685547
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 38532,
+      "componentType": 5125,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 79248,
+      "componentType": 5126,
+      "count": 448,
+      "max": [
+        0.19068655371665955,
+        2.270200729370117,
+        5.7709736824035645
+      ],
+      "min": [
+        -0.21663478016853333,
+        0.2702011466026306,
+        -6.695976257324219
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 84624,
+      "componentType": 5126,
+      "count": 448,
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 26416,
+      "componentType": 5126,
+      "count": 448,
+      "max": [
+        0.9821723699569702,
+        0.9843335747718811
+      ],
+      "min": [
+        0.007958590984344482,
+        0.007958590984344482
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 38676,
+      "componentType": 5125,
+      "count": 792,
+      "type": "SCALAR"
+    }
+  ],
+  "asset": {
+    "extras": {
+      "author": "jorddblend (https://sketchfab.com/jorddblend)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/circuit-breaker-box-1561d33821564c929773d0c4dd5fb6d2",
+      "title": "Circuit Breaker Box"
+    },
+    "generator": "Sketchfab-15.30.0",
+    "version": "2.0"
+  },
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 41844,
+      "name": "floatBufferViews",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 30000,
+      "byteOffset": 41844,
+      "byteStride": 8,
+      "name": "floatBufferViews",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 90000,
+      "byteOffset": 71844,
+      "byteStride": 12,
+      "name": "floatBufferViews",
+      "target": 34962
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 161844,
+      "uri": "scene.bin"
+    }
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "name": "Metal",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.259798,
+          0.259798,
+          0.259798,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.9363627463804416
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Switch_Holder",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.114935,
+          0.114935,
+          0.114935,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.9773778954377274
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Switches",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.548852,
+          0.548852,
+          0.548852,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.8638063463709139
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Hinges",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.252943,
+          0.252943,
+          0.252943,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.9380418715991194
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Bolts",
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.7550510257216823
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Circuit Breaker Box_Metal_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 0,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "LeftSwitchBoxes_Switch Holder_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 5,
+            "POSITION": 4,
+            "TEXCOORD_0": 6
+          },
+          "indices": 7,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "MainSwitchBox_Switch Holder_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 9,
+            "POSITION": 8,
+            "TEXCOORD_0": 10
+          },
+          "indices": 11,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "LeftSwitches (Off)_Switches_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 13,
+            "POSITION": 12,
+            "TEXCOORD_0": 14
+          },
+          "indices": 15,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Hinges_Hinges_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 17,
+            "POSITION": 16,
+            "TEXCOORD_0": 18
+          },
+          "indices": 19,
+          "material": 3,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Bolts_Bolts_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 21,
+            "POSITION": 20,
+            "TEXCOORD_0": 22
+          },
+          "indices": 23,
+          "material": 4,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Large Panel_Metal_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 25,
+            "POSITION": 24,
+            "TEXCOORD_0": 26
+          },
+          "indices": 27,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "RightSwitches (Off)_Switches_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 29,
+            "POSITION": 28,
+            "TEXCOORD_0": 30
+          },
+          "indices": 31,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "MainSwitch (Off)_Switches_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 33,
+            "POSITION": 32,
+            "TEXCOORD_0": 34
+          },
+          "indices": 35,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "RightSwitchBoxes_Switch Holder_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 37,
+            "POSITION": 36,
+            "TEXCOORD_0": 38
+          },
+          "indices": 39,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-16,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        2.220446049250313e-16,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "Sketchfab_model"
+    },
+    {
+      "children": [
+        2
+      ],
+      "matrix": [
+        0.009999999776482582,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.009999999776482582,
+        0.0,
+        0.0,
+        -0.009999999776482582,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "c995c4ae8e93463e8ecd4fdae57592d1.fbx"
+    },
+    {
+      "children": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21
+      ],
+      "name": "RootNode"
+    },
+    {
+      "children": [
+        4
+      ],
+      "matrix": [
+        0.5958253741264343,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -3.21692892540146e-07,
+        -1.9745368957519271,
+        0.0,
+        0.0,
+        2.5942773818969385,
+        -4.2266143358951647e-07,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0
+      ],
+      "name": "Circuit Breaker Box"
+    },
+    {
+      "mesh": 0,
+      "name": "Circuit Breaker Box_Metal_0"
+    },
+    {
+      "children": [
+        6
+      ],
+      "matrix": [
+        0.07832513004541397,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -2.986668947469787e-08,
+        -0.18332043290138003,
+        0.0,
+        0.0,
+        0.0786291658878316,
+        -1.2810317126458709e-08,
+        0.0,
+        -0.05886586382985115,
+        3.024862289428711,
+        -0.029395796358585358,
+        1.0
+      ],
+      "name": "LeftSwitchBoxes"
+    },
+    {
+      "mesh": 1,
+      "name": "LeftSwitchBoxes_Switch Holder_0"
+    },
+    {
+      "children": [
+        8
+      ],
+      "matrix": [
+        0.008252516388893127,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -3.5286975738260846e-08,
+        -0.2165899127721758,
+        0.0,
+        0.0,
+        0.13165287673473183,
+        -2.144897612151183e-08,
+        0.0,
+        -0.05555745214223862,
+        3.729860305786133,
+        0.0,
+        1.0
+      ],
+      "name": "MainSwitchBox"
+    },
+    {
+      "mesh": 2,
+      "name": "MainSwitchBox_Switch Holder_0"
+    },
+    {
+      "children": [
+        10
+      ],
+      "matrix": [
+        0.0731607973575592,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -4.796892905479866e-09,
+        -0.02944311872124633,
+        0.0,
+        0.0,
+        0.03798363730311344,
+        -6.188319995196234e-09,
+        0.0,
+        -0.039138805121183395,
+        3.069497585296631,
+        0.1976398229598999,
+        1.0
+      ],
+      "name": "LeftSwitches (Off)"
+    },
+    {
+      "mesh": 3,
+      "name": "LeftSwitches (Off)_Switches_0"
+    },
+    {
+      "children": [
+        12
+      ],
+      "matrix": [
+        0.020014144480228424,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -3.2607180161650874e-09,
+        -0.02001414448022816,
+        0.0,
+        0.0,
+        0.04973462224006587,
+        -8.102798444647727e-09,
+        0.0,
+        0.029330125078558922,
+        2.9999964237213135,
+        -0.7281090021133423,
+        1.0
+      ],
+      "name": "Hinges"
+    },
+    {
+      "mesh": 4,
+      "name": "Hinges_Hinges_0"
+    },
+    {
+      "children": [
+        14
+      ],
+      "matrix": [
+        -2.304328138202012e-09,
+        -0.052716881036758284,
+        3.1421705932865433e-09,
+        0.0,
+        -8.588670226098524e-09,
+        -3.1421702187105746e-09,
+        -0.052716881036757625,
+        0.0,
+        0.05271688103675767,
+        -2.3043286503175944e-09,
+        -8.588670085632535e-09,
+        0.0,
+        0.032515134662389755,
+        2.999999761581421,
+        -1.696358822300681e-07,
+        1.0
+      ],
+      "name": "Bolts"
+    },
+    {
+      "mesh": 5,
+      "name": "Bolts_Bolts_0"
+    },
+    {
+      "children": [
+        16
+      ],
+      "matrix": [
+        -0.30090689916494257,
+        2.1784171010964514e-08,
+        -0.5142596479559397,
+        0.0,
+        -1.704231795757341,
+        3.706820044724259e-08,
+        0.9971910243355914,
+        0.0,
+        8.99372504927161e-08,
+        2.5942773818969704,
+        5.726959731209988e-08,
+        0.0,
+        0.031557101756334305,
+        2.999999761581421,
+        -0.7242102026939392,
+        1.0
+      ],
+      "name": "Large Panel"
+    },
+    {
+      "mesh": 6,
+      "name": "Large Panel_Metal_0"
+    },
+    {
+      "children": [
+        18
+      ],
+      "matrix": [
+        0.0731607973575592,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -4.796892905479866e-09,
+        -0.02944311872124633,
+        0.0,
+        0.0,
+        0.03798363730311344,
+        -6.188319995196234e-09,
+        0.0,
+        -0.039138805121183395,
+        2.986870765686035,
+        -0.30988287925720215,
+        1.0
+      ],
+      "name": "RightSwitches (Off)"
+    },
+    {
+      "mesh": 7,
+      "name": "RightSwitches (Off)_Switches_0"
+    },
+    {
+      "children": [
+        20
+      ],
+      "matrix": [
+        0.0731607973575592,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -4.796892905479866e-09,
+        -0.02944311872124633,
+        0.0,
+        0.0,
+        0.03798363730311344,
+        -6.188319995196234e-09,
+        0.0,
+        -0.039138805121183395,
+        3.6855719089508057,
+        -0.028409145772457123,
+        1.0
+      ],
+      "name": "MainSwitch (Off)"
+    },
+    {
+      "mesh": 8,
+      "name": "MainSwitch (Off)_Switches_0"
+    },
+    {
+      "children": [
+        22
+      ],
+      "matrix": [
+        0.07832513004541397,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -2.986668947469787e-08,
+        -0.18332043290138003,
+        0.0,
+        0.0,
+        0.0786291658878316,
+        -1.2810317126458709e-08,
+        0.0,
+        -0.05886586382985115,
+        3.024862289428711,
+        -0.029395796358585358,
+        1.0
+      ],
+      "name": "RightSwitchBoxes"
+    },
+    {
+      "mesh": 9,
+      "name": "RightSwitchBoxes_Switch Holder_0"
+    }
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Sketchfab_Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ]
+}

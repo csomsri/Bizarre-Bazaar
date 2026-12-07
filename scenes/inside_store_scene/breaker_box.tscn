@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bbbkhu0cac06v"]
+
+[ext_resource type="PackedScene" uid="uid://opaiunwwtp3o" path="res://assets/inside_store/Lighting/scene.gltf" id="1_h8bjp"]
+[ext_resource type="Script" uid="uid://bdupst4jncxjw" path="res://breaker_box.gd" id="2_vceff"]
+[ext_resource type="PackedScene" uid="uid://gq3judosud1u" path="res://scenes/UI/InteractableObject.tscn" id="3_vceff"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_84dtn"]
+size = Vector3(0.005126953, 0.026128907, 0.037467957)
+
+[node name="Sketchfab_Scene" unique_id=711777894 node_paths=PackedStringArray("panel") instance=ExtResource("1_h8bjp")]
+script = ExtResource("2_vceff")
+panel = NodePath("Sketchfab_model")
+
+[node name="Large Panel" parent="Sketchfab_model/c995c4ae8e93463e8ecd4fdae57592d1_fbx/RootNode" parent_id_path=PackedInt32Array(359626304) index="6" unique_id=742719474]
+transform = Transform3D(0.59582543, 0, 0, 0, -8.630975e-08, 2.5942774, 0, -1.9745369, -1.13399466e-07, 0.0315571, 2.9999998, -0.7242102)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model" parent_id_path=PackedInt32Array(658047177) index="1" unique_id=934191305]
+transform = Transform3D(1, 0, 0, 0, 2.6152325, 0, 0, 0, 2.3571563, 0, 0, 0.026844146)
+collision_layer = 65535
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/StaticBody3D" index="0" unique_id=654522237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.3273574, 0.00028291345, 0.00053859595, 0.0013450366)
+shape = SubResource("BoxShape3D_84dtn")
+
+[node name="InteractableObject" parent="Sketchfab_model" parent_id_path=PackedInt32Array(658047177) index="2" unique_id=1726104701 node_paths=PackedStringArray("interaction_target") instance=ExtResource("3_vceff")]
+prompt_text = "Open Breaker Box"
+interaction_target = NodePath("../..")
+interaction_method = "interact"

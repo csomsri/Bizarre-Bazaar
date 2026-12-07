@@ -15,6 +15,7 @@ var controls_enabled := true
 # Money is float
 var money := 9999.0
 # UI/Interaction: Interaction Ray + HUD
+var held_interaction_target: Node = null
 @onready var interaction_ray: RayCast3D = $Camera3D/InteractionRay
 var current_interactable: InteractableObject = null
 
@@ -81,13 +82,13 @@ func _physics_process(delta: float) -> void:
 	# 				  also checks if already in dialogue or not
 	if gameplay_hud.customer_dialogue_active:
 		return
-
 	check_for_interactable()
 	if Input.is_action_just_pressed("interact") and current_interactable != null:
 		current_interactable.interact()
 		if gameplay_hud.customer_dialogue_active:
 			return
 	
+	handle_held_interaction(delta)
 	# UI/Interaction: TEMP: Testing if player health bar works
 	if Input.is_action_just_pressed("test_damage"):
 		take_damage(10)
@@ -253,6 +254,37 @@ func show_item(item_scene: PackedScene, scale_multiplier: float = 1.0,return_to_
 	if found_mesh:
 		item_held.global_position += hold_position - bounds.get_center()
 
+func handle_held_interaction(delta: float) -> void:
+	var target: Node = null
+
+	if is_instance_valid(current_interactable):
+		target = current_interactable.interaction_target
+
+	if not is_instance_valid(target):
+		cancel_held_interaction()
+		return
+
+	if not target.has_method("hold_interact"):
+		cancel_held_interaction()
+		return
+
+	if held_interaction_target != target:
+		cancel_held_interaction()
+		held_interaction_target = target
+
+	if Input.is_action_pressed("interact"):
+		target.hold_interact(delta)
+	else:
+		target.release_interact()
+
+
+func cancel_held_interaction() -> void:
+	if is_instance_valid(held_interaction_target):
+		if held_interaction_target.has_method("release_interact"):
+			held_interaction_target.release_interact()
+
+	held_interaction_target = null
+	
 func update_held_item() -> void:
 	var selected_item_id := inventory.get_selected_item_id()
 	
