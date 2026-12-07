@@ -37,7 +37,6 @@ var spawn_timer: Timer
 @export var wallet_loot_scene: PackedScene
 
 func _ready() -> void:
-	
 	# I think imma get rid of these, maybe not
 	if npc_scene == null or npc_container == null or routes.is_empty():
 		push_error("NPCSpawner needs a customer scene, container, and route.")
@@ -51,7 +50,9 @@ func _ready() -> void:
 		if route == null or route.waypoints.is_empty():
 			push_error("NPCSpawner has an empty route.")
 			return
-
+	
+	ShiftMgr.closing_started.connect(_on_closing_started)
+	ShiftMgr.shift_started.connect(_on_shift_started)
 	
 	spawn_timer = Timer.new()
 	spawn_timer.one_shot = true
@@ -91,6 +92,10 @@ func _on_spawn_timeout() -> void:
 
 
 func _car_parked(marker: Marker3D) -> void:
+	if ShiftMgr.is_closing:
+		_release_waiting_car(marker)
+		return
+
 	pending_arrivals.append(marker)
 	if spawn_timer.is_stopped():
 		_on_spawn_timeout()
@@ -98,6 +103,10 @@ func _car_parked(marker: Marker3D) -> void:
 		
 func spawn_npc(arrival_marker: Marker3D = null) -> Customer:
 	if not npc_manager.can_spawn():
+		return null
+	
+	# Don't spawn NPCS
+	if ShiftMgr.is_closing:
 		return null
 
 	var selected_scene := npc_scene
@@ -125,7 +134,7 @@ func spawn_npc(arrival_marker: Marker3D = null) -> Customer:
 		
 		if is_instance_valid(traffic_manager):
 			var release_car := Callable(traffic_manager, "free_parked_car")
-			customer.reached_exit.connect(
+			customer.tree_exiting.connect(
 				release_car.bind(arrival_marker),
 				CONNECT_ONE_SHOT
 			)
@@ -166,3 +175,22 @@ func _assign_exports(customer: Customer):
 		thief.is_complacent = randf() < 0.75
 	
 	return
+	
+	
+func _on_closing_started() -> void:
+	spawn_timer.stop()
+
+	for marker in pending_arrivals:
+		_release_waiting_car(marker)
+
+	pending_arrivals.clear()
+
+
+func _on_shift_started(_shift_no: int) -> void:
+	if not is_instance_valid(traffic_manager):
+		_schedule_next_spawn()
+
+
+func _release_waiting_car(marker: Marker3D) -> void:
+	if is_instance_valid(traffic_manager) and is_instance_valid(marker):
+		traffic_manager.call("free_parked_car", marker)

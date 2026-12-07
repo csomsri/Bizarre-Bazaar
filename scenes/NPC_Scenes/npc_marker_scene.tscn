@@ -32,6 +32,9 @@ surface_material_override/0 = null
 surface_material_override/1 = null
 surface_material_override/2 = null
 
+[node name="Camera System" parent="Terrain" index="8" unique_id=1320865165]
+collision_layer = 256
+
 [node name="StoreManager" parent="Terrain" index="26" unique_id=1100996459]
 stock_path = null
 

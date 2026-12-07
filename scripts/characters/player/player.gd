@@ -15,6 +15,7 @@ var controls_enabled := true
 # Money is float
 var money := 9999.0
 # UI/Interaction: Interaction Ray + HUD
+var held_interaction_target: Node = null
 @onready var interaction_ray: RayCast3D = $Camera3D/InteractionRay
 var current_interactable: InteractableObject = null
 
@@ -37,13 +38,13 @@ var player_fov = 75.0
 var player_sprint_fov = 90.0
 var player_change_fov = 5.0
 signal health_changed(current_health: float)
-
+var confrontation_visibility: Dictionary = {}
 var equipped_gun: RigidBody3D = null
 var item_held: Node3D
 var return_held_item: Callable
-var SPEED = 10.0
-const SPRINT_SPEED = 15.0
-const BASE_SPEED = 10.0
+var SPEED = 5.0
+const SPRINT_SPEED = BASE_SPEED * 2.0
+const BASE_SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 # Loot, holding cash
@@ -71,7 +72,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			camera_move.rotate_x(event.relative.y * mouse_sensitivity)
 			
 			camera_move.rotation.x = clampf(camera_move.rotation.x,deg_to_rad(-64),deg_to_rad(56))
-			
+				
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		return
@@ -81,13 +82,13 @@ func _physics_process(delta: float) -> void:
 	# 				  also checks if already in dialogue or not
 	if gameplay_hud.customer_dialogue_active:
 		return
-
 	check_for_interactable()
 	if Input.is_action_just_pressed("interact") and current_interactable != null:
 		current_interactable.interact()
 		if gameplay_hud.customer_dialogue_active:
 			return
 	
+	handle_held_interaction(delta)
 	# UI/Interaction: TEMP: Testing if player health bar works
 	if Input.is_action_just_pressed("test_damage"):
 		take_damage(10)
@@ -253,6 +254,37 @@ func show_item(item_scene: PackedScene, scale_multiplier: float = 1.0,return_to_
 	if found_mesh:
 		item_held.global_position += hold_position - bounds.get_center()
 
+func handle_held_interaction(delta: float) -> void:
+	var target: Node = null
+
+	if is_instance_valid(current_interactable):
+		target = current_interactable.interaction_target
+
+	if not is_instance_valid(target):
+		cancel_held_interaction()
+		return
+
+	if not target.has_method("hold_interact"):
+		cancel_held_interaction()
+		return
+
+	if held_interaction_target != target:
+		cancel_held_interaction()
+		held_interaction_target = target
+
+	if Input.is_action_pressed("interact"):
+		target.hold_interact(delta)
+	else:
+		target.release_interact()
+
+
+func cancel_held_interaction() -> void:
+	if is_instance_valid(held_interaction_target):
+		if held_interaction_target.has_method("release_interact"):
+			held_interaction_target.release_interact()
+
+	held_interaction_target = null
+	
 func update_held_item() -> void:
 	var selected_item_id := inventory.get_selected_item_id()
 	
@@ -331,3 +363,27 @@ func deposit_wallet(store: StoreManager) -> bool:
 
 	recovered_wallet_cash = 0.0
 	return true
+	
+
+func hide_for_confrontation() -> void:
+	confrontation_visibility.clear()
+
+	var nodes := [
+		body_mesh,
+		equipped_gun,
+		gameplay_hud,
+		get_node_or_null("CanvasLayer")
+	]
+
+	for visual in nodes:
+		if is_instance_valid(visual):
+			confrontation_visibility[visual] = visual.visible
+			visual.hide()
+
+
+func restore_after_confrontation() -> void:
+	for visual in confrontation_visibility:
+		if is_instance_valid(visual):
+			visual.visible = confrontation_visibility[visual]
+
+	confrontation_visibility.clear()

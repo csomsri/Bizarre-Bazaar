@@ -46,7 +46,11 @@
 [ext_resource type="PackedScene" uid="uid://fpvccxlapt6w" path="res://assets/inside_store/camping_supplies/FBX/SM_Apple.fbx" id="41_vfanf"]
 [ext_resource type="PackedScene" uid="uid://b7460r2p3kioh" path="res://scenes/cutscene/now_hiring_sign.tscn" id="42_val52"]
 [ext_resource type="PackedScene" uid="uid://c8yc6v2qogbl5" path="res://scenes/inside_store_scene/items_for_sale/row_cols_for_some/row_col_of_cartons.tscn" id="42_vfanf"]
+[ext_resource type="Script" uid="uid://cfbidppf5pmq7" path="res://scenes/surrounding/light_manager.gd" id="43_u5hqh"]
 [ext_resource type="PackedScene" uid="uid://csue5kxc8jhsd" path="res://scenes/inside_store_scene/phone/phone.tscn" id="43_vqydq"]
+[ext_resource type="AudioStream" uid="uid://dfmbqp2jb33f7" path="res://audio/Fnaf 1 Freddy music box with power outage sound_0_68.mp3" id="46_0pc0c"]
+[ext_resource type="PackedScene" uid="uid://bbbkhu0cac06v" path="res://scenes/inside_store_scene/breaker_box.tscn" id="46_yuj3j"]
+[ext_resource type="AudioStream" uid="uid://ce3g1g3ix43mh" path="res://audio/Fnaf Freddy Laugh!_0_5.mp3" id="47_pl2k2"]
 [ext_resource type="PackedScene" uid="uid://ctn7iv7x7cms6" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_pizzas.tscn" id="48_cvjss"]
 [ext_resource type="PackedScene" uid="uid://dpnh40pbpxqu3" path="res://assets/items/food/Burger.blend" id="49_dy2nq"]
 [ext_resource type="PackedScene" uid="uid://bhvp2y8nbjb2x" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_other_pizzas.tscn" id="50_xu8c3"]
@@ -1187,202 +1191,223 @@ visible = true
 [node name="christmas_tree_decorated" parent="." unique_id=2016386931 instance=ExtResource("67_5wby1")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 41.66202, 0.005000769, 11.345699)
 
-[node name="col_of_lights" parent="." unique_id=1550590380 instance=ExtResource("33_k5vog")]
+[node name="LightManager" type="Node3D" parent="." unique_id=1276407630]
+script = ExtResource("43_u5hqh")
+
+[node name="col_of_lights" parent="LightManager" unique_id=1550590380 instance=ExtResource("33_k5vog")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.625296, 1.9885366, 6.962386)
 
-[node name="col_of_lights4" parent="." unique_id=1638181961 instance=ExtResource("33_k5vog")]
+[node name="col_of_lights4" parent="LightManager" unique_id=1638181961 instance=ExtResource("33_k5vog")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.625296, 1.9885366, 23.006817)
 
-[node name="back_light" type="Node3D" parent="." unique_id=2058646624]
+[node name="back_light" type="Node3D" parent="LightManager" unique_id=2058646624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.223404, 9.953608, 56.353226)
 
-[node name="light9" parent="back_light" unique_id=1664023629 instance=ExtResource("68_b33ps")]
+[node name="light9" parent="LightManager/back_light" unique_id=1664023629 instance=ExtResource("68_b33ps")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -67.45458)
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="back_light/light9" unique_id=556019407]
+[node name="SpotLight3D2" type="SpotLight3D" parent="LightManager/back_light/light9" unique_id=556019407]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, 0.058280945, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="SpotLight3D5" type="SpotLight3D" parent="back_light/light9" unique_id=14762105]
+[node name="SpotLight3D5" type="SpotLight3D" parent="LightManager/back_light/light9" unique_id=14762105]
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0.058280945, 0.44723094, 0.06091713)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 180.0
 
-[node name="SpotLight3D3" type="SpotLight3D" parent="back_light/light9" unique_id=282490474]
+[node name="SpotLight3D3" type="SpotLight3D" parent="LightManager/back_light/light9" unique_id=282490474]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, 2.7062778, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="SpotLight3D4" type="SpotLight3D" parent="back_light/light9" unique_id=764286302]
+[node name="SpotLight3D4" type="SpotLight3D" parent="LightManager/back_light/light9" unique_id=764286302]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, -2.7915802, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="light8" parent="back_light" unique_id=678088437 instance=ExtResource("68_b33ps")]
+[node name="light8" parent="LightManager/back_light" unique_id=678088437 instance=ExtResource("68_b33ps")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -56.207138)
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="back_light/light8" unique_id=1049559368]
+[node name="SpotLight3D2" type="SpotLight3D" parent="LightManager/back_light/light8" unique_id=1049559368]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, 0.058280945, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="SpotLight3D5" type="SpotLight3D" parent="back_light/light8" unique_id=646826843]
+[node name="SpotLight3D5" type="SpotLight3D" parent="LightManager/back_light/light8" unique_id=646826843]
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0.058280945, 0.44723094, 0.06091713)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 180.0
 
-[node name="SpotLight3D3" type="SpotLight3D" parent="back_light/light8" unique_id=1345869934]
+[node name="SpotLight3D3" type="SpotLight3D" parent="LightManager/back_light/light8" unique_id=1345869934]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, 2.7062778, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="SpotLight3D4" type="SpotLight3D" parent="back_light/light8" unique_id=2112592285]
+[node name="SpotLight3D4" type="SpotLight3D" parent="LightManager/back_light/light8" unique_id=2112592285]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, -2.7915802, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="light10" parent="back_light" unique_id=1408510147 instance=ExtResource("68_b33ps")]
+[node name="light10" parent="LightManager/back_light" unique_id=1408510147 instance=ExtResource("68_b33ps")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -38.480316)
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="back_light/light10" unique_id=935613561]
+[node name="SpotLight3D2" type="SpotLight3D" parent="LightManager/back_light/light10" unique_id=935613561]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, 0.058280945, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="SpotLight3D5" type="SpotLight3D" parent="back_light/light10" unique_id=1823826576]
+[node name="SpotLight3D5" type="SpotLight3D" parent="LightManager/back_light/light10" unique_id=1823826576]
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0.058280945, 0.44723094, 0.06091713)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 180.0
 
-[node name="SpotLight3D3" type="SpotLight3D" parent="back_light/light10" unique_id=394899749]
+[node name="SpotLight3D3" type="SpotLight3D" parent="LightManager/back_light/light10" unique_id=394899749]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, 2.7062778, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="SpotLight3D4" type="SpotLight3D" parent="back_light/light10" unique_id=447422587]
+[node name="SpotLight3D4" type="SpotLight3D" parent="LightManager/back_light/light10" unique_id=447422587]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, -2.7915802, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="light12" parent="back_light" unique_id=1321945653 instance=ExtResource("68_b33ps")]
+[node name="light12" parent="LightManager/back_light" unique_id=1321945653 instance=ExtResource("68_b33ps")]
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="back_light/light12" unique_id=2091698037]
+[node name="SpotLight3D2" type="SpotLight3D" parent="LightManager/back_light/light12" unique_id=2091698037]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, 0.058280945, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="SpotLight3D5" type="SpotLight3D" parent="back_light/light12" unique_id=1691074652]
+[node name="SpotLight3D5" type="SpotLight3D" parent="LightManager/back_light/light12" unique_id=1691074652]
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0.058280945, 0.44723094, 0.06091713)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 180.0
 
-[node name="SpotLight3D3" type="SpotLight3D" parent="back_light/light12" unique_id=2039039868]
+[node name="SpotLight3D3" type="SpotLight3D" parent="LightManager/back_light/light12" unique_id=2039039868]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, 2.7062778, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="SpotLight3D4" type="SpotLight3D" parent="back_light/light12" unique_id=10604526]
+[node name="SpotLight3D4" type="SpotLight3D" parent="LightManager/back_light/light12" unique_id=10604526]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, -2.7915802, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="light11" parent="back_light" unique_id=542517838 instance=ExtResource("68_b33ps")]
+[node name="light11" parent="LightManager/back_light" unique_id=542517838 instance=ExtResource("68_b33ps")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.35424)
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="back_light/light11" unique_id=688895974]
+[node name="SpotLight3D2" type="SpotLight3D" parent="LightManager/back_light/light11" unique_id=688895974]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, 0.058280945, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="SpotLight3D5" type="SpotLight3D" parent="back_light/light11" unique_id=554951687]
+[node name="SpotLight3D5" type="SpotLight3D" parent="LightManager/back_light/light11" unique_id=554951687]
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0.058280945, 0.44723094, 0.06091713)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 180.0
 
-[node name="SpotLight3D3" type="SpotLight3D" parent="back_light/light11" unique_id=250472082]
+[node name="SpotLight3D3" type="SpotLight3D" parent="LightManager/back_light/light11" unique_id=250472082]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, 2.7062778, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="SpotLight3D4" type="SpotLight3D" parent="back_light/light11" unique_id=45099146]
+[node name="SpotLight3D4" type="SpotLight3D" parent="LightManager/back_light/light11" unique_id=45099146]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, -2.7915802, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="light7" parent="back_light" unique_id=979051469 instance=ExtResource("68_b33ps")]
+[node name="light7" parent="LightManager/back_light" unique_id=979051469 instance=ExtResource("68_b33ps")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28.215038)
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="back_light/light7" unique_id=1804438625]
+[node name="SpotLight3D2" type="SpotLight3D" parent="LightManager/back_light/light7" unique_id=1804438625]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, 0.058280945, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="SpotLight3D5" type="SpotLight3D" parent="back_light/light7" unique_id=1709989375]
+[node name="SpotLight3D5" type="SpotLight3D" parent="LightManager/back_light/light7" unique_id=1709989375]
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0.058280945, 0.44723094, 0.06091713)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 180.0
 
-[node name="SpotLight3D3" type="SpotLight3D" parent="back_light/light7" unique_id=1605900492]
+[node name="SpotLight3D3" type="SpotLight3D" parent="LightManager/back_light/light7" unique_id=1605900492]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, 2.7062778, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="SpotLight3D4" type="SpotLight3D" parent="back_light/light7" unique_id=707260984]
+[node name="SpotLight3D4" type="SpotLight3D" parent="LightManager/back_light/light7" unique_id=707260984]
 transform = Transform3D(1, 0, 0, 0, 0.01745232, 0.9998477, 0, -0.9998477, 0.01745232, -2.7915802, 4.175865, 0.12600036)
 light_color = Color(0.9949619, 0.9584212, 0.8508992, 1)
 light_energy = 3.0
 spot_range = 195.55
 spot_angle = 90.0
 
-[node name="col_of_lights2" parent="." unique_id=814202681 instance=ExtResource("33_k5vog")]
+[node name="col_of_lights2" parent="LightManager" unique_id=814202681 instance=ExtResource("33_k5vog")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.625296, 1.9885366, -10.097339)
+
+[node name="LightsOnSound" type="AudioStreamPlayer" parent="LightManager" unique_id=1374893709]
+unique_name_in_owner = true
+
+[node name="LightsOffSound" type="AudioStreamPlayer" parent="LightManager" unique_id=909298533]
+unique_name_in_owner = true
+stream = ExtResource("46_0pc0c")
+volume_db = -12.458
+
+[node name="Laugh" type="AudioStreamPlayer" parent="LightManager" unique_id=641396306]
+unique_name_in_owner = true
+stream = ExtResource("47_pl2k2")
+volume_db = -14.625
+
+[node name="BreakerBox" parent="." unique_id=711777894 node_paths=PackedStringArray("panel", "light_manager") instance=ExtResource("46_yuj3j")]
+transform = Transform3D(-3.059797e-06, 0, -70, 0, 70, 0, 70, 0, -3.059797e-06, 101.73943, 0.5247741, -20.99531)
+panel = NodePath("Sketchfab_model/c995c4ae8e93463e8ecd4fdae57592d1_fbx/RootNode/Large Panel")
+light_manager = NodePath("../LightManager")
 
 [node name="row_lights_comb" parent="." unique_id=519509646 instance=ExtResource("34_fw8jo")]
 transform = Transform3D(-1.4901161e-08, 1.4901161e-08, 0.99999994, 0, 0.99999994, 2.980232e-08, -1, 2.9802322e-08, 0, -7.344284, 1.9885399, 20.716682)
@@ -6363,17 +6388,45 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 119.
 [editable path="produce_rows/food_bunch"]
 [editable path="NewLevel"]
 [editable path="christmas_tree_decorated"]
-[editable path="col_of_lights4"]
-[editable path="col_of_lights4/light"]
-[editable path="col_of_lights4/light3"]
-[editable path="col_of_lights4/light6"]
-[editable path="col_of_lights4/light2"]
-[editable path="col_of_lights4/light4"]
-[editable path="col_of_lights4/light5"]
-[editable path="back_light/light9"]
-[editable path="back_light/light8"]
-[editable path="back_light/light10"]
-[editable path="back_light/light12"]
-[editable path="back_light/light11"]
-[editable path="back_light/light7"]
+[editable path="LightManager/col_of_lights"]
+[editable path="LightManager/col_of_lights/light"]
+[editable path="LightManager/col_of_lights/light3"]
+[editable path="LightManager/col_of_lights/light6"]
+[editable path="LightManager/col_of_lights/light2"]
+[editable path="LightManager/col_of_lights/light4"]
+[editable path="LightManager/col_of_lights/light5"]
+[editable path="LightManager/col_of_lights4"]
+[editable path="LightManager/col_of_lights4/light"]
+[editable path="LightManager/col_of_lights4/light3"]
+[editable path="LightManager/col_of_lights4/light6"]
+[editable path="LightManager/col_of_lights4/light2"]
+[editable path="LightManager/col_of_lights4/light4"]
+[editable path="LightManager/col_of_lights4/light5"]
+[editable path="LightManager/back_light/light9"]
+[editable path="LightManager/back_light/light8"]
+[editable path="LightManager/back_light/light10"]
+[editable path="LightManager/back_light/light12"]
+[editable path="LightManager/back_light/light11"]
+[editable path="LightManager/back_light/light7"]
+[editable path="LightManager/col_of_lights2"]
+[editable path="LightManager/col_of_lights2/light"]
+[editable path="LightManager/col_of_lights2/light3"]
+[editable path="LightManager/col_of_lights2/light6"]
+[editable path="LightManager/col_of_lights2/light2"]
+[editable path="LightManager/col_of_lights2/light4"]
+[editable path="LightManager/col_of_lights2/light5"]
+[editable path="BreakerBox"]
+[editable path="row_lights_comb"]
+[editable path="row_lights_comb/row_lights3/light7"]
+[editable path="row_lights_comb/row_lights3/light7/light8"]
+[editable path="row_lights_comb/row_lights2/light7"]
+[editable path="row_lights_comb/row_lights2/light7/light8"]
+[editable path="row_lights_comb/row_lights/light7"]
+[editable path="row_lights_comb/row_lights/light7/light8"]
+[editable path="row_lights_comb/row_lights4/light7"]
+[editable path="row_lights_comb/row_lights4/light7/light8"]
+[editable path="row_lights_comb/row_lights5/light7"]
+[editable path="row_lights_comb/row_lights5/light7/light8"]
+[editable path="row_lights_comb/row_lights6/light7"]
+[editable path="row_lights_comb/row_lights6/light7/light8"]
 [editable path="TrafficManager"]
