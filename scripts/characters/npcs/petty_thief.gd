@@ -76,7 +76,7 @@ func aggresive_thief() -> void:
 	await show_dialogue(customer_name, dialogues.pick_random())
 
 	is_fighting = true
-	await aggressive_behavior.play_attack()
+	#await aggressive_behavior.play_attack()
 
 
 func leave_through_exit() -> void:
