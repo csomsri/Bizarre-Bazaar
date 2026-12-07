@@ -14,3 +14,7 @@ var stats:Dictionary
 var day_night:Node3D
 var props:Dictionary
 var paths: Dictionary
+
+var fog_volumes: Array[FogVolume]
+var fog_densities: Dictionary 
+var fog_tween: Tween

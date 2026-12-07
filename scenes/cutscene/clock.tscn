@@ -110,7 +110,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18348342, 3.8435246e-08, 0
 mesh = SubResource("BoxMesh_3mf86")
 
 [node name="Text" type="Label3D" parent="Receipt" unique_id=522612973]
-transform = Transform3D(-1.1967199e-08, 0, -0.9987276, 0, 0.63330305, 0, 0.27377772, 0, -4.365579e-08, -0.18554688, -0.3111197, -0.108619586)
+transform = Transform3D(-1.1967199e-08, 0, -0.9987276, 0, 0.63330305, 0, 0.27377772, 0, -4.365579e-08, -0.1855469, -0.3111197, 0.14075129)
 modulate = Color(0, 0, 0, 1)
 text = "BIZARRE BAZAAR
 NIGHT 1 - SHIFT REPORT
@@ -121,7 +121,6 @@ Boss trust: 70"
 font = ExtResource("4_wyy0s")
 font_size = 16
 outline_size = 0
-horizontal_alignment = 0
 vertical_alignment = 2
 
 [node name="Slot" type="MeshInstance3D" parent="." unique_id=967924030]

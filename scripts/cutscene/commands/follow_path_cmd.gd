@@ -5,6 +5,7 @@ const STEPS_PER_SECOND := 2 # for walk
 const BOB_HEIGHT := 0.05 # for walk
 
 var path_name:String
+
 var duration:float
 var is_walk:bool
 var end_shot_name:String
