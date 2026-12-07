@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://bfo8a682eor4x" path="res://audio/Ar_sound.wav" id="3_qok2e"]
 [ext_resource type="AudioStream" uid="uid://4t1522h3hji8" path="res://audio/ar_reload.wav" id="4_2vl0o"]
 [ext_resource type="PackedScene" uid="uid://gq3judosud1u" path="res://scenes/UI/InteractableObject.tscn" id="5_1vbc7"]
+[ext_resource type="Texture2D" uid="uid://crhdap7wynogw" path="res://scenes/Weapons/Muzzle_flash.png" id="6_nfdtb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6sknb"]
 size = Vector3(0.17651367, 1.1645508, 4.115814)
@@ -38,6 +39,11 @@ stream = ExtResource("4_2vl0o")
 prompt_text = "Pick Up M16 Rifle"
 interaction_target = NodePath("..")
 interaction_method = "pickup"
+
+[node name="MuzzleFlash" type="Sprite3D" parent="." unique_id=1868139728]
+transform = Transform3D(0.49999988, 0, 0, 0, 0.49999988, 0, 0, 0, 0.49999988, 0.02769592, 0.42670754, -2.901161)
+visible = false
+texture = ExtResource("6_nfdtb")
 
 [connection signal="body_entered" from="Pickup" to="." method="_on_pickup_body_entered"]
 [connection signal="body_exited" from="Pickup" to="." method="_on_pickup_body_exited"]
