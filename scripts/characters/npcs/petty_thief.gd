@@ -1,9 +1,10 @@
 class_name PettyThief
 extends Customer
 
-@export var is_complacent: bool = false
+var is_complacent: bool = randf() < 0.5
 var leaving_without_paying: bool = false
 var has_confronted: bool = false
+var is_fighting: bool = false
 
 
 func finish_shopping() -> void:
@@ -18,29 +19,36 @@ func can_pickup() -> bool:
 
 
 func confront() -> void:
-	if can_pickup():
-		super.confront()
+	super.confront()
 
 
-# Confrontation Options
 func confrontation() -> void:
-	if has_confronted or not resources.inventory.has_unpaid_items():
+	if has_confronted or not leaving_without_paying:
 		await super.confrontation()
 		return
 
 	has_confronted = true
+
 	if is_complacent:
-		await show_dialogue("Customer", "Alright, choom. I'll go back and pay.")
-		complacent_thief()
-		return
-
-	# Play dialogue option
-	await aggresive_thief()
-	leave_through_exit()
-
+		await complacent_thief()
+	else:
+		await aggresive_thief()
 
 # Dialogue Options THIEF CACTIONS ADD LATER
 func complacent_thief() -> void:
+	var dialogues: Array[String] = [
+		"Alright, choom. I'll go back and pay.",
+		"Fine. Whatever.",
+		"Man, I almost made it.",
+		"Alright, you got me.",
+		"It was worth a shot.",
+		"Relax, I'm going back inside.",
+		"Can't a man get some free hot fries?",
+		"In this economy? Really?"
+	]
+
+	await show_dialogue(customer_name, dialogues.pick_random())
+
 	leaving_without_paying = false
 	super.finish_shopping()
 
@@ -50,7 +58,19 @@ func complacent_thief() -> void:
 # OR make a run and then the player has to kill them
 # for them to drop the item and money
 func aggresive_thief() -> void:
-	await show_dialogue("Customer", "These hotfries are mine!!")
+	var dialogues: Array[String] = [
+		"These hotfries are mine!!",
+		"You're gonna make me pay?",
+		"Should've minded your own business.",
+		"Come and take them.",
+		"I ain't paying for anything.",
+		"Minimum wage ain't worth this, buddy.",
+		"You're not getting paid enough for this."
+	]
+
+	await show_dialogue(customer_name, dialogues.pick_random())
+
+	is_fighting = true
 
 
 func leave_through_exit() -> void:

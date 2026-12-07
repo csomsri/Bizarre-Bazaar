@@ -10,7 +10,7 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kg2ys"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3hi33"]
-size = Vector3(1, 1.355957, 1.9897308)
+size = Vector3(1, 1.355957, 2.2663498)
 
 [node name="PettyThief" type="CharacterBody3D" unique_id=1908997502]
 collision_layer = 256
@@ -18,10 +18,10 @@ script = ExtResource("1_qqs54")
 aisle_entry_distance = 5.0
 
 [node name="Casual_Hoodie" parent="." unique_id=792331654 instance=ExtResource("2_3hi33")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+transform = Transform3D(-1.2, 0, -1.8119498e-07, 0, 1.2, 0, 1.8119498e-07, 0, -1.2, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=78538638]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, 0)
 visible = false
 mesh = ExtResource("2_qqs54")
 
@@ -49,5 +49,9 @@ metadata/_custom_type_script = "uid://cenqe01flanni"
 [node name="Confront_Zone" type="Area3D" parent="." unique_id=1853352067]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Confront_Zone" unique_id=2083758348]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17797852, -1.0812912)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17797852, -1.2196007)
 shape = SubResource("BoxShape3D_3hi33")
+
+[node name="CustomerConfrontMarker" type="Marker3D" parent="." unique_id=163800558]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.236273e-08, 1.5570886, -2.1024804)

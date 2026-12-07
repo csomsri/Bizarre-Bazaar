@@ -27,9 +27,6 @@ size = Vector3(1.402832, 1.2416992, 0.31445313)
 [node name="Terrain" parent="." unique_id=981345624 instance=ExtResource("1_5277d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6105617, 0.519933, -0.859699)
 
-[node name="GroceryHandAttachment" parent="Terrain/Player2/Casual_2/CharacterArmature/Skeleton3D" parent_id_path=PackedInt32Array(981345624, 802949538, 588809117, 1251531040) index="4" unique_id=919839868]
-transform = Transform3D(-0.4478229, -0.011673339, -0.89404595, -0.40188748, -0.8905872, 0.21293157, -0.7987119, 0.45466155, 0.39413434, -0.22848316, 1.0353837, 0.18037763)
-
 [node name="env_parking_lot" parent="Terrain/roads" parent_id_path=PackedInt32Array(981345624, 2105203380) index="14" unique_id=9850824]
 surface_material_override/0 = null
 surface_material_override/1 = null
@@ -474,6 +471,13 @@ prompt_text = "Take Customer"
 interaction_target = NodePath("..")
 interaction_method = "serve_next_customer"
 metadata/_custom_type_script = "uid://cenqe01flanni"
+
+[node name="CustomerConfrontMarker" type="Marker3D" parent="." unique_id=759193213]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.236273e-08, 1.5570886, -2.1024804)
+
+[node name="CustomerConfrontMarker" type="Marker3D" parent="CustomerConfrontMarker" unique_id=87263980]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.236273e-08, 1.5570886, -2.1024804)
 
 [editable path="Terrain"]
 [editable path="Terrain/DayNightCycleNode/SkyDayFair"]
