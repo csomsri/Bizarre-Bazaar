@@ -41,6 +41,7 @@ var player: CharacterBody3D
 
 # State defined
 const State = CustomerStates.State
+var leaving_for_closing: bool = false
 
 # Routing
 @export var route: AisleRoute
@@ -122,6 +123,7 @@ func _ready() -> void:
 	randomize_model()
 	if is_instance_valid(model_holder):
 		locomotion_player = model_holder.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	
 	customer_name = customer_names.pick_random()
 	if route == null or route.waypoints.is_empty():
 		_stop_with_error("Customer: Customer needs route waypoints.")
@@ -140,6 +142,11 @@ func _ready() -> void:
 		if is_queued_for_deletion():
 			return
 	
+	add_to_group("store_customers")
+	
+	if leaving_for_closing or is_queued_for_deletion():
+		return
+		
 	print(name, " budget: $%.2f" % resources.wallet.check_balance())
 	shopping_list.generate(
 		route.aisles,
@@ -202,6 +209,10 @@ func update_movement() -> void:
 
 
 func on_destination_reached() -> void:
+	if leaving_for_closing and state == State.RETURNING_FROM_AISLE:
+		finish_closing_shopping()
+		return
+
 	state_machine.on_destination_reached(self)
 
 
@@ -339,13 +350,53 @@ func finish_exit() -> void:
 
 # Confrontation, override based on class 
 func confront() -> void:
-	if state == State.CONFRONTED:
+	if state == State.CONFRONTED or resources.is_dead or is_queued_for_deletion():
+		return
+
+	if ShiftMgr.is_closing and can_be_asked_to_leave():
+		ask_to_leave()
 		return
 
 	state_before_confrontation = state
 	state = State.CONFRONTED
 	velocity = Vector3.ZERO
 	confrontation()
+
+
+func can_be_asked_to_leave() -> bool:
+	if leaving_for_closing:
+		return false
+
+	return state == State.WAITING or state == State.BROWSING or is_walking_to_shop()
+
+
+func ask_to_leave() -> void:
+	leaving_for_closing = true
+
+	match state:
+		State.WALKING_IN_AISLE, State.BROWSING:
+			go_to(
+				aisle_detour.entrance.global_position,
+				State.RETURNING_FROM_AISLE
+			)
+		State.RETURNING_FROM_AISLE:
+			# They are already walking back to the aisle entrance.
+			pass
+		_:
+			finish_closing_shopping()
+
+
+func finish_closing_shopping() -> void:
+	if resources.inventory.has_unpaid_items():
+		# Customer joins checkout. PettyThief uses its own exit behavior.
+		finish_shopping()
+		return
+
+	if is_instance_valid(exit_approach):
+		go_to(exit_approach.global_position, State.WALKING_TO_EXIT)
+		return
+
+	go_to(exit_position.global_position, State.LEAVING)
 
 
 # Confronts the customer
@@ -391,13 +442,14 @@ func confrontation() -> void:
 	}
 
 	player.controls_enabled = false
+	player.hide_for_confrontation()
 
 	MoveCameraCommand.new("DialogueShot").execute(dialogue_ctx)
-
 	await DialogueCommand.new(customer_name, dialog_option).execute(dialogue_ctx)
 
 	state = state_before_confrontation
 	player.view_camera.transform = original_camera_transform
+	player.restore_after_confrontation()
 	player.controls_enabled = true
 
 

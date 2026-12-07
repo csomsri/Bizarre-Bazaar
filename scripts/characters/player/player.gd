@@ -37,13 +37,13 @@ var player_fov = 75.0
 var player_sprint_fov = 90.0
 var player_change_fov = 5.0
 signal health_changed(current_health: float)
-
+var confrontation_visibility: Dictionary = {}
 var equipped_gun: RigidBody3D = null
 var item_held: Node3D
 var return_held_item: Callable
-var SPEED = 10.0
-const SPRINT_SPEED = 15.0
-const BASE_SPEED = 10.0
+var SPEED = 5.0
+const SPRINT_SPEED = BASE_SPEED * 2.0
+const BASE_SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 # Loot, holding cash
@@ -71,7 +71,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			camera_move.rotate_x(event.relative.y * mouse_sensitivity)
 			
 			camera_move.rotation.x = clampf(camera_move.rotation.x,deg_to_rad(-64),deg_to_rad(56))
-			
+				
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		return
@@ -331,3 +331,27 @@ func deposit_wallet(store: StoreManager) -> bool:
 
 	recovered_wallet_cash = 0.0
 	return true
+	
+
+func hide_for_confrontation() -> void:
+	confrontation_visibility.clear()
+
+	var nodes := [
+		body_mesh,
+		equipped_gun,
+		gameplay_hud,
+		get_node_or_null("CanvasLayer")
+	]
+
+	for visual in nodes:
+		if is_instance_valid(visual):
+			confrontation_visibility[visual] = visual.visible
+			visual.hide()
+
+
+func restore_after_confrontation() -> void:
+	for visual in confrontation_visibility:
+		if is_instance_valid(visual):
+			visual.visible = confrontation_visibility[visual]
+
+	confrontation_visibility.clear()

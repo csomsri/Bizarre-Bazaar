@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://cgt6h00brhug5" path="res://assets/fonts/CourierPrime-Regular.ttf" id="4_wyy0s"]
 [ext_resource type="AudioStream" uid="uid://3gogl5pnwrnt" path="res://audio/cutscene/button-press.wav" id="5_27p05"]
 [ext_resource type="AudioStream" uid="uid://dla4x55d2kkaw" path="res://audio/cutscene/receipt-printer7.wav" id="6_4j2fd"]
+[ext_resource type="Script" uid="uid://cenqe01flanni" path="res://scripts/UI/interactable_object.gd" id="7_4j2fd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5v740"]
 albedo_color = Color(0.043137256, 0.078431375, 0.0627451, 1)
@@ -55,6 +56,8 @@ size = Vector3(0.01, 0.02, 0.8)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arp1n"]
 albedo_color = Color(0.16862746, 0.16078432, 0.14117648, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kg2ys"]
 
 [node name="Clock" type="Node3D" unique_id=677886854]
 script = ExtResource("1_g064j")
@@ -133,3 +136,17 @@ stream = ExtResource("5_27p05")
 
 [node name="PrinterSound" type="AudioStreamPlayer3D" parent="." unique_id=1823665992]
 stream = ExtResource("6_4j2fd")
+
+[node name="ClockOutArea" type="Area3D" parent="." unique_id=1367183876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.080162406, 0.16501224)
+collision_layer = 256
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClockOutArea" unique_id=1612974575]
+shape = SubResource("SphereShape3D_kg2ys")
+
+[node name="ClockOutInteraction" type="Node3D" parent="ClockOutArea" unique_id=1544054643 node_paths=PackedStringArray("interaction_target")]
+script = ExtResource("7_4j2fd")
+prompt_text = "Press E to Clock Out"
+interaction_target = NodePath("../..")
+interaction_method = "clock_out"
+metadata/_custom_type_script = "uid://cenqe01flanni"

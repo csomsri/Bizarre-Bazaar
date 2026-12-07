@@ -1,5 +1,9 @@
 extends Node
 
+signal closing_started
+
+var is_closing: bool = false
+
 # populated from json
 var shift_total:int
 var shift_hours:int
@@ -50,16 +54,33 @@ func _process(delta: float) -> void:
 		print("debugging")
 		end_game()
 		
-	if not clock_running:
+	if not clock_running or is_closing:
 		return
-			
+
+	if Input.is_action_just_pressed("debug_end_shift"):
+		begin_closing()
+		return
+
 	current_shift_elapsed += delta
-	time_changed.emit(get_hour(), get_minute()) 
-	
+
 	if current_shift_elapsed >= shift_duration_seconds:
-		end_shift()
+		begin_closing()
+		return
+
+	time_changed.emit(get_hour(), get_minute())
+
+
+func begin_closing() -> void:
+	if not clock_running or is_closing:
+		return
+
+	current_shift_elapsed = shift_duration_seconds
+	is_closing = true
+	time_changed.emit(get_hour(), get_minute())
+	closing_started.emit()
 	
 func start_shift(shift_no:int, hour:float=-1.0) -> void:
+	is_closing = false
 	player_stats["thieves_caught"] = 0
 	player_stats["robbers_defeated"] = 0
 	current_shift = shift_no
@@ -137,6 +158,7 @@ func set_time(hour:float) ->void:
 	# signal time has changed (for clock display update)
 	time_changed.emit(get_hour(), get_minute())
 
+<<<<<<< HEAD
 # reset all the state vals on game end
 func reset() -> void:
 	clock_running = false
@@ -148,3 +170,8 @@ func reset() -> void:
 		"robbers_defeated": 0,
 		"boss_trust": 0,
 	}
+=======
+
+
+	
+>>>>>>> 66ddb7b (Invis player during confrontation and clockout manually)

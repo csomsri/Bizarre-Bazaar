@@ -111,13 +111,14 @@ func complacent_thief() -> void:
 	}
 
 	player.controls_enabled = false
+	player.hide_for_confrontation()
 
 	MoveCameraCommand.new("DialogueShot").execute(dialogue_ctx)
-
 	await DialogueCommand.new(customer_name, dialog_option).execute(dialogue_ctx)
 
 	state = state_before_confrontation
 	player.view_camera.transform = original_camera_transform
+	player.restore_after_confrontation()
 	player.controls_enabled = true
 
 	leaving_without_paying = false
@@ -181,13 +182,14 @@ func aggresive_thief() -> void:
 	}
 
 	player.controls_enabled = false
+	player.hide_for_confrontation()
 
 	MoveCameraCommand.new("DialogueShot").execute(dialogue_ctx)
-
 	await DialogueCommand.new(customer_name, dialog_option).execute(dialogue_ctx)
 
 	state = state_before_confrontation
 	player.view_camera.transform = original_camera_transform
+	player.restore_after_confrontation()
 	player.controls_enabled = true
 
 	if not is_instance_valid(aggressive_behavior.animation_player):
@@ -200,28 +202,24 @@ func aggresive_thief() -> void:
 	if resources.is_dead or is_queued_for_deletion():
 		return
 
-	if aggressive_behavior.chase_timed_out:
-		legal_kill = true
-		run_towards_car()
-	elif aggressive_behavior.reached_low_health():
-		if aggressive_behavior.will_run:
-			legal_kill = true
-			leave_through_exit()
-		else:
-			await complacent_thief()
-	else:
-		leave_through_exit()
+	if (
+		not aggressive_behavior.chase_timed_out
+		and aggressive_behavior.reached_low_health()
+		and not aggressive_behavior.will_run
+	):
+		await complacent_thief()
+		return
+
+	legal_kill = true
+	run_towards_car()
 
 
 func run_towards_car() -> void:
-	if not is_instance_valid(parked_car_marker):
-		leave_through_exit()
-		return
-
-	var car_position := parked_car_marker.global_position
-	parked_car_marker = null
 	movement_speed_multiplier = escape_speed_multiplier
-	go_to(car_position, State.LEAVING)
+
+	# Reach the outside marker first. The LEAVING state then sends
+	# the thief to their parked car if they have one
+	go_to(exit_position.global_position, State.LEAVING)
 
 
 func leave_through_exit() -> void:

@@ -197,4 +197,29 @@ func _glitch_credits(credits:Array[String]=[]) -> void:
 	
 	# give the player time to read the credits
 	await get_tree().create_timer(receipt_read_time * 2.0).timeout
+
+# Clockout during closing time	
+func can_pickup() -> bool:
+	return ShiftMgr.clock_running and ShiftMgr.is_closing
+
+
+# Warn players of customers remaining
+func get_interaction_prompt() -> String:
+	var customers_left := get_tree().get_node_count_in_group("store_customers")
+
+	if customers_left > 0:
+		return "CUSTOMERS REMAINING: %d" % customers_left
+
+	return "Clock Out"
+
+
+# Clock out and end shift
+func clock_out() -> void:
+	if not can_pickup():
+		return
+
+	if get_tree().get_node_count_in_group("store_customers") > 0:
+		return
+
+	ShiftMgr.end_shift()
 	
