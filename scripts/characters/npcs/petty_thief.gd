@@ -1,11 +1,16 @@
 class_name PettyThief
 extends Customer
 
-var is_complacent: bool = randf() < 0.5
+# Assign Complacent in NPC Spawner
+@export var is_complacent: bool = false
+# var is_complacent: bool = randf() < 0.5
+
+# Make Aggresive Behavior Animation in the Scene
+@onready var aggressive_behavior: PettyAggressiveBehavior = $AggressiveBehavior
+
 var leaving_without_paying: bool = false
 var has_confronted: bool = false
 var is_fighting: bool = false
-
 
 func finish_shopping() -> void:
 	# Need to empty out when buying
@@ -71,6 +76,7 @@ func aggresive_thief() -> void:
 	await show_dialogue(customer_name, dialogues.pick_random())
 
 	is_fighting = true
+	await aggressive_behavior.play_attack()
 
 
 func leave_through_exit() -> void:

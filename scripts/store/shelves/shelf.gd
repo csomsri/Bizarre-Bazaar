@@ -34,17 +34,17 @@ func _ready() -> void:
 	update_restock_prompt()
 	
 	# Restock Prompt changing based on inventory
-	var inventory: Inventory = get_tree().current_scene.get_node_or_null("Inventory")
+	var inventory: Inventory = _get_inventory()
 	if inventory != null:
 		inventory.inventory_changed.connect(update_restock_prompt)
 
 
 func _process(delta: float)-> void:
 	stock_label.visible = player_in_range()
+
 	
 func player_in_range() ->bool:
 	return global_position.distance_squared_to(_player.global_position) <= menu_range*menu_range
-
 
 
 func get_shelf_position() -> Vector3:
@@ -52,6 +52,7 @@ func get_shelf_position() -> Vector3:
 		return shelf_marker.global_position
 
 	return global_position
+
 
 func add_item(product_id: String, quantity: int = 1) -> bool:
 	if product_id.is_empty() or quantity <= 0:
@@ -68,14 +69,11 @@ func add_item(product_id: String, quantity: int = 1) -> bool:
 	update_stock_label()
 	return true
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if  event.is_action_pressed("reload") and player_in_range():
 		if restock_all():
 			get_viewport().set_input_as_handled()
-
-	
-
-
 
 
 func take_item(product_id: String, quantity: int = 1) -> bool:
@@ -96,10 +94,11 @@ func take_item(product_id: String, quantity: int = 1) -> bool:
 
 func take_one() -> void:
 	if take_item(item_id, 1):
-		var inv: Inventory = get_tree().current_scene.get_node_or_null("Inventory")
+		var inv: Inventory = _get_inventory()
 		# Inventory full: put it back on the shelf
 		if not inv.add_item(item_id, 1):
 			add_item(item_id, 1)
+
 
 func is_full() -> bool:
 	return items_on_shelf >= shelf_capacity
@@ -128,7 +127,7 @@ func update_restock_prompt() -> void:
 
 	if interactable == null: return
 
-	var inventory: Inventory = get_tree().current_scene.get_node_or_null("Inventory")
+	var inventory: Inventory = _get_inventory()
 	var lines := PackedStringArray()
 
 	
@@ -141,8 +140,6 @@ func update_restock_prompt() -> void:
 
 	# Empty text means there's nothing to offer
 	interactable.prompt_text = "\n".join(lines)
-
-
 
 
 func setup_stock_label() -> void:
@@ -158,6 +155,7 @@ func setup_stock_label() -> void:
 	add_child(stock_label)
 	update_stock_label()
 	
+
 #format of 'Item: # in stock / capacity'
 func update_stock_label() ->void:
 	
@@ -171,8 +169,9 @@ func update_stock_label() ->void:
 	else:
 		stock_label.modulate = Color(0.408, 0.769, 0.299, 1.0)
 
+
 func restock_all() -> bool:
-	var inv : Inventory = get_tree().current_scene.get_node_or_null("Inventory")
+	var inv: Inventory = _get_inventory()
 	if inv.is_empty():
 		return false
 		
@@ -186,4 +185,12 @@ func restock_all() -> bool:
 	
 	inv.remove_item(item_id, amount)
 	return true
+	
+
+func _get_inventory() -> Inventory:
+	if not is_instance_valid(_player):
+		_player = get_tree().get_first_node_in_group("player") as Node3D
+	if not is_instance_valid(_player):
+		return null
+	return _player.get_node_or_null("../Inventory") as Inventory
 	
