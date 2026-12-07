@@ -158,7 +158,7 @@ func set_time(hour:float) ->void:
 	# signal time has changed (for clock display update)
 	time_changed.emit(get_hour(), get_minute())
 
-<<<<<<< HEAD
+
 # reset all the state vals on game end
 func reset() -> void:
 	clock_running = false
@@ -170,8 +170,7 @@ func reset() -> void:
 		"robbers_defeated": 0,
 		"boss_trust": 0,
 	}
-=======
+
 
 
 	
->>>>>>> 66ddb7b (Invis player during confrontation and clockout manually)
