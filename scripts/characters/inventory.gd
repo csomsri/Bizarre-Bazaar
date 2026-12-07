@@ -91,3 +91,6 @@ func get_selected_item_id() -> String:
 
 func has_unpaid_items() -> bool:
 	return not basket_paid and not items.is_empty()
+	
+func is_empty() ->bool:
+	return true if slots ==["", "", "", "", ""] else false
