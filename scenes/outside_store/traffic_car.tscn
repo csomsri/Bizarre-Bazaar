@@ -12,8 +12,8 @@ script = ExtResource("1_cvgrr")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.014848412, 0, 3.6760366)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=302455451]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4870987, 0.46655273, 1.8739934)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4870987, -0.27493602, 1.6661088)
 shape = SubResource("BoxShape3D_84dtn")
 
-[node name="Marker3D" type="Marker3D" parent="." unique_id=333038506]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3993628, 0, 1.4844468)
+[node name="CustomerMarker" type="Marker3D" parent="." unique_id=333038506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8029277, 0, -11.275158)

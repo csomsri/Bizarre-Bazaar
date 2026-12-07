@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dff7765qj74r" path="res://assets/items/LP_WeaponsPack (GODOT)/Wep_M16.fbx" id="2_tp2pa"]
 [ext_resource type="PackedScene" uid="uid://ypspb2ocgf1g" path="res://scenes/inside_store_scene/christmas_tree_decorated.tscn" id="3_lkyrg"]
 [ext_resource type="PackedScene" uid="uid://dd8be2enwnvgj" path="res://assets/outside_store/cars/Car 05/Car5_Police.blend" id="4_xn07x"]
-[ext_resource type="PackedScene" uid="uid://cd64urei7i7ay" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/gltf/gingerbread_man.gltf" id="5_eqhsv"]
+[ext_resource type="PackedScene" uid="uid://cbg102oeha62m" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/fbx/gingerbread_man.fbx" id="5_eqhsv"]
 
 [node name="Items" type="Node3D" unique_id=1272318694]
 script = ExtResource("1_q66pi")

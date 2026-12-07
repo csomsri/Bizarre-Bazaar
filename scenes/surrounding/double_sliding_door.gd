@@ -2,7 +2,7 @@
 extends Node3D
 
 @export var slide_distance: float = 1.5
-@export var slide_duration: float = 1.0
+@export var slide_duration: float = 0.6
 
 @onready var left_door: AnimatableBody3D = $StaticBody3D
 @onready var right_door: AnimatableBody3D = $StaticBody3D2

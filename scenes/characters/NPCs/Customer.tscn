@@ -1,18 +1,52 @@
 [gd_scene format=3 uid="uid://sna53sh5y8ur"]
 
 [ext_resource type="Script" uid="uid://c71seihyyscf8" path="res://scripts/characters/npcs/customer.gd" id="1_h8lsi"]
+[ext_resource type="PackedScene" uid="uid://bel2ml7rhesls" path="res://assets/characters/Casual_Hoodie.gltf" id="2_3yocs"]
 [ext_resource type="ArrayMesh" uid="uid://bgvydn88mtuq6" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/obj/snowman_A.obj" id="2_76rpl"]
 [ext_resource type="Script" uid="uid://ddrnxlbe14iwc" path="res://scripts/characters/resource_manager.gd" id="3_2kv2r"]
+[ext_resource type="PackedScene" uid="uid://ueriul7i44i1" path="res://assets/characters/players/Casual_2.gltf" id="3_bnc7v"]
 [ext_resource type="Script" uid="uid://bfgubwhwi4600" path="res://scripts/characters/inventory.gd" id="4_e83rn"]
+[ext_resource type="PackedScene" uid="uid://g6y0vfse65ey" path="res://assets/characters/players/Worker.gltf" id="4_sahj0"]
+[ext_resource type="PackedScene" uid="uid://sm687dix0efh" path="res://assets/characters/Punk.gltf" id="5_6nwff"]
+[ext_resource type="PackedScene" uid="uid://mccj3e7nireu" path="res://scenes/UI/hot_bar.tscn" id="5_e83rn"]
+[ext_resource type="Script" uid="uid://dd4ppqrfeup4b" path="res://scripts/characters/npcs/hud_updates.gd" id="5_km0sj"]
+[ext_resource type="PackedScene" uid="uid://c6for0oc6eoat" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/fbx/snowman_B.fbx" id="6_f4d2h"]
+[ext_resource type="PackedScene" uid="uid://ocjp50jkwskb" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/gltf/snowman_A.gltf" id="7_7ly1x"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kg2ys"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e83rn"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14509805, 0.16862746, 0.19607843, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23921569, 0.2784314, 0.30980393, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_km0sj"]
+bg_color = Color(0.44705883, 0.8392157, 0.6039216, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_6sknb"]
+viewport_path = NodePath("inventory_display/SubViewport")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_84dtn"]
+size = Vector3(1, 1.355957, 1.9897308)
+
 [node name="Customer" type="CharacterBody3D" unique_id=1908997502]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 collision_layer = 256
 script = ExtResource("1_h8lsi")
-aisle_entry_distance = 10.0
+aisle_entry_distance = 5.0
+npc_models = Array[PackedScene]([ExtResource("2_3yocs"), ExtResource("3_bnc7v"), ExtResource("4_sahj0"), ExtResource("5_6nwff"), ExtResource("6_f4d2h"), ExtResource("7_7ly1x")])
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=78538638]
+[node name="ModelHolder" type="Node3D" parent="." unique_id=120436372]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelHolder" unique_id=78538638]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 mesh = ExtResource("2_76rpl")
 
@@ -29,3 +63,113 @@ metadata/_custom_type_script = "uid://ddrnxlbe14iwc"
 [node name="Inventory" type="Node" parent="ResourceManager" unique_id=350093731]
 script = ExtResource("4_e83rn")
 metadata/_custom_type_script = "uid://bfgubwhwi4600"
+
+[node name="inventory_display" type="Node3D" parent="." unique_id=536740733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+
+[node name="SubViewport" type="SubViewport" parent="inventory_display" unique_id=58168626 node_paths=PackedStringArray("resources")]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(800, 200)
+render_target_update_mode = 4
+script = ExtResource("5_km0sj")
+resources = NodePath("../../ResourceManager")
+
+[node name="HotBar" parent="inventory_display/SubViewport" unique_id=2141379013 instance=ExtResource("5_e83rn")]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -177.0
+offset_top = -54.5
+offset_right = 177.0
+offset_bottom = 54.5
+grow_vertical = 2
+
+[node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper1/Slot1/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 1887153619) index="0" unique_id=309176089]
+stretch = false
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper1/Slot1/VBoxContainer/ItemIcon" index="0" unique_id=353996574]
+size = Vector2i(50, 42)
+
+[node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper2/Slot2/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 1532189223) index="0" unique_id=481870786]
+stretch = false
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper2/Slot2/VBoxContainer/ItemIcon" index="0" unique_id=1719202972]
+size = Vector2i(50, 42)
+
+[node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper3/Slot3/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 1138460691) index="0" unique_id=584445046]
+stretch = false
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper3/Slot3/VBoxContainer/ItemIcon" index="0" unique_id=583328186]
+size = Vector2i(50, 42)
+
+[node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper4/Slot4/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 197940502) index="0" unique_id=1886591620]
+stretch = false
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper4/Slot4/VBoxContainer/ItemIcon" index="0" unique_id=1930336815]
+size = Vector2i(50, 42)
+
+[node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper5/Slot5/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 808179314) index="0" unique_id=134145754]
+stretch = false
+
+[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper5/Slot5/VBoxContainer/ItemIcon" index="0" unique_id=1784764696]
+size = Vector2i(50, 42)
+
+[node name="WeaponSlot" parent="inventory_display/SubViewport/HotBar" index="5" unique_id=2112399311]
+visible = false
+
+[node name="HealthPanel" type="PanelContainer" parent="inventory_display/SubViewport" unique_id=699434199]
+custom_minimum_size = Vector2(200, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e83rn")
+
+[node name="HealthLayout" type="VBoxContainer" parent="inventory_display/SubViewport/HealthPanel" unique_id=504935436]
+layout_mode = 2
+
+[node name="HealthHeader" type="HBoxContainer" parent="inventory_display/SubViewport/HealthPanel/HealthLayout" unique_id=921375217]
+layout_mode = 2
+
+[node name="HealthLabel" type="Label" parent="inventory_display/SubViewport/HealthPanel/HealthLayout/HealthHeader" unique_id=391785017]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6768507, 0.72618836, 0.76610327, 1)
+text = "HEALTH"
+
+[node name="HealthValue" type="Label" parent="inventory_display/SubViewport/HealthPanel/HealthLayout/HealthHeader" unique_id=1204006161]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100/100"
+
+[node name="HealthProgressBar" type="ProgressBar" parent="inventory_display/SubViewport/HealthPanel/HealthLayout" unique_id=383425350]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.14278495, 0.33661562, 0.2238529, 1)
+theme_override_styles/fill = SubResource("StyleBoxFlat_km0sj")
+value = 100.0
+show_percentage = false
+
+[node name="Sprite2D" type="Sprite3D" parent="inventory_display" unique_id=536600953]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0)
+pixel_size = 0.005
+billboard = 1
+texture = SubResource("ViewportTexture_6sknb")
+
+[node name="CustomerConfrontMarker" type="Marker3D" parent="." unique_id=21672865]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 5.5268387e-08, 1.5570886, -1.7925572)
+
+[node name="Confront_Zone" type="Area3D" parent="." unique_id=1817588577]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Confront_Zone" unique_id=583561441]
+transform = Transform3D(2, 0, 0, 0, 1.2, 0, 0, 0, 1.1, 0, 0.7112479, -0.019552073)
+shape = SubResource("BoxShape3D_84dtn")
+
+[editable path="inventory_display/SubViewport/HotBar"]

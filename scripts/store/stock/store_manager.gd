@@ -1,13 +1,23 @@
 class_name StoreManager
 extends Node3D
 
+# Signal for updates
 signal stock_changed(item_id: String, quantity: int)
+signal thieves_caught_changed(total: int)
 
+
+# Stock
 @export var stock_path: String = "res://json/grocery_items.json"
 @export var shelves: Array[Shelf] = []
 
 var stock: Dictionary = {}
 
+# Prices
+var prices: Dictionary[String, float] = {}
+var store_wallet := Wallet.new()
+
+# Thieves
+var thieves_caught: int = 0
 
 func _ready() -> void:
 	if not FileAccess.file_exists(stock_path):
@@ -40,6 +50,13 @@ func _ready() -> void:
 			continue
 
 		stock[item_id] = quantity
+		
+		# Grab the prices and fill it out
+		var raw_price: Variant = grocery.get("price_per_unit")
+		if raw_price is float or raw_price is int:
+			var price := float(raw_price)
+			if is_finite(price) and price >= 0.0:
+				prices[item_id] = price
 
 func find_shelf(shelf_id: int) -> Shelf:
 	for current_shelf in shelves:
@@ -52,6 +69,11 @@ func find_shelf(shelf_id: int) -> Shelf:
 
 func get_stock(item_id: String) -> int:
 	return stock.get(item_id, 0)
+
+
+# -1 Means no valid price
+func get_price(item_id: String) -> float:
+	return prices.get(item_id, -1.0)
 
 
 # Backroom Stock Add via Item ID
@@ -93,3 +115,24 @@ func player_restock(
 	stock[item_id] -= amount
 	stock_changed.emit(item_id, stock[item_id])
 	return true
+
+
+func record_thief_caught() -> void:
+	thieves_caught += 1
+	thieves_caught_changed.emit(thieves_caught)
+
+
+func record_theft(items: Dictionary[String, int]) -> void:
+	var loss: float = 0.0
+
+	for item_id in items:
+		var price := get_price(item_id)
+		if price < 0.0:
+			push_warning("Theft: Missing price for " + item_id)
+			continue
+
+		loss += price * items[item_id]
+
+	if loss > 0.0 and store_wallet._give_money(loss, true):
+		print("Theft: $%.2f lost | Store cash: $%.2f" %
+			[loss, store_wallet.check_balance()])

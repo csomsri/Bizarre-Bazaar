@@ -1,17 +1,40 @@
 class_name NPCSpawner
 extends Node3D
 
+# NPC Containment and Managing
 @export var npc_scene: PackedScene
 @export var npc_container: Node3D
-@export var routes: Array[AisleRoute] = []
-@export var checkout_position: Marker3D
-@export var exit_position: Marker3D
 @export var store_manager: StoreManager
-@export_range(0.5, 60.0, 0.5) var spawn_interval: float = 5.0
 
+# NPC Pathing
+@export var routes: Array[AisleRoute] = []
+@export var exit_position: Marker3D
+
+# Checkout
+@export var checkout_position: Marker3D
+@export var checkout_line: CheckoutLine
+@export var exit_approach: Marker3D
+
+
+# NPC Type PLESAE CHANGE
+@export var thief_scene: PackedScene
+@export_range(0.0, 1.0, 0.01) var thief_chance: float = 0.90	
+
+# Spawning
 @onready var spawn_point: Marker3D = $SpawnPoint
 @onready var npc_manager: NPCManager = $NPCManager
+@export var traffic_manager: Node
+# List of waiting to be spawned
+var pending_arrivals: Array[Marker3D] = []
 
+# For Spawning Randomness
+@export var minimum_spawn_delay: float = 3.5
+@export var maximum_spawn_delay: float = 7.0
+var spawn_timer: Timer
+
+# Death
+@export var loot_scene: PackedScene
+@export var wallet_loot_scene: PackedScene
 
 func _ready() -> void:
 	
@@ -29,43 +52,117 @@ func _ready() -> void:
 			push_error("NPCSpawner has an empty route.")
 			return
 
-	var spawn_timer := Timer.new()
-	spawn_timer.wait_time = spawn_interval
+	
+	spawn_timer = Timer.new()
+	spawn_timer.one_shot = true
 	spawn_timer.timeout.connect(_on_spawn_timeout)
 	add_child(spawn_timer)
-	spawn_timer.start()
+	if is_instance_valid(traffic_manager):
+		traffic_manager.connect("car_parked", _car_parked)
+	else:
+		_schedule_next_spawn()
+
+
+
+func _schedule_next_spawn() -> void:
+	var minimum := maxf(0.1, minimum_spawn_delay)
+	var maximum := maxf(minimum, maximum_spawn_delay)
+	spawn_timer.start(randf_range(minimum, maximum))
 
 
 func _on_spawn_timeout() -> void:
-	spawn_npc()
+	if not is_instance_valid(traffic_manager):
+		spawn_npc()
+		_schedule_next_spawn()
+		return
+
+	while not pending_arrivals.is_empty():
+		var marker := pending_arrivals[0]
+		if not is_instance_valid(marker):
+			pending_arrivals.pop_front()
+			continue
+
+		if spawn_npc(marker) == null:
+			# Keep this arrival pending while all NPC slots are occupied.
+			_schedule_next_spawn()
+			return
+
+		pending_arrivals.pop_front()
 
 
-func spawn_npc() -> Customer:
+func _car_parked(marker: Marker3D) -> void:
+	pending_arrivals.append(marker)
+	if spawn_timer.is_stopped():
+		_on_spawn_timeout()
+		
+		
+func spawn_npc(arrival_marker: Marker3D = null) -> Customer:
 	if not npc_manager.can_spawn():
 		return null
 
-	var instance := npc_scene.instantiate()
+	var selected_scene := npc_scene
+	if thief_scene != null and randf() < thief_chance:
+		selected_scene = thief_scene
+
+	var instance := selected_scene.instantiate()
 	var customer := instance as Customer
 	if customer == null:
 		push_error("NPCSpawner needs a scene with Customer on its root.")
 		instance.free()
 		return null
-
-	customer.route = routes.pick_random()
-	customer.store_manager = store_manager
-	customer.checkout_position = checkout_position
-	customer.exit_position = exit_position
-
+	
+	# Assign exports before spawning
+	_assign_exports(customer)
+	
 	# Spawn Point Location next to Container
 	# Like relative to it so when placing the container (Node containing customers)
 	# Make sure to put it somewhere good
+	var marker := spawn_point
+	if is_instance_valid(arrival_marker):
+		marker = arrival_marker
+		customer.parked_car_marker = arrival_marker
+		customer.arrival_pause = randf_range(1.0, 3.0)
+		
+		if is_instance_valid(traffic_manager):
+			var release_car := Callable(traffic_manager, "free_parked_car")
+			customer.reached_exit.connect(
+				release_car.bind(arrival_marker),
+				CONNECT_ONE_SHOT
+			)
+
 	customer.transform = (
 		npc_container.global_transform.affine_inverse()
-		* spawn_point.global_transform
+		* marker.global_transform
 	)
-
 	npc_manager.register_npc(customer)
 	customer.add_to_group("entity")
 	
 	npc_container.add_child(customer)
 	return customer
+
+func _assign_exports(customer: Customer):
+	# Routes
+	customer.route = routes.pick_random()
+	# Over or under for reverse order
+	customer.route_progress.reverse_order = randf() < 0.5
+	
+	# Economy
+	customer.store_manager = store_manager
+	var customer_resources := customer.get_node("ResourceManager") as ResourceManager
+	# This is money in cents BTW
+	customer_resources.start_money = float(randi_range(800, 2000)) / 100.0
+	
+	# Positions
+	customer.checkout_position = checkout_position
+	customer.exit_position = exit_position
+	customer.checkout_line = checkout_line
+	customer.exit_approach = exit_approach
+	customer.loot_scene = loot_scene
+	customer.wallet_loot_scene = wallet_loot_scene
+	
+	# Thief
+	if customer is PettyThief:
+		var thief := customer as PettyThief
+		thief.is_complacent = randf() < 0.75
+	
+	return

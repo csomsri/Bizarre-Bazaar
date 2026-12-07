@@ -11,7 +11,9 @@ extends CharacterBody3D
 @onready var body_mesh: Node3D = $Casual_2
 @onready var view_camera: Camera3D = $Camera3D
 var controls_enabled := true
-var money := 9999
+
+# Money is float
+var money := 9999.0
 # UI/Interaction: Interaction Ray + HUD
 @onready var interaction_ray: RayCast3D = $Camera3D/InteractionRay
 var current_interactable: InteractableObject = null
@@ -22,13 +24,30 @@ var current_interactable: InteractableObject = null
 
 
 var health = 100.0
+var stamina = 100.0
+var max_stamina = 100.0
+var stamina_recovery = 5.0
+var regen = false
+var regen_delay = 2.5
+var regen_timer = 0.0
+var min_stamina = 15.0
+var depleted = false 
+var running = false
+var player_fov = 75.0
+var player_sprint_fov = 90.0
+var player_change_fov = 5.0
 signal health_changed(current_health: float)
 
 var equipped_gun: RigidBody3D = null
 var item_held: Node3D
 var return_held_item: Callable
-const SPEED = 10.0
+var SPEED = 10.0
+const SPRINT_SPEED = 15.0
+const BASE_SPEED = 10.0
 const JUMP_VELOCITY = 4.5
+
+# Loot, holding cash
+var recovered_wallet_cash: float = 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -36,7 +55,6 @@ func _ready() -> void:
 	
 	inventory.selection_changed.connect(update_held_item)
 	inventory.inventory_changed.connect(update_held_item)
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	# recapture mouse on player click
@@ -60,9 +78,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	# UI/Interaction: Checking for if object is interactable
+	# 				  also checks if already in dialogue or not
+	if gameplay_hud.customer_dialogue_active:
+		return
+
 	check_for_interactable()
 	if Input.is_action_just_pressed("interact") and current_interactable != null:
 		current_interactable.interact()
+		if gameplay_hud.customer_dialogue_active:
+			return
 	
 	# UI/Interaction: TEMP: Testing if player health bar works
 	if Input.is_action_just_pressed("test_damage"):
@@ -91,9 +115,32 @@ func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("right", "left", "backward", "forward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	#
+	running = Input.is_action_pressed("sprint") and stamina > 0 and depleted == false and input_dir.length() > 0
+	if(stamina <= 0.0):
+		depleted = true
+	elif(stamina >= min_stamina):
+		depleted = false
+	if(running):
+		SPEED = SPRINT_SPEED
+		stamina = maxf(stamina - 1 * delta, 0.0)
+		if(stamina > 0.0):
+			camera_move.fov = lerpf(camera_move.fov, player_sprint_fov, delta * player_change_fov)
+		else:
+			camera_move.fov = lerpf(camera_move.fov, player_fov, delta * player_change_fov)
+		regen = false
+		regen_timer = 0.0
+	else:
+		SPEED = BASE_SPEED
+		camera_move.fov = lerpf(camera_move.fov, player_fov, delta * player_change_fov)
+		regen_timer += delta
+		if(regen_timer >= regen_delay):
+			regen = true
+		if(regen):
+			stamina = minf(stamina + stamina_recovery * delta, max_stamina)
 	if(is_on_floor()):
 		if animation_player.current_animation != "Interact" or not animation_player.is_playing():
 			if input_dir.length() > 0:
+				
 				if(is_instance_valid(item_held)):
 					animation_player.play("Run_Shoot")
 				else:
@@ -247,3 +294,40 @@ func drop_held_item() -> void:
 	
 	if is_instance_valid(item_to_drop):
 		item_to_drop.queue_free()
+		
+func pick_up_wallet(amount: float) -> bool:
+	if not is_finite(amount) or amount <= 0.0:
+		return false
+
+	if not inventory.add_item(Inventory.RECOVERED_WALLET_ID, 1):
+		return false
+
+	var total_cents := roundi(recovered_wallet_cash * 100.0)
+	total_cents += roundi(amount * 100.0)
+	recovered_wallet_cash = float(total_cents) / 100.0
+	return true
+
+
+func get_wallet_amount() -> float:
+	if inventory.get_selected_item_id() != Inventory.RECOVERED_WALLET_ID:
+		return 0.0
+
+	return recovered_wallet_cash
+
+
+func deposit_wallet(store: StoreManager) -> bool:
+	var amount := get_wallet_amount()
+	if amount <= 0.0 or not is_instance_valid(store):
+		return false
+
+	var wallet_id := Inventory.RECOVERED_WALLET_ID
+	var wallet_count: int = inventory.items.get(wallet_id, 0)
+	if not inventory.remove_item(wallet_id, wallet_count):
+		return false
+
+	if not store.store_wallet._add_money(amount):
+		inventory.add_item(wallet_id, wallet_count)
+		return false
+
+	recovered_wallet_cash = 0.0
+	return true

@@ -81,6 +81,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="ItemsView" type="SubViewportContainer" parent="CutsceneUI/TitleScreen" unique_id=451330153]
 layout_mode = 1
@@ -89,6 +90,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="CutsceneUI/TitleScreen/ItemsView" unique_id=1184900423]
@@ -109,6 +111,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 script = ExtResource("6_e7jsx")
 min_wait = 2.0
 dim_alpha = 0.1
@@ -213,6 +216,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="WeAreHiring" type="Label" parent="CutsceneUI/AlwaysHiring" unique_id=1962245138]
 layout_mode = 1

@@ -19,7 +19,7 @@ extends Node3D
 
 
 var stock_visuals: Array[Node3D] = []
-
+@onready var product_visuals: MultiMeshInstance3D = get_node_or_null("ProductVisuals")
 func _ready() -> void:
 	# Hotbar
 	add_to_group("products")
@@ -44,13 +44,17 @@ func _shelf_stock_changed(changed_item_id: String) -> void:
 # Once empty, sdisable
 func _set_stock_visible() -> void:
 	var quantity: int = shelf.shelf_items.get(item_id, 0)
-	for index in range(stock_visuals.size()):
-		stock_visuals[index].visible = index < quantity
+
+	if is_instance_valid(product_visuals) and product_visuals.multimesh != null:
+		product_visuals.multimesh.visible_instance_count = -1
+	else:
+		for product in stock_visuals:
+			product.visible = true
 
 	visible = quantity > 0
+
 	if is_instance_valid(collision_shape):
 		collision_shape.set_deferred("disabled", quantity <= 0)
-
 func _find_player_inventory() -> Inventory:
 	var player_parent := get_parent()
 
@@ -86,10 +90,6 @@ func pickup() -> void:
 	else: # Return item to players hands
 		inventory.remove_item(item_id, 1)
 		return
-	
-	var player := get_tree().get_first_node_in_group("player")
-	if player != null and item_to_hold != null:
-		player.call_deferred("show_item", item_to_hold, scale_item, _return_to_backroom)
 
 func hide_product():
 	hide()

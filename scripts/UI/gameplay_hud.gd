@@ -8,10 +8,10 @@ class_name GameplayHUD
 @onready var time_label: Label = $HUDRoot/MarginContainer/MainLayout/TopBar/TimePanel/TimeLabel
 @onready var money_label: Label = $HUDRoot/MarginContainer/MainLayout/TopBar/MoneyPanel/MoneyLabel
 
-@onready var trust_value: Label = $HUDRoot/MarginContainer/MainLayout/BottomBar/TrustPanel/TrustLayout/TrustHeader/TrustValue
-@onready var trust_bar: ProgressBar = $HUDRoot/MarginContainer/MainLayout/BottomBar/TrustPanel/TrustLayout/TrustProgressBar
+@onready var trust_value: Label = $HUDRoot/status/TrustPanel/TrustLayout/TrustHeader/TrustValue
+@onready var trust_bar: ProgressBar = $HUDRoot/status/TrustPanel/TrustLayout/TrustProgressBar
 
-@onready var thieves_caught_label: Label = $HUDRoot/MarginContainer/MainLayout/BottomBar/StatsPanel/StatsLayout/ThievesCaughtLabel
+@onready var thieves_caught_label: Label = %ThievesCaughtLabel
 
 # Health Bar
 @onready var health_value: Label = $HUDRoot/MarginContainer/MainLayout/BottomBar/HealthPanel/HealthLayout/HealthHeader/HealthValue 
@@ -30,6 +30,11 @@ class_name GameplayHUD
 # Hotbar
 @onready var hotbar: HBoxContainer = $HUDRoot/HotBar
 
+# Customer
+@onready var customer_dialogue := get_node_or_null("CustomerDialogue") as DialogueBox
+var customer_dialogue_active: bool = false
+
+
 # FUNCTIONS: Use these in scripts to update HUD
 func _ready() -> void:
 	# Weapons Controls + Restock Tasks Panel Hidden
@@ -39,9 +44,15 @@ func _ready() -> void:
 	# Temp values on money,trust,thieves (for testing)
 	set_night(ShiftMgr.current_shift)
 	set_time(ShiftMgr.get_time_str())
-	set_money(420)
+	
+	# Money
+	store_manager.store_wallet.balance_changed.connect(set_money)
+	set_money(store_manager.store_wallet.check_balance())
+	
+	# Status
 	set_boss_trust(87)
-	set_thieves_caught(0)
+	store_manager.thieves_caught_changed.connect(set_thieves_caught)
+	set_thieves_caught(store_manager.thieves_caught)
 	
 	# Player Health
 	health_bar.value = player.health
@@ -84,8 +95,14 @@ func set_time(time_text: String) -> void:
 	time_label.text = time_text
 
 # FUNC set_money: Updates player's money
-func set_money(amount: int) -> void:
-	money_label.text = "$" + str(amount)
+#	   amount is stored in cents
+func set_money(amount: float) -> void:
+	if amount < 0.0:
+		money_label.text = "-$%.2f" % absf(amount)
+		money_label.add_theme_color_override("font_color", Color("#ff6666"))
+	else:
+		money_label.text = "$%.2f" % amount
+		money_label.add_theme_color_override("font_color", Color("#72d69a"))
 
 # FUNC set_boss_trust: Updates boss trust level and progress bar
 func set_boss_trust(amount: int) -> void:
@@ -196,6 +213,62 @@ func update_hotbar() -> void:
 			item_quantity.text = ""
 		else:
 			item_quantity.text = str(inventory.items[item_id]) + "/15"
+		
+		update_hotbar_icon(i)
+
+func update_hotbar_icon(slot_index: int) -> void:
+	var slot_wrapper = hotbar.get_child(slot_index)
+	var slot = slot_wrapper.get_child(1)
+	var viewport: SubViewport = slot.get_node("VBoxContainer/ItemIcon/SubViewport")
+	var preview_root: Node3D = viewport.get_node("PreviewRoot")
+	var camera: Camera3D = preview_root.get_node("Camera3D")
+	
+	
+	# Remove previous preview
+	for child in preview_root.get_children():
+		if child is not Camera3D and child is not DirectionalLight3D:
+			child.queue_free()
+	
+	var item_id = inventory.slots[slot_index]
+	
+	if item_id.is_empty():
+		return
+	
+	# Find matching grocery product
+	for product in get_tree().get_nodes_in_group("products"):
+		if product.item_id == item_id and product.item_to_hold != null:
+			var preview = product.item_to_hold.instantiate()
+			
+			var preview_model := Node3D.new()
+			preview_root.add_child(preview_model)
+			preview_model.add_child(preview)
+			
+			preview_model.rotation_degrees = Vector3(-90, 30, 0)
+			
+			# Scale Model
+			preview.scale = Vector3(0.15, 0.15, 0.15)
+			
+			# Find Mesh
+			var meshes = preview.find_children("*", "MeshInstance3D", true, false)
+			if meshes.size() == 0:
+				return
+			
+			var mesh: MeshInstance3D = meshes[0]
+			var bounds = mesh.get_aabb()
+			
+			# Model center/size calculations
+			var center = bounds.get_center()
+			var size = bounds.size * 0.15
+			var largest_dimension = maxf(size.x, maxf(size.y, size.z))
+			
+			# center model
+			preview.position = -center * 0.15
+			
+			# Reposition camera based on model size
+			var distance = largest_dimension / (2.0 * tan(deg_to_rad(camera.fov / 2.0)))
+			camera.position = Vector3(distance * 0.8, distance * 0.8, distance * 1.2)
+			camera.look_at(Vector3.ZERO)
+			return
 
 func update_hotbar_selection() -> void:
 	for i in range(Inventory.MAX_SLOTS):
@@ -216,6 +289,30 @@ func update_hotbar_selection() -> void:
 			
 			
 
+# NPC Confrontation Section
+func show_customer_dialogue(speaker: String, text: String) -> void:
+	if not is_instance_valid(customer_dialogue):
+		push_warning("GameplayHUD: Add a CustomerDialogue child.")
+		return
+
+	if customer_dialogue_active:
+		return
+
+	customer_dialogue_active = true
+	hide_interaction_prompt()
+
+	customer_dialogue.show_box()
+	customer_dialogue.show_line(speaker, text)
+	await customer_dialogue.continue_pressed
+	customer_dialogue.hide_box()
+
+	# Stop other interactions
+	while Input.is_action_pressed("interact"):
+		await get_tree().process_frame
+
+	customer_dialogue_active = false
+
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
@@ -229,3 +326,9 @@ func _input(event: InputEvent) -> void:
 				inventory.select_slot(3)
 			KEY_5:
 				inventory.select_slot(4)
+		
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			inventory.select_slot((inventory.selected_slot + 1) % Inventory.MAX_SLOTS) 
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			inventory.select_slot((inventory.selected_slot - 1 + Inventory.MAX_SLOTS) % Inventory.MAX_SLOTS) 

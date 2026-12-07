@@ -7,6 +7,7 @@ signal reload_started
 signal reload_finished
 @onready var shot_sound: AudioStreamPlayer3D = get_node_or_null("Shot_sound")
 @onready var reload_sound: AudioStreamPlayer3D = get_node_or_null("reload_sound")
+@onready var muzzle_flash : Sprite3D = get_node_or_null("MuzzleFlash")
 
 #use for hud changed if we dispaly ammo/mag size
 signal current_ammo(current:int, mag_size: int)
@@ -25,6 +26,7 @@ var ammo:= 0
 var reloading := false
 var _next_shot_time := 0.0
 var _reload_id := 0
+var flash_id := 0
 
 
 var equipped := false
@@ -63,9 +65,32 @@ func shoot(camera: Camera3D, exclude: Array[RID] = []) -> bool:
 	#print("ammo left:", ammo)
 	for i in bullets:
 		_cast_ray(camera, exclude)
+	
+	_play_muzzle_flash()
 	fired.emit()
 	current_ammo.emit(ammo, mag_size)
 	return true
+
+
+func _play_muzzle_flash() -> void:
+	if muzzle_flash == null:
+		return
+	
+	flash_id +=1
+	var id = flash_id
+	muzzle_flash.visible = true
+	
+	#random size/rotation varience
+	muzzle_flash.rotation.z = randf_range(-0.4,0.4)
+	muzzle_flash.scale = Vector3.ONE * randf_range(0.7, 1.3)
+	await get_tree().create_timer(0.05).timeout
+	if id == flash_id:
+		muzzle_flash.visible = false
+		
+
+
+
+
 
 func _play_shot_sound() -> void:
 	if shot_sound:

@@ -1,10 +1,58 @@
-[gd_scene format=3 uid="uid://c15vkikysfrw7"]
+[gd_scene format=4 uid="uid://c15vkikysfrw7"]
 
-[ext_resource type="PackedScene" uid="uid://b08j87bgotrp" path="res://scenes/inside_store_scene/items_for_sale/individual items/tuna.tscn" id="1_0nefi"]
 [ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_6xo1s"]
+[ext_resource type="Texture2D" uid="uid://c74fhq6a5isla" path="res://assets/items/food/textures/Image_7.png" id="2_6xo1s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gkgta"]
 size = Vector3(3.846405, 2.070984, 0.9749756)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yqfme"]
+resource_name = "Material.008"
+cull_mode = 2
+albedo_texture = ExtResource("2_6xo1s")
+roughness = 0.8564189
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_6lvmn"]
+_surfaces = [{
+"aabb": AABB(-16.503298, 4.269892, -0.678364, 3.1627655, 3.0865488, 1.803004),
+"format": 34896613377,
+"index_count": 324,
+"index_data": PackedByteArray("CAAPAAIAHQACAA8AHQAPAB4AEAACAB0AHgAPAAkAHQAeAB8AHgAJAB8AHQAfACAAEAAdACAAHwAJACEAHwAhACAAEgAJAA8ACAASAA8AAQAhAAkAEgABAAkAIgASAAgAIwABABIAIwASACIAIgAIABMAIwAiABMAEwAIACQAJAAIAAIAJQAjABMAJQABACMAEwAkACYAJQATACYAJAACABEAEAARAAIAJgAkAAUABQAkABEAJQAKAAEAAQAKACEAJwAlACYAJwAKACUAJgAFACgAJwAmACgACgAGACEAIAAhAAYAJwApAAoACgApAAYAKgAnACgAKgApACcAIAAGABUAEAAgABUAKQAWAAYAFQAGABYAKgALACkAKQALABYAKwAQABUAKwARABAAFQAWACwAKwAVACwACwADABYALAAWAAMAKwAbABEABQARABsAGgArACwAGgAbACsALAADABcAGgAsABcALQAFABsAKAAFAC0AGgANABsALQAbAA0ALgAaABcALgANABoAKAAtAC8AKgAoAC8AAAAtAA0ALwAtAAAALgAHAA0AAAANAAcAFAAqAC8AFAALACoALwAAABwAFAAvABwAMAAAAAcAHAAAADAAFAAEAAsACwAEAAMAMQAUABwAMQAEABQAHAAwADIAMQAcADIABAAMAAMAFwADAAwAMQAzAAQABAAzAAwAMgA0ADEANAAzADEAMgAOADQANAAOADMAMgAwAA4AFwAMADUAMwAYAAwAMwAOABgANQAMABgALgAXADUADgAwABkADgAZABgAMAAHABkANQAYADYANgAYABkANwAuADUANQA2ADcANwAHAC4ANgAZADcANwAZAAcA"),
+"lods": [0.24608226, PackedByteArray("CAAPAAIAEAACAA8ACAACABEAEAARAAIABQAIABEACAASAA8AEgAJAA8AEAAPAAkAEwASAAgAEwAIAAUAAQASABMAEgABAAkAFAABABMAAQAKAAkAFAAKAAEACgAGAAkAFQAJAAYAEAAJABUACgALAAYAFAALAAoAFQAGABYACwAWAAYAEAAVABcAFQAWABcACwADABYAFwAWAAMAFAAEAAsACwAEAAMAFAAOAAQABAAMAAMAFwADAAwABAAOAAwAFwAMABgADgAYAAwAFwAYABkADgAZABgAGQAaABcAGgAQABcAGQAHABoAGgAbABAAEAAbABEABQARABsAGgANABsABQAbAA0AGgAHAA0AAAAHABkAAAANAAcADgAAABkAAAAFAA0AHAAAAA4AHAAFAAAAFAAcAA4AEwAFABwAFAATABwA"), 0.3691234, PackedByteArray("CAABAAIAAQAJAAIABAABAAgAAQAKAAkABAAKAAEACgAGAAkAAgAJAAYACgALAAYABAALAAoACwADAAYACwAEAAMAAgAGAAMABQAIAAIABAAMAAMABQACAA0ABAAOAAwACAAFAAAABAAIAAAAAAAFAA0ABAAAAA4ABwACAAMABwANAAIAAwAMAAcAAAANAAcADgAHAAwADgAAAAcA"), 1.0419363, PackedByteArray("BQABAAIAAQAGAAIABQACAAcAAQAEAAYABAABAAUAAgAGAAMABAADAAYABwACAAMABAAFAAAAAAAFAAcABAAAAAMAAAAHAAMA"), 2.868405, PackedByteArray("AAABAAIAAQADAAIAAAACAAMAAQAEAAMABAAAAAMABAABAAAA")],
+"name": "Material.008",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 56,
+"vertex_data": PackedByteArray("wS/PGf7/AACQ82O4/v8AABPzkkYAAAAAoTDm5gAAAAChMObm//8AAO+bAAD+/wAABp29/wAAAADBL88ZAAAAABPzkkb+/wAAkPNjuAAAAAA90C7m/v8AABBk/v///wAA6wxsuQAAAAD4YkEAAAAAAAAAkoD//wAA/v9sfwAAAABvyckgkAUAAF3PGBkAAAAA//9sf/7/AAAo3AJSaukAAHBAZ9Jr6QAA25ox9pAFAAAPZP//AAAAAI82Nd+QBQAAAACSgAAAAABuDJtHAAAAACNlzQmQBQAA7psAAAAAAAC8PyouaukAAHrq3UqPBQAAbvZ3f5AFAADt6iy0kAUAAD7KjN6QBQAAPdAv5gAAAACA5ol/aukAAIvcKK1q6QAAXc8YGf7/AABCwNTRaukAAI6/ly1q6QAAPpdM5mrpAABeln4ZaukAAAadvf/+/wAAoGmA5mvpAADYmZAJkAUAACZmbvaQBQAA+GJBAP7/AADANXIhkAUAAMBoshlq6QAAbgybR///AADWI/yta+kAAHMj1lJr6QAA6wxsuf//AAB+GXWAa+kAAIQVIbWQBQAAkAmHgJAFAAARFdJLkAUAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_lch07"]
+resource_name = "food_bunch_Object_7_001"
+_surfaces = [{
+"aabb": AABB(-16.503298, 4.269892, -0.678364, 3.1627655, 3.0865488, 1.803004),
+"attribute_data": PackedByteArray("//8+6f//HscC437SAuNesP//XrAC4////////2rpooe37YWav/yih///3t0C4767AuM+6Ubc7Zll4NOHlcvekd/N04ci/x2S//9+0gLjHscC447j//9uwf//Drb//570AuNO+mrpFZcH55qMcviFmhXz+ILfzaGWZeChliLXW4MC487MAuMu2P//zswC497dAuPu7gLjDrYC4570p+HSjEbciISv4paMr+LekbPOfIiVy5aMnsyikf7R7Zki1xqbkd/4lWD3TJgV88CbV+ssidL6LIn//y7YAuNuwf//juP//767///u7v//TvqR33yI0Nt8hSLXaoT+0YiEdNJ8hafhopGv4t6RnszSjJHf+JXQ2/iYs874lXTS+Jgi1wqaZeChlhXzSJm//BWXye5MmFfri5XS+ouVbemRkQfnHZK8/JGRIv+ajG3pJo28/CaNcvgyhMnua4a37TKEYPdrhhXzb4WzznyIlcuWjJ7M0ozfzdOH0Nv4mGXgoZaR3/iVkd/4la/i3pGn4aKR"),
+"format": 34896613399,
+"index_count": 324,
+"index_data": PackedByteArray("EgAgAAIAEgAiACAANQASAAIAIgATACAANQACACEAIgABABMACgA1ACEAAQA2ABMACgAhACMAAQAVADYANwAKACMAFQALADYANwAjABQAFQA4AAsAAAA3ABQAOAAlAAsAAAAUAAwAOAAWACUAFgADACUAFgAEAAMAOQAAAAwAOQAMACQAFwA5ACQAFwAkACYAOgAXACYAOgAmABgABgA6ABgABgAYAAUAOwAoADwAPAAoAB8AOwAOACgAPAAfAD0AOwA8AD0APQAfAD4APQA+AD8AOwA9AD8APwA+ABAAPwAQACsAJwA7AD8AJwAOADsAJwA/ACsAJwApAA4AQAAnACsAQAApACcAQABBACkAQAArAEIAQwBAAEIAQwBCAC0AQgAsAA8AQgAPAC0ALQAPAB0ARABDAC0ALQAdAEUARAAtAEUARQAdAC4ARQAuAEYARgAuAC8ARQBGAEcARgAvAEcARwBEAEUARwAvAA0ARwANAEQARAANAEgAMAAeACoASQAbADEASQAyABsAMQAbAEoASwAyAEkASwBJADEASwAIADIATAAIAEsATABLADEATAAZAAgAMQBKAE0ATAAxAE0ATQBKABEATgAZAEwATgBMAE0ATgBPABkATQARAFAATgBNAFAAUAARAFEAUgBPAE4AUgBOAFAAUgAaAE8AUABRAFMAUgBQAFMAUwBRAAkAMwAaAFIAMwBSAFMAMwAHABoAUwAJADQAMwBTADQANAAJAFQAVQAHADMAVQAzADQAVQBWAAcANABUAFcAVQA0AFcAVwBUABwAWABWAFUAVwBYAFUAWAAcAFYAVwAcAFgAWQBaAFsAWQBcAFoAXQBeAF8AYABhAGIA"),
+"lods": [0.24608226, PackedByteArray("EgAgAAIAEgACACEAEgAiACAACgASACEAIgATACAACgAhACMAIgABABMACgAjABQAAQAVABMAAAAKABQAFQALABMAAAAUAAwAFQAWAAsAAAAMACQAFgAlAAsAFgADACUAFgAEAAMAFwAAACQAFwAkACYAFwAmABgABgAXABgABgAYAAUAJwAOACgAJwApAA4AJwAoAB8AJwAqACkAJwAfACsAKwAfABAAKwAQACwAKwAsAC0AJwArAC0ALQAsAA8ALQAPAB0ALQAdAC4ALQAuAC8AMAAqACcAMAAnAC0ALwAwAC0AMAAeACoALwANADAAMAANAB4AMQAyABsACAAyADEAMQAbABEAMwAIADEAMwAZAAgAMwAaABkAMwAHABoAMwAcAAcAMQARADQAMwAxADQAMwA0ABwANAARAAkANAAJABwA"), 0.3691234, PackedByteArray("EgABAAIACgASAAIAAQATAAIACgACABQAAQAVABMAAAAKABQAFQALABMAAAAUAAwAFQAWAAsAFgADAAsAFgAEAAMAFwAAAAwAFwAMABgABgAXABgABgAYAAUABwAZAAgABwAaABkABwAIABsABwAbAAkAGwARAAkABwAJABwADwAdAA0ADQAOAA8ADQAeAA4ADgAQAA8ADgAfABAA"), 1.0419363, PackedByteArray("CgABAAIAAQALAAIAAQAEAAsABAADAAsACgACAAwAAAAKAAwAAAAMAAUABgAAAAUADQAOAA8ADgAQAA8ABwARAAkABwAIABEA"), 2.868405, PackedByteArray("AAABAAIAAQADAAIAAQAEAAMAAAACAAUABgAAAAUABwAIAAkA")],
+"material": SubResource("StandardMaterial3D_yqfme"),
+"name": "Material.008",
+"primitive": 3,
+"uv_scale": Vector4(2.00088, 1.996498, 0, 0),
+"vertex_count": 99,
+"vertex_data": PackedByteArray("wS/PGf7/WjiQ82O4/v+/DBPzkkYAAP8MoTDm5gAANTihMObm//81OKEw5uYAADY4oTDm5v//NjihMObm//+6P5DzY7j+/+Y7wS/PGf7/jDvvmwAA/v9QJQadvf8AABglwS/PGQAAWjjBL88ZAADqDBPzkkYAANQBoTDm5gAAKQQGnb3/AAByDO+bAAD+/4s+E/OSRv7//wyQ82O4AAC/DPhiQQAAANMvPdAu5v7/ShkQZP7///+iLwAAkoD///8/6wxsuQAA8T090C7m/v+MOxBk/v///4s+E/OSRv7/YT8AAJKA//+kPesMbLkAANQB+GJBAAAAdAyQ82O4AAAEC/7/bH8AACAAXc8YGQAAhxn//2x//v8gAO6bAAAAAFAlbgybRwAABT4PZP//AACjLwAAkoAAAP8/b8nJIJAFaAL+/2x/AAAqB13PGBkAACkE7psAAAAApQnbmjH2kAUeBw9k//8AAFwJjzY135AFaAIAAJKAAAAqB24Mm0cAAAQLI2XNCZAFLQco3AJSaumvP///bH/+/6Q9cEBn0mvpyz+8PyouauldPl3PGBn+/4cZPdAv5gAAShn4YkEA/v/TLwadvf/+/xglbgybR///BT7rDGy5///xPXrq3UqPBf4AbvZ3f5AFFgTt6iy0kAVXBj3QL+YAAOoMPsqM3pAFcAfYmZAJkAVYBe6bAAAAAFwJJmZu9pAFWAUjZc0JkAUYB8A1ciGQBXAHhBUhtZAF/wCQCYeAkAUVBBEV0kuQBVYG+GJBAAAAfAyA5ol/aukUP13PGBn+/7o/i9worWrpeD5CwNTRauldPo6/ly1q6cs/PpdM5mrpxj4Gnb3//v+9PF6Wfhlq6WE/+GJBAP7/vTygaYDma+lhP8Boshlq6cY+bgybR///5jvWI/yta+mvP+sMbLn//2E/cyPWUmvpeD5+GXWAa+kUP9uaMfaQBSwHD2T//wAAaAkmZm72kAVnBQadvf8AAHQMwDVyIZAFbwf4YkEAAABxDCNlzQmQBSkHI2XNCZAFGwfumwAAAABeCdiZkAmQBWcFYUGv4IC5/Yw6DZzGfJ8EwXyfBMF8nwXBfJ8FwYR7hWC6Yz+JT54uhJskTNLPrV6kYUGv4NbO5VCDO0yuXi0bur0tE7IWkNeYOg2cxoC5/Yx2MbrYorO5mGenL7FHgG//MZSa169h0HvobydnknY7nZGUVmt4xK9RaNIZTi82qq4jABHA8xh5zCMAEcCaJEzSKVgU7GanMLFHgG//qtAOSQE6q66f0uJFDNWfS4gvLbLaLIG2Ui/ttv3FU1HPyVRRCdKRT5p53JJta6iUe325awCUY4LzGHnMorO5mHYxutjPrV6kKVgU7DGUmtfYN+qvzDYEsEM02a8oMRmvIzEGsBLRVEsk031J7C6qtMjPD03XzvNPJMgRUDXJ/E+5yyNQ2NKhTlZyuI16hHmfZG1mhv9rnX2DgkWUlW+ldXhnQnB7inaQhpi8j4N1iG9pkFmKRJy/dmOGI21sicNimpKYeaiNRnIpLqewkCwutjwu77OWLeWxbs+eUCvS0U2C0fxOCNBWTS7TiUnC0Q9M")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_6lvmn")
+
+[sub_resource type="MultiMesh" id="MultiMesh_6xo1s"]
+resource_local_to_scene = true
+transform_format = 1
+instance_count = 84
+mesh = SubResource("ArrayMesh_lch07")
+buffer = PackedFloat32Array(-2.1855695e-09, 0.05, 2.1855724e-09, 35.25095, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 35.25095, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 35.25095, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 34.748272, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 34.748272, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 34.748272, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 33.95579, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 33.95579, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 33.95579, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 33.261063, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 33.261063, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 33.261063, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 32.720802, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 32.720802, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 32.720802, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 32.172634, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 32.172634, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 32.172634, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 31.623539, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 31.623539, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 31.623539, 0, -2.1855724e-09, 0.05, -1.2256737, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 35.25095, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 35.25095, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 35.25095, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 34.748272, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 34.748272, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 34.748272, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 33.95579, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 33.95579, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 33.95579, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 33.261063, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 33.261063, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 33.261063, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 32.720802, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 32.720802, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 32.720802, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 32.172634, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 32.172634, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 32.172634, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 31.623539, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 31.623539, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 31.623539, 0, -2.1855724e-09, 0.05, -1.906889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 35.25124, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 35.25124, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 35.25124, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 34.74856, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 34.74856, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 34.74856, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 33.95608, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 33.95608, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 33.95608, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 33.261353, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 33.261353, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 33.261353, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 32.721092, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 32.721092, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 32.721092, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 32.172924, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 32.172924, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 32.172924, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 31.623829, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 31.623829, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 31.623829, 0, -2.1855724e-09, 0.05, -0.596889, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 35.25124, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 35.25124, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 35.25124, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 34.74856, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 34.74856, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 34.74856, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 33.95608, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 33.95608, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 33.95608, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 33.261353, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 33.261353, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 33.261353, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 32.721092, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 32.721092, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 32.721092, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 32.172924, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 32.172924, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 32.172924, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925, -2.1855695e-09, 0.05, 2.1855724e-09, 31.623829, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.7461, -2.1855695e-09, 0.05, 2.1855724e-09, 31.623829, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -39.191853, -2.1855695e-09, 0.05, 2.1855724e-09, 31.623829, 0, -2.1855724e-09, 0.05, 0.011111021, 0.05, 2.1855695e-09, 9.55344e-17, -38.372925)
 
 [node name="stack_of_tuna" type="Node3D" unique_id=897944584 node_paths=PackedStringArray("collision_shape")]
 script = ExtResource("1_6xo1s")
@@ -19,345 +67,5 @@ shape = SubResource("BoxShape3D_gkgta")
 [node name="interactable_object" type="Node3D" parent="." unique_id=1629020713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.7193, -0.9491272, -39.526745)
 
-[node name="row_of_tuna2" type="Node3D" parent="." unique_id=1793594055]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6812153, 0)
-
-[node name="col_of_tuna7" type="Node3D" parent="row_of_tuna2" unique_id=1504725297]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.627411, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna2/col_of_tuna7" unique_id=1824352440 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna2/col_of_tuna7" unique_id=624065316 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna2/col_of_tuna7" unique_id=1687986772 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna6" type="Node3D" parent="row_of_tuna2" unique_id=1978209035]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.124733, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna2/col_of_tuna6" unique_id=202049290 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna2/col_of_tuna6" unique_id=185113354 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna2/col_of_tuna6" unique_id=129760440 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna5" type="Node3D" parent="row_of_tuna2" unique_id=131515579]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3322525, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna2/col_of_tuna5" unique_id=467172953 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna2/col_of_tuna5" unique_id=1640678352 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna2/col_of_tuna5" unique_id=1184100396 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna4" type="Node3D" parent="row_of_tuna2" unique_id=611092744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6375217, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna2/col_of_tuna4" unique_id=1778685162 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna2/col_of_tuna4" unique_id=1605305833 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna2/col_of_tuna4" unique_id=956582087 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna3" type="Node3D" parent="row_of_tuna2" unique_id=283965239]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0972652, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna2/col_of_tuna3" unique_id=2042142342 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna2/col_of_tuna3" unique_id=1230870872 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna2/col_of_tuna3" unique_id=467345952 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna2" type="Node3D" parent="row_of_tuna2" unique_id=640180067]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54909515, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna2/col_of_tuna2" unique_id=1034563074 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna2/col_of_tuna2" unique_id=793899990 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna2/col_of_tuna2" unique_id=1379967125 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna" type="Node3D" parent="row_of_tuna2" unique_id=1234100679]
-
-[node name="tuna2" parent="row_of_tuna2/col_of_tuna" unique_id=1164247080 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna2/col_of_tuna" unique_id=340887234 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna2/col_of_tuna" unique_id=1656192514 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="row_of_tuna" type="Node3D" parent="." unique_id=500920114]
-
-[node name="col_of_tuna7" type="Node3D" parent="row_of_tuna" unique_id=1149313882]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.627411, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna/col_of_tuna7" unique_id=213595556 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna/col_of_tuna7" unique_id=300450327 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna/col_of_tuna7" unique_id=1859885432 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna6" type="Node3D" parent="row_of_tuna" unique_id=1209489543]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.124733, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna/col_of_tuna6" unique_id=2123362800 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna/col_of_tuna6" unique_id=2091331082 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna/col_of_tuna6" unique_id=1132757812 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna5" type="Node3D" parent="row_of_tuna" unique_id=710506059]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3322525, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna/col_of_tuna5" unique_id=1441286806 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna/col_of_tuna5" unique_id=480895758 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna/col_of_tuna5" unique_id=1171165799 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna4" type="Node3D" parent="row_of_tuna" unique_id=572085089]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6375217, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna/col_of_tuna4" unique_id=1376120381 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna/col_of_tuna4" unique_id=1708809803 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna/col_of_tuna4" unique_id=144986123 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna3" type="Node3D" parent="row_of_tuna" unique_id=1454735536]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0972652, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna/col_of_tuna3" unique_id=1338001106 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna/col_of_tuna3" unique_id=1727317815 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna/col_of_tuna3" unique_id=1703902786 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna2" type="Node3D" parent="row_of_tuna" unique_id=1981370257]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54909515, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna/col_of_tuna2" unique_id=1422716175 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna/col_of_tuna2" unique_id=641163694 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna/col_of_tuna2" unique_id=1384225902 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna" type="Node3D" parent="row_of_tuna" unique_id=1047131712]
-
-[node name="tuna2" parent="row_of_tuna/col_of_tuna" unique_id=668948259 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna/col_of_tuna" unique_id=929584462 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna/col_of_tuna" unique_id=1452188708 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="row_of_tuna3" type="Node3D" parent="." unique_id=1702097364]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00028896332, 1.31, 0)
-
-[node name="col_of_tuna7" type="Node3D" parent="row_of_tuna3" unique_id=519148266]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.627411, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna3/col_of_tuna7" unique_id=532160114 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna3/col_of_tuna7" unique_id=777789005 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna3/col_of_tuna7" unique_id=2066134646 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna6" type="Node3D" parent="row_of_tuna3" unique_id=1021037166]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.124733, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna3/col_of_tuna6" unique_id=1966273586 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna3/col_of_tuna6" unique_id=1040956631 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna3/col_of_tuna6" unique_id=742182299 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna5" type="Node3D" parent="row_of_tuna3" unique_id=1685487285]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3322525, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna3/col_of_tuna5" unique_id=1378088978 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna3/col_of_tuna5" unique_id=678079095 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna3/col_of_tuna5" unique_id=1282560079 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna4" type="Node3D" parent="row_of_tuna3" unique_id=1847042494]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6375217, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna3/col_of_tuna4" unique_id=1270527128 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna3/col_of_tuna4" unique_id=1290532743 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna3/col_of_tuna4" unique_id=2072112710 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna3" type="Node3D" parent="row_of_tuna3" unique_id=2096795842]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0972652, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna3/col_of_tuna3" unique_id=244225821 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna3/col_of_tuna3" unique_id=1078517525 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna3/col_of_tuna3" unique_id=1690656723 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna2" type="Node3D" parent="row_of_tuna3" unique_id=131883042]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54909515, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna3/col_of_tuna2" unique_id=1811106338 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna3/col_of_tuna2" unique_id=2081149559 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna3/col_of_tuna2" unique_id=1187798996 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna" type="Node3D" parent="row_of_tuna3" unique_id=966878419]
-
-[node name="tuna2" parent="row_of_tuna3/col_of_tuna" unique_id=122706565 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna3/col_of_tuna" unique_id=1705326422 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna3/col_of_tuna" unique_id=1191081656 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="row_of_tuna4" type="Node3D" parent="." unique_id=864516826]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00028896332, 1.918, 0)
-
-[node name="col_of_tuna7" type="Node3D" parent="row_of_tuna4" unique_id=1830073353]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.627411, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna4/col_of_tuna7" unique_id=512522674 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna4/col_of_tuna7" unique_id=1525984515 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna4/col_of_tuna7" unique_id=1863279231 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna6" type="Node3D" parent="row_of_tuna4" unique_id=1530753234]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.124733, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna4/col_of_tuna6" unique_id=477445973 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna4/col_of_tuna6" unique_id=1100506962 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna4/col_of_tuna6" unique_id=1330983016 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna5" type="Node3D" parent="row_of_tuna4" unique_id=1059920853]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3322525, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna4/col_of_tuna5" unique_id=95940385 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna4/col_of_tuna5" unique_id=809667455 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna4/col_of_tuna5" unique_id=1222402361 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna4" type="Node3D" parent="row_of_tuna4" unique_id=1483532770]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6375217, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna4/col_of_tuna4" unique_id=1430792739 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna4/col_of_tuna4" unique_id=230480415 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna4/col_of_tuna4" unique_id=573722974 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna3" type="Node3D" parent="row_of_tuna4" unique_id=352354078]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0972652, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna4/col_of_tuna3" unique_id=1114693029 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna4/col_of_tuna3" unique_id=1079161208 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna4/col_of_tuna3" unique_id=1595307907 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna2" type="Node3D" parent="row_of_tuna4" unique_id=1419371470]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54909515, 0, 0)
-
-[node name="tuna2" parent="row_of_tuna4/col_of_tuna2" unique_id=1993471357 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna4/col_of_tuna2" unique_id=1990762619 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna4/col_of_tuna2" unique_id=888004018 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
-
-[node name="col_of_tuna" type="Node3D" parent="row_of_tuna4" unique_id=1358440857]
-
-[node name="tuna2" parent="row_of_tuna4/col_of_tuna" unique_id=7358446 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.7461)
-
-[node name="tuna" parent="row_of_tuna4/col_of_tuna" unique_id=1084320219 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -39.191853)
-
-[node name="tuna3" parent="row_of_tuna4/col_of_tuna" unique_id=1351763238 instance=ExtResource("1_0nefi")]
-transform = Transform3D(-2.1855695e-09, 0.05, 2.1855695e-09, 0, -2.1855695e-09, 0.05, 0.05, 2.1855695e-09, 9.553427e-17, 31.623539, -1.906889, -38.372925)
+[node name="ProductVisuals" type="MultiMeshInstance3D" parent="." unique_id=1945363484]
+multimesh = SubResource("MultiMesh_6xo1s")

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c6juu3wtie5im"]
+
+[ext_resource type="Script" uid="uid://pp7yayvuu6hu" path="res://scripts/characters/npcs/customer_loot.gd" id="1_mqpk7"]
+[ext_resource type="Script" uid="uid://cenqe01flanni" path="res://scripts/UI/interactable_object.gd" id="2_ljejj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kg2ys"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lvvxn"]
+
+[node name="WalletLoot" type="Area3D" unique_id=1208463102]
+script = ExtResource("1_mqpk7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=342456817]
+shape = SubResource("BoxShape3D_kg2ys")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1760017158]
+mesh = SubResource("BoxMesh_lvvxn")
+
+[node name="InteractableObject" type="Node3D" parent="." unique_id=505125524 node_paths=PackedStringArray("interaction_target")]
+script = ExtResource("2_ljejj")
+prompt_text = "Pick up money"
+interaction_target = NodePath("..")
+interaction_method = "collect"
+metadata/_custom_type_script = "uid://cenqe01flanni"

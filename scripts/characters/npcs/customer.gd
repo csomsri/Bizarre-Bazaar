@@ -1,198 +1,186 @@
 class_name Customer
 extends CharacterBody3D
 
-enum State {
-	WAITING,
-	FOLLOWING_ROUTE,
-	BROWSING,
-	WALKING_TO_CHECKOUT,
-	CHECKING_OUT,
-	LEAVING,
-	CONFRONTED,
-	WALKING_TO_AISLE_ENTRANCE,
-	WALKING_IN_AISLE,
-	RETURNING_FROM_AISLE
-}	 
-#	Customers Need to:
-#		Wall around the store
-#		Browse
-# 		Once done, go to checkout
-# 		Leave
+var customer_names: Array[String] = [
+	"Arthur Morgan",
+	"Bob Baboy",
+	"Emily Winters",
+	"Walter White",
+	"Freddy Harar",
+	"Susan Miller",
+	"Greg Normalman",
+	"Barry Flashmann",
+	"Kanna Beans",
+	"Bean San Toast",
+	"David Martinez",
+	"Margaret Ta",
+	"Peter Pancakes",
+	"George Ordinary",
+	"Frank Nobody",
+	"Todd Mahkar",
+	"Ronald Burger",
+	"Jerry Milkman",
+	"Eugene Butterscotch",
+	"Steve Stevenson",
+	"Sir Loin",
+	"Al B. Back",
+	"Bill O'Rights",
+	"Hugh Mann",
+	"Anita Discount",
+	"Chick N. Joe Key",
+	"Unpaid Intern"
+]
 
-# Bonuses:
-# 	Walk to Aisle and Back
-# 	Confrontation
+# for dialogue
+var customer_name: String
+var original_camera_transform: Transform3D
+var dialogue_ctx: CutsceneContext
+@onready var dialogue_shot: Marker3D = %CustomerConfrontMarker
+var player: CharacterBody3D
+@onready var customer_confr_area: Area3D = $Confront_Zone
 
+# State defined
+const State = CustomerStates.State
+
+# Routing
 @export var route: AisleRoute
 @export var checkout_position: Marker3D
 @export var exit_position: Marker3D
+
+# Attributes
 @export var movement_speed: float = 3.0
 @export var turn_speed: float = 10.0
+@export var run_animation_threshold: float = 4.0
 
-# Aisle Logic
+var movement_speed_multiplier: float = 1.0
+var locomotion_player: AnimationPlayer
+
+# Routing Decisions
 @export var aisle_entry_distance: float = 2.0
 @export var max_tour_laps: int = 2
+var arrival_pause: float = 0.0
 
-var visited_aisles: Array[Aisle] = []
-var aisle_entry: Marker3D
-var aisle_far_end: Marker3D
-var completed_laps: int = 0
-
-# GET RID LATER: WOBBLE FOR SWOMAN
+# Orientation
 @export var walk_wobble_degrees: float = 5.0
 @export var walk_wobble_cycles_per_meter: float = 0.8
+var use_walk_wobble: bool = false
 
-@onready var customer_mesh: Node3D = $MeshInstance3D
-@onready var mesh_rest_roll: float = customer_mesh.rotation.z
+# Identity
+@export_enum("Outstanding_Citizen", "Thief", "Criminal")
+var identity: String = "Outstanding_Citizen"
+@export_group("Character Models")
+@export var npc_models: Array[PackedScene] = []
 
-var walk_phase: float = 0.0
+@onready var model_holder: Node3D = get_node_or_null("ModelHolder")
 
-var follow_route_command: FollowRouteCommand = FollowRouteCommand.new()
-var browse_command: BrowseCommand = BrowseCommand.new()
-var checkout_command := CheckoutCommand.new()
-# END OF WOBBLE
+var current_model: Node3D
 
+# Instantiate
 @onready var navigation: NavigationAgent3D = $NavigationAgent3D
 @onready var resources: ResourceManager = $ResourceManager
+@onready var orientation := CharacterOrientation.new(self, $ModelHolder)
 
-var state: State = State.WAITING
-var state_before_confrontation: State = State.WAITING
-var waypoint_index: int = 0
-var wait_remaining: float = 0.0
+# State machine
+var state: CustomerStates.State = State.WAITING
+var state_before_confrontation: CustomerStates.State = State.WAITING
+var state_machine := CustomerStateMachine.new()
 
-var store_manager: StoreManager
+# Cmmands
+var route_progress := CustomerRoute.new()
+var browse_command := BrowseCommand.new()
+var checkout_command := CheckoutCommand.new()
+
+# Shpping
 var shopping_list := ShoppingList.new()
+var store_manager: StoreManager
 
-# Temp variables for when going to an aisle
-var target_aisle: Aisle
+# Exting
+var checkout_line: CheckoutLine
+var checkout_slot: int = -1
+var exit_approach: Marker3D
+var parked_car_marker: Marker3D
+signal reached_exit
+
+# Browinsg
+var aisle_detour: CustomerRoute.AisleDetour
 var target_shelf: Shelf
+var attempted_shelves: Array[Shelf] = []
+var wait_remaining: float = 0.0
+var shelf_reach_playing: bool = false
+
+# Stuck in case
+@export var stuck_timeout: float = 30.0
+var stuck_elapsed: float = 0.0
+var last_position: Vector3
+
+# Death and Loot
+var loot_scene: PackedScene
+var wallet_loot_scene: PackedScene
+var legal_kill: bool = false
 
 func _ready() -> void:
+	randomize_model()
+	if is_instance_valid(model_holder):
+		locomotion_player = model_holder.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	customer_name = customer_names.pick_random()
 	if route == null or route.waypoints.is_empty():
-		_stop_with_error("ENTER WAY POINTS")
+		_stop_with_error("Customer: Customer needs route waypoints.")
 		return
 
 	if checkout_position == null or exit_position == null:
-		_stop_with_error("ENTER EXIT MARKERS")
+		_stop_with_error("Customer: Customer needs checkout and exit markers.")
 		return
-	
-	# 
-	#shopping_list.generate()
-	#print(name, " wants: ", shopping_list.get_remaining_items())
-		
-	# Give the navigation map time to sync before setting the first target.
+
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	
-	# Generate shopping list and then tell me what it wants
-	shopping_list.generate(route.aisles)
+	# Pause the NPC to make it look like they locking the door
+	if arrival_pause > 0.0:
+		await get_tree().create_timer(arrival_pause).timeout
+		if is_queued_for_deletion():
+			return
+	
+	print(name, " budget: $%.2f" % resources.wallet.check_balance())
+	shopping_list.generate(
+		route.aisles,
+		store_manager,
+		resources.wallet.check_balance()
+	)
 	print(name, " wants: ", shopping_list.get_remaining_items())
-	
 	_go_to_waypoint()
 
 
 func _physics_process(delta: float) -> void:
 	velocity = Vector3.ZERO
-
-	match state:
-		State.FOLLOWING_ROUTE:
-			_follow_route()
-
-		State.WALKING_TO_AISLE_ENTRANCE, State.WALKING_IN_AISLE, \
-		State.RETURNING_FROM_AISLE, State.WALKING_TO_CHECKOUT, State.LEAVING:
-			update_movement()
-
-		State.BROWSING:
-			wait_remaining -= delta
-			if wait_remaining <= 0.0:
-				_collect_wanted_item()
-				go_to(aisle_entry.global_position, State.RETURNING_FROM_AISLE)
-
-		State.CHECKING_OUT:
-			wait_remaining -= delta
-			if wait_remaining <= 0.0:
-				go_to(exit_position.global_position, State.LEAVING)
-
-	move_and_slide()
-	_update_facing(delta)
-	_update_walk_wobble(delta)
-
-
-# Can be command?
-func _go_to_waypoint() -> void:
-	var marker := follow_route_command.get_waypoint(route, waypoint_index)
-	if marker == null:
-		_stop_with_error("Waypoint missing at index %d." % waypoint_index)
+	state_machine.tick(self, delta)
+	
+	# Don't process
+	if is_queued_for_deletion():
 		return
 
-	go_to(marker.global_position, State.FOLLOWING_ROUTE)
+	move_and_slide()
+	_update_locomotion_animation()
+	check_if_stuck(delta)
+	_update_orientation(delta)
 
 
-func _follow_route() -> void:
-	if not _try_start_aisle_detour():
-		update_movement()
-
-
-func _try_start_aisle_detour() -> bool:
-	if shopping_list.is_complete():
-		return false
-
-	var closest_aisle: Aisle
-	var closest_shelf: Shelf
-	var closest_entrance: Marker3D
-	var closest_distance := aisle_entry_distance
-
-	for aisle in route.aisles:
-		if aisle == null or visited_aisles.has(aisle):
-			continue
-
-		if aisle.start_marker == null or aisle.end_marker == null:
-			continue
-
-		var entrance := aisle.start_marker
-		var distance := _horizontal_distance_to(entrance)
-		var end_distance := _horizontal_distance_to(aisle.end_marker)
-
-		if end_distance < distance:
-			entrance = aisle.end_marker
-			distance = end_distance
-
-		if distance > closest_distance:
-			continue
-
-		var shelf = browse_command.find_wanted_shelf(aisle, shopping_list)
-		if shelf == null:
-			continue
-
-		closest_aisle = aisle
-		closest_shelf = shelf
-		closest_entrance = entrance
-		closest_distance = distance
-
-	if closest_aisle == null:
-		return false
-
-	target_aisle = closest_aisle
-	target_shelf = closest_shelf
-	aisle_entry = closest_entrance
-	visited_aisles.append(target_aisle)
-
-	go_to(aisle_entry.global_position, State.WALKING_TO_AISLE_ENTRANCE)
-	return true
-
-
-func _horizontal_distance_to(marker: Marker3D) -> float:
-	var offset := marker.global_position - global_position
-	offset.y = 0.0
-	return offset.length()
-
-
-func go_to(destination: Vector3, next_state: State) -> void:
+# Update navigation
+func go_to(destination: Vector3, next_state: CustomerStates.State) -> void:
 	navigation.target_position = destination
 	state = next_state
+	stuck_elapsed = 0.0
+	last_position = global_position
 
 
 func update_movement() -> void:
+	if state == State.LEAVING:
+		var offset := navigation.target_position - global_position
+		offset.y = 0.0
+
+		if offset.length() <= 0.4:
+			on_destination_reached()
+			return
+			
 	var next_position := navigation.get_next_path_position()
 	if navigation.is_navigation_finished():
 		if state == State.CONFRONTED:
@@ -200,58 +188,156 @@ func update_movement() -> void:
 
 		if navigation.is_target_reached():
 			on_destination_reached()
-		else:
+		elif not is_walking_to_shop():
 			_stop_with_error(
-				"Could Not Reach Position %s:" % navigation.target_position
+				"Customer: Could not reach position %s." % navigation.target_position
 			)
 		return
 
+
+
 	var direction := next_position - global_position
 	direction.y = 0.0
-	velocity = direction.normalized() * movement_speed
+	velocity = direction.normalized() * movement_speed * movement_speed_multiplier
 
 
 func on_destination_reached() -> void:
+	state_machine.on_destination_reached(self)
+
+
+func _go_to_waypoint() -> void:
+	var marker := route_progress.get_waypoint(route)
+	if marker == null:
+		_stop_with_error("Customer: Waypoint missing at index %d." % route_progress.waypoint_index)
+		return
+
+	go_to(marker.global_position, State.FOLLOWING_ROUTE)
+
+
+func _follow_route() -> void:
+	var detour := route_progress.find_aisle_detour(
+		route, global_position, aisle_entry_distance, shopping_list, browse_command
+	)
+	if detour == null:
+		update_movement()
+		return
+
+	aisle_detour = detour
+	target_shelf = detour.shelf
+	attempted_shelves.clear()
+	route_progress.visited_aisles.append(detour.aisle)
+	go_to(detour.entrance.global_position, State.WALKING_TO_AISLE_ENTRANCE)
+
+
+func _go_to_target_shelf() -> void:
+	var standing_position := aisle_detour.aisle.get_browse_position(target_shelf)
+	go_to(standing_position, State.WALKING_IN_AISLE)
+
+
+func _finish_browse_stop() -> void:
+	if shelf_reach_playing:
+		return
+
+	await browse_command.collect_with_reach(self)
+
+	if state != State.BROWSING or is_queued_for_deletion():
+		return
+
+	attempted_shelves.append(target_shelf)
+
+	var next_shelf := browse_command.find_wanted_shelf(
+		aisle_detour.aisle, shopping_list, attempted_shelves
+	)
+	if next_shelf == null:
+		go_to(aisle_detour.entrance.global_position, State.RETURNING_FROM_AISLE)
+		return
+
+	
+	
+	target_shelf = next_shelf
+	_go_to_target_shelf()
+
+
+func _collect_wanted_item() -> void:
+	var item_id := browse_command.collect_wanted_item(
+		target_shelf, shopping_list, resources.inventory
+	)
+	if item_id.is_empty():
+		return
+
+	var stock_after: int = target_shelf.shelf_items.get(item_id, 0)
+	print(
+		name, " picked up ", item_id, " from ", target_shelf.get_path(),
+		" == shelf stock: ", stock_after + 1, " -> ", stock_after
+	)
+
+func is_walking_to_shop() -> bool:
 	match state:
-		State.FOLLOWING_ROUTE:
-			waypoint_index += 1
-			if waypoint_index < route.waypoints.size():
-				_go_to_waypoint()
-				return
+		State.FOLLOWING_ROUTE, State.WALKING_TO_AISLE_ENTRANCE, \
+		State.WALKING_IN_AISLE, State.RETURNING_FROM_AISLE:
+			return true
 
-			completed_laps += 1
-			if shopping_list.is_complete() or completed_laps >= max_tour_laps:
-				finish_shopping()
-				return
-
-			visited_aisles.clear()
-			waypoint_index = 0
-			_go_to_waypoint()
-
-		State.WALKING_TO_AISLE_ENTRANCE:
-			var standing_position = target_aisle.get_browse_position(target_shelf)
-			go_to(standing_position, State.WALKING_IN_AISLE)
-			
-
-		State.WALKING_IN_AISLE:
-			wait_remaining = browse_command.execute()
-			state = State.BROWSING
-
-		State.RETURNING_FROM_AISLE:
-			_go_to_waypoint()
-
-		State.WALKING_TO_CHECKOUT:
-			wait_remaining = checkout_command.execute()
-			state = State.CHECKING_OUT
-
-		State.LEAVING:
-			queue_free()
+	return false
 
 
+func check_if_stuck(delta: float) -> void:
+	if not is_walking_to_shop():
+		stuck_elapsed = 0.0
+		return
+
+	var progress := global_position - last_position
+	progress.y = 0.0
+
+	if progress.length_squared() >= 0.04:
+		last_position = global_position
+		stuck_elapsed = 0.0
+		return
+
+	stuck_elapsed += delta
+	if stuck_elapsed < stuck_timeout:
+		return
+
+	stuck_elapsed = 0.0
+	print(
+		"Customer: Stuck | ", name,
+		" | state: ", CustomerStates.State.keys()[state],
+		" | target: ", navigation.target_position
+	)
+
+	aisle_detour = null
+	target_shelf = null
+	attempted_shelves.clear()
+
+	if state == State.FOLLOWING_ROUTE and route_progress.rejoining_walkway:
+		# The same tour waypoint stayed blocked after a retry. Try the next one.
+		on_destination_reached()
+		return
+
+	route_progress.rejoining_walkway = true
+	_go_to_waypoint()
+# Once done with shopping
 func finish_shopping() -> void:
-	go_to(checkout_position.global_position, State.WALKING_TO_CHECKOUT)
+	checkout_command.start_checkout(self)
 
 
+func is_ready_for_checkout() -> bool:
+	return checkout_command.is_ready(self)
+
+
+func pay_for_checkout() -> bool:
+	return checkout_command.pay(self)
+	
+
+func complete_checkout() -> void:
+	checkout_command.complete(self)
+
+
+func finish_exit() -> void:
+	print("Customer reached exit: ", name)
+	reached_exit.emit()
+	queue_free()
+
+# Confrontation, override based on class 
 func confront() -> void:
 	if state == State.CONFRONTED:
 		return
@@ -262,72 +348,182 @@ func confront() -> void:
 	confrontation()
 
 
+# Confronts the customer
+func can_pickup() -> bool:
+	return state != State.CONFRONTED and not is_queued_for_deletion()
+
+
 func confrontation() -> void:
-	print("Customer: Just shopping choom")
+
+	var customer_dialogues: Array[String] = [
+	"Is there a problem?",
+	"Can I help you?",
+	"You come here often?",
+	"Do you work here?",
+	"I haven't done anything wrong.",
+	"Is this about the expired coupon?",
+	"Ya'll heard about the Hamburgler?",
+	"I would like to speak to your manager.",
+	"Is staring at customers part of your job?",
+	"I have places to be.",
+	"This is why I usually shop online.",
+	"It wasn't me who parked sideways, trust me please",
+	"Can we make this quick?",
+	"You met me at a very chinese time in my life.",
+	"I literally just got here."
+]
+	var dialog_option = customer_dialogues.pick_random()
+	original_camera_transform = player.view_camera.transform
+	dialogue_ctx = CutsceneContext.new()
+	dialogue_ctx.player = player
+	dialogue_ctx.camera = player.view_camera
+	dialogue_ctx.cutscene_ui = get_tree().root.find_child("CutsceneUI", true, false)
+
+	print("Cutscene UI: ", dialogue_ctx.cutscene_ui)
+
+	if dialogue_ctx.cutscene_ui == null:
+		push_warning("Could not find CutsceneUI")
+		state = state_before_confrontation
+		return
+
+	dialogue_ctx.camera_shots = {
+		"DialogueShot": dialogue_shot
+	}
+
+	player.controls_enabled = false
+
+	MoveCameraCommand.new("DialogueShot").execute(dialogue_ctx)
+
+	await DialogueCommand.new(customer_name, dialog_option).execute(dialogue_ctx)
+
 	state = state_before_confrontation
+	player.view_camera.transform = original_camera_transform
+	player.controls_enabled = true
 
 
-# Error message setup
+# Dialogue option once confronted
+func show_dialogue(speaker: String, text: String) -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	if not is_instance_valid(player):
+		return
+	
+	# Maybe need to fix
+	var hud := player.get_node_or_null("../GameplayHUD") as GameplayHUD
+	if is_instance_valid(hud):
+		await hud.show_customer_dialogue(speaker, text)
+
+
+func take_damage(damage: float) -> void:
+	if resources.is_dead or damage <= 0.0:
+		return
+
+	resources._take_damage(ceili(damage))
+	if resources.is_dead:
+		drop_loot_and_despawn()
+
+
+func drop_loot_and_despawn() -> void:
+	var basket := resources.inventory.items
+	if not basket.is_empty():
+		var groceries := _spawn_loot(loot_scene, Vector3(-0.65, 0.2, 0.0))
+		if groceries != null:
+			groceries.items = basket.duplicate()
+
+	if resources.wallet.check_balance() > 0.0:
+		var wallet_drop := _spawn_loot(wallet_loot_scene, Vector3(0.65, 0.2, 0.0))
+		if wallet_drop != null:
+			wallet_drop.money = resources.wallet.give_all_balance()
+
+	queue_free()
+
+
+func _spawn_loot(scene: PackedScene, offset: Vector3) -> CustomerLoot:
+	var container := get_parent() as Node3D
+	if scene == null or container == null:
+		push_warning("Customer: Missing loot scene or customer container.")
+		return null
+
+	var instance := scene.instantiate()
+	var loot := instance as CustomerLoot
+	if loot == null:
+		instance.free()
+		push_warning("Customer: Loot scene root needs customer_loot.gd.")
+		return null
+
+	loot.position = container.to_local(global_position + offset)
+	container.call_deferred("add_child", loot)
+	return loot
+
 func _stop_with_error(message: String) -> void:
 	push_warning(message)
 	velocity = Vector3.ZERO
 	state = State.WAITING
 
-# On arrival, find the item and take it 
-func _collect_wanted_item() -> void:
-	if not is_instance_valid(target_shelf):
+func _update_locomotion_animation() -> void:
+	if shelf_reach_playing or not is_instance_valid(locomotion_player):
 		return
 
-	var item_id := shopping_list.find_match(target_shelf.shelf_items)
-	if item_id.is_empty():
-		print(name, " found nothing wanted on ", target_shelf.get_path())
-		return
-
-	var stock_before: int = target_shelf.shelf_items.get(item_id, 0)
-	if not target_shelf.take_item(item_id, 1):
-		push_warning("Could not take %s from %s" % [item_id, target_shelf.get_path()])
-		return
-
-	if not resources.inventory.add_item(item_id, 1):
-		target_shelf.add_item(item_id, 1)
-		push_warning("Customer inventory rejected %s. Item returned to shelf." % item_id)
-		return
-
-	shopping_list.mark_collected(item_id)
-	var stock_after: int = target_shelf.shelf_items.get(item_id, 0)
-	print(
-		name, " picked up ", item_id, " from ", target_shelf.get_path(),
-		" | shelf stock: ", stock_before, " -> ", stock_after
-	)
-
-# FIX, Lookat HW	
-func _update_facing(delta: float) -> void:
-	var travel := get_real_velocity()
-	travel.y = 0.0
-
-	if travel.length_squared() < 0.01:
-		return
-	
-	# This don't make sense
-	var target_yaw := atan2(-travel.x, -travel.z)
-	var turn_weight := 1.0 - exp(-turn_speed * delta)
-	global_rotation.y = lerp_angle(global_rotation.y, target_yaw, turn_weight)
-
-
-# Wobble for Snowman
-func _update_walk_wobble(delta: float) -> void:
 	var travel := get_real_velocity()
 	travel.y = 0.0
 	var speed := travel.length()
 
-	var target_roll := mesh_rest_roll
-	if speed > 0.1:
-		walk_phase += speed * delta * walk_wobble_cycles_per_meter * TAU
-		target_roll += sin(walk_phase) * deg_to_rad(walk_wobble_degrees)
-	else:
-		walk_phase = 0.0
+	var clip: StringName = &"Idle"
+	if speed >= run_animation_threshold:
+		clip = &"Run"
+	elif speed > 0.1:
+		clip = &"Walk"
 
-	var blend := 1.0 - exp(-12.0 * delta)
-	customer_mesh.rotation.z = lerp_angle(
-		customer_mesh.rotation.z, target_roll, blend
-	)
+	if not locomotion_player.has_animation(clip):
+		return
+
+	if locomotion_player.current_animation != clip or not locomotion_player.is_playing():
+		locomotion_player.play(clip, 0.12)
+
+func _update_orientation(delta: float) -> void:
+	var travel := get_real_velocity()
+	var facing := travel
+
+	if state == State.BROWSING and is_instance_valid(target_shelf):
+		facing = target_shelf.get_shelf_position() - global_position
+	elif state == State.WAITING_IN_CHECKOUT_LINE or state == State.CHECKING_OUT:
+		facing = -checkout_position.global_transform.basis.z
+
+	orientation.turn_toward(facing, turn_speed, delta)
+
+	if use_walk_wobble:
+		orientation.update_walk_wobble(
+			travel, walk_wobble_degrees, walk_wobble_cycles_per_meter, delta
+		)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("confront"):
+		player = get_tree().get_first_node_in_group("player")
+
+		if player == null:
+			return
+
+		if not player.controls_enabled:
+			return
+
+		if customer_confr_area.overlaps_body(player):
+			confront()
+			get_viewport().set_input_as_handled()
+
+func randomize_model() -> void:
+	if model_holder == null or npc_models.is_empty():
+		return
+
+	var selected_model: PackedScene = npc_models.pick_random()
+
+	if selected_model == null:
+		return
+		
+	var model_file := selected_model.resource_path.get_file().to_lower()
+	use_walk_wobble = model_file.begins_with("snowman_")		
+
+	for child in model_holder.get_children():
+		model_holder.remove_child(child)
+		child.queue_free()
+
+	current_model = selected_model.instantiate() as Node3D
+	model_holder.add_child(current_model)

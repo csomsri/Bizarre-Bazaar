@@ -85,6 +85,8 @@ func _ready() -> void:
 	
 	# store fog densities (to hide during curscne)
 	for volume in fog_volumes:
+		if volume == null:
+			continue
 		var mat:= volume.material as FogMaterial
 		if mat !=null:
 			fog_densities[mat] = mat.density
@@ -92,6 +94,7 @@ func _ready() -> void:
 	_hide_gameplay_ui()
 	ShiftMgr.set_time(22.5) # TODO: should be in spec
 	
+
 	# load and run title screen
 	var ctx := _build_ctx(0)
 	var commands:Array[CutsceneCommand] = _title_screen_cs_commands()
