@@ -48,7 +48,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_xiqyt")
 
-[sub_resource type="MultiMesh" id="MultiMesh_kxx2x"]
+[sub_resource type="MultiMesh" id="MultiMesh_4bhuq"]
 resource_local_to_scene = true
 transform_format = 1
 instance_count = 32
@@ -69,5 +69,5 @@ shape = SubResource("BoxShape3D_tyqw6")
 [node name="interactable_object" type="Node3D" parent="." unique_id=508467226]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.0031251758, -0.8860626, -0.4211284)
 
-[node name="ProductVisuals" type="MultiMeshInstance3D" parent="." unique_id=2001223999]
-multimesh = SubResource("MultiMesh_kxx2x")
+[node name="ProductVisuals" type="MultiMeshInstance3D" parent="." unique_id=986174802]
+multimesh = SubResource("MultiMesh_4bhuq")

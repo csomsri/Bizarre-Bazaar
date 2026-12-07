@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://sna53sh5y8ur"]
 
 [ext_resource type="Script" uid="uid://c71seihyyscf8" path="res://scripts/characters/npcs/customer.gd" id="1_h8lsi"]
+[ext_resource type="PackedScene" uid="uid://bel2ml7rhesls" path="res://assets/characters/Casual_Hoodie.gltf" id="2_3yocs"]
 [ext_resource type="ArrayMesh" uid="uid://bgvydn88mtuq6" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/obj/snowman_A.obj" id="2_76rpl"]
 [ext_resource type="Script" uid="uid://ddrnxlbe14iwc" path="res://scripts/characters/resource_manager.gd" id="3_2kv2r"]
+[ext_resource type="PackedScene" uid="uid://ueriul7i44i1" path="res://assets/characters/players/Casual_2.gltf" id="3_bnc7v"]
 [ext_resource type="Script" uid="uid://bfgubwhwi4600" path="res://scripts/characters/inventory.gd" id="4_e83rn"]
+[ext_resource type="PackedScene" uid="uid://g6y0vfse65ey" path="res://assets/characters/players/Worker.gltf" id="4_sahj0"]
+[ext_resource type="PackedScene" uid="uid://sm687dix0efh" path="res://assets/characters/Punk.gltf" id="5_6nwff"]
 [ext_resource type="PackedScene" uid="uid://mccj3e7nireu" path="res://scenes/UI/hot_bar.tscn" id="5_e83rn"]
 [ext_resource type="Script" uid="uid://dd4ppqrfeup4b" path="res://scripts/characters/npcs/hud_updates.gd" id="5_km0sj"]
+[ext_resource type="PackedScene" uid="uid://c6for0oc6eoat" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/fbx/snowman_B.fbx" id="6_f4d2h"]
+[ext_resource type="PackedScene" uid="uid://ocjp50jkwskb" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/gltf/snowman_A.gltf" id="7_7ly1x"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kg2ys"]
 
@@ -34,8 +40,12 @@ size = Vector3(1, 1.355957, 1.9897308)
 collision_layer = 256
 script = ExtResource("1_h8lsi")
 aisle_entry_distance = 5.0
+npc_models = Array[PackedScene]([ExtResource("2_3yocs"), ExtResource("3_bnc7v"), ExtResource("4_sahj0"), ExtResource("5_6nwff"), ExtResource("6_f4d2h"), ExtResource("7_7ly1x")])
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=78538638]
+[node name="ModelHolder" type="Node3D" parent="." unique_id=120436372]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelHolder" unique_id=78538638]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 mesh = ExtResource("2_76rpl")
 

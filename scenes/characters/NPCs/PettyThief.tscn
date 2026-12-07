@@ -4,8 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://bel2ml7rhesls" path="res://assets/characters/Casual_Hoodie.gltf" id="2_3hi33"]
 [ext_resource type="ArrayMesh" uid="uid://bgvydn88mtuq6" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/obj/snowman_A.obj" id="2_qqs54"]
 [ext_resource type="Script" uid="uid://ddrnxlbe14iwc" path="res://scripts/characters/resource_manager.gd" id="3_3hi33"]
+[ext_resource type="PackedScene" uid="uid://ueriul7i44i1" path="res://assets/characters/players/Casual_2.gltf" id="3_u52hw"]
+[ext_resource type="PackedScene" uid="uid://g6y0vfse65ey" path="res://assets/characters/players/Worker.gltf" id="4_6ego1"]
 [ext_resource type="Script" uid="uid://bfgubwhwi4600" path="res://scripts/characters/inventory.gd" id="4_exkq7"]
 [ext_resource type="Script" uid="uid://cenqe01flanni" path="res://scripts/UI/interactable_object.gd" id="5_3hi33"]
+[ext_resource type="PackedScene" uid="uid://sm687dix0efh" path="res://assets/characters/Punk.gltf" id="5_wvxt4"]
+[ext_resource type="PackedScene" uid="uid://c6for0oc6eoat" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/fbx/snowman_B.fbx" id="6_afimw"]
+[ext_resource type="PackedScene" uid="uid://ocjp50jkwskb" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/gltf/snowman_A.gltf" id="7_kubae"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kg2ys"]
 
@@ -16,8 +21,11 @@ size = Vector3(1, 1.355957, 2.2663498)
 collision_layer = 256
 script = ExtResource("1_qqs54")
 aisle_entry_distance = 5.0
+npc_models = Array[PackedScene]([ExtResource("2_3hi33"), ExtResource("3_u52hw"), ExtResource("4_6ego1"), ExtResource("5_wvxt4"), ExtResource("6_afimw"), ExtResource("7_kubae")])
 
-[node name="Casual_Hoodie" parent="." unique_id=792331654 instance=ExtResource("2_3hi33")]
+[node name="ModelHolder" type="Node3D" parent="." unique_id=1401189052]
+
+[node name="Casual_Hoodie" parent="ModelHolder" unique_id=792331654 instance=ExtResource("2_3hi33")]
 transform = Transform3D(-1.2, 0, -1.8119498e-07, 0, 1.2, 0, 1.8119498e-07, 0, -1.2, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=78538638]

@@ -1,4 +1,7 @@
 @tool
+
+# Made using help of ChatGPT for fixing upload issue on itch io, 
+# converts the shelves into multimesh
 extends EditorScript
 
 const FOLDER = "res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/"

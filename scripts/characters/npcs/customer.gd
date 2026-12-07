@@ -63,11 +63,17 @@ var arrival_pause: float = 0.0
 # Identity
 @export_enum("Outstanding_Citizen", "Thief", "Criminal")
 var identity: String = "Outstanding_Citizen"
+@export_group("Character Models")
+@export var npc_models: Array[PackedScene] = []
+
+@onready var model_holder: Node3D = get_node_or_null("ModelHolder")
+
+var current_model: Node3D
 
 # Instantiate
 @onready var navigation: NavigationAgent3D = $NavigationAgent3D
 @onready var resources: ResourceManager = $ResourceManager
-@onready var orientation := CharacterOrientation.new(self, $MeshInstance3D)
+@onready var orientation := CharacterOrientation.new(self, $ModelHolder)
 
 # State machine
 var state: CustomerStates.State = State.WAITING
@@ -106,6 +112,7 @@ var loot_scene: PackedScene
 var wallet_loot_scene: PackedScene
 
 func _ready() -> void:
+	randomize_model()
 	customer_name = customer_names.pick_random()
 	if route == null or route.waypoints.is_empty():
 		_stop_with_error("Customer: Customer needs route waypoints.")
@@ -463,3 +470,19 @@ func _input(event: InputEvent) -> void:
 		if customer_confr_area.overlaps_body(player):
 			confront()
 			get_viewport().set_input_as_handled()
+
+func randomize_model() -> void:
+	if model_holder == null or npc_models.is_empty():
+		return
+
+	var selected_model: PackedScene = npc_models.pick_random()
+
+	if selected_model == null:
+		return
+
+	for child in model_holder.get_children():
+		model_holder.remove_child(child)
+		child.queue_free()
+
+	current_model = selected_model.instantiate() as Node3D
+	model_holder.add_child(current_model)
