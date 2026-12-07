@@ -1,10 +1,56 @@
-[gd_scene format=3 uid="uid://dvdis7s4grywt"]
+[gd_scene format=4 uid="uid://dvdis7s4grywt"]
 
 [ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_f2ov3"]
-[ext_resource type="PackedScene" uid="uid://dpnh40pbpxqu3" path="res://assets/items/food/Burger.blend" id="1_h5bho"]
+[ext_resource type="Texture2D" uid="uid://d01rx7pnnls3e" path="res://assets/items/food/textures/Image_1.png" id="2_f2ov3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h5bho"]
 size = Vector3(30.850965, 45.015656, 19.399414)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vqu7o"]
+resource_name = "Material.002"
+cull_mode = 2
+albedo_texture = ExtResource("2_f2ov3")
+roughness = 0.86908346
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_68o4h"]
+_surfaces = [{
+"aabb": AABB(-11.017586, -17.433245, -0.711156, 5.840046, 6.111418, 3.13206),
+"format": 34896613377,
+"index_count": 54,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIAAwAAAAQABAACAAUABgAEAAUAAwAEAAYABgAFAAcAAwAGAAgABgAJAAgABgAKAAkAAwAIAAsADAADAAsACAAJAA0ACgANAAkACAANAAsACgAMAA0ADAALAA0A"),
+"name": "Material.002",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 14,
+"vertex_data": PackedByteArray("8QE5DQAAAADxAST+z5UAAPEBOQ3PlQAA+AAR/wAAAAAN/jkNAAAAAA3+OQ3PlQAABv8R/wAAAAAN/iT+z5UAAP///////wAA//+hFP//AAD//wAAAg8AAAAA/////wAAAAAAAAIPAAAAAKEU//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_hqigv"]
+resource_name = "Burger_Object_1_001"
+_surfaces = [{
+"aabb": AABB(-11.017586, -17.433245, -0.711156, 5.840046, 6.111418, 3.13206),
+"attribute_data": PackedByteArray("YSAV2nEDzJVxA7rhJCDkm8Ze5JtGeFrgRngsl4leFdqJXhXaORnU9LFl1PRhIBXaJCDkm4leFdrGXuSbYSAV2tcFjiXmH8Bo5h/zKtcFwm8kIOSbBF/AaOYfwGjGXuSbRngEcARf8yoEX8BoRnhMJYlmyQnmH/MqBF/zKmEYyQkEX8Bo5h/zKuYfwGgEX/Mq"),
+"format": 34896613399,
+"index_count": 54,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEA"),
+"material": SubResource("StandardMaterial3D_vqu7o"),
+"name": "Material.002",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("8QE5DQAAggXxAST+z5WLBfEBOQ3PleII+AAR/wAA5QgG/xH/AAAmAw3+OQ3PlRQGDf4k/s+VCgYN/jkNAADqCA3+OQ0AAP8/8QE5Dc+V/z8N/jkNz5X/P/EBOQ0AAP8/+AAR/wAAAAAN/jkNAAAAAAb/Ef8AAAAA8QE5DQAAAAAAAAAAAg/OPwAA/////6o/AAChFP//2D/4ABH/AAB8P/gAEf8AALU/////////tT8AAP////+1Pwb/Ef8AALU/Bv8R/wAAnT///6EU///LP////////2I///8AAAIP1z///wAAAg++RgAAoRT//75G//+hFP//vkYAAAAAAg++Rv////////5/AAChFP///n8AAP/////+f///oRT///5/CEO1hQP6LcO2RBWJrvbYxAy+e3xIBq48kbyEeSAJRDsAAP9/AAD/fwAA/38AAP9/////f////3////9/////f6iHDfw/j0H4KIDE/2eUrfX///9/////f////3////9/iIjXEFOEbAhwi6UWy4BdAQAA/38AAP9/AAD/fwAA/3//f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_68o4h")
+
+[sub_resource type="MultiMesh" id="MultiMesh_f2ov3"]
+resource_local_to_scene = true
+transform_format = 1
+instance_count = 60
+mesh = SubResource("ArrayMesh_hqigv")
+buffer = PackedFloat32Array(1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, 15.557755, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, 7.4811563, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, -1.2351522, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, -12.130859, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, 15.557755, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, 7.4811563, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, -1.2351522, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, -5.7652893, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, 15.557755, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, 7.4811563, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, -1.2351522, 0, -3.5762787e-07, 0.99999994, 37.26723, 0, -0.99999994, -3.5762787e-07, 0.70809937, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, 15.557755, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, 7.4811563, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, -1.2351522, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, -12.130859, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, 15.557755, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, 7.4811563, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, -1.2351522, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, -5.7652893, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, 15.557755, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, 7.4811563, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, -1.2351522, 0, -3.5762787e-07, 0.99999994, -4.337919e-06, 0, -0.99999994, -3.5762787e-07, 0.70809937, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, 15.557755, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, 7.4811563, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, -1.2351522, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, -12.130859, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, 15.557755, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, 7.4811563, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, -1.2351522, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, -5.7652893, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, 15.557755, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, 7.4811563, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, -1.2351522, 0, -3.5762787e-07, 0.99999994, 13.234933, 0, -0.99999994, -3.5762787e-07, 0.70809937, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, 15.557755, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, 7.4811563, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, -12.1297, 1, 0, 0, -1.2351522, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, -12.130859, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, 15.557755, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, 7.4811563, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, -5.7641296, 1, 0, 0, -1.2351522, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, -5.7652893, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, 15.557755, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, 7.4811563, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, 23.096146, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, 0.70925903, 1, 0, 0, -1.2351522, 0, -3.5762787e-07, 0.99999994, 24.746222, 0, -0.99999994, -3.5762787e-07, 0.70809937)
 
 [node name="stack_of_burgers2" type="Node3D" unique_id=713258904 node_paths=PackedStringArray("collision_shape")]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
@@ -19,213 +65,5 @@ shape = SubResource("BoxShape3D_h5bho")
 
 [node name="interactable_object" type="Node3D" parent="." unique_id=1056219371]
 
-[node name="row_cols_of_burgers4" type="Node3D" parent="." unique_id=125905230]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 37.267235, 0)
-
-[node name="row_of_burgers" type="Node3D" parent="row_cols_of_burgers4" unique_id=392975110]
-
-[node name="Burger4" parent="row_cols_of_burgers4/row_of_burgers" unique_id=1179369471 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="row_cols_of_burgers4/row_of_burgers" unique_id=2056346085 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="row_cols_of_burgers4/row_of_burgers" unique_id=122321275 instance=ExtResource("1_h5bho")]
-
-[node name="Burger5" parent="row_cols_of_burgers4/row_of_burgers" unique_id=1572286016 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="row_cols_of_burgers4/row_of_burgers" unique_id=126413694 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers2" type="Node3D" parent="row_cols_of_burgers4" unique_id=510185931]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.36557)
-
-[node name="Burger4" parent="row_cols_of_burgers4/row_of_burgers2" unique_id=423071725 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="row_cols_of_burgers4/row_of_burgers2" unique_id=1978134134 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="row_cols_of_burgers4/row_of_burgers2" unique_id=696491783 instance=ExtResource("1_h5bho")]
-
-[node name="Burger5" parent="row_cols_of_burgers4/row_of_burgers2" unique_id=261358513 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="row_cols_of_burgers4/row_of_burgers2" unique_id=114424946 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers3" type="Node3D" parent="row_cols_of_burgers4" unique_id=688606918]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.838959)
-
-[node name="Burger4" parent="row_cols_of_burgers4/row_of_burgers3" unique_id=23478875 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="row_cols_of_burgers4/row_of_burgers3" unique_id=1535075688 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="row_cols_of_burgers4/row_of_burgers3" unique_id=128224120 instance=ExtResource("1_h5bho")]
-
-[node name="Burger5" parent="row_cols_of_burgers4/row_of_burgers3" unique_id=781940648 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="row_cols_of_burgers4/row_of_burgers3" unique_id=754286258 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_cols_of_burgers" type="Node3D" parent="." unique_id=1809385218]
-
-[node name="row_of_burgers" type="Node3D" parent="row_cols_of_burgers" unique_id=1452500185]
-
-[node name="Burger4" parent="row_cols_of_burgers/row_of_burgers" unique_id=1324173001 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="row_cols_of_burgers/row_of_burgers" unique_id=493997790 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="row_cols_of_burgers/row_of_burgers" unique_id=1296700227 instance=ExtResource("1_h5bho")]
-
-[node name="Burger5" parent="row_cols_of_burgers/row_of_burgers" unique_id=1908600864 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="row_cols_of_burgers/row_of_burgers" unique_id=2091163946 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers2" type="Node3D" parent="row_cols_of_burgers" unique_id=82018809]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.36557)
-
-[node name="Burger4" parent="row_cols_of_burgers/row_of_burgers2" unique_id=113304049 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="row_cols_of_burgers/row_of_burgers2" unique_id=721836135 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="row_cols_of_burgers/row_of_burgers2" unique_id=1527161096 instance=ExtResource("1_h5bho")]
-
-[node name="Burger5" parent="row_cols_of_burgers/row_of_burgers2" unique_id=1406166272 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="row_cols_of_burgers/row_of_burgers2" unique_id=564665336 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers3" type="Node3D" parent="row_cols_of_burgers" unique_id=640755464]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.838959)
-
-[node name="Burger4" parent="row_cols_of_burgers/row_of_burgers3" unique_id=72995800 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="row_cols_of_burgers/row_of_burgers3" unique_id=1525715041 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="row_cols_of_burgers/row_of_burgers3" unique_id=1930921791 instance=ExtResource("1_h5bho")]
-
-[node name="Burger5" parent="row_cols_of_burgers/row_of_burgers3" unique_id=2020741711 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="row_cols_of_burgers/row_of_burgers3" unique_id=1543496335 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_cols_of_burgers2" type="Node3D" parent="." unique_id=1540015653]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.234938, 0)
-
-[node name="row_of_burgers" type="Node3D" parent="row_cols_of_burgers2" unique_id=471577554]
-
-[node name="Burger4" parent="row_cols_of_burgers2/row_of_burgers" unique_id=1302098104 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="row_cols_of_burgers2/row_of_burgers" unique_id=498593983 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="row_cols_of_burgers2/row_of_burgers" unique_id=179610836 instance=ExtResource("1_h5bho")]
-
-[node name="Burger5" parent="row_cols_of_burgers2/row_of_burgers" unique_id=275315978 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="row_cols_of_burgers2/row_of_burgers" unique_id=693895270 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers2" type="Node3D" parent="row_cols_of_burgers2" unique_id=1609994177]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.36557)
-
-[node name="Burger4" parent="row_cols_of_burgers2/row_of_burgers2" unique_id=1292241558 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="row_cols_of_burgers2/row_of_burgers2" unique_id=1297468057 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="row_cols_of_burgers2/row_of_burgers2" unique_id=1955000542 instance=ExtResource("1_h5bho")]
-
-[node name="Burger5" parent="row_cols_of_burgers2/row_of_burgers2" unique_id=1536929793 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="row_cols_of_burgers2/row_of_burgers2" unique_id=1605976398 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers3" type="Node3D" parent="row_cols_of_burgers2" unique_id=840275323]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.838959)
-
-[node name="Burger4" parent="row_cols_of_burgers2/row_of_burgers3" unique_id=298549915 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="row_cols_of_burgers2/row_of_burgers3" unique_id=974694382 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="row_cols_of_burgers2/row_of_burgers3" unique_id=568280417 instance=ExtResource("1_h5bho")]
-
-[node name="Burger5" parent="row_cols_of_burgers2/row_of_burgers3" unique_id=577600750 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="row_cols_of_burgers2/row_of_burgers3" unique_id=66305916 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_cols_of_burgers3" type="Node3D" parent="." unique_id=1444149272]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24.746225, 0)
-
-[node name="row_of_burgers" type="Node3D" parent="row_cols_of_burgers3" unique_id=1729955547]
-
-[node name="Burger4" parent="row_cols_of_burgers3/row_of_burgers" unique_id=1883768873 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="row_cols_of_burgers3/row_of_burgers" unique_id=1080632785 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="row_cols_of_burgers3/row_of_burgers" unique_id=1661022219 instance=ExtResource("1_h5bho")]
-
-[node name="Burger5" parent="row_cols_of_burgers3/row_of_burgers" unique_id=1236412242 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="row_cols_of_burgers3/row_of_burgers" unique_id=1772926044 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers2" type="Node3D" parent="row_cols_of_burgers3" unique_id=1732919720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.36557)
-
-[node name="Burger4" parent="row_cols_of_burgers3/row_of_burgers2" unique_id=1090452308 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="row_cols_of_burgers3/row_of_burgers2" unique_id=1885605856 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="row_cols_of_burgers3/row_of_burgers2" unique_id=597175617 instance=ExtResource("1_h5bho")]
-
-[node name="Burger5" parent="row_cols_of_burgers3/row_of_burgers2" unique_id=1395760453 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="row_cols_of_burgers3/row_of_burgers2" unique_id=88306937 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers3" type="Node3D" parent="row_cols_of_burgers3" unique_id=224822536]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.838959)
-
-[node name="Burger4" parent="row_cols_of_burgers3/row_of_burgers3" unique_id=56276905 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="row_cols_of_burgers3/row_of_burgers3" unique_id=1949131912 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="row_cols_of_burgers3/row_of_burgers3" unique_id=528866447 instance=ExtResource("1_h5bho")]
-
-[node name="Burger5" parent="row_cols_of_burgers3/row_of_burgers3" unique_id=1076242826 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="row_cols_of_burgers3/row_of_burgers3" unique_id=417240710 instance=ExtResource("1_h5bho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
+[node name="ProductVisuals" type="MultiMeshInstance3D" parent="." unique_id=175054342]
+multimesh = SubResource("MultiMesh_f2ov3")

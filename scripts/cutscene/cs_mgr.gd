@@ -64,6 +64,7 @@ func _ready() -> void:
 	await owner.ready
 	ShiftMgr.set_time(22.5) # TODO: should be in spec
 	
+
 	# load and run title screen
 	var ctx := _build_ctx(0)
 	var commands:Array[CutsceneCommand] = _title_screen_cs_commands()

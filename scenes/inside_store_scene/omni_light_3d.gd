@@ -12,7 +12,7 @@ var target_energy: float
 func _ready() -> void:
 	target_energy = light_energy
 	sound.play()
-	christmas_jingle.play()
+	#christmas_jingle.play()
 	
 
 func _process(delta: float) -> void:

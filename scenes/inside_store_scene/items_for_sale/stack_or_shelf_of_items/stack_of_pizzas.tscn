@@ -1,10 +1,56 @@
-[gd_scene format=3 uid="uid://ctn7iv7x7cms6"]
+[gd_scene format=4 uid="uid://ctn7iv7x7cms6"]
 
-[ext_resource type="PackedScene" uid="uid://2mnyycrqqdn1" path="res://assets/items/food/Pizza.blend" id="1_3ehxf"]
 [ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_rf837"]
+[ext_resource type="Texture2D" uid="uid://bs328nb5jq43k" path="res://assets/items/food/textures/Image_11.png" id="2_rf837"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0nus5"]
 size = Vector3(37.077316, 33.70023, 8.274658)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8fdtb"]
+resource_name = "Material.015"
+cull_mode = 2
+albedo_texture = ExtResource("2_rf837")
+roughness = 0.86908346
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_pt5rq"]
+_surfaces = [{
+"aabb": AABB(-12.864627, -8.792155, 0.553682, 17.575615, 17.461, 1.2773831),
+"format": 34896613377,
+"index_count": 63,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAgADAAQAAQAFAAMAAQAGAAUAAAAGAAEABgAHAAUABgAAAAcAAAACAAgAAAAIAAkACAAKAAsACAAMAAoACQAMAAgADAANAA4ADAAPAA0ACQAQAAwADAAQAA8AEAAJABEAEAARABIADwAQABMADwATABQA"),
+"name": "Material.015",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 21,
+"vertex_data": PackedByteArray("7On//wAAAADKFcwBAAAAAKMBuOsAAAAAnRXWA5H4AAD5AdHnkfgAAOb9HBiR+AAAE/4SFgAAAABC6hj8kfgAAAAA7On//wAA2OuC/v//AAAtE1ELQRMAAPkAm95BEwAAJhQAAP//AAAmFAAAQRMAABAU5A1BEwAA//+VFEETAAD//5UU//8AANHsMPNBEwAABf/nH0ETAADd/Uwidd8AALT9SCJBEwAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_lvyxh"]
+resource_name = "Pizza_Object_14_001"
+_surfaces = [{
+"aabb": AABB(-12.864627, -8.792155, 0.553682, 17.575615, 17.461, 1.2773831),
+"attribute_data": PackedByteArray("bnEvf2QRe99kES9/bnF732QRe99ucc7rZBHO625xe99ucXvfkHy+gJB8q95ucXvfbnEvf5B8voBkES9/5ger3uYHvoBkES9/ZBF73+YHq94lcsJzZBEEE2QRwnMlcgQTJXIEE4x8qmyMfG8YJXIEEyVywnOMfKpsZBHCc6kHbxipB6psZBHCc2QRBBOpB28YZBEEE1puNwlLFzcJJXIEE25xL39kEcJzJXLCc2QRL39abjcJtGUEE+lhNwklcgQTZBEEE0sXNwnHIjcJ"),
+"format": 34896613399,
+"index_count": 63,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACwAMAA0ADgAPABAAEQASABMAFAAVABYAFAAXABUAGAAZABoAGwAcAB0AHgAfACAAIQAiACMAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAxADIA"),
+"material": SubResource("StandardMaterial3D_8fdtb"),
+"name": "Material.015",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 51,
+"vertex_data": PackedByteArray("7On//wAAhYPKFcwBAACFg6MBuOsAAIWDE/4SFgAAhYPKFcwBAACixOb9HBiR+KLEnRXWA5H4osQT/hIWAACixBP+EhYAABTAQuoY/JH4FMDm/RwYkfgUwBP+EhYAAA/A7On//wAAD8BC6hj8kfgPwKMBuOsAABbAnRXWA5H4FsD5AdHnkfgWwKMBuOsAABHAyhXMAQAAEcCdFdYDkfgRwNjrgv7//3l8JhQAAP//eXwAAOzp//95fP//lRT//3l8//+VFP//+j/R7DDzQRP6PwX/5x9BE/o///+VFP//Sj7Y64L+//9KPtHsMPNBE0o+AADs6f//Pz8tE1ELQRM/P/kAm95BEz8/AADs6f//oj8mFAAA//+iPy0TUQtBE6I/JhQAAP//7D///5UUQRPsPyYUAABBE+w///+VFP//7D/s6f//AAClwwAA7On//6XD2OuC/v//pcOjAbjrAAClw///lRRBE5rT3f1MInXf99O0/UgiQRPJ0f//lRT//6rVJhQAAP//vdUmFAAAQRO91RAU5A1BE7zV/////////////////////+H6sInh+rCJ4fqwieH6sInNdRz7zXUc+811HPvMdX76zHV++sx1fvoxirAEMYqwBDGKsAQyik8FMopPBTKKTwX/////////////////////VozbDlaM2w5WjNsOgWCZC4FgmQuBYJkLyGq93chqvd3Iar3d6YsN/+mLDf/piw3/GQXNdRkFzXUZBc11GQXNdR4FMnYeBTJ2HgUydh4FMnZ2sAVaprB8WnCvnleNsZpcFdWd1RXVndUV1Z3V")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_pt5rq")
+
+[sub_resource type="MultiMesh" id="MultiMesh_rf837"]
+resource_local_to_scene = true
+transform_format = 1
+instance_count = 28
+mesh = SubResource("ArrayMesh_lvyxh")
+buffer = PackedFloat32Array(0.99616003, 0.08755105, 0, 5.4624786, 3.1310694e-08, -3.562546e-07, 0.99999994, 6.8329988, 0.08755104, -0.99616, -3.5762787e-07, 17.166077, 0.99616003, 0.08755105, 0, 5.423996, 3.1310694e-08, -3.562546e-07, 0.99999994, 6.8329988, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 6.8329988, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 6.8329988, 0.08755104, -0.99616, -3.5762787e-07, 17.166077, 0.99616003, 0.08755105, 0, 5.4624786, 3.1310694e-08, -3.562546e-07, 0.99999994, 0, 0.08755104, -0.99616, -3.5762787e-07, 17.166077, 0.99616003, 0.08755105, 0, 5.423996, 3.1310694e-08, -3.562546e-07, 0.99999994, 0, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 0, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 0, 0.08755104, -0.99616, -3.5762787e-07, 17.166077, 0.99616003, 0.08755105, 0, 5.4624786, 3.1310694e-08, -3.562546e-07, 0.99999994, 1.0498141, 0.08755104, -0.99616, -3.5762787e-07, 17.166077, 0.99616003, 0.08755105, 0, 5.423996, 3.1310694e-08, -3.562546e-07, 0.99999994, 1.0498141, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 1.0498141, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 1.0498141, 0.08755104, -0.99616, -3.5762787e-07, 17.166077, 0.99616003, 0.08755105, 0, 5.4624786, 3.1310694e-08, -3.562546e-07, 0.99999994, 2.2035193, 0.08755104, -0.99616, -3.5762787e-07, 17.166077, 0.99616003, 0.08755105, 0, 5.423996, 3.1310694e-08, -3.562546e-07, 0.99999994, 2.2035193, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 2.2035193, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 2.2035193, 0.08755104, -0.99616, -3.5762787e-07, 17.166077, 0.99616003, 0.08755105, 0, 5.4624786, 3.1310694e-08, -3.562546e-07, 0.99999994, 3.297305, 0.08755104, -0.99616, -3.5762787e-07, 17.166077, 0.99616003, 0.08755105, 0, 5.423996, 3.1310694e-08, -3.562546e-07, 0.99999994, 3.297305, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 3.297305, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 3.297305, 0.08755104, -0.99616, -3.5762787e-07, 17.166077, 0.99616003, 0.08755105, 0, 5.4624786, 3.1310694e-08, -3.562546e-07, 0.99999994, 4.459083, 0.08755104, -0.99616, -3.5762787e-07, 17.166077, 0.99616003, 0.08755105, 0, 5.423996, 3.1310694e-08, -3.562546e-07, 0.99999994, 4.459083, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 4.459083, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 4.459083, 0.08755104, -0.99616, -3.5762787e-07, 17.166077, 0.99616003, 0.08755105, 0, 5.4624786, 3.1310694e-08, -3.562546e-07, 0.99999994, 5.68319, 0.08755104, -0.99616, -3.5762787e-07, 17.166077, 0.99616003, 0.08755105, 0, 5.423996, 3.1310694e-08, -3.562546e-07, 0.99999994, 5.68319, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 5.68319, 0.08755104, -0.99616, -3.5762787e-07, 0, 0.99616003, 0.08755105, 0, 24.185623, 3.1310694e-08, -3.562546e-07, 0.99999994, 5.68319, 0.08755104, -0.99616, -3.5762787e-07, 17.166077)
 
 [node name="stack_of_pizzas" type="Node3D" unique_id=1071688775 node_paths=PackedStringArray("collision_shape")]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
@@ -21,99 +67,5 @@ shape = SubResource("BoxShape3D_0nus5")
 [node name="interactable_object" type="Node3D" parent="." unique_id=946058233]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 10.203198, 4.77089, 8.10038)
 
-[node name="row_col_of_pizzas7" type="Node3D" parent="." unique_id=1010040471]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8329988, 0)
-
-[node name="Pizza4" parent="row_col_of_pizzas7" unique_id=1962400515 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038482666, 0, 17.166077)
-
-[node name="Pizza" parent="row_col_of_pizzas7" unique_id=837527312 instance=ExtResource("1_3ehxf")]
-
-[node name="Pizza2" parent="row_col_of_pizzas7" unique_id=1228582219 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 0)
-
-[node name="Pizza3" parent="row_col_of_pizzas7" unique_id=975470083 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 17.166077)
-
-[node name="row_col_of_pizzas" type="Node3D" parent="." unique_id=876987402]
-
-[node name="Pizza4" parent="row_col_of_pizzas" unique_id=2075613462 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038482666, 0, 17.166077)
-
-[node name="Pizza" parent="row_col_of_pizzas" unique_id=182151524 instance=ExtResource("1_3ehxf")]
-
-[node name="Pizza2" parent="row_col_of_pizzas" unique_id=1665365089 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 0)
-
-[node name="Pizza3" parent="row_col_of_pizzas" unique_id=1110956213 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 17.166077)
-
-[node name="row_col_of_pizzas2" type="Node3D" parent="." unique_id=2028762356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0498141, 0)
-
-[node name="Pizza4" parent="row_col_of_pizzas2" unique_id=114388135 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038482666, 0, 17.166077)
-
-[node name="Pizza" parent="row_col_of_pizzas2" unique_id=820190439 instance=ExtResource("1_3ehxf")]
-
-[node name="Pizza2" parent="row_col_of_pizzas2" unique_id=1383151696 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 0)
-
-[node name="Pizza3" parent="row_col_of_pizzas2" unique_id=835703387 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 17.166077)
-
-[node name="row_col_of_pizzas3" type="Node3D" parent="." unique_id=730796763]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2035193, 0)
-
-[node name="Pizza4" parent="row_col_of_pizzas3" unique_id=348980509 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038482666, 0, 17.166077)
-
-[node name="Pizza" parent="row_col_of_pizzas3" unique_id=1262445206 instance=ExtResource("1_3ehxf")]
-
-[node name="Pizza2" parent="row_col_of_pizzas3" unique_id=1569022674 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 0)
-
-[node name="Pizza3" parent="row_col_of_pizzas3" unique_id=641037785 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 17.166077)
-
-[node name="row_col_of_pizzas4" type="Node3D" parent="." unique_id=94142603]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.297305, 0)
-
-[node name="Pizza4" parent="row_col_of_pizzas4" unique_id=42417842 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038482666, 0, 17.166077)
-
-[node name="Pizza" parent="row_col_of_pizzas4" unique_id=1954632901 instance=ExtResource("1_3ehxf")]
-
-[node name="Pizza2" parent="row_col_of_pizzas4" unique_id=1610369445 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 0)
-
-[node name="Pizza3" parent="row_col_of_pizzas4" unique_id=2010864006 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 17.166077)
-
-[node name="row_col_of_pizzas5" type="Node3D" parent="." unique_id=1967093325]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.459083, 0)
-
-[node name="Pizza4" parent="row_col_of_pizzas5" unique_id=1390287230 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038482666, 0, 17.166077)
-
-[node name="Pizza" parent="row_col_of_pizzas5" unique_id=1274712271 instance=ExtResource("1_3ehxf")]
-
-[node name="Pizza2" parent="row_col_of_pizzas5" unique_id=1797462251 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 0)
-
-[node name="Pizza3" parent="row_col_of_pizzas5" unique_id=1797188431 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 17.166077)
-
-[node name="row_col_of_pizzas6" type="Node3D" parent="." unique_id=1413757650]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.68319, 0)
-
-[node name="Pizza4" parent="row_col_of_pizzas6" unique_id=754342158 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038482666, 0, 17.166077)
-
-[node name="Pizza" parent="row_col_of_pizzas6" unique_id=544189781 instance=ExtResource("1_3ehxf")]
-
-[node name="Pizza2" parent="row_col_of_pizzas6" unique_id=1605290526 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 0)
-
-[node name="Pizza3" parent="row_col_of_pizzas6" unique_id=34567991 instance=ExtResource("1_3ehxf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.761627, 0, 17.166077)
+[node name="ProductVisuals" type="MultiMeshInstance3D" parent="." unique_id=870330550]
+multimesh = SubResource("MultiMesh_rf837")
