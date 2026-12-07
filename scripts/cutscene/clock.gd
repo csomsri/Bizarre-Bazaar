@@ -92,7 +92,7 @@ func _get_button(btn: String) -> MeshInstance3D:
 		return clock_out_button
 	return clock_in_button
 	
-func print_receipt(text: Array[String]) ->void:
+func print_receipt(text: Array[String], credits: Array[String] =[], with_sound:bool=true) ->void:
 	# reset
 	hide_receipt()
 	receipt_text.text = "\n".join(text) 
@@ -103,7 +103,9 @@ func print_receipt(text: Array[String]) ->void:
 	var down: Vector3 = receipt.transform.basis.y * -1.0
 	var slide_step := down * paper_height / text.size()
 	
-	printer_sound.play()
+	if with_sound:
+		printer_sound.play()
+		
 	# in reverse order (bottom up) add and print lines to the receipt and 'print' it out
 	for i in range(text.size() -1, -1, -1):
 		#receipt_text.text = text[i] + "\n" + receipt_text.text
@@ -112,10 +114,16 @@ func print_receipt(text: Array[String]) ->void:
 		tween.tween_interval(receipt_line_pause)
 		await tween.finished
 	
+	
 	printer_sound.stop()
 	
 	# instant didnt work, added time to read
 	await get_tree().create_timer(receipt_read_time).timeout
+	
+	if not credits.is_empty():
+		await _glitch_credits(credits)
+		await get_tree().create_timer(receipt_read_time/2).timeout
+	
 	receipt_printed.emit()
 	hide_receipt()
 	
@@ -127,6 +135,7 @@ func hide_receipt() -> void:
 	
 	printer_sound.stop()
 	
+# clock display blinking and alternating text 
 func start_blink(display_text:Array[String], interval:float=0.3) ->void:
 	if _blinking:
 		return
@@ -161,4 +170,31 @@ func end_blink() ->void:
 	if not _blinking:
 		return
 	_blinking = false
+	
+func _glitch_credits(credits:Array[String]=[]) -> void:
+	if credits.is_empty():
+		return
+	
+	# stutter: a few quick on/off blinks
+	for i in randi_range(3, 5):
+		receipt.visible = false
+		await get_tree().create_timer(randf_range(0.04, 0.12)).timeout
+		receipt.visible = true
+		await get_tree().create_timer(randf_range(0.05, 0.2)).timeout
+	
+	# switch while it's hidden, so it pops back already changed
+	receipt.visible = false
+	
+	var black_paper := StandardMaterial3D.new()
+	black_paper.albedo_color = Color.BLACK
+	$Receipt/Paper.material_override = black_paper
+	
+	receipt_text.text = "\n".join(credits)
+	receipt_text.modulate = Color.WHITE
+	
+	await get_tree().create_timer(0.15).timeout
+	receipt.visible = true
+	
+	# give the player time to read the credits
+	await get_tree().create_timer(receipt_read_time * 2.0).timeout
 	

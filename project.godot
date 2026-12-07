@@ -17,6 +17,10 @@ run/max_fps=30
 run/low_processor_mode=true
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://b82w4welyyrau"
+
 [autoload]
 
 GameSettings="*uid://c5tqb6opxahd"
@@ -32,7 +36,7 @@ window/vsync/vsync_mode=0
 
 [editor]
 
-movie_writer/movie_file="res://new_title_screen.avi"
+movie_writer/movie_file="res://win_cutscene.avi"
 
 [input]
 
@@ -136,4 +140,5 @@ common/max_physics_steps_per_frame=3
 rendering_device/driver.windows="d3d12"
 scaling_3d/mode=1
 scaling_3d/scale=0.75
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
 occlusion_culling/use_occlusion_culling=true

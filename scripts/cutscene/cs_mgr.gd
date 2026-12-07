@@ -29,6 +29,7 @@ var play_button:Button
 @export var inventory_ui: Control
 @export var fog_volumes: Array[FogVolume]
 
+# part of the WIN cutscene (markers used for camera rotation and transition)
 @export var door_inside_shot: Marker3D
 @export var new_employee: Node3D
 @export var exit_walk_path1:Path3D
@@ -61,11 +62,13 @@ func _ready() -> void:
 	play_button = $CutsceneUI/TitleScreen/PlayButton
 	
 	ShiftMgr.shift_ended.connect(_on_shift_ended)
-	ShiftMgr.game_ended.connect(func(): play_ending("win"))
+	ShiftMgr.game_ended.connect(play_ending.bind("win"))
 	
 	#start on black screen, with hidden title
 	cutscene_ui.get_node("Fade").modulate.a =1.0
 	cutscene_ui.get_node("TitleCard").modulate.a= 0.0
+	cutscene_ui.get_node("AlwaysHiring").modulate.a = 0.0
+	cutscene_ui.get_node("TitleScreen").modulate.a = 0.0
 	
 	# load from json settings fole
 	bars_slide_time = GameSettings.get_value("cutscene", "bars_slide_time")
@@ -92,8 +95,10 @@ func _ready() -> void:
 	# load and run title screen
 	var ctx := _build_ctx(0)
 	var commands:Array[CutsceneCommand] = _title_screen_cs_commands()
+	
+	MusicCommand.set_muffled(false)
+	_fade_in_sound($Sounds/TitleMusic, 2.0)
 	await runner.run(commands, ctx)
-	$Sounds/TitleMusic.play()
 	
 	# wait for player to start the game
 	play_button.grab_focus()
@@ -110,9 +115,16 @@ func _ready() -> void:
 func _fade_out_sound(player: AudioStreamPlayer, duration: float) -> void:
 	var start_db := player.volume_db
 	var tween := create_tween()
+	
 	tween.tween_property(player, "volume_db", -60.0, duration)
 	tween.tween_callback(player.stop)
 	tween.tween_callback(func(): player.volume_db = start_db)	
+	
+func _fade_in_sound(player: AudioStreamPlayer, duration: float) -> void:
+	var target_db := player.volume_db   
+	player.volume_db = -60.0          
+	player.play()
+	create_tween().tween_property(player, "volume_db", target_db, duration)	
 		
 func _on_shift_ended(shift_no:int) -> void:
 	_hide_gameplay_ui()
@@ -213,12 +225,9 @@ func _title_screen_cs_commands() ->Array[CutsceneCommand]:
 		MovePlayerCommand.new("DoorShot"),
 		SetVisibleCommand.new("NowHiringSign", true),
 		SetVisibleCommand.new("NewEmployee", false),
-		#SetVisibleCommand.new("Boss", true),
 		FadeFogCommand.new(false, 0),
 		MoveCameraCommand.new("TimeLapseShot"),
-		#FadeCommand.new(false, fade_time),
-		FadeUICommand.new("TitleScreen", true, 0.5),
-		# show title screenn
+		FadeUICommand.new("TitleScreen", true, 1.5),
 	]
 
 func _game_intro_cs_commands() -> Array[CutsceneCommand]:
@@ -233,7 +242,7 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 		FollowPathCommand.new("IntroWalk", 4, "BossShot", 0.8, true),
 		PhoneCommand.new(false),
 		MoveCameraCommand.new("BossShot"),
-		DialogueCommand.new("BOSS", "Why, why are you late"),
+		DialogueCommand.new("BOSS", "Oh, there you are. First shift and 30 minutes late. Not a good sign."),
 		MoveCameraCommand.new("ClockShot"), 
 		MovePlayerCommand.new("ClockShot"),
 		ClockPressCommand.new("IN"),
@@ -252,24 +261,37 @@ func _win_cs_commands() -> Array[CutsceneCommand]:
 		ClockBlinkCommand.new(true, ["YOU WON!", "6:30 AM"]),
 		MoveCameraCommand.new("ClockShot"),
 		ClockPressCommand.new("OUT"),
-		PrintReceiptCommand.new(),
+		MusicCommand.new("WinSong", true), 
+		PrintReceiptCommand.new(true, false),
+		
 		SetVisibleCommand.new("NewEmployee", true),
 		TurnCameraCommand.new(-90, 0.5),
 		FollowPathCommand.new("ExitWalk1", 2, "ExitWalkP1", 0.8, true),
 		FollowPathCommand.new("ExitWalk2", 2, "ExitWalkP2", 0.8, true),
 		FollowPathCommand.new("ExitWalk3", 3, "DoorInsideShot", 0.8, true),
 		OpenDoorCommand.new(true),
-		DialogueCommand.new("NEW EMPLOYEE", "Hi, i'm new employee, sorry i'm 30 min late"),
-		#MoveCameraCommand.new("DoorInsideShot"),
+		StubCommand.new("walk hold", 0.5),
+		MusicCommand.new("WinSong", true, true, true),
+		DialogueCommand.new("NEW EMPLOYEE", "Hi, I'm the new employee. I apologize for being 30 minutes late."),
+		MusicCommand.new("WinSong", false, false, true),
+		
 		FadeCommand.new(true, fade_time),
 		PhoneCommand.new(true),
+		SetVisibleCommand.new("NewEmployee", false),
 		ClockBlinkCommand.new(false),
-		#FadeCommand.new(false, fade_time),
+		OpenDoorCommand.new(false),
+		StubCommand.new("ring hold", 4),
 	]
 	
-#func _process(_delta: float) -> void:
-	#if Input.is_action_just_pressed("debug_win"):
-		#play_ending("won")
+# shared end of the game cutscene (before return to title)
+func _always_hiring_cs_commands() -> Array[CutsceneCommand]:
+	return [
+		FadeUICommand.new("AlwaysHiring", true, 0.8),
+		StubCommand.new("always hiring hold", 4.0),
+		FadeUICommand.new("AlwaysHiring", false, 0.8),
+		PhoneCommand.new(false),
+		FadeCommand.new(true, fade_time),
+	]
 		
 func play_ending(reason: String) ->void:
 	# no double ending
@@ -292,5 +314,8 @@ func play_ending(reason: String) ->void:
 	# TODO: arrested
 		
 	await runner.run(cmds, ctx)
+	await runner.run(_always_hiring_cs_commands(), ctx)
 	
-	
+	# resets state and rebuild the cutscene
+	ShiftMgr.reset()
+	get_tree().reload_current_scene()

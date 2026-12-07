@@ -137,4 +137,14 @@ func set_time(hour:float) ->void:
 	# signal time has changed (for clock display update)
 	time_changed.emit(get_hour(), get_minute())
 
-	
+# reset all the state vals on game end
+func reset() -> void:
+	clock_running = false
+	current_shift = 0
+	current_shift_elapsed = 0.0
+	player_stats = {
+		"balance": 42,
+		"thieves_caught": 0,
+		"robbers_defeated": 0,
+		"boss_trust": 0,
+	}

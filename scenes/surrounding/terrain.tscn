@@ -1123,7 +1123,7 @@ sliding_door = NodePath("../DoubleSlidingDoor")
 phone = NodePath("../Phone")
 hud = NodePath("../GameplayHUD")
 inventory_ui = NodePath("../InventoryInterface")
-fog_volumes = [NodePath("../FogVolume"), NodePath("../FogVolume2"), NodePath("../FogVolume4"), NodePath("../FogVolume3"), NodePath("../FogVolume5"), NodePath("../FogVolume6"), NodePath("../FogVolume7"), NodePath("../FogVolume8")]
+fog_volumes = [NodePath("../FogVolume"), NodePath("../FogVolume2"), NodePath("../FogVolume3"), NodePath("../FogVolume4"), NodePath("../FogVolume5"), NodePath("../FogVolume6"), NodePath("../FogVolume7"), NodePath("../FogVolume8")]
 door_inside_shot = NodePath("../InsideDoorShot")
 new_employee = NodePath("../NewEmployeeCS")
 exit_walk_path1 = NodePath("../ExitWalkPath1")
@@ -1133,7 +1133,7 @@ exit_walk_p2 = NodePath("../ExitWalkP2")
 exit_walk_path3 = NodePath("../ExitWalkPath3")
 
 [node name="Clock" parent="." unique_id=677886854 instance=ExtResource("27_33h1p")]
-transform = Transform3D(0.02409853, 0, 0.9997097, 0, 1, 0, -0.9997097, 0, 0.02409853, -6.5189815, 1.7819963, -20.788094)
+transform = Transform3D(0.028918229, 0, 1.1996516, 0, 1.2, 0, -1.1996516, 0, 0.028918229, -6.5189815, 1.7819963, -20.648365)
 
 [node name="ClockShot" type="Marker3D" parent="." unique_id=1486215182]
 transform = Transform3D(0.9997216, 0.005088851, -0.02304108, 0, 0.97646797, 0.21566263, 0.02359635, -0.21560258, 0.9761961, -6.212944, 2.167729, -18.89964)

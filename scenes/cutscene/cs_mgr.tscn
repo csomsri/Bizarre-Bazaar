@@ -10,6 +10,7 @@
 [ext_resource type="FontFile" uid="uid://bbct26204xllb" path="res://assets/fonts/VT323-Regular.ttf" id="5_4pueq"]
 [ext_resource type="Script" uid="uid://c11tm4wy1k2gs" path="res://scripts/cutscene/tagline_flicker.gd" id="6_e7jsx"]
 [ext_resource type="AudioStream" uid="uid://jljkh3iocwcm" path="res://audio/cutscene/title_song.mp3" id="10_xy7b8"]
+[ext_resource type="AudioStream" uid="uid://ce27ou6sdt2p4" path="res://audio/cutscene/win_song.mp3" id="11_bu5c6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_s3heg"]
 font = ExtResource("3_dicso")
@@ -35,6 +36,20 @@ shadow_color = Color(0.49019608, 1, 0.61960787, 1)
 font_size = 80
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3mf86"]
+font = ExtResource("3_dicso")
+font_size = 96
+font_color = Color(0.11764706, 0.49803922, 0.8784314, 1)
+outline_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_7wxsy"]
+font = ExtResource("5_4pueq")
+font_size = 32
+font_color = Color(0.49019608, 1, 0.61960787, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0.49019608, 1, 0.61960787, 1)
 
 [node name="CutsceneManager" type="Node3D" unique_id=932587387]
 script = ExtResource("1_qhs6b")
@@ -191,6 +206,42 @@ vertical_alignment = 1
 visible = false
 offset_top = -88.0
 
+[node name="AlwaysHiring" type="Control" parent="CutsceneUI" unique_id=2105482688]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WeAreHiring" type="Label" parent="CutsceneUI/AlwaysHiring" unique_id=1962245138]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -161.5
+offset_bottom = -58.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "WE ARE ALWAYS HIRING!"
+label_settings = SubResource("LabelSettings_3mf86")
+horizontal_alignment = 1
+
+[node name="ReturningToTitle" type="Label" parent="CutsceneUI/AlwaysHiring" unique_id=514986572]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -308.0
+offset_bottom = -275.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "RETURNING TO THE TITLE SCREEN..."
+label_settings = SubResource("LabelSettings_7wxsy")
+horizontal_alignment = 1
+
 [node name="Sounds" type="Node" parent="." unique_id=704863793]
 
 [node name="TimeLapseSound" type="AudioStreamPlayer" parent="Sounds" unique_id=1767186892]
@@ -201,3 +252,8 @@ stream = ExtResource("3_nlmv1")
 
 [node name="TitleMusic" type="AudioStreamPlayer" parent="Sounds" unique_id=821641894]
 stream = ExtResource("10_xy7b8")
+bus = &"Music"
+
+[node name="WinSong" type="AudioStreamPlayer" parent="Sounds" unique_id=738199714]
+stream = ExtResource("11_bu5c6")
+bus = &"Music"
