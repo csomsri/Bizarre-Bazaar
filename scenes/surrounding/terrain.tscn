@@ -281,7 +281,7 @@ albedo_texture = ExtResource("4_ym72e")
 albedo_texture = ExtResource("5_ipudh")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ntka8"]
-size = Vector3(6.1417694, 17.265015, 3.6188354)
+size = Vector3(5.3795586, 17.265015, 2.3783417)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vhngh"]
 
@@ -579,17 +579,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136.259, 0, 14.52387)
 [node name="Light" parent="Dumpster3" index="5" unique_id=2118617884]
 visible = false
 
-[node name="Camera System" type="Area3D" parent="." unique_id=1320865165]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.26910844, 120.61451, 0, 48.731106)
+[node name="Camera System" type="Area3D" parent="." unique_id=1320865165 node_paths=PackedStringArray("cameras")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.135, -12.176912, 0.3875214, -18.206333)
 script = ExtResource("18_pxm62")
+cameras = [NodePath("../Cam1"), NodePath("../Cam2"), NodePath("../Cam3"), NodePath("../Cam4"), NodePath("../Cam5"), NodePath("../Cam6"), NodePath("../Cam7"), NodePath("../Cam8"), NodePath("../Cam9"), NodePath("../Cam10")]
 
 [node name="Interact region" type="CollisionShape3D" parent="Camera System" unique_id=2109897799]
-transform = Transform3D(11.04176, 0, 0, 0, 3, 0, 0, 0, 7.0577054, 19.932968, 21.397522, -2.6527863)
+transform = Transform3D(11.04176, 0, 0, 0, 3, 0, 0, 0, 7.0577765, 33.08101, 21.397522, -3.6363525)
 shape = SubResource("BoxShape3D_ntka8")
 debug_color = Color(0.70196074, 0.17845234, 0.15749906, 0.41960785)
 
 [node name="CRT+Monitor" parent="Camera System" unique_id=610884745 instance=ExtResource("18_p4kim")]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 3.715974, 25.284, 16.724, -4.389)
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 2.601, 25.284, 16.724, -4.389)
 
 [node name="Shop" type="Area3D" parent="." unique_id=358280271 node_paths=PackedStringArray("mirrors", "cams_for_sale", "moniter")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.37195, 1.2715864, 19.891117)
@@ -1066,7 +1067,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00031280518, 0, -2069.57)
 visible = false
 
 [node name="CashierDesk" parent="." unique_id=1946154512 instance=ExtResource("23_lmnb8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.269938, 0.56941295, -15.573504)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.269634, 0.5677569, -15.565404)
 
 [node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "door_shot", "clock", "day_night", "now_hiring_sign", "glide_path", "walk_path", "sliding_door", "phone") instance=ExtResource("24_csmgr")]
 player = NodePath("../Player2")
