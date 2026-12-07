@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://ueriul7i44i1" path="res://assets/characters/players/Casual_2.gltf" id="3_u52hw"]
 [ext_resource type="PackedScene" uid="uid://g6y0vfse65ey" path="res://assets/characters/players/Worker.gltf" id="4_6ego1"]
 [ext_resource type="Script" uid="uid://bfgubwhwi4600" path="res://scripts/characters/inventory.gd" id="4_exkq7"]
-[ext_resource type="Script" uid="uid://cenqe01flanni" path="res://scripts/UI/interactable_object.gd" id="5_3hi33"]
 [ext_resource type="PackedScene" uid="uid://sm687dix0efh" path="res://assets/characters/Punk.gltf" id="5_wvxt4"]
 [ext_resource type="Script" uid="uid://dd4ppqrfeup4b" path="res://scripts/characters/npcs/hud_updates.gd" id="9_6ego1"]
 [ext_resource type="PackedScene" uid="uid://mccj3e7nireu" path="res://scenes/UI/hot_bar.tscn" id="10_wvxt4"]
@@ -176,13 +175,6 @@ transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0,
 pixel_size = 0.005
 billboard = 1
 texture = SubResource("ViewportTexture_3fyj5")
-
-[node name="ConfrontationPrompt" type="Node3D" parent="." unique_id=1089616986 node_paths=PackedStringArray("interaction_target")]
-script = ExtResource("5_3hi33")
-prompt_text = "Confront about unpaid items"
-interaction_target = NodePath("..")
-interaction_method = "confront"
-metadata/_custom_type_script = "uid://cenqe01flanni"
 
 [node name="Confront_Zone" type="Area3D" parent="." unique_id=1853352067]
 

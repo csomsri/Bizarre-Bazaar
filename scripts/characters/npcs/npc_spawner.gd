@@ -18,7 +18,7 @@ extends Node3D
 
 # NPC Type PLESAE CHANGE
 @export var thief_scene: PackedScene
-@export_range(0.0, 1.0, 0.01) var thief_chance: float = 0.90	
+@export_range(0.0, 1.0, 0.01) var thief_chance: float = 0.3
 
 # Spawning
 @onready var spawn_point: Marker3D = $SpawnPoint
@@ -172,7 +172,7 @@ func _assign_exports(customer: Customer):
 	# Thief
 	if customer is PettyThief:
 		var thief := customer as PettyThief
-		thief.is_complacent = randf() < 0.75
+		thief.is_complacent = randf() < 0.25
 	
 	return
 	

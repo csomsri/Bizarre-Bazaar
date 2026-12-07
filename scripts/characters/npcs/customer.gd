@@ -100,6 +100,7 @@ var checkout_line: CheckoutLine
 var checkout_slot: int = -1
 var exit_approach: Marker3D
 var parked_car_marker: Marker3D
+var heading_to_parked_car: bool = false
 signal reached_exit
 
 # Browinsg
@@ -108,6 +109,9 @@ var target_shelf: Shelf
 var attempted_shelves: Array[Shelf] = []
 var wait_remaining: float = 0.0
 var shelf_reach_playing: bool = false
+
+# Confrontation
+var dialogue_in_progress: bool = false
 
 # Stuck in case
 @export var stuck_timeout: float = 30.0
@@ -158,6 +162,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if dialogue_in_progress:
+		return
 	velocity = Vector3.ZERO
 	state_machine.tick(self, delta)
 	
@@ -350,6 +356,9 @@ func finish_exit() -> void:
 
 # Confrontation, override based on class 
 func confront() -> void:
+	player = get_tree().get_first_node_in_group("player")
+	if not is_instance_valid(player) or not player.controls_enabled:
+		return
 	if state == State.CONFRONTED or resources.is_dead or is_queued_for_deletion():
 		return
 
@@ -445,7 +454,7 @@ func confrontation() -> void:
 	player.hide_for_confrontation()
 
 	MoveCameraCommand.new("DialogueShot").execute(dialogue_ctx)
-	await DialogueCommand.new(customer_name, dialog_option).execute(dialogue_ctx)
+	await play_confrontation_dialogue(dialog_option)
 
 	state = state_before_confrontation
 	player.view_camera.transform = original_camera_transform
@@ -462,7 +471,10 @@ func show_dialogue(speaker: String, text: String) -> void:
 	# Maybe need to fix
 	var hud := player.get_node_or_null("../GameplayHUD") as GameplayHUD
 	if is_instance_valid(hud):
+		dialogue_in_progress = true
+		velocity = Vector3.ZERO
 		await hud.show_customer_dialogue(speaker, text)
+		dialogue_in_progress = false
 
 
 func take_damage(damage: float) -> void:
@@ -546,20 +558,32 @@ func _update_orientation(delta: float) -> void:
 		orientation.update_walk_wobble(
 			travel, walk_wobble_degrees, walk_wobble_cycles_per_meter, delta
 		)
+		
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("confront"):
-		player = get_tree().get_first_node_in_group("player")
+# Unused, delete
+#func _input(event: InputEvent) -> void:
+	#if event.is_action_pressed("confront"):
+		#player = get_tree().get_first_node_in_group("player")
+#
+		#if player == null:
+			#return
+#
+		#if not player.controls_enabled:
+			#return
+#
+		#if customer_confr_area.overlaps_body(player):
+			#confront()
+			#get_viewport().set_input_as_handled()
 
-		if player == null:
-			return
 
-		if not player.controls_enabled:
-			return
+func play_confrontation_dialogue(dialog_option: String) -> void:
+	dialogue_in_progress = true
+	velocity = Vector3.ZERO
 
-		if customer_confr_area.overlaps_body(player):
-			confront()
-			get_viewport().set_input_as_handled()
+	await DialogueCommand.new(customer_name, dialog_option).execute(dialogue_ctx)
+
+	dialogue_in_progress = false
+
 
 func randomize_model() -> void:
 	if model_holder == null or npc_models.is_empty():

@@ -32,10 +32,10 @@ surface_material_override/0 = null
 surface_material_override/1 = null
 surface_material_override/2 = null
 
-[node name="Camera System" parent="Terrain" index="8" unique_id=1320865165]
+[node name="Camera System" parent="Terrain" index="9" unique_id=1320865165]
 collision_layer = 256
 
-[node name="StoreManager" parent="Terrain" index="26" unique_id=1100996459]
+[node name="StoreManager" parent="Terrain" index="27" unique_id=1100996459]
 stock_path = null
 
 [node name="meat_in_a_can" parent="Terrain/DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(981345624, 862730865, 1393077686) index="0" unique_id=2006240251]
@@ -68,13 +68,13 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 61.7
 [node name="row8" parent="Terrain/horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6" parent_id_path=PackedInt32Array(981345624, 1651284361, 1438528593, 1257259825) index="2" unique_id=631043426]
 transform = Transform3D(1.3113417e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113417e-07, -0.31606007, -0.1823207, 33.759575)
 
-[node name="stack_of_coffees" parent="Terrain" index="64" unique_id=1495088004]
+[node name="stack_of_coffees" parent="Terrain" index="69" unique_id=1495088004]
 script = null
 
-[node name="stack_of_coffees2" parent="Terrain" index="65" unique_id=1711819380]
+[node name="stack_of_coffees2" parent="Terrain" index="70" unique_id=1711819380]
 script = null
 
-[node name="stack_of_choco_cookies2" parent="Terrain" index="137" unique_id=2096359141]
+[node name="stack_of_choco_cookies2" parent="Terrain" index="142" unique_id=2096359141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.867762, 2.0509982, 51.97675)
 
 [node name="Aisle" type="Node3D" parent="." unique_id=96945283]
@@ -516,17 +516,45 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.23
 [editable path="Terrain/produce_rows/food_bunch"]
 [editable path="Terrain/NewLevel"]
 [editable path="Terrain/christmas_tree_decorated"]
-[editable path="Terrain/col_of_lights4"]
-[editable path="Terrain/col_of_lights4/light"]
-[editable path="Terrain/col_of_lights4/light3"]
-[editable path="Terrain/col_of_lights4/light6"]
-[editable path="Terrain/col_of_lights4/light2"]
-[editable path="Terrain/col_of_lights4/light4"]
-[editable path="Terrain/col_of_lights4/light5"]
-[editable path="Terrain/back_light/light9"]
-[editable path="Terrain/back_light/light8"]
-[editable path="Terrain/back_light/light10"]
-[editable path="Terrain/back_light/light12"]
-[editable path="Terrain/back_light/light11"]
-[editable path="Terrain/back_light/light7"]
+[editable path="Terrain/LightManager/col_of_lights"]
+[editable path="Terrain/LightManager/col_of_lights/light"]
+[editable path="Terrain/LightManager/col_of_lights/light3"]
+[editable path="Terrain/LightManager/col_of_lights/light6"]
+[editable path="Terrain/LightManager/col_of_lights/light2"]
+[editable path="Terrain/LightManager/col_of_lights/light4"]
+[editable path="Terrain/LightManager/col_of_lights/light5"]
+[editable path="Terrain/LightManager/col_of_lights4"]
+[editable path="Terrain/LightManager/col_of_lights4/light"]
+[editable path="Terrain/LightManager/col_of_lights4/light3"]
+[editable path="Terrain/LightManager/col_of_lights4/light6"]
+[editable path="Terrain/LightManager/col_of_lights4/light2"]
+[editable path="Terrain/LightManager/col_of_lights4/light4"]
+[editable path="Terrain/LightManager/col_of_lights4/light5"]
+[editable path="Terrain/LightManager/back_light/light9"]
+[editable path="Terrain/LightManager/back_light/light8"]
+[editable path="Terrain/LightManager/back_light/light10"]
+[editable path="Terrain/LightManager/back_light/light12"]
+[editable path="Terrain/LightManager/back_light/light11"]
+[editable path="Terrain/LightManager/back_light/light7"]
+[editable path="Terrain/LightManager/col_of_lights2"]
+[editable path="Terrain/LightManager/col_of_lights2/light"]
+[editable path="Terrain/LightManager/col_of_lights2/light3"]
+[editable path="Terrain/LightManager/col_of_lights2/light6"]
+[editable path="Terrain/LightManager/col_of_lights2/light2"]
+[editable path="Terrain/LightManager/col_of_lights2/light4"]
+[editable path="Terrain/LightManager/col_of_lights2/light5"]
+[editable path="Terrain/BreakerBox"]
+[editable path="Terrain/row_lights_comb"]
+[editable path="Terrain/row_lights_comb/row_lights3/light7"]
+[editable path="Terrain/row_lights_comb/row_lights3/light7/light8"]
+[editable path="Terrain/row_lights_comb/row_lights2/light7"]
+[editable path="Terrain/row_lights_comb/row_lights2/light7/light8"]
+[editable path="Terrain/row_lights_comb/row_lights/light7"]
+[editable path="Terrain/row_lights_comb/row_lights/light7/light8"]
+[editable path="Terrain/row_lights_comb/row_lights4/light7"]
+[editable path="Terrain/row_lights_comb/row_lights4/light7/light8"]
+[editable path="Terrain/row_lights_comb/row_lights5/light7"]
+[editable path="Terrain/row_lights_comb/row_lights5/light7/light8"]
+[editable path="Terrain/row_lights_comb/row_lights6/light7"]
+[editable path="Terrain/row_lights_comb/row_lights6/light7/light8"]
 [editable path="Terrain/TrafficManager"]

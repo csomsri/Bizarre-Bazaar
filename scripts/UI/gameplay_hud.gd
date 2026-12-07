@@ -120,8 +120,8 @@ func set_thieves_caught(amount: int) -> void:
 
 # INTERACTION PROMPTS
 # FUNC show_interaction_prompt AND hide_interction_prompt: show/hide prompt
-func show_interaction_prompt(prompt_text: String) -> void:
-	interaction_prompt.text = "E - " + prompt_text
+func show_interaction_prompt(prompt_text: String, key: String = "E") -> void:
+	interaction_prompt.text = "%s - %s" % [key, prompt_text]
 	interaction_prompt.show()
 
 func hide_interaction_prompt() -> void:

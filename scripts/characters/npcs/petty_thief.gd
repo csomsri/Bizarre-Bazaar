@@ -111,10 +111,12 @@ func complacent_thief() -> void:
 	}
 
 	player.controls_enabled = false
+	state = State.CONFRONTED
+	velocity = Vector3.ZERO
 	player.hide_for_confrontation()
 
 	MoveCameraCommand.new("DialogueShot").execute(dialogue_ctx)
-	await DialogueCommand.new(customer_name, dialog_option).execute(dialogue_ctx)
+	await play_confrontation_dialogue(dialog_option)
 
 	state = state_before_confrontation
 	player.view_camera.transform = original_camera_transform
@@ -185,7 +187,7 @@ func aggresive_thief() -> void:
 	player.hide_for_confrontation()
 
 	MoveCameraCommand.new("DialogueShot").execute(dialogue_ctx)
-	await DialogueCommand.new(customer_name, dialog_option).execute(dialogue_ctx)
+	await play_confrontation_dialogue(dialog_option)
 
 	state = state_before_confrontation
 	player.view_camera.transform = original_camera_transform
@@ -216,11 +218,8 @@ func aggresive_thief() -> void:
 
 func run_towards_car() -> void:
 	movement_speed_multiplier = escape_speed_multiplier
-
-	# Reach the outside marker first. The LEAVING state then sends
-	# the thief to their parked car if they have one
+	heading_to_parked_car = false
 	go_to(exit_position.global_position, State.LEAVING)
-
 
 func leave_through_exit() -> void:
 	movement_speed_multiplier = escape_speed_multiplier

@@ -165,12 +165,8 @@ func reset() -> void:
 	current_shift = 0
 	current_shift_elapsed = 0.0
 	player_stats = {
-		"balance": 42,
+		"balance": 0,
 		"thieves_caught": 0,
 		"robbers_defeated": 0,
 		"boss_trust": 0,
 	}
-
-
-
-	

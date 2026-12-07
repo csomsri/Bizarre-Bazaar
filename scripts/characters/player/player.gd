@@ -65,6 +65,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 	if not controls_enabled:
 		return
+		
+	if event.is_action_pressed("confront"):
+		var customer := get_confrontation_target()
+		if customer != null:
+			get_viewport().set_input_as_handled()
+			customer.confront()
+		return
 	
 	if event is InputEventMouseMotion:
 		if(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED):
@@ -210,19 +217,27 @@ func spend_money(amount: int)-> void:
 func check_for_interactable() -> void:
 	current_interactable = null
 	gameplay_hud.hide_interaction_prompt()
-	
-	if interaction_ray.is_colliding():
-		var collider = interaction_ray.get_collider()
-		var current_node = collider as Node
-		
-		while current_node != null:
-			for child in current_node.get_children():
-				if child is InteractableObject and child.can_interact():
-					current_interactable = child
-					gameplay_hud.show_interaction_prompt(child.get_prompt_text())
-					return
-			current_node = current_node.get_parent()
-			
+
+	var customer := get_confrontation_target()
+	if customer != null:
+		var prompt := "Confront"
+		if ShiftMgr.is_closing and customer.can_be_asked_to_leave():
+			prompt = "Ask to leave"
+		gameplay_hud.show_interaction_prompt(prompt, "F")
+		return
+
+	if not interaction_ray.is_colliding():
+		return
+
+	var current_node := interaction_ray.get_collider() as Node
+	while current_node != null:
+		for child in current_node.get_children():
+			if child is InteractableObject and child.can_interact():
+				current_interactable = child
+				gameplay_hud.show_interaction_prompt(child.get_prompt_text())
+				return
+
+		current_node = current_node.get_parent()
 func show_item(item_scene: PackedScene, scale_multiplier: float = 1.0,return_to_stock: Callable = Callable()) -> void:
 	if item_scene == null:
 		return
@@ -363,10 +378,32 @@ func deposit_wallet(store: StoreManager) -> bool:
 
 	recovered_wallet_cash = 0.0
 	return true
+
+
+func get_confrontation_target() -> Customer:
+	if not controls_enabled or not interaction_ray.is_colliding():
+		return null
+
+	var target := interaction_ray.get_collider() as Node
+	while target != null:
+		if target is Customer:
+			var customer := target as Customer
+			if (
+				customer.customer_confr_area.overlaps_body(self)
+				and not customer.resources.is_dead
+				and not customer.is_queued_for_deletion()
+			):
+				return customer
+			return null
+
+		target = target.get_parent()
+
+	return null
 	
 
 func hide_for_confrontation() -> void:
-	confrontation_visibility.clear()
+	if not confrontation_visibility.is_empty():
+		return
 
 	var nodes := [
 		body_mesh,
