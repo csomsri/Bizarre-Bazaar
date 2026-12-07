@@ -1,446 +1,444 @@
-
 {
-  "groceries": [
-	{
-	  "name": "Tea",
-	  "category": "Beverages",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "light_roast_coffee",
-	  "category": "Beverages",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "medium_roast_coffee",
-	  "category": "Beverages",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "dark_roast_coffee",
-	  "category": "Beverages",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "froot_loops",
-	  "category": "Cereal",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "frosted_flakes",
-	  "category": "Cereal",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "corn_flakes",
-	  "category": "Cereal",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "nesquik",
-	  "category": "Cereal",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "scooby_doo",
-	  "category": "Cereal",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "mac_and_cheese",
-	  "category": "pasta",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "spaghetti",
-	  "category": "pasta",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "spaghetti_in_a_can",
-	  "category": "pasta",
-	  "quantity": 20,
-	  "unit": "can",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "alfredo_pasta",
-	  "category": "pasta",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "penne_pasta",
-	  "category": "pasta",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "cup_of_noodles",
-	  "category": "pasta",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "spicy_noodles",
-	  "category": "pasta",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "ramen",
-	  "category": "pasta",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "noodles",
-	  "category": "pasta",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "meat_in_a_can",
-	  "category": "pasta",
-	  "quantity": 20,
-	  "unit": "can",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "beans",
-	  "category": "Grains",
-	  "quantity": 20,
-	  "unit": "can",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "choco_pie",
-	  "category": "candy",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "cookies",
-	  "category": "candy",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "ketchup",
-	  "category": "condiments",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "mustard",
-	  "category": "condiments",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "crackers",
-	  "category": "candy",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "mint_oreo",
-	  "category": "candy",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "oreo",
-	  "category": "candy",
-	  "quantity": 20,
-	  "unit": "box",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "tuna",
-	  "category": "can",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "sardines",
-	  "category": "can",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "pinapple",
-	  "category": "can",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "lawn_chair",
-	  "category": "furniture",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "chest",
-	  "category": "furniture",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "table",
-	  "category": "furniture",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "tent",
-	  "category": "outdoors",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "chair",
-	  "category": "furniture",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "couch",
-	  "category": "furniture",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "bench",
-	  "category": "outdoors",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "cooler",
-	  "category": "outdoors",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "stool",
-	  "category": "furniture",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "stove",
-	  "category": "outdoors",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "first_aid",
-	  "category": "outdoors",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "teapot",
-	  "category": "kitchen",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "flashlight",
-	  "category": "outdoors",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "bucket",
-	  "category": "outdoors",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "sleeping_bag",
-	  "category": "outdoors",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-
-	{
-	  "name": "radio",
-	  "category": "technology",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "jerry_can",
-	  "category": "outdoors",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "rope",
-	  "category": "outdoors",
-	  "quantity": 20,
-	  "unit": "each",
-	  "price_per_unit": 4.99
-	},
-	{
-	  "name": "Apples",
-	  "category": "Produce",
-	  "quantity": 12,
-	  "unit": "each",
-	  "price_per_unit": 0.75,
-	  "location": {"aisle_id": "AisleA", "shelf_number": 3}
-	},
-	{
-	  "name": "Bananas",
-	  "category": "Produce",
-	  "quantity": 15,
-	  "unit": "each",
-	  "price_per_unit": 0.30,
-	  "location": {"aisle_id": "AisleA", "shelf_number": 3}
-	},
-	{
-	  "name": "Milk",
-	  "category": "Dairy",
-	  "quantity": 8,
-	  "unit": "gallon",
-	  "price_per_unit": 4.49,
-	  "location": {"aisle_id": "AisleA", "shelf_number": 3}
-	},
-	{
-	  "name": "Eggs",
-	  "category": "Dairy",
-	  "quantity": 10,
-	  "unit": "dozen",
-	  "price_per_unit": 3.99,
-	  "location": {"aisle_id": "AisleA", "shelf_number": 3}
-	},
-	{
-	  "name": "Bread",
-	  "category": "Bakery",
-	  "quantity": 20,
-	  "unit": "loaf",
-	  "price_per_unit": 2.99,
-	  "location": {"aisle_id": "AisleA", "shelf_number": 3}
-	},
-	{
-	  "name": "Chicken",
-	  "category": "Meat",
-	  "quantity": 25,
-	  "unit": "pound",
-	  "price_per_unit": 5.99,
-	  "location": {"aisle_id": "AisleA", "shelf_number": 3}
-	},
-	{
-	  "name": "Beef",
-	  "category": "Meat",
-	  "quantity": 18,
-	  "unit": "pound",
-	  "price_per_unit": 6.49,
-	  "location": {"aisle_id": "AisleA", "shelf_number": 3}
-	},
-	{
-	  "name": "Rice",
-	  "category": "Grains",
-	  "quantity": 30,
-	  "unit": "bag",
-	  "price_per_unit": 4.99,
-	  "location": {"aisle_id": "AisleA", "shelf_number": 3}
-	},
-	{
-	  "name": "Pasta",
-	  "category": "Grains",
-	  "quantity": 24,
-	  "unit": "box",
-	  "price_per_unit": 1.99,
-	  "location": {"aisle_id": "AisleA", "shelf_number": 3}
-	},
-	{
-	  "name": "Orange Juice",
-	  "category": "Beverages",
-	  "quantity": 12,
-	  "unit": "carton",
-	  "price_per_unit": 3.99,
-	  "location": {"aisle_id": "AisleA", "shelf_number": 3}
-	},
-	{
-	  "name": "Apple Juice",
-	  "category": "Beverages",
-	  "quantity": 12,
-	  "unit": "carton",
-	  "price_per_unit": 3.99,
-	  "location": {"aisle_id": "AisleA", "shelf_number": 3}
-	},
-	{
-	  "name": "Potatoes",
-	  "category": "Produce",
-	  "quantity": 40,
-	  "unit": "pound",
-	  "price_per_unit": 1.29,
-	  "location": {"aisle_id": "AisleA", "shelf_number": 3}
-	},
-	{
-	  "name": "Cheddar Cheese",
-	  "category": "Dairy",
-	  "quantity": 15,
-	  "unit": "package",
-	  "price_per_unit": 4.49,
-	  "location": {"aisle_id": "AisleA", "shelf_number": 3}
-	}
-  ]
+	"groceries": [
+		{
+			"name": "Tea",
+			"category": "Beverages",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 3.49
+		},
+		{
+			"name": "light_roast_coffee",
+			"category": "Beverages",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 8.99
+		},
+		{
+			"name": "medium_roast_coffee",
+			"category": "Beverages",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 8.99
+		},
+		{
+			"name": "dark_roast_coffee",
+			"category": "Beverages",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 8.99
+		},
+		{
+			"name": "froot_loops",
+			"category": "Cereal",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 4.29
+		},
+		{
+			"name": "frosted_flakes",
+			"category": "Cereal",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 4.29
+		},
+		{
+			"name": "corn_flakes",
+			"category": "Cereal",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 3.79
+		},
+		{
+			"name": "nesquik",
+			"category": "Cereal",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 4.99
+		},
+		{
+			"name": "scooby_doo",
+			"category": "Cereal",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 4.49
+		},
+		{
+			"name": "mac_and_cheese",
+			"category": "pasta",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 1.49
+		},
+		{
+			"name": "spaghetti",
+			"category": "pasta",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 1.36
+		},
+		{
+			"name": "spaghetti_in_a_can",
+			"category": "pasta",
+			"quantity": 20,
+			"unit": "can",
+			"price_per_unit": 1.49
+		},
+		{
+			"name": "alfredo_pasta",
+			"category": "pasta",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 2.49
+		},
+		{
+			"name": "penne_pasta",
+			"category": "pasta",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 1.36
+		},
+		{
+			"name": "cup_of_noodles",
+			"category": "pasta",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 0.69
+		},
+		{
+			"name": "spicy_noodles",
+			"category": "pasta",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 1.79
+		},
+		{
+			"name": "ramen",
+			"category": "pasta",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 0.39
+		},
+		{
+			"name": "noodles",
+			"category": "pasta",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 2.29
+		},
+		{
+			"name": "meat_in_a_can",
+			"category": "pasta",
+			"quantity": 20,
+			"unit": "can",
+			"price_per_unit": 3.79
+		},
+		{
+			"name": "beans",
+			"category": "Grains",
+			"quantity": 20,
+			"unit": "can",
+			"price_per_unit": 0.99
+		},
+		{
+			"name": "choco_pie",
+			"category": "candy",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 4.49
+		},
+		{
+			"name": "cookies",
+			"category": "candy",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 2.99
+		},
+		{
+			"name": "ketchup",
+			"category": "condiments",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 2.49
+		},
+		{
+			"name": "mustard",
+			"category": "condiments",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 1.49
+		},
+		{
+			"name": "crackers",
+			"category": "candy",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 3.29
+		},
+		{
+			"name": "mint_oreo",
+			"category": "candy",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 4.49
+		},
+		{
+			"name": "oreo",
+			"category": "candy",
+			"quantity": 20,
+			"unit": "box",
+			"price_per_unit": 4.29
+		},
+		{
+			"name": "tuna",
+			"category": "can",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 0.96
+		},
+		{
+			"name": "sardines",
+			"category": "can",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 1.39
+		},
+		{
+			"name": "pinapple",
+			"category": "can",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 1.89
+		},
+		{
+			"name": "lawn_chair",
+			"category": "furniture",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 19.99
+		},
+		{
+			"name": "chest",
+			"category": "furniture",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 79.99
+		},
+		{
+			"name": "table",
+			"category": "furniture",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 69.99
+		},
+		{
+			"name": "tent",
+			"category": "outdoors",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 49.99
+		},
+		{
+			"name": "chair",
+			"category": "furniture",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 34.99
+		},
+		{
+			"name": "couch",
+			"category": "furniture",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 349.99
+		},
+		{
+			"name": "bench",
+			"category": "outdoors",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 79.99
+		},
+		{
+			"name": "cooler",
+			"category": "outdoors",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 24.99
+		},
+		{
+			"name": "stool",
+			"category": "furniture",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 19.99
+		},
+		{
+			"name": "stove",
+			"category": "outdoors",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 46.84
+		},
+		{
+			"name": "first_aid",
+			"category": "outdoors",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 14.99
+		},
+		{
+			"name": "teapot",
+			"category": "kitchen",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 16.99
+		},
+		{
+			"name": "flashlight",
+			"category": "outdoors",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 9.99
+		},
+		{
+			"name": "bucket",
+			"category": "outdoors",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 5.49
+		},
+		{
+			"name": "sleeping_bag",
+			"category": "outdoors",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 24.97
+		},
+		{
+			"name": "radio",
+			"category": "technology",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 24.99
+		},
+		{
+			"name": "jerry_can",
+			"category": "outdoors",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 24.99
+		},
+		{
+			"name": "rope",
+			"category": "outdoors",
+			"quantity": 20,
+			"unit": "each",
+			"price_per_unit": 7.99
+		},
+		{
+			"name": "Apples",
+			"category": "Produce",
+			"quantity": 12,
+			"unit": "each",
+			"price_per_unit": 0.69,
+			"location": { "aisle_id": "AisleA", "shelf_number": 3 }
+		},
+		{
+			"name": "Bananas",
+			"category": "Produce",
+			"quantity": 15,
+			"unit": "each",
+			"price_per_unit": 0.23,
+			"location": { "aisle_id": "AisleA", "shelf_number": 3 }
+		},
+		{
+			"name": "Milk",
+			"category": "Dairy",
+			"quantity": 8,
+			"unit": "gallon",
+			"price_per_unit": 4.19,
+			"location": { "aisle_id": "AisleA", "shelf_number": 3 }
+		},
+		{
+			"name": "Eggs",
+			"category": "Dairy",
+			"quantity": 10,
+			"unit": "dozen",
+			"price_per_unit": 2.29,
+			"location": { "aisle_id": "AisleA", "shelf_number": 3 }
+		},
+		{
+			"name": "Bread",
+			"category": "Bakery",
+			"quantity": 20,
+			"unit": "loaf",
+			"price_per_unit": 2.29,
+			"location": { "aisle_id": "AisleA", "shelf_number": 3 }
+		},
+		{
+			"name": "Chicken",
+			"category": "Meat",
+			"quantity": 25,
+			"unit": "pound",
+			"price_per_unit": 2.09,
+			"location": { "aisle_id": "AisleA", "shelf_number": 3 }
+		},
+		{
+			"name": "Beef",
+			"category": "Meat",
+			"quantity": 18,
+			"unit": "pound",
+			"price_per_unit": 6.49,
+			"location": { "aisle_id": "AisleA", "shelf_number": 3 }
+		},
+		{
+			"name": "Rice",
+			"category": "Grains",
+			"quantity": 30,
+			"unit": "bag",
+			"price_per_unit": 2.49,
+			"location": { "aisle_id": "AisleA", "shelf_number": 3 }
+		},
+		{
+			"name": "Pasta",
+			"category": "Grains",
+			"quantity": 24,
+			"unit": "box",
+			"price_per_unit": 1.36,
+			"location": { "aisle_id": "AisleA", "shelf_number": 3 }
+		},
+		{
+			"name": "Orange Juice",
+			"category": "Beverages",
+			"quantity": 12,
+			"unit": "carton",
+			"price_per_unit": 4.49,
+			"location": { "aisle_id": "AisleA", "shelf_number": 3 }
+		},
+		{
+			"name": "Apple Juice",
+			"category": "Beverages",
+			"quantity": 12,
+			"unit": "carton",
+			"price_per_unit": 2.79,
+			"location": { "aisle_id": "AisleA", "shelf_number": 3 }
+		},
+		{
+			"name": "Potatoes",
+			"category": "Produce",
+			"quantity": 40,
+			"unit": "pound",
+			"price_per_unit": 0.89,
+			"location": { "aisle_id": "AisleA", "shelf_number": 3 }
+		},
+		{
+			"name": "Cheddar Cheese",
+			"category": "Dairy",
+			"quantity": 15,
+			"unit": "package",
+			"price_per_unit": 2.49,
+			"location": { "aisle_id": "AisleA", "shelf_number": 3 }
+		}
+	]
 }
