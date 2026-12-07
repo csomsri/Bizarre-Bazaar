@@ -31,6 +31,5 @@ fog_aerial_perspective = 1.0
 fog_sky_affect = 0.0
 fog_depth_begin = 20.0
 fog_depth_end = 60.0
-volumetric_fog_enabled = true
 volumetric_fog_density = 0.0
 volumetric_fog_length = 288.44
