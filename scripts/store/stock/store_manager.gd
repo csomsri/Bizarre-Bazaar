@@ -11,7 +11,7 @@ signal thieves_caught_changed(total: int)
 @export var shelves: Array[Shelf] = []
 
 var stock: Dictionary = {}
-
+var max_amounts :Dictionary[String, int] = {}
 # Prices
 var prices: Dictionary[String, float] = {}
 var store_wallet := Wallet.new()
@@ -50,6 +50,7 @@ func _ready() -> void:
 			continue
 
 		stock[item_id] = quantity
+		max_amounts[item_id] = int(grocery.get("max_amount", 0))
 		
 		# Grab the prices and fill it out
 		var raw_price: Variant = grocery.get("price_per_unit")
@@ -136,3 +137,6 @@ func record_theft(items: Dictionary[String, int]) -> void:
 	if loss > 0.0 and store_wallet._give_money(loss, true):
 		print("Theft: $%.2f lost | Store cash: $%.2f" %
 			[loss, store_wallet.check_balance()])
+
+func get_max_amount(id: String) -> int:
+	return max_amounts.get(id,0)

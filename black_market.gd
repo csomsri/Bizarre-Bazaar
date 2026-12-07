@@ -132,6 +132,7 @@ func _buy(item: Dictionary) -> void:
 			cam.visible = true
 			moniter.add_camera(cam)
 			_cams_bought += 1
+			item["price"] = str(int(item["price"]) * 1.3 ** _cams_bought)
 
 		"security_mirror":
 			_set_mirror_active(mirrors[_mirrors_bought], true)
