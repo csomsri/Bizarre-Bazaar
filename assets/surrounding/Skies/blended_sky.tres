@@ -33,6 +33,5 @@ fog_height = 2.85
 fog_height_density = -0.15
 fog_depth_begin = 0.0
 fog_depth_end = 43.9
-volumetric_fog_enabled = true
 volumetric_fog_density = 0.0
 volumetric_fog_length = 288.44

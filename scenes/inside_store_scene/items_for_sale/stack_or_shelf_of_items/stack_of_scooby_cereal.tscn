@@ -1,10 +1,56 @@
-[gd_scene format=3 uid="uid://c6lxjvaa8jqlm"]
+[gd_scene format=4 uid="uid://c6lxjvaa8jqlm"]
 
 [ext_resource type="Script" uid="uid://csbqsuhko6b8p" path="res://scripts/item_pickup/product.gd" id="1_gpfb0"]
-[ext_resource type="PackedScene" uid="uid://b5r8bw5mp1580" path="res://scenes/inside_store_scene/items_for_sale/individual items/scooby_food.tscn" id="1_hwpg7"]
+[ext_resource type="Texture2D" uid="uid://pef8g3wq8a1e" path="res://assets/items/food/textures/Image_3.png" id="2_gpfb0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uksk2"]
 size = Vector3(3.9875183, 2.4991455, 0.8450928)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k6f6p"]
+resource_name = "Material.004"
+cull_mode = 2
+albedo_texture = ExtResource("2_gpfb0")
+roughness = 0.86908346
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ksl2n"]
+_surfaces = [{
+"aabb": AABB(-2.922893, 26.16754, -0.73308, 9.763976, 2.738266, 13.041231),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"name": "Material.004",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAP////8AAAAAAAD//wAAAAD//wAAAAD///////8AAP//AAAAAAAA//8AAP//AAD/////AAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_b442y"]
+resource_name = "food_bunch_Object_3_004"
+_surfaces = [{
+"aabb": AABB(-2.922893, 26.16754, -0.73308, 9.763976, 2.738266, 13.041231),
+"attribute_data": PackedByteArray("ggRE7RA8PPprQUTtnwg8+oIEHYo3Qne2N0IdioIEd7aCBHe2N0IswTdCd7aCBMDBggTAwWtBRO03QizBggRE7VAAquyCBMDBUABEwoIERO0WRVjGa0FE7RZFlug3QizB"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_k6f6p"),
+"name": "Material.004",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAAAA/z8AAP//////PwAAAAD///8/AAD//wAA/z8AAP//AACqKv///////6oqAAD/////qir/////AACqKv////8AAEUA//8AAP//CgD///////8AAP//AAAAAE8A//8AAAAAkioAAAAA//+HKv//AAD//24qAAAAAAAAqioAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAAAAP///////4NKAAAAAP//IzMAAP////+ELf//AAD//yNQ/3////9/////f////3///6qqqqqqqqqqqqqqqqqqqqrYv7J/+b/0f/+//3/Tv6d/uSpx1b8qftXOKpzVqipU1RDBEEHcQNzAYEFgwZTBlEH/////////////////////")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ksl2n")
+
+[sub_resource type="MultiMesh" id="MultiMesh_6l2ag"]
+resource_local_to_scene = true
+transform_format = 1
+instance_count = 72
+mesh = SubResource("ArrayMesh_b442y")
+buffer = PackedFloat32Array(-0.044999998, 3.934025e-09, -4.691255e-17, 30.876451, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 30.876451, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 30.876451, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 30.288597, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 30.288597, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 30.288597, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 27.391811, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 27.391811, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 27.391811, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 28.202753, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 28.202753, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 28.202753, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 28.897858, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 28.897858, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 28.897858, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 29.59315, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 29.59315, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 29.59315, 0, 5.366171e-10, 0.044999998, -0.6010096, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 30.876451, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 30.876451, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 30.876451, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 30.288597, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 30.288597, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 30.288597, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 27.391811, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 27.391811, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 27.391811, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 28.202753, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 28.202753, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 28.202753, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 28.897858, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 28.897858, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 28.897858, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 29.59315, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 29.59315, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 29.59315, 0, 5.366171e-10, 0.044999998, -1.2566855, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 30.876451, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 30.876451, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 30.876451, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 30.288597, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 30.288597, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 30.288597, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 27.391811, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 27.391811, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 27.391811, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 28.202753, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 28.202753, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 28.202753, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 28.897858, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 28.897858, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 28.897858, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 29.59315, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 29.59315, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 29.59315, 0, 5.366171e-10, 0.044999998, -1.906443, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 30.876451, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 30.876451, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 30.876451, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 30.288597, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 30.288597, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 30.288597, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 27.391811, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 27.391811, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 27.391811, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 28.202753, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 28.202753, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 28.202753, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 28.897858, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 28.897858, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 28.897858, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056, -0.044999998, 3.934025e-09, -4.691255e-17, 29.59315, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -55.153786, -0.044999998, 3.934025e-09, -4.691255e-17, 29.59315, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -54.768726, -0.044999998, 3.934025e-09, -4.691255e-17, 29.59315, 0, 5.366171e-10, 0.044999998, -0.013923883, 3.934025e-09, 0.044999998, -5.366171e-10, -54.489056)
 
 [node name="stack_of_scooby_cereal" type="Node3D" unique_id=1699306684 node_paths=PackedStringArray("collision_shape")]
 script = ExtResource("1_gpfb0")
@@ -19,298 +65,5 @@ shape = SubResource("BoxShape3D_uksk2")
 [node name="interactable_object" type="Node3D" parent="." unique_id=1699834519]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.052532, -0.7079551, -53.563667)
 
-[node name="row_of_scooby3" type="Node3D" parent="." unique_id=185766597]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 2.6829834, 1.162617, -5.4773026)
-
-[node name="col_of_scooby_food6" type="Node3D" parent="row_of_scooby3" unique_id=489327057]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8718224, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby3/col_of_scooby_food6" unique_id=1023809279 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby3/col_of_scooby_food6" unique_id=2104084873 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby3/col_of_scooby_food6" unique_id=537115526 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food5" type="Node3D" parent="row_of_scooby3" unique_id=370663854]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2186508, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby3/col_of_scooby_food5" unique_id=1081586707 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby3/col_of_scooby_food5" unique_id=2135003101 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby3/col_of_scooby_food5" unique_id=416885070 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food" type="Node3D" parent="row_of_scooby3" unique_id=175498936]
-
-[node name="scooby_food3" parent="row_of_scooby3/col_of_scooby_food" unique_id=1238570495 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby3/col_of_scooby_food" unique_id=1221845966 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby3/col_of_scooby_food" unique_id=627537178 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food2" type="Node3D" parent="row_of_scooby3" unique_id=1082941572]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.90104675, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby3/col_of_scooby_food2" unique_id=1619529574 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby3/col_of_scooby_food2" unique_id=594930145 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby3/col_of_scooby_food2" unique_id=234755059 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food3" type="Node3D" parent="row_of_scooby3" unique_id=1107202428]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6733856, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby3/col_of_scooby_food3" unique_id=2096566932 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby3/col_of_scooby_food3" unique_id=156546403 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby3/col_of_scooby_food3" unique_id=1552270062 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food4" type="Node3D" parent="row_of_scooby3" unique_id=1385120232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4459305, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby3/col_of_scooby_food4" unique_id=1094565512 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby3/col_of_scooby_food4" unique_id=2011798112 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby3/col_of_scooby_food4" unique_id=2074859747 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="row_of_scooby2" type="Node3D" parent="." unique_id=1440628174]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 2.6829834, 0.5069411, -5.4773026)
-
-[node name="col_of_scooby_food6" type="Node3D" parent="row_of_scooby2" unique_id=146187761]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8718224, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby2/col_of_scooby_food6" unique_id=1531175920 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby2/col_of_scooby_food6" unique_id=1545594203 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby2/col_of_scooby_food6" unique_id=1043946581 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food5" type="Node3D" parent="row_of_scooby2" unique_id=1189118752]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2186508, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby2/col_of_scooby_food5" unique_id=1867606104 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby2/col_of_scooby_food5" unique_id=1346314670 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby2/col_of_scooby_food5" unique_id=1573669610 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food" type="Node3D" parent="row_of_scooby2" unique_id=1405893642]
-
-[node name="scooby_food3" parent="row_of_scooby2/col_of_scooby_food" unique_id=62157859 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby2/col_of_scooby_food" unique_id=2006075062 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby2/col_of_scooby_food" unique_id=357505385 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food2" type="Node3D" parent="row_of_scooby2" unique_id=624377321]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.90104675, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby2/col_of_scooby_food2" unique_id=198263533 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby2/col_of_scooby_food2" unique_id=92253462 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby2/col_of_scooby_food2" unique_id=1831986054 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food3" type="Node3D" parent="row_of_scooby2" unique_id=1171107396]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6733856, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby2/col_of_scooby_food3" unique_id=1789675611 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby2/col_of_scooby_food3" unique_id=1872022677 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby2/col_of_scooby_food3" unique_id=1659254004 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food4" type="Node3D" parent="row_of_scooby2" unique_id=1833788624]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4459305, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby2/col_of_scooby_food4" unique_id=1298432297 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby2/col_of_scooby_food4" unique_id=1015544981 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby2/col_of_scooby_food4" unique_id=709127435 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="row_of_scooby" type="Node3D" parent="." unique_id=1088441333]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 2.6829834, -0.14281642, -5.4773026)
-
-[node name="col_of_scooby_food6" type="Node3D" parent="row_of_scooby" unique_id=316241311]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8718224, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby/col_of_scooby_food6" unique_id=1265308848 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby/col_of_scooby_food6" unique_id=1434212780 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby/col_of_scooby_food6" unique_id=1899858985 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food5" type="Node3D" parent="row_of_scooby" unique_id=1412004251]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2186508, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby/col_of_scooby_food5" unique_id=1748672358 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby/col_of_scooby_food5" unique_id=908422588 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby/col_of_scooby_food5" unique_id=473847016 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food" type="Node3D" parent="row_of_scooby" unique_id=1261540863]
-
-[node name="scooby_food3" parent="row_of_scooby/col_of_scooby_food" unique_id=35929026 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby/col_of_scooby_food" unique_id=1099668832 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby/col_of_scooby_food" unique_id=2008624366 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food2" type="Node3D" parent="row_of_scooby" unique_id=202984123]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.90104675, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby/col_of_scooby_food2" unique_id=387422083 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby/col_of_scooby_food2" unique_id=1494199833 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby/col_of_scooby_food2" unique_id=1054996724 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food3" type="Node3D" parent="row_of_scooby" unique_id=489091954]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6733856, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby/col_of_scooby_food3" unique_id=1339336139 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby/col_of_scooby_food3" unique_id=1792753605 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby/col_of_scooby_food3" unique_id=221358382 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food4" type="Node3D" parent="row_of_scooby" unique_id=1738192253]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4459305, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby/col_of_scooby_food4" unique_id=664277008 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby/col_of_scooby_food4" unique_id=1609756944 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby/col_of_scooby_food4" unique_id=209363354 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="row_of_scooby4" type="Node3D" parent="." unique_id=1249426613]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 2.6829834, 1.7497027, -5.4773026)
-
-[node name="col_of_scooby_food6" type="Node3D" parent="row_of_scooby4" unique_id=1336103835]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8718224, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby4/col_of_scooby_food6" unique_id=914177666 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby4/col_of_scooby_food6" unique_id=769369530 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby4/col_of_scooby_food6" unique_id=135498963 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food5" type="Node3D" parent="row_of_scooby4" unique_id=748917178]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2186508, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby4/col_of_scooby_food5" unique_id=492683199 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby4/col_of_scooby_food5" unique_id=1417469679 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby4/col_of_scooby_food5" unique_id=120184458 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food" type="Node3D" parent="row_of_scooby4" unique_id=1837192198]
-
-[node name="scooby_food3" parent="row_of_scooby4/col_of_scooby_food" unique_id=1477011909 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby4/col_of_scooby_food" unique_id=914887202 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby4/col_of_scooby_food" unique_id=650609915 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food2" type="Node3D" parent="row_of_scooby4" unique_id=888890104]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.90104675, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby4/col_of_scooby_food2" unique_id=85652317 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby4/col_of_scooby_food2" unique_id=1682464637 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby4/col_of_scooby_food2" unique_id=850180252 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food3" type="Node3D" parent="row_of_scooby4" unique_id=1501031031]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6733856, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby4/col_of_scooby_food3" unique_id=1583741349 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby4/col_of_scooby_food3" unique_id=1926230873 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby4/col_of_scooby_food3" unique_id=626787310 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
-
-[node name="col_of_scooby_food4" type="Node3D" parent="row_of_scooby4" unique_id=84368710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4459305, 0, 0)
-
-[node name="scooby_food3" parent="row_of_scooby4/col_of_scooby_food4" unique_id=1900289257 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -55.196095)
-
-[node name="scooby_food2" parent="row_of_scooby4/col_of_scooby_food4" unique_id=378681826 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.76825)
-
-[node name="scooby_food" parent="row_of_scooby4/col_of_scooby_food4" unique_id=14523765 instance=ExtResource("1_hwpg7")]
-transform = Transform3D(-0.05, 4.371139e-09, -5.2125306e-17, 0, 5.9624405e-10, 0.05, 4.371139e-09, 0.05, -5.9624405e-10, 27.454254, -1.9595852, -54.457504)
+[node name="ProductVisuals" type="MultiMeshInstance3D" parent="." unique_id=1860787064]
+multimesh = SubResource("MultiMesh_6l2ag")
