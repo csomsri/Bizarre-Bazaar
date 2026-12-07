@@ -134,7 +134,7 @@ func spawn_npc(arrival_marker: Marker3D = null) -> Customer:
 		
 		if is_instance_valid(traffic_manager):
 			var release_car := Callable(traffic_manager, "free_parked_car")
-			customer.reached_exit.connect(
+			customer.tree_exiting.connect(
 				release_car.bind(arrival_marker),
 				CONNECT_ONE_SHOT
 			)
