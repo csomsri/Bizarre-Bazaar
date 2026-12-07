@@ -109,7 +109,7 @@ func _shelf_stock_changed(changed_item_id: String) -> void:
 func _set_stock_visible() -> void:
 	var quantity: int = shelf.shelf_items.get(item_id, 0)
 
-	# Scale the real stock (e.g. 0 to 30) up to the number of models (e.g. 0 to 84)
+	# Scale the real stock 0-30 up to the number of models 
 	var models := ceili(float(quantity * _model_capacity()) / shelf.shelf_capacity)
 
 	if is_instance_valid(product_visuals) and product_visuals.multimesh != null:
@@ -123,7 +123,7 @@ func _set_stock_visible() -> void:
 
 # How many models this stack shows when completely full
 func _model_capacity() -> int:
-	# The JSON max_amount from the store manager, if it has one for this item
+	# The JSON max_amount from the store manager
 	if store_manager != null:
 		var json_max :int = store_manager.get_max_amount(item_id)
 		if json_max > 0:
