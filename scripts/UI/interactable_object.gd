@@ -7,6 +7,10 @@ class_name InteractableObject
 
 # FUNC get_prompt_text: Text to display
 func get_prompt_text() -> String:
+	if is_instance_valid(interaction_target):
+		if interaction_target.has_method("get_interaction_prompt"):
+			return str(interaction_target.call("get_interaction_prompt"))
+
 	return prompt_text
 
 # FUNC can_interact: is player within range to interact with object
@@ -27,5 +31,7 @@ func can_interact() -> bool:
 func interact() -> void:
 	if interaction_target != null and interaction_target.has_method(interaction_method):
 		interaction_target.call(interaction_method)
+		
+
 		
 		

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://43i8nmak6nov"]
+
+[ext_resource type="Script" uid="uid://pp7yayvuu6hu" path="res://scripts/characters/npcs/customer_loot.gd" id="1_w4rbj"]
+[ext_resource type="Script" uid="uid://cenqe01flanni" path="res://scripts/UI/interactable_object.gd" id="2_udkaa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kg2ys"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lvvxn"]
+
+[node name="Loot" type="StaticBody3D" unique_id=864224778]
+script = ExtResource("1_w4rbj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=342456817]
+shape = SubResource("BoxShape3D_kg2ys")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1760017158]
+mesh = SubResource("BoxMesh_lvvxn")
+
+[node name="InteractableObject" type="Node3D" parent="." unique_id=505125524 node_paths=PackedStringArray("interaction_target")]
+script = ExtResource("2_udkaa")
+prompt_text = "Pick up loot"
+interaction_target = NodePath("..")
+interaction_method = "collect"
+metadata/_custom_type_script = "uid://cenqe01flanni"

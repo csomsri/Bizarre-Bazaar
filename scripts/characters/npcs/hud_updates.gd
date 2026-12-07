@@ -6,9 +6,11 @@ var inventory: Inventory
 @onready var hotbar: HBoxContainer = %HotBar
 @onready var health_bar : ProgressBar = %HealthProgressBar
 @onready var health_value : Label = %HealthValue 
+
 func _on_customer_health_changed(current_health: float) -> void:
 	health_bar.value = current_health
 	health_value.text = "%d / %d" % [int(current_health), resources.max_health]
+	
 	
 func update_hotbar() -> void:
 	for i in range(Inventory.MAX_SLOTS):
@@ -23,6 +25,7 @@ func update_hotbar() -> void:
 			item_quantity.text = str(inventory.items[item_id]) + "/15"
 		
 		update_hotbar_icon(i)
+
 
 func update_hotbar_icon(slot_index: int) -> void:
 	var slot_wrapper = hotbar.get_child(slot_index)
@@ -78,6 +81,7 @@ func update_hotbar_icon(slot_index: int) -> void:
 			camera.look_at(Vector3.ZERO)
 			return
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if not resources.is_node_ready():
@@ -92,6 +96,7 @@ func _ready() -> void:
 	update_hotbar()
 	
 	health_bar.max_value = resources.max_health
+	resources.health_changed.connect(_on_customer_health_changed)
 	_on_customer_health_changed(resources.health)
 	
 	

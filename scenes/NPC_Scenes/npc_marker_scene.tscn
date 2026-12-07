@@ -7,8 +7,10 @@
 [ext_resource type="Script" uid="uid://bp23q5ah01fjj" path="res://scripts/characters/npcs/npc_spawner.gd" id="5_7ikco"]
 [ext_resource type="Script" uid="uid://bl30usma3a857" path="res://scripts/characters/npcs/npc_manager.gd" id="6_8wefl"]
 [ext_resource type="PackedScene" uid="uid://cv2p62sl6u7i5" path="res://scenes/characters/NPCs/PettyThief.tscn" id="6_y1t7g"]
+[ext_resource type="PackedScene" uid="uid://43i8nmak6nov" path="res://scenes/characters/NPCs/Loot.tscn" id="7_g1mhy"]
 [ext_resource type="Script" uid="uid://cop70o8f63bbi" path="res://scripts/store/stock/store_manager.gd" id="7_hm3k6"]
 [ext_resource type="Script" uid="uid://bn0ey25wb32bt" path="res://scripts/characters/npcs/checkout_line.gd" id="8_j7fdp"]
+[ext_resource type="PackedScene" uid="uid://c6juu3wtie5im" path="res://scenes/characters/NPCs/WalletLoot.tscn" id="8_wl2e7"]
 [ext_resource type="Script" uid="uid://cenqe01flanni" path="res://scripts/UI/interactable_object.gd" id="9_y1t7g"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_kg2ys"]
@@ -25,7 +27,7 @@ size = Vector3(1.402832, 1.2416992, 0.31445313)
 [node name="Terrain" parent="." unique_id=981345624 instance=ExtResource("1_5277d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6105617, 0.519933, -0.859699)
 
-[node name="GroceryHandAttachment" parent="Terrain/Player2/Casual_2/CharacterArmature/Skeleton3D" parent_id_path=PackedInt32Array(981345624, 802949538, 588809117, 1419184622) index="4" unique_id=919839868]
+[node name="GroceryHandAttachment" parent="Terrain/Player2/Casual_2/CharacterArmature/Skeleton3D" parent_id_path=PackedInt32Array(981345624, 802949538, 588809117, 1251531040) index="4" unique_id=919839868]
 transform = Transform3D(-0.4478229, -0.011673339, -0.89404595, -0.40188748, -0.8905872, 0.21293157, -0.7987119, 0.45466155, 0.39413434, -0.22848316, 1.0353837, 0.18037763)
 
 [node name="env_parking_lot" parent="Terrain/roads" parent_id_path=PackedInt32Array(981345624, 2105203380) index="14" unique_id=9850824]
@@ -434,6 +436,8 @@ thief_scene = ExtResource("6_y1t7g")
 traffic_manager = NodePath("../Terrain/TrafficManager")
 minimum_spawn_delay = 3.85
 maximum_spawn_delay = 10.095
+loot_scene = ExtResource("7_g1mhy")
+wallet_loot_scene = ExtResource("8_wl2e7")
 
 [node name="NPCManager" type="Node" parent="Spawner" unique_id=1006962591]
 script = ExtResource("6_8wefl")
@@ -451,9 +455,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.425499, 0.60480976, -9.77
 
 [node name="Customers" type="Node3D" parent="." unique_id=1093506538 groups=["entity"]]
 
-[node name="CheckoutLine" type="StaticBody3D" parent="." unique_id=1486703214 node_paths=PackedStringArray("counter", "queue_entry")]
+[node name="CheckoutLine" type="StaticBody3D" parent="." unique_id=1486703214 node_paths=PackedStringArray("store_manager", "counter", "queue_entry")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.041423, 0, -14.536423)
 script = ExtResource("8_j7fdp")
+store_manager = NodePath("../Terrain/StoreManager")
 counter = NodePath("../Checkout")
 queue_entry = NodePath("../CheckoutLineEntry")
 spacing = 3.0

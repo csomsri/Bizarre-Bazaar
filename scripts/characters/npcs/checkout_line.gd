@@ -1,6 +1,9 @@
 class_name CheckoutLine
 extends StaticBody3D
 
+# Store
+@export var store_manager: StoreManager
+
 # Queue Entry Spot
 @export var counter: Marker3D
 @export var queue_entry: Marker3D
@@ -38,8 +41,8 @@ func _physics_process(_delta: float) -> void:
 	if offset.length() >= clear_distance:
 		remove_customer(leaving_customer)
 
-
-func can_pickup() -> bool:
+# 
+func _can_serve_customer() -> bool:
 	if not is_instance_valid(counter) or line.is_empty():
 		return false
 
@@ -50,18 +53,45 @@ func can_pickup() -> bool:
 	return is_instance_valid(customer) and customer.call("is_ready_for_checkout") == true
 
 
+func _selected_wallet_amount() -> float:
+	if not is_instance_valid(store_manager):
+		return 0.0
+
+	var player := get_tree().get_first_node_in_group("player")
+	if not is_instance_valid(player) or not player.has_method("get_wallet_amount"):
+		return 0.0
+
+	return float(player.call("get_wallet_amount"))
+
+
+# sdasdas
+func can_pickup() -> bool:
+	return _selected_wallet_amount() > 0.0 or _can_serve_customer()
+
+
+func get_interaction_prompt() -> String:
+	var amount := _selected_wallet_amount()
+	if amount > 0.0:
+		return "Deposit $%.2f" % amount
+
+	return "Check out customer"
+
+
 func serve_next_customer() -> void:
-	if not can_pickup():
+	if _selected_wallet_amount() > 0.0:
+		var player := get_tree().get_first_node_in_group("player")
+		player.call("deposit_wallet", store_manager)
 		return
-	
-	# Customer is at the front of the line
+
+	if not _can_serve_customer():
+		return
+
 	var customer := line[0]
 	if customer.call("pay_for_checkout") != true:
 		return
 
 	leaving_customer = customer
 	customer.call("complete_checkout")
-
 
 func remove_customer(customer: Node3D) -> void:
 	line.erase(customer)

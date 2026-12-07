@@ -101,6 +101,10 @@ var wait_remaining: float = 0.0
 var stuck_elapsed: float = 0.0
 var last_position: Vector3
 
+# Death and Loot
+var loot_scene: PackedScene
+var wallet_loot_scene: PackedScene
+
 func _ready() -> void:
 	customer_name = customer_names.pick_random()
 	if route == null or route.waypoints.is_empty():
@@ -384,6 +388,48 @@ func show_dialogue(speaker: String, text: String) -> void:
 	if is_instance_valid(hud):
 		await hud.show_customer_dialogue(speaker, text)
 
+
+func take_damage(damage: float) -> void:
+	if resources.is_dead or damage <= 0.0:
+		return
+
+	resources._take_damage(ceili(damage))
+	if resources.is_dead:
+		drop_loot_and_despawn()
+
+
+func drop_loot_and_despawn() -> void:
+	var basket := resources.inventory.items
+	if not basket.is_empty():
+		var groceries := _spawn_loot(loot_scene, Vector3(-0.65, 0.2, 0.0))
+		if groceries != null:
+			groceries.items = basket.duplicate()
+
+	if resources.wallet.check_balance() > 0.0:
+		var wallet_drop := _spawn_loot(wallet_loot_scene, Vector3(0.65, 0.2, 0.0))
+		if wallet_drop != null:
+			wallet_drop.money = resources.wallet.give_all_balance()
+
+	queue_free()
+
+
+func _spawn_loot(scene: PackedScene, offset: Vector3) -> CustomerLoot:
+	var container := get_parent() as Node3D
+	if scene == null or container == null:
+		push_warning("Customer: Missing loot scene or customer container.")
+		return null
+
+	var instance := scene.instantiate()
+	var loot := instance as CustomerLoot
+	if loot == null:
+		instance.free()
+		push_warning("Customer: Loot scene root needs customer_loot.gd.")
+		return null
+
+	loot.position = container.to_local(global_position + offset)
+	container.call_deferred("add_child", loot)
+	return loot
+
 func _stop_with_error(message: String) -> void:
 	push_warning(message)
 	velocity = Vector3.ZERO
@@ -394,7 +440,9 @@ func _update_orientation(delta: float) -> void:
 	var travel := get_real_velocity()
 	var facing := travel
 
-	if state == State.WAITING_IN_CHECKOUT_LINE or state == State.CHECKING_OUT:
+	if state == State.BROWSING and is_instance_valid(target_shelf):
+		facing = target_shelf.get_shelf_position() - global_position
+	elif state == State.WAITING_IN_CHECKOUT_LINE or state == State.CHECKING_OUT:
 		facing = -checkout_position.global_transform.basis.z
 
 	orientation.turn_toward(facing, turn_speed, delta)

@@ -11,7 +11,7 @@ class AisleDetour:
 # This is so that when customers enter the store
 # They will go at the reverse order not including the
 # outside point
-const FIXED_START_COUNT: int = 3
+const FIXED_START_COUNT: int = 1
 
 var waypoint_index: int = 0
 var completed_laps: int = 0

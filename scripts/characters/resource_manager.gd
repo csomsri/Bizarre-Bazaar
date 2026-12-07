@@ -1,6 +1,8 @@
 class_name ResourceManager
 extends Node
 
+signal health_changed(current_health: int)
+
 var wallet := Wallet.new()
 var health: int = 0
 var is_dead: bool = false
@@ -21,6 +23,7 @@ func _take_damage(damage: int) -> void:
 
 	health = maxi(health - damage, 0)
 	is_dead = health == 0
+	health_changed.emit(health)
 
 
 func _take_money(cost: float) -> bool:

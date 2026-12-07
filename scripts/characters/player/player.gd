@@ -11,7 +11,9 @@ extends CharacterBody3D
 @onready var body_mesh: Node3D = $Casual_2
 @onready var view_camera: Camera3D = $Camera3D
 var controls_enabled := true
-var money := 9999
+
+# Money is float
+var money := 9999.0
 # UI/Interaction: Interaction Ray + HUD
 @onready var interaction_ray: RayCast3D = $Camera3D/InteractionRay
 var current_interactable: InteractableObject = null
@@ -43,6 +45,9 @@ var SPEED = 10.0
 const SPRINT_SPEED = 15.0
 const BASE_SPEED = 10.0
 const JUMP_VELOCITY = 4.5
+
+# Loot, holding cash
+var recovered_wallet_cash: float = 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -289,3 +294,40 @@ func drop_held_item() -> void:
 	
 	if is_instance_valid(item_to_drop):
 		item_to_drop.queue_free()
+		
+func pick_up_wallet(amount: float) -> bool:
+	if not is_finite(amount) or amount <= 0.0:
+		return false
+
+	if not inventory.add_item(Inventory.RECOVERED_WALLET_ID, 1):
+		return false
+
+	var total_cents := roundi(recovered_wallet_cash * 100.0)
+	total_cents += roundi(amount * 100.0)
+	recovered_wallet_cash = float(total_cents) / 100.0
+	return true
+
+
+func get_wallet_amount() -> float:
+	if inventory.get_selected_item_id() != Inventory.RECOVERED_WALLET_ID:
+		return 0.0
+
+	return recovered_wallet_cash
+
+
+func deposit_wallet(store: StoreManager) -> bool:
+	var amount := get_wallet_amount()
+	if amount <= 0.0 or not is_instance_valid(store):
+		return false
+
+	var wallet_id := Inventory.RECOVERED_WALLET_ID
+	var wallet_count: int = inventory.items.get(wallet_id, 0)
+	if not inventory.remove_item(wallet_id, wallet_count):
+		return false
+
+	if not store.store_wallet._add_money(amount):
+		inventory.add_item(wallet_id, wallet_count)
+		return false
+
+	recovered_wallet_cash = 0.0
+	return true

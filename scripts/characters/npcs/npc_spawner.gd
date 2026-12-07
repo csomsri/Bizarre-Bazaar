@@ -32,6 +32,10 @@ var pending_arrivals: Array[Marker3D] = []
 @export var maximum_spawn_delay: float = 7.0
 var spawn_timer: Timer
 
+# Death
+@export var loot_scene: PackedScene
+@export var wallet_loot_scene: PackedScene
+
 func _ready() -> void:
 	
 	# I think imma get rid of these, maybe not
@@ -153,6 +157,8 @@ func _assign_exports(customer: Customer):
 	customer.exit_position = exit_position
 	customer.checkout_line = checkout_line
 	customer.exit_approach = exit_approach
+	customer.loot_scene = loot_scene
+	customer.wallet_loot_scene = wallet_loot_scene
 	
 	# Thief
 	if customer is PettyThief:

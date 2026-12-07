@@ -20,6 +20,9 @@ var selected_slot: int = 0
 # Shopping Cart
 var basket_paid: bool = false
 
+# Loot
+const RECOVERED_WALLET_ID: String = "stolen_wallet"
+
 
 func add_item(item_id: String, quantity: int = 1) -> bool:
 	if item_id.is_empty() or quantity <= 0:

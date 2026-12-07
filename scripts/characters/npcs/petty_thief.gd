@@ -8,13 +8,13 @@ var has_confronted: bool = false
 
 func finish_shopping() -> void:
 	# Need to empty out when buying
-	leaving_without_paying = not resources.inventory.items.is_empty()
+	leaving_without_paying = resources.inventory.has_unpaid_items()
 	leave_through_exit()
 
 
 # Pick up means take the customer
 func can_pickup() -> bool:
-	return leaving_without_paying and not has_confronted
+	return leaving_without_paying and not has_confronted and super.can_pickup()
 
 
 func confront() -> void:
@@ -22,54 +22,36 @@ func confront() -> void:
 		super.confront()
 
 
+# Confrontation Options
 func confrontation() -> void:
 	if has_confronted or not resources.inventory.has_unpaid_items():
 		await super.confrontation()
 		return
 
-	# Now we confront
 	has_confronted = true
 	if is_complacent:
-		await show_dialogue("Customer", "Chill gonk, its only a snack.")
-		return_unpaid_items()
-	else:
-		await show_dialogue("Customer", "These hot fries are mine!!!")
+		await show_dialogue("Customer", "Alright, choom. I'll go back and pay.")
+		complacent_thief()
+		return
 
+	# Play dialogue option
+	await aggresive_thief()
 	leave_through_exit()
-	
+
 
 # Dialogue Options THIEF CACTIONS ADD LATER
 func complacent_thief() -> void:
-	
-	# DIALOGUE BOX:
-	return
-	
-	
+	leaving_without_paying = false
+	super.finish_shopping()
+
+# Tries to fight you
+# Once at THRESHOLD health
+# go back in line
+# OR make a run and then the player has to kill them
+# for them to drop the item and money
 func aggresive_thief() -> void:
 	await show_dialogue("Customer", "These hotfries are mine!!")
-	return
 
-
-# Return Unpaid Items
-func return_unpaid_items() -> void:
-	if not is_instance_valid(store_manager):
-		push_warning("PettyThief: Instantiate store manager in order to return.")
-		return
-
-	var inventory := resources.inventory
-	for item_id in inventory.items.keys():
-		var quantity: int = inventory.items[item_id]
-		if not inventory.remove_item(item_id, quantity):
-			continue
-		
-		# Instantly return back to stock, should we do player?
-		if store_manager.add_stock(item_id, quantity):
-			print(name, " returned ", quantity, " x ", item_id)
-		else:
-			inventory.add_item(item_id, quantity)
-
-	leaving_without_paying = not inventory.items.is_empty()
-	
 
 func leave_through_exit() -> void:
 	if is_instance_valid(exit_approach):
