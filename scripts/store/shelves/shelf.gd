@@ -6,22 +6,30 @@ signal stock_changed(changed_item_id: String)
 @export var shelf_id: int
 @export var shelf_capacity: int = 30
 @export var shelf_type: String = "two_shelf"
+@export var label_height :float = 3.25
+@export var menu_range := 5.0
 
 # UI/Interaction: Adding this for restock task list UI
 @export var item_id: String = ""
 
 var shelf_items: Dictionary[String, int] = {}
 var items_on_shelf: int = 0
+var stock_label : Label3D
 
 var shelf_marker: Marker3D
+var _player :Node3D = null
+
+#var _interactable: Array[InteractableObject] = []
 
 
 func _ready() -> void:
+	_player = get_tree().get_first_node_in_group("player") as Node3D
 	shelf_marker = Marker3D.new()
 	shelf_marker.name = "ShelfMarker"
 	add_child(shelf_marker)
 	shelf_marker.position = Vector3.ZERO
 	
+	setup_stock_label()
 	setup_interaction()
 	update_restock_prompt()
 	
@@ -29,6 +37,14 @@ func _ready() -> void:
 	var inventory: Inventory = get_tree().current_scene.get_node_or_null("Inventory")
 	if inventory != null:
 		inventory.inventory_changed.connect(update_restock_prompt)
+
+
+func _process(delta: float)-> void:
+	stock_label.visible = player_in_range()
+	
+func player_in_range() ->bool:
+	return global_position.distance_squared_to(_player.global_position) <= menu_range*menu_range
+
 
 
 func get_shelf_position() -> Vector3:
@@ -49,7 +65,17 @@ func add_item(product_id: String, quantity: int = 1) -> bool:
 	
 	stock_changed.emit(product_id)
 	update_restock_prompt()
+	update_stock_label()
 	return true
+
+func _unhandled_input(event: InputEvent) -> void:
+	if  event.is_action_pressed("reload") and player_in_range():
+		if restock_all():
+			get_viewport().set_input_as_handled()
+
+	
+
+
 
 
 func take_item(product_id: String, quantity: int = 1) -> bool:
@@ -64,8 +90,16 @@ func take_item(product_id: String, quantity: int = 1) -> bool:
 	
 	stock_changed.emit(product_id)
 	update_restock_prompt()
+	update_stock_label()
 	return true
 
+
+func take_one() -> void:
+	if take_item(item_id, 1):
+		var inv: Inventory = get_tree().current_scene.get_node_or_null("Inventory")
+		# Inventory full: put it back on the shelf
+		if not inv.add_item(item_id, 1):
+			add_item(item_id, 1)
 
 func is_full() -> bool:
 	return items_on_shelf >= shelf_capacity
@@ -85,42 +119,71 @@ func setup_interaction() -> void:
 		add_child(interactable)
 	
 	interactable.interaction_target = self
-	interactable.interaction_method = "restock"
-	interactable.prompt_text = "Restock " + item_id.capitalize()
+	interactable.interaction_method = "take_one"
+	interactable.prompt_text = "[R] Restock " + item_id.capitalize()
 	
 
 func update_restock_prompt() -> void:
 	var interactable: InteractableObject = get_node_or_null("InteractableObject")
-	
+
 	if interactable == null: return
-	
+
 	var inventory: Inventory = get_tree().current_scene.get_node_or_null("Inventory")
+	var lines := PackedStringArray()
+
 	
-	if items_on_shelf >= shelf_capacity:
-		interactable.prompt_text = "Shelf Full"
-	elif inventory == null or inventory.items.get(item_id, 0) <=0:
-		interactable.prompt_text = "No " + item_id.capitalize() + " in Inventory"
+	if items_on_shelf > 0:
+		lines.append("[E] - Take One")
+
+	
+	if not is_full() and inventory != null and inventory.items.get(item_id, 0) > 0:
+		lines.append("[R] - Restock Shelf")
+
+	# Empty text means there's nothing to offer
+	interactable.prompt_text = "\n".join(lines)
+
+
+
+
+func setup_stock_label() -> void:
+	stock_label = Label3D.new()
+	stock_label.name = "StockLabel"
+	stock_label.position = Vector3(0.0, label_height, 0)
+	
+	#So it always turns to the player
+	stock_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	stock_label.pixel_size = 0.01
+	stock_label.font_size = 48
+	stock_label.outline_size = 12
+	add_child(stock_label)
+	update_stock_label()
+	
+#format of 'Item: # in stock / capacity'
+func update_stock_label() ->void:
+	
+	var title := item_id.capitalize() if not item_id.is_empty() else "Shelf"
+	stock_label.text = "%s\n%d / %d" %[title, items_on_shelf, shelf_capacity]
+	
+	if items_on_shelf >= shelf_capacity*.85:
+		stock_label.modulate = Color(0.0, 0.703, 0.0, 1.0)
+	elif items_on_shelf <= shelf_capacity/4:
+		stock_label.modulate = Color(1.0, 0.23, 0.0, 1.0)
 	else:
-		interactable.prompt_text = "Restock " + item_id.capitalize()
+		stock_label.modulate = Color(0.408, 0.769, 0.299, 1.0)
 
-
-func restock() -> void:
-	var inventory: Inventory = get_tree().current_scene.get_node_or_null("Inventory")
+func restock_all() -> bool:
+	var inv : Inventory = get_tree().current_scene.get_node_or_null("Inventory")
+	if inv.is_empty():
+		return false
+		
+	var held : int = inv.items.get(item_id,0)
+	var space := shelf_capacity - items_on_shelf
+	var amount := mini(held,space)
+	if amount <= 0: return false
 	
-	if inventory == null:
-		print("Inventory not found!")
-		return
+	if not add_item(item_id, amount):
+		return false
 	
-	if inventory.items.get(item_id, 0) <= 0:
-		print ("No ", item_id, " in inventory!")
-		return
+	inv.remove_item(item_id, amount)
+	return true
 	
-	print("Inventory before restock: ", inventory.items)
-	
-	if not add_item(item_id, 1):
-		print("Shelf is full!")
-		return
-	
-	inventory.remove_item(item_id, 1)
-	print("Inventory after restock: ", inventory.items)
-	print("Restocked ", item_id)
