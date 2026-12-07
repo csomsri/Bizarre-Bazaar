@@ -3,6 +3,8 @@ extends Node3D
 
 # Signal for updates
 signal stock_changed(item_id: String, quantity: int)
+signal thieves_caught_changed(total: int)
+
 
 # Stock
 @export var stock_path: String = "res://json/grocery_items.json"
@@ -14,6 +16,8 @@ var stock: Dictionary = {}
 var prices: Dictionary[String, float] = {}
 var store_wallet := Wallet.new()
 
+# Thieves
+var thieves_caught: int = 0
 
 func _ready() -> void:
 	if not FileAccess.file_exists(stock_path):
@@ -111,3 +115,24 @@ func player_restock(
 	stock[item_id] -= amount
 	stock_changed.emit(item_id, stock[item_id])
 	return true
+
+
+func record_thief_caught() -> void:
+	thieves_caught += 1
+	thieves_caught_changed.emit(thieves_caught)
+
+
+func record_theft(items: Dictionary[String, int]) -> void:
+	var loss: float = 0.0
+
+	for item_id in items:
+		var price := get_price(item_id)
+		if price < 0.0:
+			push_warning("Theft: Missing price for " + item_id)
+			continue
+
+		loss += price * items[item_id]
+
+	if loss > 0.0 and store_wallet._give_money(loss, true):
+		print("Theft: $%.2f lost | Store cash: $%.2f" %
+			[loss, store_wallet.check_balance()])

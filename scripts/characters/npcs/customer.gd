@@ -116,6 +116,7 @@ var last_position: Vector3
 # Death and Loot
 var loot_scene: PackedScene
 var wallet_loot_scene: PackedScene
+var legal_kill: bool = false
 
 func _ready() -> void:
 	randomize_model()

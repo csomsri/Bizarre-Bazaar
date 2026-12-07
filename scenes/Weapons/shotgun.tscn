@@ -16,6 +16,7 @@ size = Vector3(1, 1, 1.741272)
 [node name="Shotgun" type="RigidBody3D" unique_id=1032721247]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 script = ExtResource("1_e5mxh")
+damage = 8.0
 
 [node name="Wep_Shotgun" parent="." unique_id=1683486015 instance=ExtResource("1_dvomb")]
 

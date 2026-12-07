@@ -39,20 +39,17 @@ func _add_money(amount: float) -> bool:
 
 
 # Returns the amount of money left
-func _give_money(amount: float) -> bool:
-	if (amount < 0.0 or not is_finite(amount)):
-		print("Wallet: Cannot give negative or infinite money.")
+func _give_money(amount: float, allow_negative_balance: bool = false) -> bool:
+	if amount < 0.0 or not is_finite(amount):
 		return false
-		
+
 	var cost_in_cents := _to_cents(amount)
-	if cost_in_cents > balance_in_cents:
-		print("Wallet: No money")
+	if not allow_negative_balance and cost_in_cents > balance_in_cents:
 		return false
-	
+
 	balance_in_cents -= cost_in_cents
 	balance_changed.emit(check_balance())
 	return true
-		
 		
 func check_balance() -> float:
 	return float(balance_in_cents) / 100.0

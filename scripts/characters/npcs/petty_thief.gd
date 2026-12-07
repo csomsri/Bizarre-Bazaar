@@ -1,6 +1,13 @@
 class_name PettyThief
 extends Customer
 
+enum ReturnToCheckout {
+	NONE,
+	WALKING_OUTSIDE,
+	WALKING_TO_DOORWAY
+}
+
+
 # Assign Complacent in NPC Spawner
 @export var is_complacent: bool = false
 # var is_complacent: bool = randf() < 0.5
@@ -9,9 +16,14 @@ extends Customer
 @onready var aggressive_behavior: PettyAggressiveBehavior = $AggressiveBehavior
 @export var escape_speed_multiplier: float = 1.75
 
+# Stealing
 var leaving_without_paying: bool = false
+var return_to_checkout: ReturnToCheckout = ReturnToCheckout.NONE
+
+# Confrontation
 var has_confronted: bool = false
 var is_fighting: bool = false
+var counted_as_caught: bool = false
 
 func _physics_process(delta: float) -> void:
 	if not is_fighting:
@@ -55,6 +67,17 @@ func confrontation() -> void:
 	else:
 		await aggresive_thief()
 
+
+func finish_exit() -> void:
+	if is_queued_for_deletion():
+		return
+
+	if is_instance_valid(store_manager) and resources.inventory.has_unpaid_items():
+		store_manager.record_theft(resources.inventory.items)
+
+	super.finish_exit()
+	
+	
 # Dialogue Options THIEF CACTIONS ADD LATER
 func complacent_thief() -> void:
 	var player := get_tree().get_first_node_in_group("player")
@@ -99,7 +122,28 @@ func complacent_thief() -> void:
 
 	leaving_without_paying = false
 	movement_speed_multiplier = 1.0
+	
+	record_caught_once()
+	
+	legal_kill = false
+	return_to_checkout = ReturnToCheckout.WALKING_OUTSIDE
+	go_to(exit_position.global_position, State.WALKING_TO_CHECKOUT)
+
+
+func on_destination_reached() -> void:
+	if state != State.WALKING_TO_CHECKOUT or return_to_checkout == ReturnToCheckout.NONE:
+		super.on_destination_reached()
+		return
+
+	if return_to_checkout == ReturnToCheckout.WALKING_OUTSIDE \
+			and is_instance_valid(exit_approach):
+		return_to_checkout = ReturnToCheckout.WALKING_TO_DOORWAY
+		go_to(exit_approach.global_position, State.WALKING_TO_CHECKOUT)
+		return
+
+	return_to_checkout = ReturnToCheckout.NONE
 	super.finish_shopping()
+
 
 # Tries to fight you
 # Once at THRESHOLD health
@@ -157,9 +201,14 @@ func aggresive_thief() -> void:
 		return
 
 	if aggressive_behavior.chase_timed_out:
+		legal_kill = true
 		run_towards_car()
-	elif aggressive_behavior.reached_low_health() and not aggressive_behavior.will_run:
-		await complacent_thief()
+	elif aggressive_behavior.reached_low_health():
+		if aggressive_behavior.will_run:
+			legal_kill = true
+			leave_through_exit()
+		else:
+			await complacent_thief()
 	else:
 		leave_through_exit()
 
@@ -182,3 +231,21 @@ func leave_through_exit() -> void:
 		go_to(exit_approach.global_position, State.WALKING_TO_EXIT)
 	else:
 		go_to(exit_position.global_position, State.LEAVING)
+
+
+func record_caught_once() -> void:
+	if counted_as_caught or not is_instance_valid(store_manager):
+		return
+
+	counted_as_caught = true
+	store_manager.record_thief_caught()
+
+
+func drop_loot_and_despawn() -> void:
+	if legal_kill:
+		print("Legal kill: ", customer_name)
+	else:
+		print("Illegal kill: ", customer_name)
+
+	record_caught_once()
+	super.drop_loot_and_despawn()

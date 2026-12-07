@@ -19,6 +19,6 @@ mesh = SubResource("BoxMesh_lvvxn")
 [node name="InteractableObject" type="Node3D" parent="." unique_id=505125524 node_paths=PackedStringArray("interaction_target")]
 script = ExtResource("2_ljejj")
 prompt_text = "Pick up money"
-interaction_target = NodePath("")
+interaction_target = NodePath("..")
 interaction_method = "collect"
 metadata/_custom_type_script = "uid://cenqe01flanni"
