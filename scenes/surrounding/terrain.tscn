@@ -381,11 +381,7 @@ mesh = SubResource("PlaneMesh_6sknb")
 [node name="Player2" parent="." unique_id=802949538 groups=["entity", "player"] instance=ExtResource("1_rbuof")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.327927, 0.38915682, 1.3870258)
 
-<<<<<<< HEAD
 [node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 641153944) index="0" unique_id=1622291418]
-=======
-[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1783603034) index="0" unique_id=1419184622]
->>>>>>> cdb0ca1fd07164cf35da104f2eefaca4a237aaab
 bones/6/rotation = Quaternion(0.03068587, 1.4249504e-06, -5.1671916e-09, 0.9995291)
 bones/7/rotation = Quaternion(-0.024510862, -0.00027539264, 0.00012030272, 0.99969953)
 bones/32/rotation = Quaternion(-0.62687266, -0.30753386, -0.43937656, 0.5651565)
@@ -593,11 +589,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.314393, 0.045807242, -9.7
 [node name="Dumpster3" parent="." unique_id=161248319 instance=ExtResource("16_h2q0o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136.259, 0, 14.52387)
 
-<<<<<<< HEAD
 [node name="Light" parent="Dumpster3" index="5" unique_id=2118617884]
-=======
-[node name="Light" parent="Dumpster3" index="5" unique_id=11409620]
->>>>>>> cdb0ca1fd07164cf35da104f2eefaca4a237aaab
 visible = false
 
 [node name="Camera System" type="Area3D" parent="." unique_id=1320865165]
