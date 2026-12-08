@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bcxtfnpjsyms6" path="res://scenes/surrounding/terrain.tscn" id="1_5277d"]
 [ext_resource type="Script" uid="uid://36touk4wvxxm" path="res://scripts/store/Aisle.gd" id="2_7ikco"]
+[ext_resource type="PackedScene" uid="uid://c6for0oc6eoat" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/fbx/snowman_B.fbx" id="2_wl2e7"]
+[ext_resource type="PackedScene" uid="uid://gq3judosud1u" path="res://scenes/UI/InteractableObject.tscn" id="3_n8fcc"]
 [ext_resource type="PackedScene" uid="uid://sna53sh5y8ur" path="res://scenes/characters/NPCs/Customer.tscn" id="3_x61et"]
 [ext_resource type="Script" uid="uid://vm22a0qpby74" path="res://scripts/store/aisle_route.gd" id="4_8wefl"]
 [ext_resource type="Script" uid="uid://bp23q5ah01fjj" path="res://scripts/characters/npcs/npc_spawner.gd" id="5_7ikco"]
@@ -34,6 +36,14 @@ surface_material_override/2 = null
 
 [node name="Camera System" parent="Terrain" index="9" unique_id=1320865165]
 collision_layer = 256
+
+[node name="snowman_B" parent="Terrain/Shop" parent_id_path=PackedInt32Array(981345624, 358280271) index="1" unique_id=128092480 instance=ExtResource("2_wl2e7")]
+transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 0.8292084, -1.297883, 0)
+
+[node name="InteractableObject" parent="Terrain/Shop" parent_id_path=PackedInt32Array(981345624, 358280271) index="2" unique_id=1726104701 node_paths=PackedStringArray("interaction_target") instance=ExtResource("3_n8fcc")]
+prompt_text = "Open Shop"
+interaction_target = NodePath("..")
+interaction_method = "interact"
 
 [node name="StoreManager" parent="Terrain" index="27" unique_id=1100996459]
 stock_path = null
