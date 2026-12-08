@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bevhbu3tte8mj" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/shelf_pizza.tscn" id="1_h3tiu"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_84dtn"]
+size = Vector3(4.987915, 2.8465576, 5.0411377)
+
 [node name="ProduceCenter" type="Node3D" unique_id=1237992571]
 
 [node name="produceAisle2" parent="." unique_id=1751323588 instance=ExtResource("1_h3tiu")]
@@ -15,3 +18,10 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 31.6
 
 [node name="produceAisle4" parent="." unique_id=321538547 instance=ExtResource("1_h3tiu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.11951, 0.12029791, 36.221954)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1670053441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.291466, 0, 33.02092)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=2083886347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8991089, 0.9232788, -0.19866943)
+shape = SubResource("BoxShape3D_84dtn")

@@ -30,9 +30,14 @@ func collect_lights(node: Node) -> void:
 
 func blackout() -> void:
 	play_with_fade(lights_off_sound, 2.0)
+	
+	
 	if not power_on:
 		return
 
+	if not power_on and  not lights_off_sound.is_playing(): #come back here fix this
+		return # add jumpscare/someone pulling up to kill or damage
+		
 	if outage_count >= max_outages:
 		return
 
