@@ -4,8 +4,12 @@ extends Node
 signal cutscene_ended()
 
 var skipping := false
+var running:=false
 
 func run(commands:Array[CutsceneCommand], ctx:CutsceneContext)->void:
+	running = true
+	skipping = false
+	
 	# run or skip the cutscene commands
 	for cmd in commands:
 		if not skipping:
@@ -13,6 +17,7 @@ func run(commands:Array[CutsceneCommand], ctx:CutsceneContext)->void:
 		else:
 			cmd.skip(ctx)
 			
+	running = false
 	skipping =false
 	cutscene_ended.emit()
 	

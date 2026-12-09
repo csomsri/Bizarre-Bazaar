@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d22m3hc2jm40c" path="res://scripts/UI/dialogue_box.gd" id="1_0rkfd"]
 [ext_resource type="FontFile" uid="uid://crfdurhda8cty" path="res://assets/fonts/ComicNeue-Regular.ttf" id="2_utthg"]
 [ext_resource type="FontFile" uid="uid://3rslrmsrjlrb" path="res://assets/fonts/Bangers-Regular.ttf" id="3_ife8n"]
+[ext_resource type="AudioStream" uid="uid://ca370yd7nix50" path="res://audio/cutscene/typing.mp3" id="4_ife8n"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14c3p"]
 content_margin_left = 24.0
@@ -103,3 +104,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_t6yfi")
 layout_mode = 2
 text = "BOSS"
 label_settings = SubResource("LabelSettings_0rkfd")
+
+[node name="TypingSound" type="AudioStreamPlayer" parent="." unique_id=1542813816]
+stream = ExtResource("4_ife8n")
+volume_db = -8.0

@@ -12,6 +12,7 @@ var play_button:Button
 @export var timelapse_shot: Marker3D
 @export var boss_shot:Marker3D
 @export var door_shot:Marker3D
+@export var clock_turn_shot:Marker3D
 
 @export var clock: WallClock
 @export var day_night: Node3D
@@ -38,6 +39,10 @@ var play_button:Button
 @export var exit_walk_p2: Marker3D
 @export var exit_walk_path3:Path3D
 
+# part of FIRED cutscene
+@export var light_manager: LightManager
+
+
 var bars_slide_time:float
 
 var fade_time:float
@@ -63,12 +68,17 @@ func _ready() -> void:
 	
 	ShiftMgr.shift_ended.connect(_on_shift_ended)
 	ShiftMgr.game_ended.connect(play_ending.bind("win"))
+	ShiftMgr.game_lost.connect(play_ending)
 	
 	#start on black screen, with hidden title
 	cutscene_ui.get_node("Fade").modulate.a =1.0
 	cutscene_ui.get_node("TitleCard").modulate.a= 0.0
 	cutscene_ui.get_node("AlwaysHiring").modulate.a = 0.0
 	cutscene_ui.get_node("TitleScreen").modulate.a = 0.0
+	cutscene_ui.get_node("DeathRedScreen").modulate.a = 0.0
+	cutscene_ui.get_node("BloodDrops").modulate.a = 0.0
+	cutscene_ui.get_node("DiedText").modulate.a = 0.0
+	cutscene_ui.get_node("FiredText").modulate.a = 0.0
 	
 	# load from json settings fole
 	bars_slide_time = GameSettings.get_value("cutscene", "bars_slide_time")
@@ -174,9 +184,11 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 		"DoorInsideShot": door_inside_shot,
 		"ExitWalkP1": exit_walk_p1,
 		"ExitWalkP2":exit_walk_p2,
+		"ClockTurnShot":clock_turn_shot,
 	}
 	ctx.fog_volumes = fog_volumes
 	ctx.fog_densities = fog_densities
+	ctx.light_manager = light_manager
 	
 	return ctx
 	
@@ -200,6 +212,7 @@ func _restore_gameplay_ui() -> void:
 func _shift_end_cs_commands(shift_no:int) -> Array[CutsceneCommand]:
 	return [
 		LockPlayerCommand.new(true),
+		SetPlayerVisibleCommand.new(false),
 		CinemaBarsCommand.new(true, bars_slide_time),
 		MoveCameraCommand.new("ClockShot"),
 		ClockPressCommand.new("OUT"),
@@ -216,9 +229,12 @@ func _shift_end_cs_commands(shift_no:int) -> Array[CutsceneCommand]:
 		FadeCommand.new(false, 0),
 		MoveCameraCommand.new("ClockShot"),
 		ClockPressCommand.new("IN"),
+		TurnCameraCommand.new(-90, 0.6),
 		# boss dialogue
 		CinemaBarsCommand.new(false, bars_slide_time),
+		MovePlayerCommand.new("ClockTurnShot"),
 		MoveCameraCommand.new("Player"),
+		SetPlayerVisibleCommand.new(true),
 		LockPlayerCommand.new(false),
 	]
 
@@ -233,6 +249,7 @@ func _title_screen_cs_commands() ->Array[CutsceneCommand]:
 		FadeUICommand.new("TitleScreen", true, 1.5),
 	]
 
+# after title screen cutscene
 func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 	return [
 		CinemaBarsCommand.new(true, bars_slide_time),
@@ -247,11 +264,13 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 		MoveCameraCommand.new("BossShot"),
 		DialogueCommand.new("BOSS", "Oh, there you are. First shift and 30 minutes late. Not a good sign."),
 		MoveCameraCommand.new("ClockShot"), 
-		MovePlayerCommand.new("ClockShot"),
+		#MovePlayerCommand.new("ClockTurnShot"),
 		ClockPressCommand.new("IN"),
+		TurnCameraCommand.new(-90, 0.6),
 		OpenDoorCommand.new(false),
 		SetVisibleCommand.new("NowHiringSign", false),
 		CinemaBarsCommand.new(false, bars_slide_time),
+		MovePlayerCommand.new("ClockTurnShot"),
 		MoveCameraCommand.new("Player"),
 		LockPlayerCommand.new(false),
 	]
@@ -259,6 +278,7 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 func _win_cs_commands() -> Array[CutsceneCommand]:
 	return [
 		LockPlayerCommand.new(true),
+		SetPlayerVisibleCommand.new(false),
 		FadeFogCommand.new(false, 2.0),
 		CinemaBarsCommand.new(true, bars_slide_time),
 		ClockBlinkCommand.new(true, ["YOU WON!", "6:30 AM"]),
@@ -281,17 +301,65 @@ func _win_cs_commands() -> Array[CutsceneCommand]:
 		FadeCommand.new(true, fade_time),
 		PhoneCommand.new(true),
 		SetVisibleCommand.new("NewEmployee", false),
+		SetPlayerVisibleCommand.new(true),
 		ClockBlinkCommand.new(false),
 		OpenDoorCommand.new(false),
 		StubCommand.new("ring hold", 4),
+	]
+
+# player died, end of the game cutscene
+func _died_cs_commands() -> Array[CutsceneCommand]:
+	return [
+		LockPlayerCommand.new(true),
+		SetPlayerVisibleCommand.new(false),
+		FadeUICommand.new("BloodDrops", true, 0.0),
+		PlaySoundCommand.new("Thud", true, 0.7),
+		CameraFallCommand.new(0.7),
+		PlaySoundCommand.new("Heartbeat"),
+		FadeUICommand.new("DeathRedScreen", true, 0.6),
+		SetUITextCommand.new("DiedText/Subtitle","NIGHT %d · %s" % [ShiftMgr.current_shift, ShiftMgr.get_time_str()]),
+		FadeUICommand.new("DiedText", true, 0.8),
+		StubCommand.new("lying there", 2),
+		FadeCommand.new(true, fade_time),
+		PlaySoundCommand.new("Heartbeat", false),
+		
+		#cleanup
+		FadeUICommand.new("BloodDrops", false, 0.3),
+		FadeUICommand.new("DeathRedScreen", false, 0.3),
+		FadeUICommand.new("DiedText", false, 0.3),
+		StubCommand.new("lying there", 1),
+	]	
+	
+# player got fired, end of the game cutscene
+func _fired_cs_commands() -> Array[CutsceneCommand]:
+	return [
+		LockPlayerCommand.new(true),
+		SetPlayerVisibleCommand.new(false),
+		CinemaBarsCommand.new(true, bars_slide_time),
+		MoveCameraCommand.new("BossShot"),
+		PhoneCommand.new(true),
+		StubCommand.new("ringing", 1.5),
+		PhoneCommand.new(false),
+		DialogueCommand.new("BOSS", "This is what I get for trusting you..."),
+		DialogueCommand.new("BOSS", "Don't bother clocking out."),
+		LightsOutCommand.new(0.1),
+		StubCommand.new("dark", 1.0),
+		SetUITextCommand.new("FiredText/Subtitle","NIGHT %d · %s" % [ShiftMgr.current_shift, ShiftMgr.get_time_str()]),
+		FadeUICommand.new("FiredText", true, 0.8),
+		StubCommand.new("read", 3.0),
+		FadeCommand.new(true, fade_time),
+		
+		# cleanup
+		FadeCommand.new(true, fade_time),
+		FadeUICommand.new("FiredText", false, 0.2),
 	]
 	
 # shared end of the game cutscene (before return to title)
 func _always_hiring_cs_commands() -> Array[CutsceneCommand]:
 	return [
-		FadeUICommand.new("AlwaysHiring", true, 0.8),
-		StubCommand.new("always hiring hold", 4.0),
-		FadeUICommand.new("AlwaysHiring", false, 0.8),
+		FadeUICommand.new("AlwaysHiring", true, 0.4),
+		StubCommand.new("always hiring hold", 3.0),
+		FadeUICommand.new("AlwaysHiring", false, 0.4),
 		PhoneCommand.new(false),
 		FadeCommand.new(true, fade_time),
 	]
@@ -309,11 +377,13 @@ func play_ending(reason: String) ->void:
 	var cmds:Array[CutsceneCommand]
 	if reason == "win":
 		cmds = _win_cs_commands()
+	elif reason == "died":
+		cmds = _died_cs_commands()
+	elif reason == "fired":
+		cmds = _fired_cs_commands()
 	else:
 		push_error("[CutsceneManager] unknown ending: %s" % reason)
 		return
-	# TODO: fired 
-	# TODO: killed
 	# TODO: arrested
 		
 	await runner.run(cmds, ctx)
