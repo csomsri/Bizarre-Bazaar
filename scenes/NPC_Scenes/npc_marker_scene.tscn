@@ -3,17 +3,24 @@
 [ext_resource type="PackedScene" uid="uid://bcxtfnpjsyms6" path="res://scenes/surrounding/terrain.tscn" id="1_5277d"]
 [ext_resource type="Script" uid="uid://36touk4wvxxm" path="res://scripts/store/Aisle.gd" id="2_7ikco"]
 [ext_resource type="PackedScene" uid="uid://c6for0oc6eoat" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/fbx/snowman_B.fbx" id="2_wl2e7"]
+[ext_resource type="Script" uid="uid://d5130fu58ohf" path="res://scenes/characters/NPCs/shady_guy.gd" id="3_ko3pw"]
 [ext_resource type="PackedScene" uid="uid://gq3judosud1u" path="res://scenes/UI/InteractableObject.tscn" id="3_n8fcc"]
 [ext_resource type="PackedScene" uid="uid://sna53sh5y8ur" path="res://scenes/characters/NPCs/Customer.tscn" id="3_x61et"]
 [ext_resource type="Script" uid="uid://vm22a0qpby74" path="res://scripts/store/aisle_route.gd" id="4_8wefl"]
 [ext_resource type="Script" uid="uid://bp23q5ah01fjj" path="res://scripts/characters/npcs/npc_spawner.gd" id="5_7ikco"]
+[ext_resource type="PackedScene" uid="uid://dd8be2enwnvgj" path="res://assets/outside_store/cars/Car 05/Car5_Police.blend" id="5_oqp5c"]
 [ext_resource type="Script" uid="uid://bl30usma3a857" path="res://scripts/characters/npcs/npc_manager.gd" id="6_8wefl"]
 [ext_resource type="PackedScene" uid="uid://cv2p62sl6u7i5" path="res://scenes/characters/NPCs/PettyThief.tscn" id="6_y1t7g"]
 [ext_resource type="PackedScene" uid="uid://43i8nmak6nov" path="res://scenes/characters/NPCs/Loot.tscn" id="7_g1mhy"]
 [ext_resource type="Script" uid="uid://cop70o8f63bbi" path="res://scripts/store/stock/store_manager.gd" id="7_hm3k6"]
+[ext_resource type="PackedScene" uid="uid://cwo6vr36v3ru1" path="res://scenes/characters/NPCs/Criminal.tscn" id="8_02t7c"]
 [ext_resource type="Script" uid="uid://bn0ey25wb32bt" path="res://scripts/characters/npcs/checkout_line.gd" id="8_j7fdp"]
 [ext_resource type="PackedScene" uid="uid://c6juu3wtie5im" path="res://scenes/characters/NPCs/WalletLoot.tscn" id="8_wl2e7"]
 [ext_resource type="Script" uid="uid://cenqe01flanni" path="res://scripts/UI/interactable_object.gd" id="9_y1t7g"]
+[ext_resource type="PackedScene" uid="uid://bcjwi0j07buun" path="res://scenes/characters/NPCs/Cop.tscn" id="12_02t7c"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ko3pw"]
+radius = 2.0
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_kg2ys"]
 vertices = PackedVector3Array(-0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5)
@@ -37,13 +44,21 @@ surface_material_override/2 = null
 [node name="Camera System" parent="Terrain" index="9" unique_id=1320865165]
 collision_layer = 256
 
-[node name="snowman_B" parent="Terrain/Shop" parent_id_path=PackedInt32Array(981345624, 358280271) index="1" unique_id=128092480 instance=ExtResource("2_wl2e7")]
-transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 0.8292084, -1.297883, 0)
+[node name="Shop" parent="Terrain" index="10" unique_id=358280271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.82808, 1.2715864, 19.891117)
 
-[node name="InteractableObject" parent="Terrain/Shop" parent_id_path=PackedInt32Array(981345624, 358280271) index="2" unique_id=1726104701 node_paths=PackedStringArray("interaction_target") instance=ExtResource("3_n8fcc")]
+[node name="CollisionShape3D" parent="Terrain/Shop" index="0" unique_id=1870160247]
+shape = SubResource("SphereShape3D_ko3pw")
+
+[node name="snowman_B" parent="Terrain/Shop" index="1" unique_id=128092480 node_paths=PackedStringArray("snowman_model") instance=ExtResource("2_wl2e7")]
+transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, -0.1002655, -1.297883, 0)
+script = ExtResource("3_ko3pw")
+snowman_model = NodePath(".")
+
+[node name="InteractableObject" parent="Terrain/Shop" index="2" unique_id=1726104701 node_paths=PackedStringArray("interaction_target") instance=ExtResource("3_n8fcc")]
 prompt_text = "Open Shop"
 interaction_target = NodePath("..")
-interaction_method = "interact"
+interaction_method = "_open_shop"
 
 [node name="StoreManager" parent="Terrain" index="27" unique_id=1100996459]
 stock_path = null
@@ -86,6 +101,10 @@ script = null
 
 [node name="stack_of_choco_cookies2" parent="Terrain" index="142" unique_id=2096359141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.867762, 2.0509982, 51.97675)
+
+[node name="TrafficManager" parent="Terrain" index="183" unique_id=1783671933 node_paths=PackedStringArray("npc_spawner")]
+police_car_asset = ExtResource("5_oqp5c")
+npc_spawner = NodePath("../../Spawner")
 
 [node name="Aisle" type="Node3D" parent="." unique_id=96945283]
 
@@ -451,6 +470,8 @@ minimum_spawn_delay = 3.85
 maximum_spawn_delay = 10.095
 loot_scene = ExtResource("7_g1mhy")
 wallet_loot_scene = ExtResource("8_wl2e7")
+cop_scene = ExtResource("12_02t7c")
+criminal_scene = ExtResource("8_02t7c")
 
 [node name="NPCManager" type="Node" parent="Spawner" unique_id=1006962591]
 script = ExtResource("6_8wefl")

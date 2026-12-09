@@ -1,6 +1,10 @@
 extends Node
 
 signal closing_started
+signal illegal_player_hit(shooter: CharacterBody3D)
+
+# Player Wanted Level
+var player_wanted_level: int = 0
 
 var is_closing: bool = false
 
@@ -23,6 +27,8 @@ var player_stats:Dictionary = {
 	"boss_trust":0
 }
 
+
+
 # add singals for end of night
 # start night
 # end night
@@ -40,6 +46,8 @@ func _ready() -> void:
 	shift_hours = GameSettings.get_value("shift", "length_hours")
 	shift_start_hour = GameSettings.get_value("shift", "start_hour")
 	shift_duration_seconds = GameSettings.get_value("shift", "length_seconds")
+	
+	illegal_player_hit.connect(_on_illegal_player_hit)
 	
 	# moved to cs_mgr.ready
 	#start_shift(1)
@@ -157,6 +165,14 @@ func set_time(hour:float) ->void:
 
 	# signal time has changed (for clock display update)
 	time_changed.emit(get_hour(), get_minute())
+
+
+func _on_illegal_player_hit(shooter: CharacterBody3D) -> void:
+	for cop in get_tree().get_nodes_in_group("police"):
+		if cop.can_see(shooter):
+			player_wanted_level += 1
+			cop.player_caught(shooter)
+			return
 
 
 # reset all the state vals on game end

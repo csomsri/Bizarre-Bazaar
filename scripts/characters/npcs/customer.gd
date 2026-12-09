@@ -215,8 +215,11 @@ func update_movement() -> void:
 
 
 func on_destination_reached() -> void:
-	if leaving_for_closing and state == State.RETURNING_FROM_AISLE:
-		finish_closing_shopping()
+	if leaving_for_closing and state == State.FOLLOWING_ROUTE:
+		if route_progress.advance(route, true, max_tour_laps):
+			_go_to_waypoint()
+		else:
+			finish_closing_shopping()
 		return
 
 	state_machine.on_destination_reached(self)
@@ -232,6 +235,10 @@ func _go_to_waypoint() -> void:
 
 
 func _follow_route() -> void:
+	if leaving_for_closing:
+		update_movement()
+		return
+		
 	var detour := route_progress.find_aisle_detour(
 		route, global_position, aisle_entry_distance, shopping_list, browse_command
 	)
@@ -388,24 +395,14 @@ func ask_to_leave() -> void:
 				aisle_detour.entrance.global_position,
 				State.RETURNING_FROM_AISLE
 			)
-		State.RETURNING_FROM_AISLE:
-			# They are already walking back to the aisle entrance.
+		State.FOLLOWING_ROUTE, State.RETURNING_FROM_AISLE:
+			# Keep walking to the marker already selected.
 			pass
 		_:
-			finish_closing_shopping()
-
+			_go_to_waypoint()
 
 func finish_closing_shopping() -> void:
-	if resources.inventory.has_unpaid_items():
-		# Customer joins checkout. PettyThief uses its own exit behavior.
-		finish_shopping()
-		return
-
-	if is_instance_valid(exit_approach):
-		go_to(exit_approach.global_position, State.WALKING_TO_EXIT)
-		return
-
-	go_to(exit_position.global_position, State.LEAVING)
+	finish_shopping()
 
 
 # Confronts the customer

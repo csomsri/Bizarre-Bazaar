@@ -36,6 +36,14 @@ var spawn_timer: Timer
 @export var loot_scene: PackedScene
 @export var wallet_loot_scene: PackedScene
 
+# Cops
+@export var cop_scene: PackedScene
+var cops_remaining_this_shift: int = 0
+
+# Criminals
+@export var criminal_scene: PackedScene
+@export_range(0.0, 1.0, 0.01) var criminal_chance: float = 0.2
+
 func _ready() -> void:
 	# I think imma get rid of these, maybe not
 	if npc_scene == null or npc_container == null or routes.is_empty():
@@ -95,6 +103,12 @@ func _car_parked(marker: Marker3D) -> void:
 	if ShiftMgr.is_closing:
 		_release_waiting_car(marker)
 		return
+	
+	# Police only
+	if marker.has_meta("police_shift"):
+		if marker.get_meta("police_shift") != ShiftMgr.current_shift:
+			_release_waiting_car(marker)
+			return
 
 	pending_arrivals.append(marker)
 	if spawn_timer.is_stopped():
@@ -110,7 +124,16 @@ func spawn_npc(arrival_marker: Marker3D = null) -> Customer:
 		return null
 
 	var selected_scene := npc_scene
-	if thief_scene != null and randf() < thief_chance:
+	var spawning_cop := (
+		is_instance_valid(arrival_marker)
+		and arrival_marker.has_meta("police_shift")
+	)
+
+	if spawning_cop:
+		selected_scene = cop_scene
+	elif criminal_scene != null and randf() < criminal_chance:
+		selected_scene = criminal_scene
+	elif thief_scene != null and randf() < thief_chance:
 		selected_scene = thief_scene
 
 	var instance := selected_scene.instantiate()
@@ -147,6 +170,11 @@ func spawn_npc(arrival_marker: Marker3D = null) -> Customer:
 	customer.add_to_group("entity")
 	
 	npc_container.add_child(customer)
+	
+	# Let there only be 1 or 2
+	if spawning_cop:
+		cops_remaining_this_shift -= 1
+		
 	return customer
 
 func _assign_exports(customer: Customer):
@@ -187,10 +215,28 @@ func _on_closing_started() -> void:
 
 
 func _on_shift_started(_shift_no: int) -> void:
+	cops_remaining_this_shift = randi_range(1, 2)
+
 	if not is_instance_valid(traffic_manager):
 		_schedule_next_spawn()
+
+
+# Save police cars for ONLY police cars
+func reserve_police_arrival() -> bool:
+	if (
+		cop_scene == null
+		or not ShiftMgr.clock_running
+		or ShiftMgr.is_closing
+		or cops_remaining_this_shift <= 0
+	):
+		return false
+
+	cops_remaining_this_shift -= 1
+	return true
 
 
 func _release_waiting_car(marker: Marker3D) -> void:
 	if is_instance_valid(traffic_manager) and is_instance_valid(marker):
 		traffic_manager.call("free_parked_car", marker)
+		
+		

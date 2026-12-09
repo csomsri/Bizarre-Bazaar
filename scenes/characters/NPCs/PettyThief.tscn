@@ -32,8 +32,8 @@ bg_color = Color(0.44705883, 0.8392157, 0.6039216, 1)
 [sub_resource type="ViewportTexture" id="ViewportTexture_3fyj5"]
 viewport_path = NodePath("inventory_display/SubViewport")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_3hi33"]
-size = Vector3(1, 1.355957, 2.2663498)
+[sub_resource type="SphereShape3D" id="SphereShape3D_ko3pw"]
+radius = 2.275
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kg2ys"]
 
@@ -179,8 +179,8 @@ texture = SubResource("ViewportTexture_3fyj5")
 [node name="Confront_Zone" type="Area3D" parent="." unique_id=1853352067]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Confront_Zone" unique_id=2083758348]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17797852, -1.2196007)
-shape = SubResource("BoxShape3D_3hi33")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0890985, -0.031159878)
+shape = SubResource("SphereShape3D_ko3pw")
 
 [node name="CustomerConfrontMarker" type="Marker3D" parent="." unique_id=163800558]
 unique_name_in_owner = true

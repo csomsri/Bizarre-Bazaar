@@ -57,6 +57,15 @@ func _read_json(path: String, key: String)-> Array:
 	return parsed[key]
 	
 
+# When the player can interact
+func can_pickup() -> bool:
+	return (
+		is_instance_valid(_player)
+		and _player.get("controls_enabled") == true
+		and not _open
+	)
+
+
 func _add_items(list: Array, kind: String)-> void:
 	
 	for entry in list:
@@ -79,20 +88,21 @@ func _lock_world_items() -> void:
 	for c in cams_for_sale:
 		c.visible = false
 	
-	
-func _unhandled_input(event: InputEvent) -> void:
-	
-	if _open:
-		if event.is_action_pressed("interact"):
-			_close_shop()
-			print(_player.money)
-			get_viewport().set_input_as_handled()
-		return
-	
-	if event.is_action_pressed("interact") and _player != null and overlaps_body(_player):
-		_open_shop()
-		get_viewport().set_input_as_handled()
-		
+
+# Delete: Inputs handle elsewear
+#func _unhandled_input(event: InputEvent) -> void:
+	#
+	#if _open:
+		#if event.is_action_pressed("interact"):
+			#_close_shop()
+			#print(_player.money)
+			#get_viewport().set_input_as_handled()
+		#return
+	#
+	#if event.is_action_pressed("interact") and _player != null and overlaps_body(_player):
+		#_open_shop()
+		#get_viewport().set_input_as_handled()
+		#
 
 func _open_shop()-> void:
 	_open = true

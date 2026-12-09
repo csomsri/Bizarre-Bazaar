@@ -51,8 +51,22 @@ func can_pickup() -> bool:
 	return leaving_without_paying and not has_confronted and super.can_pickup()
 
 
+func can_confront_theft() -> bool:
+	return (
+		leaving_without_paying
+		and heading_to_parked_car
+		and not has_confronted
+		and not is_fighting
+	)
+
+
 func confront() -> void:
-	super.confront()
+	if ShiftMgr.is_closing and can_be_asked_to_leave():
+		super.confront()
+		return
+
+	if can_confront_theft():
+		super.confront()
 
 
 func confrontation() -> void:

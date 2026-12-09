@@ -3,6 +3,10 @@ extends Node3D
 @export var traffic_car: PackedScene
 @export var car_assets: Array[PackedScene]
 
+# Police only
+@export var police_car_asset: PackedScene
+@export var npc_spawner: NPCSpawner
+
 @export var speed: float = 8.0
 @export var min_spawn_time: float = 3.0
 @export var max_spawn_time: float = 6.0
@@ -23,6 +27,7 @@ var occupied_spots = []
 var parked_cars = {}
 
 var active_cars: Array[Dictionary] = []
+
 
 # Used to update when NPCS can also spawn
 signal car_parked(customer_marker: Marker3D)
@@ -72,7 +77,19 @@ func spawn_car():
 	var car = traffic_car.instantiate()
 	follower.add_child(car)
 
-	car.set_car_model(car_assets.pick_random())
+	# Pick a random car and only give police the police car
+	var car_model: PackedScene = car_assets.pick_random()
+
+	if (
+		is_parking
+		and police_car_asset != null
+		and is_instance_valid(npc_spawner)
+		and npc_spawner.reserve_police_arrival()
+	):
+		car_model = police_car_asset
+		car.customer_marker.set_meta("police_shift", ShiftMgr.current_shift)
+
+	car.set_car_model(car_model)
 
 	active_cars.append({
 		"car": car,

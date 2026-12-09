@@ -219,12 +219,18 @@ func check_for_interactable() -> void:
 	gameplay_hud.hide_interaction_prompt()
 
 	var customer := get_confrontation_target()
+		
+	# Prompt Selection
 	if customer != null:
 		var prompt := "Confront"
 		if ShiftMgr.is_closing and customer.can_be_asked_to_leave():
 			prompt = "Ask to leave"
+		elif customer is PettyThief:
+			prompt = "Confront about unpaid items"
+
 		gameplay_hud.show_interaction_prompt(prompt, "F")
 		return
+	
 
 	if not interaction_ray.is_colliding():
 		return
@@ -238,6 +244,8 @@ func check_for_interactable() -> void:
 				return
 
 		current_node = current_node.get_parent()
+		
+		
 func show_item(item_scene: PackedScene, scale_multiplier: float = 1.0,return_to_stock: Callable = Callable()) -> void:
 	if item_scene == null:
 		return
@@ -388,6 +396,15 @@ func get_confrontation_target() -> Customer:
 	while target != null:
 		if target is Customer:
 			var customer := target as Customer
+			
+			# Confrontation of a Thief during closing
+			if customer is PettyThief:
+				var thief := customer as PettyThief
+				var can_ask_to_leave := ShiftMgr.is_closing and thief.can_be_asked_to_leave()
+				if not can_ask_to_leave and not thief.can_confront_theft():
+					return null
+					
+			# Customer Confrontation
 			if (
 				customer.customer_confr_area.overlaps_body(self)
 				and not customer.resources.is_dead

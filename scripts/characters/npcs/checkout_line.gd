@@ -87,6 +87,10 @@ func serve_next_customer() -> void:
 		return
 
 	var customer := line[0]
+	if customer.has_method("begin_robbery"):
+		if customer.call("begin_robbery") == true:
+			return
+	
 	if customer.call("pay_for_checkout") != true:
 		return
 

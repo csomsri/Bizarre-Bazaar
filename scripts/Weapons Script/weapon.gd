@@ -36,6 +36,9 @@ var world_parent: Node = null
 var org_collision_layer :=0
 var org_collision_mask := 0
 
+# Illegal
+var shot_had_illegal_hit: bool = false
+
 func _ready() -> void:
 	ammo = mag_size
 	current_ammo.emit(ammo, mag_size)
@@ -63,9 +66,13 @@ func shoot(camera: Camera3D, exclude: Array[RID] = []) -> bool:
 	ammo -= 1
 	#print("weapon fired")
 	#print("ammo left:", ammo)
+	shot_had_illegal_hit = false
+
 	for i in bullets:
 		_cast_ray(camera, exclude)
-	
+
+	if shot_had_illegal_hit:
+		ShiftMgr.illegal_player_hit.emit(holder)
 	_play_muzzle_flash()
 	fired.emit()
 	current_ammo.emit(ammo, mag_size)
@@ -87,9 +94,6 @@ func _play_muzzle_flash() -> void:
 	if id == flash_id:
 		muzzle_flash.visible = false
 		
-
-
-
 
 
 func _play_shot_sound() -> void:
@@ -156,10 +160,22 @@ func _cast_ray(cam: Camera3D, exclude: Array[RID]) -> void:
 		_on_hit(hit)
 		
 	
-func _on_hit(hit: Dictionary)-> void:
+func _on_hit(hit: Dictionary) -> void:
 	var target: Object = hit.collider
-	if target and target.has_method("take_damage"):
-		target.take_damage(damage)
+	if not is_instance_valid(target) or not target.has_method("take_damage"):
+		return
+
+	if (
+		damage > 0.0
+		and is_instance_valid(holder)
+		and holder.is_in_group("player")
+		and target is Customer
+	):
+		var customer := target as Customer
+		if not customer.resources.is_dead and not customer.legal_kill:
+			shot_had_illegal_hit = true
+
+	target.take_damage(damage)
 		
 
 # UI/Interaction
