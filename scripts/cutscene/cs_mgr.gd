@@ -73,6 +73,9 @@ func _ready() -> void:
 	cutscene_ui.get_node("TitleCard").modulate.a= 0.0
 	cutscene_ui.get_node("AlwaysHiring").modulate.a = 0.0
 	cutscene_ui.get_node("TitleScreen").modulate.a = 0.0
+	cutscene_ui.get_node("DeathRedScreen").modulate.a = 0.0
+	cutscene_ui.get_node("BloodDrops").modulate.a = 0.0
+	cutscene_ui.get_node("DiedText").modulate.a = 0.0
 	
 	# load from json settings fole
 	bars_slide_time = GameSettings.get_value("cutscene", "bars_slide_time")
@@ -305,9 +308,19 @@ func _died_cs_commands() -> Array[CutsceneCommand]:
 	return [
 		LockPlayerCommand.new(true),
 		SetPlayerVisibleCommand.new(false),
+		FadeUICommand.new("BloodDrops", true, 0.0),
 		CameraFallCommand.new(0.7),
-		StubCommand.new("lying there", 1.5),
+		FadeUICommand.new("DeathRedScreen", true, 0.6),
+		SetUITextCommand.new("DiedText/Subtitle","NIGHT %d · %s" % [ShiftMgr.current_shift, ShiftMgr.get_time_str()]),
+		FadeUICommand.new("DiedText", true, 0.8),
+		StubCommand.new("lying there", 2),
 		FadeCommand.new(true, fade_time),
+		
+		#cleanup
+		FadeUICommand.new("BloodDrops", false, 0.3),
+		FadeUICommand.new("DeathRedScreen", false, 0.3),
+		FadeUICommand.new("DiedText", false, 0.3),
+		StubCommand.new("lying there", 1),
 	]	
 	
 # shared end of the game cutscene (before return to title)

@@ -9,6 +9,8 @@
 [ext_resource type="AudioStream" uid="uid://cfkb2d08fcfhw" path="res://audio/cutscene/birds-morning.wav" id="4_dicso"]
 [ext_resource type="FontFile" uid="uid://bbct26204xllb" path="res://assets/fonts/VT323-Regular.ttf" id="5_4pueq"]
 [ext_resource type="Script" uid="uid://c11tm4wy1k2gs" path="res://scripts/cutscene/tagline_flicker.gd" id="6_e7jsx"]
+[ext_resource type="Script" uid="uid://r8aowfkevo8i" path="res://scripts/cutscene/blood.gd" id="8_swojs"]
+[ext_resource type="FontFile" uid="uid://cgt6h00brhug5" path="res://assets/fonts/CourierPrime-Regular.ttf" id="9_75k0u"]
 [ext_resource type="AudioStream" uid="uid://jljkh3iocwcm" path="res://audio/cutscene/title_song.mp3" id="10_xy7b8"]
 [ext_resource type="AudioStream" uid="uid://ce27ou6sdt2p4" path="res://audio/cutscene/win_song.mp3" id="11_bu5c6"]
 
@@ -50,6 +52,48 @@ font_color = Color(0.49019608, 1, 0.61960787, 1)
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 shadow_color = Color(0.49019608, 1, 0.61960787, 1)
+
+[sub_resource type="Gradient" id="Gradient_3mf86"]
+offsets = PackedFloat32Array(0.001610306, 0.5378422, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.32941177, 0, 0, 0, 0.54901963, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fbwfp"]
+gradient = SubResource("Gradient_3mf86")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3ue0g"]
+font = ExtResource("3_dicso")
+font_size = 96
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0.3529412, 0, 0, 1)
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ihrt2"]
+font = ExtResource("5_4pueq")
+font_size = 32
+font_color = Color(0.8666667, 0.8666667, 0.8666667, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fbwfp"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+shadow_size = 12
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5v740"]
+font = ExtResource("9_75k0u")
+font_color = Color(0.11372549, 0.105882354, 0.09019608, 1)
 
 [node name="CutsceneManager" type="Node3D" unique_id=932587387]
 script = ExtResource("1_qhs6b")
@@ -244,6 +288,85 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "RETURNING TO THE TITLE SCREEN..."
 label_settings = SubResource("LabelSettings_7wxsy")
+horizontal_alignment = 1
+
+[node name="DeathRedScreen" type="TextureRect" parent="CutsceneUI" unique_id=562494796]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_fbwfp")
+expand_mode = 1
+
+[node name="BloodDrops" type="Control" parent="CutsceneUI" unique_id=1603007282]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_swojs")
+
+[node name="DiedText" type="Control" parent="CutsceneUI" unique_id=1314250520]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="CutsceneUI/DiedText" unique_id=1845098263]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -161.5
+offset_bottom = -58.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "DEAD"
+label_settings = SubResource("LabelSettings_3ue0g")
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CutsceneUI/DiedText" unique_id=899690744]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 18.5
+offset_bottom = 41.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "NIGHT 3 · 2:47 AM"
+label_settings = SubResource("LabelSettings_ihrt2")
+horizontal_alignment = 1
+
+[node name="ReceiptPaper" type="PanelContainer" parent="CutsceneUI/DiedText" unique_id=2038813452]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 430.0
+offset_right = 726.0
+offset_bottom = 609.0
+rotation = -0.1134464
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fbwfp")
+
+[node name="Receipt" type="Label" parent="CutsceneUI/DiedText/ReceiptPaper" unique_id=979019877]
+layout_mode = 2
+text = " FINAL PAYCHECK
+-------------------------
+Cause       ARMED ROBBER
+Hazard pay         $0.00
+Funeral discount 10% OFF
+-------------------------
+   POSITION NOW OPEN"
+label_settings = SubResource("LabelSettings_5v740")
 horizontal_alignment = 1
 
 [node name="Sounds" type="Node" parent="." unique_id=704863793]
