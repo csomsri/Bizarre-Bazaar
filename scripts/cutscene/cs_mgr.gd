@@ -12,6 +12,7 @@ var play_button:Button
 @export var timelapse_shot: Marker3D
 @export var boss_shot:Marker3D
 @export var door_shot:Marker3D
+@export var clock_turn_shot:Marker3D
 
 @export var clock: WallClock
 @export var day_night: Node3D
@@ -37,6 +38,8 @@ var play_button:Button
 @export var exit_walk_path2:Path3D
 @export var exit_walk_p2: Marker3D
 @export var exit_walk_path3:Path3D
+
+
 
 var bars_slide_time:float
 
@@ -174,6 +177,7 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 		"DoorInsideShot": door_inside_shot,
 		"ExitWalkP1": exit_walk_p1,
 		"ExitWalkP2":exit_walk_p2,
+		"ClockTurnShot":clock_turn_shot,
 	}
 	ctx.fog_volumes = fog_volumes
 	ctx.fog_densities = fog_densities
@@ -200,6 +204,7 @@ func _restore_gameplay_ui() -> void:
 func _shift_end_cs_commands(shift_no:int) -> Array[CutsceneCommand]:
 	return [
 		LockPlayerCommand.new(true),
+		SetPlayerVisibleCommand.new(false),
 		CinemaBarsCommand.new(true, bars_slide_time),
 		MoveCameraCommand.new("ClockShot"),
 		ClockPressCommand.new("OUT"),
@@ -216,9 +221,12 @@ func _shift_end_cs_commands(shift_no:int) -> Array[CutsceneCommand]:
 		FadeCommand.new(false, 0),
 		MoveCameraCommand.new("ClockShot"),
 		ClockPressCommand.new("IN"),
+		TurnCameraCommand.new(-90, 0.6),
 		# boss dialogue
 		CinemaBarsCommand.new(false, bars_slide_time),
+		MovePlayerCommand.new("ClockTurnShot"),
 		MoveCameraCommand.new("Player"),
+		SetPlayerVisibleCommand.new(true),
 		LockPlayerCommand.new(false),
 	]
 
@@ -247,11 +255,13 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 		MoveCameraCommand.new("BossShot"),
 		DialogueCommand.new("BOSS", "Oh, there you are. First shift and 30 minutes late. Not a good sign."),
 		MoveCameraCommand.new("ClockShot"), 
-		MovePlayerCommand.new("ClockShot"),
+		#MovePlayerCommand.new("ClockTurnShot"),
 		ClockPressCommand.new("IN"),
+		TurnCameraCommand.new(-90, 0.6),
 		OpenDoorCommand.new(false),
 		SetVisibleCommand.new("NowHiringSign", false),
 		CinemaBarsCommand.new(false, bars_slide_time),
+		MovePlayerCommand.new("ClockTurnShot"),
 		MoveCameraCommand.new("Player"),
 		LockPlayerCommand.new(false),
 	]
@@ -259,6 +269,7 @@ func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 func _win_cs_commands() -> Array[CutsceneCommand]:
 	return [
 		LockPlayerCommand.new(true),
+		SetPlayerVisibleCommand.new(false),
 		FadeFogCommand.new(false, 2.0),
 		CinemaBarsCommand.new(true, bars_slide_time),
 		ClockBlinkCommand.new(true, ["YOU WON!", "6:30 AM"]),
@@ -281,6 +292,7 @@ func _win_cs_commands() -> Array[CutsceneCommand]:
 		FadeCommand.new(true, fade_time),
 		PhoneCommand.new(true),
 		SetVisibleCommand.new("NewEmployee", false),
+		SetPlayerVisibleCommand.new(true),
 		ClockBlinkCommand.new(false),
 		OpenDoorCommand.new(false),
 		StubCommand.new("ring hold", 4),
