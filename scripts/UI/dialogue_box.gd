@@ -27,10 +27,15 @@ func show_box() -> void:
 
 func hide_box() -> void:
 	self.visible = false
+	$TypingSound.stop()
 
 func show_line(name_tag_in:String, text_in:String) -> void:
 	dialogue_name.text = name_tag_in
 	dialogue_text.text = text_in
+	
+	# play typing sound
+	var typing: AudioStreamPlayer = $TypingSound
+	typing.play(randf()*typing.stream.get_length())
 	
 	# how much of the text is visible
 	dialogue_text.visible_ratio = 0.0
@@ -59,3 +64,4 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 func _on_typing_done() -> void:
 	dialogue_hint.visible = true
+	$TypingSound.stop()

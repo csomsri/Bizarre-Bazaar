@@ -102,6 +102,7 @@ outline_size = 4
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=354644214]
 transform = Transform3D(-0.1115663, -0.993757, 0, 0.993757, -0.1115663, 0, 0, 0, 1, -1.435998, 1.2600011, 0.94603366)
+visible = false
 light_energy = 0.448
 shadow_enabled = true
 

@@ -39,6 +39,8 @@ var play_button:Button
 @export var exit_walk_p2: Marker3D
 @export var exit_walk_path3:Path3D
 
+# part of FIRED cutscene
+@export var light_manager: LightManager
 
 
 var bars_slide_time:float
@@ -76,6 +78,7 @@ func _ready() -> void:
 	cutscene_ui.get_node("DeathRedScreen").modulate.a = 0.0
 	cutscene_ui.get_node("BloodDrops").modulate.a = 0.0
 	cutscene_ui.get_node("DiedText").modulate.a = 0.0
+	cutscene_ui.get_node("FiredText").modulate.a = 0.0
 	
 	# load from json settings fole
 	bars_slide_time = GameSettings.get_value("cutscene", "bars_slide_time")
@@ -185,6 +188,7 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 	}
 	ctx.fog_volumes = fog_volumes
 	ctx.fog_densities = fog_densities
+	ctx.light_manager = light_manager
 	
 	return ctx
 	
@@ -309,12 +313,15 @@ func _died_cs_commands() -> Array[CutsceneCommand]:
 		LockPlayerCommand.new(true),
 		SetPlayerVisibleCommand.new(false),
 		FadeUICommand.new("BloodDrops", true, 0.0),
+		PlaySoundCommand.new("Thud", true, 0.7),
 		CameraFallCommand.new(0.7),
+		PlaySoundCommand.new("Heartbeat"),
 		FadeUICommand.new("DeathRedScreen", true, 0.6),
 		SetUITextCommand.new("DiedText/Subtitle","NIGHT %d · %s" % [ShiftMgr.current_shift, ShiftMgr.get_time_str()]),
 		FadeUICommand.new("DiedText", true, 0.8),
 		StubCommand.new("lying there", 2),
 		FadeCommand.new(true, fade_time),
+		PlaySoundCommand.new("Heartbeat", false),
 		
 		#cleanup
 		FadeUICommand.new("BloodDrops", false, 0.3),
@@ -323,12 +330,36 @@ func _died_cs_commands() -> Array[CutsceneCommand]:
 		StubCommand.new("lying there", 1),
 	]	
 	
+# player got fired, end of the game cutscene
+func _fired_cs_commands() -> Array[CutsceneCommand]:
+	return [
+		LockPlayerCommand.new(true),
+		SetPlayerVisibleCommand.new(false),
+		CinemaBarsCommand.new(true, bars_slide_time),
+		MoveCameraCommand.new("BossShot"),
+		PhoneCommand.new(true),
+		StubCommand.new("ringing", 1.5),
+		PhoneCommand.new(false),
+		DialogueCommand.new("BOSS", "This is what I get for trusting you..."),
+		DialogueCommand.new("BOSS", "Don't bother clocking out."),
+		LightsOutCommand.new(0.1),
+		StubCommand.new("dark", 1.0),
+		SetUITextCommand.new("FiredText/Subtitle","NIGHT %d · %s" % [ShiftMgr.current_shift, ShiftMgr.get_time_str()]),
+		FadeUICommand.new("FiredText", true, 0.8),
+		StubCommand.new("read", 3.0),
+		FadeCommand.new(true, fade_time),
+		
+		# cleanup
+		FadeCommand.new(true, fade_time),
+		FadeUICommand.new("FiredText", false, 0.2),
+	]
+	
 # shared end of the game cutscene (before return to title)
 func _always_hiring_cs_commands() -> Array[CutsceneCommand]:
 	return [
-		FadeUICommand.new("AlwaysHiring", true, 0.8),
-		StubCommand.new("always hiring hold", 4.0),
-		FadeUICommand.new("AlwaysHiring", false, 0.8),
+		FadeUICommand.new("AlwaysHiring", true, 0.4),
+		StubCommand.new("always hiring hold", 3.0),
+		FadeUICommand.new("AlwaysHiring", false, 0.4),
 		PhoneCommand.new(false),
 		FadeCommand.new(true, fade_time),
 	]
@@ -348,11 +379,11 @@ func play_ending(reason: String) ->void:
 		cmds = _win_cs_commands()
 	elif reason == "died":
 		cmds = _died_cs_commands()
+	elif reason == "fired":
+		cmds = _fired_cs_commands()
 	else:
 		push_error("[CutsceneManager] unknown ending: %s" % reason)
 		return
-	# TODO: fired 
-
 	# TODO: arrested
 		
 	await runner.run(cmds, ctx)

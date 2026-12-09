@@ -1081,7 +1081,7 @@ visible = false
 [node name="CashierDesk" parent="." unique_id=1946154512 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.269634, 0.5677569, -15.565404)
 
-[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "door_shot", "clock_turn_shot", "clock", "day_night", "now_hiring_sign", "glide_path", "walk_path", "sliding_door", "phone", "hud", "inventory_ui", "door_inside_shot", "new_employee", "exit_walk_path1", "exit_walk_p1", "exit_walk_path2", "exit_walk_p2", "exit_walk_path3") instance=ExtResource("24_csmgr")]
+[node name="CutsceneManager" parent="." unique_id=932587387 node_paths=PackedStringArray("player", "clock_shot", "timelapse_shot", "boss_shot", "door_shot", "clock_turn_shot", "clock", "day_night", "now_hiring_sign", "glide_path", "walk_path", "sliding_door", "phone", "hud", "inventory_ui", "door_inside_shot", "new_employee", "exit_walk_path1", "exit_walk_p1", "exit_walk_path2", "exit_walk_p2", "exit_walk_path3", "light_manager") instance=ExtResource("24_csmgr")]
 player = NodePath("../Player2")
 clock_shot = NodePath("../ClockShot")
 timelapse_shot = NodePath("../TimeLapseShot")
@@ -1104,6 +1104,7 @@ exit_walk_p1 = NodePath("../ExitWalkP1")
 exit_walk_path2 = NodePath("../ExitWalkPath2")
 exit_walk_p2 = NodePath("../ExitWalkP2")
 exit_walk_path3 = NodePath("../ExitWalkPath3")
+light_manager = NodePath("../LightManager")
 
 [node name="Clock" parent="." unique_id=677886854 instance=ExtResource("27_33h1p")]
 transform = Transform3D(0.028918229, 0, 1.1996516, 0, 1.2, 0, -1.1996516, 0, 0.028918229, -6.5189815, 1.7819963, -20.648365)
@@ -1118,7 +1119,7 @@ transform = Transform3D(-0.024432179, 0.21637501, -0.9760046, 0, 0.976296, 0.216
 transform = Transform3D(0.66619855, 0, -0.74577445, 0, 1, 0, 0.74577445, 0, 0.66619855, -88.77293, 18.134905, 57.533512)
 
 [node name="BossShot" type="Marker3D" parent="." unique_id=2122153906]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1177716, 2.219242, -13.1442995)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.772951, 2.219242, -13.1442995)
 
 [node name="DoorShot" type="Marker3D" parent="." unique_id=2098379732]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -21.495253, 2.184, -9.336341)
@@ -1437,7 +1438,7 @@ curve = SubResource("Curve3D_vqydq")
 transform = Transform3D(0.21406066, -0.0019218647, -0.9768185, 5.820766e-11, 0.9999981, -0.00196747, 0.9768201, 0.00042115795, 0.2140603, -21.495, 2.184, -9.336)
 
 [node name="Phone" parent="." unique_id=2112466482 instance=ExtResource("43_vqydq")]
-transform = Transform3D(-0.5, 0, -7.54979e-08, 0, 0.5, 0, 7.54979e-08, 0, -0.5, -3.741609, 1.5316796, -15.371751)
+transform = Transform3D(-0.75, 0, -1.13246855e-07, 0, 0.75, 0, 1.13246855e-07, 0, -0.75, -3.741609, 1.7365592, -15.371751)
 
 [node name="SM_Apple" parent="." unique_id=430434701 instance=ExtResource("41_vfanf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.446503, 0.004999995, -18.810654)

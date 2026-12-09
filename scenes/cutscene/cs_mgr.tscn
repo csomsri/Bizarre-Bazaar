@@ -13,6 +13,9 @@
 [ext_resource type="FontFile" uid="uid://cgt6h00brhug5" path="res://assets/fonts/CourierPrime-Regular.ttf" id="9_75k0u"]
 [ext_resource type="AudioStream" uid="uid://jljkh3iocwcm" path="res://audio/cutscene/title_song.mp3" id="10_xy7b8"]
 [ext_resource type="AudioStream" uid="uid://ce27ou6sdt2p4" path="res://audio/cutscene/win_song.mp3" id="11_bu5c6"]
+[ext_resource type="AudioStream" uid="uid://isotomcj8tc4" path="res://audio/cutscene/fall.wav" id="14_741uf"]
+[ext_resource type="AudioStream" uid="uid://c566xh8vycyb3" path="res://audio/cutscene/heartbeat_slow_0.wav" id="15_uhw4f"]
+[ext_resource type="AudioStream" uid="uid://cgh5roavarrd6" path="res://audio/cutscene/light_switch_off_trimmed.wav" id="16_uhw4f"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_s3heg"]
 font = ExtResource("3_dicso")
@@ -349,11 +352,12 @@ horizontal_alignment = 1
 
 [node name="ReceiptPaper" type="PanelContainer" parent="CutsceneUI/DiedText" unique_id=2038813452]
 layout_mode = 0
-offset_left = 430.0
+offset_left = 460.0
 offset_top = 430.0
-offset_right = 726.0
+offset_right = 756.0
 offset_bottom = 609.0
 rotation = -0.1134464
+scale = Vector2(0.8, 0.8)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_fbwfp")
 
@@ -366,6 +370,66 @@ Hazard pay         $0.00
 Funeral discount 10% OFF
 -------------------------
    POSITION NOW OPEN"
+label_settings = SubResource("LabelSettings_5v740")
+horizontal_alignment = 1
+
+[node name="FiredText" type="Control" parent="CutsceneUI" unique_id=1532672702]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="CutsceneUI/FiredText" unique_id=2063949406]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -161.5
+offset_bottom = -58.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "FIRED"
+label_settings = SubResource("LabelSettings_3ue0g")
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CutsceneUI/FiredText" unique_id=1675239602]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 18.5
+offset_bottom = 41.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "NIGHT 3 · 2:47 AM"
+label_settings = SubResource("LabelSettings_ihrt2")
+horizontal_alignment = 1
+
+[node name="ReceiptPaper" type="PanelContainer" parent="CutsceneUI/FiredText" unique_id=1439284389]
+layout_mode = 0
+offset_left = 460.0
+offset_top = 430.0
+offset_right = 756.0
+offset_bottom = 609.0
+rotation = -0.1134464
+scale = Vector2(0.8, 0.8)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fbwfp")
+
+[node name="Receipt" type="Label" parent="CutsceneUI/FiredText/ReceiptPaper" unique_id=1407445580]
+layout_mode = 2
+text = " NOTICE OF TERMINATION
+-------------------------
+Employee             YOU
+Reason        LOW TRUST
+Final pay          $0.00
+-------------------------
+ PLEASE RETURN YOUR VEST"
 label_settings = SubResource("LabelSettings_5v740")
 horizontal_alignment = 1
 
@@ -384,3 +448,12 @@ bus = &"Music"
 [node name="WinSong" type="AudioStreamPlayer" parent="Sounds" unique_id=738199714]
 stream = ExtResource("11_bu5c6")
 bus = &"Music"
+
+[node name="Thud" type="AudioStreamPlayer" parent="Sounds" unique_id=1302636772]
+stream = ExtResource("14_741uf")
+
+[node name="Heartbeat" type="AudioStreamPlayer" parent="Sounds" unique_id=1782290006]
+stream = ExtResource("15_uhw4f")
+
+[node name="LightClunk" type="AudioStreamPlayer" parent="Sounds" unique_id=2104881612]
+stream = ExtResource("16_uhw4f")
