@@ -66,6 +66,7 @@ func _ready() -> void:
 	
 	ShiftMgr.shift_ended.connect(_on_shift_ended)
 	ShiftMgr.game_ended.connect(play_ending.bind("win"))
+	ShiftMgr.game_lost.connect(play_ending)
 	
 	#start on black screen, with hidden title
 	cutscene_ui.get_node("Fade").modulate.a =1.0
@@ -241,6 +242,7 @@ func _title_screen_cs_commands() ->Array[CutsceneCommand]:
 		FadeUICommand.new("TitleScreen", true, 1.5),
 	]
 
+# after title screen cutscene
 func _game_intro_cs_commands() -> Array[CutsceneCommand]:
 	return [
 		CinemaBarsCommand.new(true, bars_slide_time),
@@ -297,6 +299,16 @@ func _win_cs_commands() -> Array[CutsceneCommand]:
 		OpenDoorCommand.new(false),
 		StubCommand.new("ring hold", 4),
 	]
+
+# player died, end of the game cutscene
+func _died_cs_commands() -> Array[CutsceneCommand]:
+	return [
+		LockPlayerCommand.new(true),
+		SetPlayerVisibleCommand.new(false),
+		CameraFallCommand.new(0.7),
+		StubCommand.new("lying there", 1.5),
+		FadeCommand.new(true, fade_time),
+	]	
 	
 # shared end of the game cutscene (before return to title)
 func _always_hiring_cs_commands() -> Array[CutsceneCommand]:
@@ -321,11 +333,13 @@ func play_ending(reason: String) ->void:
 	var cmds:Array[CutsceneCommand]
 	if reason == "win":
 		cmds = _win_cs_commands()
+	elif reason == "died":
+		cmds = _died_cs_commands()
 	else:
 		push_error("[CutsceneManager] unknown ending: %s" % reason)
 		return
 	# TODO: fired 
-	# TODO: killed
+
 	# TODO: arrested
 		
 	await runner.run(cmds, ctx)

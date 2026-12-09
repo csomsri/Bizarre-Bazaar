@@ -39,7 +39,7 @@ signal time_changed(hour: int, minute:int)
 
 # nothing listens for GAME ending signal
 signal game_ended()
-signal game_lost()
+signal game_lost(reason:String)
 
 func _ready() -> void:
 	shift_total = GameSettings.get_value("shift", "total_shifts")
@@ -55,12 +55,16 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("debug_end_shift"):
-		print("debugging")
+		print("debugging END SHIFT")
 		end_shift()
 	
 	if Input.is_action_just_pressed("debug_win"):
-		print("debugging")
+		print("debugging WIN")
 		end_game()
+		
+	if Input.is_action_just_pressed("debug_died"):
+		print("debugging DIED")
+		lose_game("died")
 		
 	if not clock_running or is_closing:
 		return
@@ -114,6 +118,11 @@ func end_shift() -> void:
 func end_game() -> void:
 	clock_running = false
 	game_ended.emit()
+	
+	
+func lose_game(reason: String) -> void:
+	clock_running = false
+	game_lost.emit(reason)
 	
 func get_minute() -> int:
 	return get_minutes_of_day() %60
