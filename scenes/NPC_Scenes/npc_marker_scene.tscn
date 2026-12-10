@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bp23q5ah01fjj" path="res://scripts/characters/npcs/npc_spawner.gd" id="5_7ikco"]
 [ext_resource type="PackedScene" uid="uid://dd8be2enwnvgj" path="res://assets/outside_store/cars/Car 05/Car5_Police.blend" id="5_oqp5c"]
 [ext_resource type="Script" uid="uid://bl30usma3a857" path="res://scripts/characters/npcs/npc_manager.gd" id="6_8wefl"]
+[ext_resource type="PackedScene" uid="uid://dvy0qfca32pgn" path="res://assets/inside_store/sk_pos_till.glb" id="6_pcfi0"]
 [ext_resource type="PackedScene" uid="uid://cv2p62sl6u7i5" path="res://scenes/characters/NPCs/PettyThief.tscn" id="6_y1t7g"]
 [ext_resource type="PackedScene" uid="uid://43i8nmak6nov" path="res://scenes/characters/NPCs/Loot.tscn" id="7_g1mhy"]
 [ext_resource type="Script" uid="uid://cop70o8f63bbi" path="res://scripts/store/stock/store_manager.gd" id="7_hm3k6"]
@@ -125,6 +126,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.867762, 2.0509982, 51.9767
 [node name="TrafficManager" parent="Terrain" index="184" unique_id=1783671933 node_paths=PackedStringArray("npc_spawner")]
 police_car_asset = ExtResource("5_oqp5c")
 npc_spawner = NodePath("../../Spawner")
+
+[node name="sk_pos_till2" parent="Terrain" unique_id=1765067002 instance=ExtResource("6_pcfi0")]
+transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, -5.879752, 1.1304623, -15.539322)
 
 [node name="Aisle" type="Node3D" parent="." unique_id=96945283]
 
@@ -512,7 +516,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.425499, 0.60480976, -9.77
 
 [node name="Customers" type="Node3D" parent="." unique_id=1093506538 groups=["entity"]]
 
-[node name="CheckoutLine" type="StaticBody3D" parent="." unique_id=1486703214 node_paths=PackedStringArray("store_manager", "counter", "queue_entry")]
+[node name="CheckoutLine" type="StaticBody3D" parent="." unique_id=1486703214 node_paths=PackedStringArray("store_manager", "counter", "queue_entry", "item_start", "register_position")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.041423, 0, -14.536423)
 script = ExtResource("8_j7fdp")
 store_manager = NodePath("../Terrain/StoreManager")
@@ -520,6 +524,8 @@ counter = NodePath("../Checkout")
 queue_entry = NodePath("../CheckoutLineEntry")
 spacing = 3.0
 clear_distance = 3.0
+item_start = NodePath("item_start")
+register_position = NodePath("till_position")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CheckoutLine" unique_id=268034804]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 1.0070801, 0.60424805, -2.2824287)
@@ -531,6 +537,12 @@ prompt_text = "Take Customer"
 interaction_target = NodePath("..")
 interaction_method = "serve_next_customer"
 metadata/_custom_type_script = "uid://cenqe01flanni"
+
+[node name="item_start" type="Marker3D" parent="CheckoutLine" unique_id=1053277277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24588442, 1.6769395, -1.5921478)
+
+[node name="till_position" type="Marker3D" parent="CheckoutLine" unique_id=41397947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5517788, 1.9515688, -2.0262241)
 
 [node name="CustomerConfrontMarker" type="Marker3D" parent="." unique_id=759193213]
 unique_name_in_owner = true
