@@ -18,9 +18,13 @@ func _ready():
 	left_closed = left_door.position
 	right_closed = right_door.position
 
-	detection_area.body_entered.connect(_on_body_entered)
-	detection_area.body_exited.connect(_on_body_exited)
+func _physics_process(_delta: float) -> void:
+	for body in detection_area.get_overlapping_bodies():
+		if body.is_in_group("entity"):
+			open_doors()
+			return
 
+	close_doors()
 
 func open_doors():
 	if is_open:
@@ -57,19 +61,3 @@ func move_doors(open: bool):
 
 	tween.tween_property(left_door, "position", left_target, slide_duration)
 	tween.tween_property(right_door, "position", right_target, slide_duration)
-
-
-func _on_body_entered(body: Node3D):
-	if body.is_in_group("entity"):
-		open_doors()
-
-
-func _on_body_exited(body: Node3D) -> void:
-	if not body.is_in_group("entity"):
-		return
-
-	for other_body in detection_area.get_overlapping_bodies():
-		if other_body != body and other_body.is_in_group("entity"):
-			return
-
-	close_doors()

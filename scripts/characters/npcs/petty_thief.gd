@@ -19,15 +19,42 @@ enum ReturnToCheckout {
 # Stealing
 var leaving_without_paying: bool = false
 var return_to_checkout: ReturnToCheckout = ReturnToCheckout.NONE
+var head_movement: SkeletonModifier3D
+var was_moving := false
 
 # Confrontation
 var has_confronted: bool = false
 var is_fighting: bool = false
 var counted_as_caught: bool = false
 
+func _ready() -> void:
+	super._ready()
+
+	var skeleton = model_holder.find_child("Skeleton3D", true, false)
+
+	if skeleton == null:
+		print("Skeleton not found")
+		return
+
+	head_movement = SkeletonModifier3D.new()
+	head_movement.set_script(preload("res://scripts/characters/npcs/head_movement.gd"))
+	head_movement.name = "HeadMovement"
+
+	skeleton.add_child(head_movement)
+
+	print("Head movement added: ", head_movement)
+
 func _physics_process(delta: float) -> void:
 	if leaving_for_closing or fleeing_from_gunfire or not is_fighting:
+		var previous_state = state
+
 		super._physics_process(delta)
+
+		if previous_state != State.BROWSING and state == State.BROWSING:
+			if is_instance_valid(head_movement):
+				head_movement.look_around()
+				print("Thief looking around")
+
 		return
 
 	if resources.is_dead or is_queued_for_deletion():
@@ -38,7 +65,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	if aggressive_behavior.chasing:
-		_update_locomotion_animation()
+		_update_locomotion_animation()   
 
 func finish_shopping() -> void:
 	# Need to empty out when buying
