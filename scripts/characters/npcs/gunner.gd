@@ -20,7 +20,9 @@ enum FightPhase { IDLE, MOVING, STRAFING, AIMING, RECOVERING }
 @export var shot_range: float = 12.0
 @export var shots_per_fight: int = 3
 
+# Gun logic
 @onready var shot_ray: RayCast3D = $AimRay
+@onready var gun_shot_sound := get_node_or_null("GunShotSound") as AudioStreamPlayer3D
 
 var fight_phase: FightPhase = FightPhase.IDLE
 var fight_target: CharacterBody3D
@@ -263,6 +265,8 @@ func fire_shot() -> bool:
 		locomotion_player.play(shoot_animation, 0.05)
 
 	shot_fired.emit()
+	if is_instance_valid(gun_shot_sound):
+		gun_shot_sound.play()
 	fight_target.call("take_damage", shot_damage)
 	return true
 

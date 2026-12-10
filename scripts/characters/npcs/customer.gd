@@ -314,11 +314,11 @@ func _collect_wanted_item() -> void:
 
 func is_walking_to_shop() -> bool:
 	return (
-		state == State.WALKING_INTO_STORE
+		state == State.WALKING_TO_ENTRANCE
+		or state == State.WALKING_INTO_STORE
 		or state == State.WALKING_TO_SHELF
 		or state == State.FOLLOWING_ROUTE
 	)
-
 
 func check_if_stuck(delta: float) -> void:
 	if not is_walking_to_shop():

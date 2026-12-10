@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cwphal8okovlp" path="res://scripts/characters/npcs/cop.gd" id="1_gjqy4"]
 [ext_resource type="PackedScene" uid="uid://dco7278udxove" path="res://assets/characters/players/Swat.gltf" id="2_4j1hj"]
+[ext_resource type="AudioStream" uid="uid://dkvh2yr1btguy" path="res://audio/Pistol_shot.wav" id="8_a4r1o"]
 [ext_resource type="ArrayMesh" uid="uid://bgvydn88mtuq6" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/obj/snowman_A.obj" id="8_duxv3"]
 [ext_resource type="Script" uid="uid://ddrnxlbe14iwc" path="res://scripts/characters/resource_manager.gd" id="9_thisk"]
 [ext_resource type="Script" uid="uid://bfgubwhwi4600" path="res://scripts/characters/inventory.gd" id="10_yu1t3"]
@@ -48,7 +49,7 @@ transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0.8989593, 0)
 shape = SubResource("CapsuleShape3D_kg2ys")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=49146654]
-path_desired_distance = 0.35
+path_desired_distance = 0.1
 
 [node name="ResourceManager" type="Node" parent="." unique_id=1804977897]
 script = ExtResource("9_thisk")
@@ -189,5 +190,8 @@ transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0,
 pixel_size = 0.005
 billboard = 1
 texture = SubResource("ViewportTexture_uqimh")
+
+[node name="GunShotSound" type="AudioStreamPlayer3D" parent="." unique_id=1116932952]
+stream = ExtResource("8_a4r1o")
 
 [editable path="inventory_display/SubViewport/HotBar"]

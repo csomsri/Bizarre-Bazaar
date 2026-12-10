@@ -24,6 +24,8 @@ extends Node3D
 @onready var spawn_point: Marker3D = $SpawnPoint
 @onready var npc_manager: NPCManager = $NPCManager
 @export var traffic_manager: Node
+@export var front_walkway: Marker3D
+
 # This to make sure that they have already walked in
 @export var store_interior: Area3D
 # List of waiting to be spawned
@@ -194,6 +196,7 @@ func _assign_exports(customer: Customer):
 	# Positions
 	customer.checkout_position = checkout_position
 	customer.exit_position = exit_position
+	customer.exit_approach = exit_approach
 	customer.checkout_line = checkout_line
 	customer.store_interior = store_interior
 	customer.loot_scene = loot_scene
