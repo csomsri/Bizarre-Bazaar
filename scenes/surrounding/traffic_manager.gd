@@ -39,9 +39,14 @@ func _ready():
 
 
 func spawn_car():
-	spawn_timer.start(
-		randf_range(min_spawn_time, max_spawn_time)
-	)
+	var delay_multiplier: float = 1.0
+
+	if ShiftMgr.clock_running and not ShiftMgr.is_closing:
+		var shift_progress := ShiftMgr.get_progress()
+		delay_multiplier = lerpf(0.65, 1.6, shift_progress)
+
+	var spawn_delay := randf_range(min_spawn_time, max_spawn_time)
+	spawn_timer.start(spawn_delay * delay_multiplier)
 
 	if car_assets.is_empty() or traffic_car == null:
 		return

@@ -26,7 +26,7 @@ var is_fighting: bool = false
 var counted_as_caught: bool = false
 
 func _physics_process(delta: float) -> void:
-	if not is_fighting:
+	if leaving_for_closing or not is_fighting:
 		super._physics_process(delta)
 		return
 
@@ -214,6 +214,9 @@ func aggresive_thief() -> void:
 	is_fighting = true
 	await aggressive_behavior.fight_sequence()
 	is_fighting = false
+	
+	if leaving_for_closing:
+		return
 
 	if resources.is_dead or is_queued_for_deletion():
 		return

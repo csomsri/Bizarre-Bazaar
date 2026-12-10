@@ -69,8 +69,8 @@ func update_hotbar_icon(slot_index: int) -> void:
 			
 			# Model center/size calculations
 			var center = bounds.get_center()
-			var size = bounds.size * 0.15
-			var largest_dimension = maxf(size.x, maxf(size.y, size.z))
+			var model_size = bounds.size * 0.15
+			var largest_dimension = maxf(model_size.x, maxf(model_size.y, model_size.z))
 			
 			# center model
 			preview.position = -center * 0.15

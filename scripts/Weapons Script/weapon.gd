@@ -165,17 +165,25 @@ func _on_hit(hit: Dictionary) -> void:
 	if not is_instance_valid(target) or not target.has_method("take_damage"):
 		return
 
+	var customer := target as Customer
+	var counts_for_reinforcements := false
+
 	if (
 		damage > 0.0
 		and is_instance_valid(holder)
 		and holder.is_in_group("player")
-		and target is Customer
+		and is_instance_valid(customer)
+		and not customer.resources.is_dead
 	):
-		var customer := target as Customer
-		if not customer.resources.is_dead and not customer.legal_kill:
+		if not customer.legal_kill:
 			shot_had_illegal_hit = true
 
+		counts_for_reinforcements = customer is Cop or not customer.legal_kill
+
 	target.take_damage(damage)
+
+	if counts_for_reinforcements and customer.resources.is_dead:
+		ShiftMgr.record_illegal_player_kill()
 		
 
 # UI/Interaction

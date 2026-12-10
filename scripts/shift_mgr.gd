@@ -3,8 +3,18 @@ extends Node
 signal closing_started
 signal illegal_player_hit(shooter: CharacterBody3D)
 
+# Allowed player kills
+const KILLS_BEFORE_REINFORCEMENTS: int = 3
+const MAX_REINFORCEMENT_EXPONENT: int = 3
+const MAX_PENDING_REINFORCEMENTS: int = 8
+
+var illegal_player_kills: int = 0
+var pending_police_reinforcements: int = 0
+
 # Player Wanted Level
 var player_wanted_level: int = 0
+var player_gun_warnings: int = 0
+var next_gun_warning_at: int = 0
 
 var is_closing: bool = false
 
@@ -74,10 +84,12 @@ func _process(delta: float) -> void:
 		return
 
 	if Input.is_action_just_pressed("debug_end_shift"):
-		begin_closing()
-		return
+		current_shift_elapsed = shift_duration_seconds
 
-	current_shift_elapsed += delta
+	current_shift_elapsed = minf(
+		current_shift_elapsed + delta,
+		shift_duration_seconds
+	)
 
 	if current_shift_elapsed >= shift_duration_seconds:
 		begin_closing()
@@ -90,10 +102,17 @@ func begin_closing() -> void:
 	if not clock_running or is_closing:
 		return
 
+	for entity in get_tree().get_nodes_in_group("entity"):
+		var customer := entity as Customer
+		if is_instance_valid(customer) and customer.dialogue_in_progress:
+			return
+
 	current_shift_elapsed = shift_duration_seconds
 	is_closing = true
 	time_changed.emit(get_hour(), get_minute())
 	closing_started.emit()
+	end_shift()
+
 	
 func start_shift(shift_no:int, hour:float=-1.0) -> void:
 	is_closing = false
@@ -106,6 +125,11 @@ func start_shift(shift_no:int, hour:float=-1.0) -> void:
 		set_time(hour)
 		
 	clock_running = true
+	
+	# Warnings
+	player_gun_warnings = 0
+	next_gun_warning_at = 0
+	shift_started.emit(shift_no)
 	shift_started.emit(shift_no)
 	
 func end_shift() -> void:
@@ -185,11 +209,31 @@ func _on_illegal_player_hit(shooter: CharacterBody3D) -> void:
 		if cop.can_see(shooter):
 			player_wanted_level += 1
 			cop.player_caught(shooter)
-			return
+			return 	
 
+
+func record_illegal_player_kill() -> void:
+	illegal_player_kills += 1
+	if illegal_player_kills < KILLS_BEFORE_REINFORCEMENTS:
+		return
+
+	player_wanted_level = maxi(player_wanted_level, 1)
+
+	var exponent := mini(
+		illegal_player_kills - KILLS_BEFORE_REINFORCEMENTS,
+		MAX_REINFORCEMENT_EXPONENT
+	)
+	var wave_size := 1 << exponent
+	pending_police_reinforcements = mini(
+		pending_police_reinforcements + wave_size,
+		MAX_PENDING_REINFORCEMENTS
+	)
 
 # reset all the state vals on game end
 func reset() -> void:
+	player_wanted_level = 0
+	illegal_player_kills = 0
+	pending_police_reinforcements = 0
 	clock_running = false
 	current_shift = 0
 	current_shift_elapsed = 0.0

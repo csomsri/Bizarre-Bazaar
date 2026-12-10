@@ -11,6 +11,7 @@ var patrol_laps: int = 1
 
 # If cops catches you doing semi things they will warn you
 const WARNINGS = 3
+const WARNING_COOLDOWN_MS: int = 4000
 
 func _ready() -> void:
 	patrol_laps = randi_range(1, 2)
@@ -79,11 +80,63 @@ func can_see(target: CharacterBody3D) -> bool:
 	return vision_ray.get_collider() == target
 
 
+# Follow the route but only sstop if there is a sussy
 func _follow_route() -> void:
-	if ShiftMgr.player_wanted_level > 0:
-		var suspect := get_tree().get_first_node_in_group("player") as CharacterBody3D
-		if is_instance_valid(suspect) and can_see(suspect):
+	var gun_is_warranted := false
+
+	for entity in get_tree().get_nodes_in_group("entity"):
+		var suspect := entity as Customer
+		if not is_instance_valid(suspect) or suspect == self:
+			continue
+		if suspect.resources.is_dead or suspect.is_queued_for_deletion():
+			continue
+
+		var is_robbing := suspect is Criminal and (suspect as Criminal).is_robbing
+		var is_fleeing := suspect is PettyThief and (suspect as PettyThief).leaving_without_paying
+		var is_fighting := suspect is PettyThief and (suspect as PettyThief).is_fighting
+		gun_is_warranted = gun_is_warranted or is_robbing or is_fighting
+
+		if (is_robbing or is_fleeing) and can_see(suspect):
 			player_caught(suspect)
 			return
 
+	var suspect_player := get_tree().get_first_node_in_group("player") as CharacterBody3D
+	if is_instance_valid(suspect_player) and can_see(suspect_player):
+		if ShiftMgr.player_wanted_level > 0:
+			player_caught(suspect_player)
+			return
+
+		if not gun_is_warranted and _check_drawn_gun(suspect_player):
+			return
+
 	update_movement()
+
+
+# Cops warning system
+# Please replace this wit dialogue!!!!
+func _check_drawn_gun(suspect_player: CharacterBody3D) -> bool:
+	if not is_instance_valid(suspect_player.get("equipped_gun")):
+		return false
+
+	var now := Time.get_ticks_msec()
+	if now < ShiftMgr.next_gun_warning_at:
+		return false
+
+	if ShiftMgr.player_gun_warnings >= WARNINGS:
+		_show_police_notice(suspect_player, "Police: Final warning ignored!")
+		player_caught(suspect_player)
+		return true
+
+	ShiftMgr.player_gun_warnings += 1
+	ShiftMgr.next_gun_warning_at = now + WARNING_COOLDOWN_MS
+	_show_police_notice(suspect_player, "Police: Put the gun away! (%d/%d)" % [
+		ShiftMgr.player_gun_warnings,
+		WARNINGS,
+	])
+	return false
+
+
+func _show_police_notice(suspect_player: CharacterBody3D, message: String) -> void:
+	var hud := suspect_player.get_node_or_null("../GameplayHUD") as GameplayHUD
+	if is_instance_valid(hud):
+		hud.show_police_notice(message)

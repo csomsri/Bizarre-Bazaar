@@ -600,3 +600,23 @@ func randomize_model() -> void:
 
 	current_model = selected_model.instantiate() as Node3D
 	model_holder.add_child(current_model)
+	
+
+func leave_for_closing_cutscene() -> void:
+	if resources.is_dead or is_queued_for_deletion():
+		return
+
+	leaving_for_closing = true
+
+	if is_instance_valid(checkout_line):
+		checkout_line.remove_customer(self)
+	checkout_slot = -1
+
+	if state == State.WALKING_TO_EXIT or state == State.LEAVING:
+		return
+
+	heading_to_parked_car = false
+	if is_instance_valid(exit_approach):
+		go_to(exit_approach.global_position, State.WALKING_TO_EXIT)
+	else:
+		go_to(exit_position.global_position, State.LEAVING)

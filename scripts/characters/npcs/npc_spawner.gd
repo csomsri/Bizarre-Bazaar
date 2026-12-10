@@ -24,6 +24,8 @@ extends Node3D
 @onready var spawn_point: Marker3D = $SpawnPoint
 @onready var npc_manager: NPCManager = $NPCManager
 @export var traffic_manager: Node
+# This to make sure that they have already walked in
+@export var store_interior: Area3D
 # List of waiting to be spawned
 var pending_arrivals: Array[Marker3D] = []
 
@@ -38,6 +40,8 @@ var spawn_timer: Timer
 
 # Cops
 @export var cop_scene: PackedScene
+@export_range(0, 20, 1) var max_police_spawns_per_shift: int = 4
+var police_arrivals_reserved_this_shift: int = 0
 var cops_remaining_this_shift: int = 0
 
 # Criminals
@@ -155,25 +159,23 @@ func spawn_npc(arrival_marker: Marker3D = null) -> Customer:
 		customer.parked_car_marker = arrival_marker
 		customer.arrival_pause = randf_range(1.0, 3.0)
 		
+		# Makes sure that we are parking at a free parking spot
 		if is_instance_valid(traffic_manager):
 			var release_car := Callable(traffic_manager, "free_parked_car")
 			customer.tree_exiting.connect(
 				release_car.bind(arrival_marker),
 				CONNECT_ONE_SHOT
 			)
-
+	
+	# Spawning Customer at marker
 	customer.transform = (
 		npc_container.global_transform.affine_inverse()
 		* marker.global_transform
 	)
+	
 	npc_manager.register_npc(customer)
 	customer.add_to_group("entity")
-	
 	npc_container.add_child(customer)
-	
-	# Let there only be 1 or 2
-	if spawning_cop:
-		cops_remaining_this_shift -= 1
 		
 	return customer
 
@@ -213,8 +215,13 @@ func _on_closing_started() -> void:
 
 	pending_arrivals.clear()
 
+	for npc in npc_manager.active_npcs:
+		if is_instance_valid(npc):
+			npc.queue_free()
+
 
 func _on_shift_started(_shift_no: int) -> void:
+	police_arrivals_reserved_this_shift = 0
 	cops_remaining_this_shift = randi_range(1, 2)
 
 	if not is_instance_valid(traffic_manager):
@@ -223,20 +230,28 @@ func _on_shift_started(_shift_no: int) -> void:
 
 # Save police cars for ONLY police cars
 func reserve_police_arrival() -> bool:
-	if (
-		cop_scene == null
-		or not ShiftMgr.clock_running
-		or ShiftMgr.is_closing
-		or cops_remaining_this_shift <= 0
-	):
+	if cop_scene == null or not ShiftMgr.clock_running or ShiftMgr.is_closing:
 		return false
 
-	cops_remaining_this_shift -= 1
-	return true
+	if police_arrivals_reserved_this_shift >= max_police_spawns_per_shift:
+		return false
 
+	if cops_remaining_this_shift > 0:
+		cops_remaining_this_shift -= 1
+	elif ShiftMgr.pending_police_reinforcements > 0:
+		ShiftMgr.pending_police_reinforcements -= 1
+	else:
+		return false
+
+	police_arrivals_reserved_this_shift += 1
+	return true
+	
 
 func _release_waiting_car(marker: Marker3D) -> void:
 	if is_instance_valid(traffic_manager) and is_instance_valid(marker):
 		traffic_manager.call("free_parked_car", marker)
+		
+
+
 		
 		

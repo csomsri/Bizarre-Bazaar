@@ -12,10 +12,10 @@ func run(commands:Array[CutsceneCommand], ctx:CutsceneContext)->void:
 	
 	# run or skip the cutscene commands
 	for cmd in commands:
-		if not skipping:
-			await cmd.execute(ctx)
-		else:
+		if skipping:
 			cmd.skip(ctx)
+		else:
+			await cmd.execute(ctx)
 			
 	running = false
 	skipping =false

@@ -31,6 +31,8 @@ polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
 [sub_resource type="BoxShape3D" id="BoxShape3D_kg2ys"]
 size = Vector3(1.402832, 1.2416992, 0.31445313)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_lvvxn"]
+
 [node name="NPC_Marker_Scene" type="Node3D" unique_id=1848153755]
 
 [node name="Terrain" parent="." unique_id=981345624 instance=ExtResource("1_5277d")]
@@ -454,7 +456,7 @@ script = ExtResource("4_8wefl")
 waypoints = [NodePath("../WalkWays/OutsideFrontOfStore"), NodePath("../WalkWays/FrontOfStore"), NodePath("../WalkWays/FrontMiddle"), NodePath("../WalkWays/MiddleOfStore"), NodePath("../WalkWays/BackOfStore"), NodePath("../WalkWays/TurnToProduce"), NodePath("../WalkWays/MiddleOfProduce"), NodePath("../WalkWays/MiddleOfProdce2"), NodePath("../WalkWays/BackToFront")]
 aisles = [NodePath("../Aisle/AisleA"), NodePath("../Aisle/AisleB"), NodePath("../Aisle/AisleC"), NodePath("../Aisle/AisleD"), NodePath("../Aisle/AisleE"), NodePath("../Aisle/AisleF"), NodePath("../Aisle/AisleG"), NodePath("../Aisle/AisleH"), NodePath("../Aisle/AisleI"), NodePath("../Aisle/AisleJ"), NodePath("../Aisle/AisleK"), NodePath("../Aisle/AisleL"), NodePath("../Aisle/AisleM"), NodePath("../Aisle/AisleN"), NodePath("../Aisle/AisleO"), NodePath("../Aisle/AisleP"), NodePath("../Aisle/AisleQ"), NodePath("../Aisle/AisleR")]
 
-[node name="Spawner" type="Node3D" parent="." unique_id=377244498 node_paths=PackedStringArray("npc_container", "store_manager", "routes", "exit_position", "checkout_position", "checkout_line", "exit_approach", "traffic_manager")]
+[node name="Spawner" type="Node3D" parent="." unique_id=377244498 node_paths=PackedStringArray("npc_container", "store_manager", "routes", "exit_position", "checkout_position", "checkout_line", "exit_approach", "traffic_manager", "store_interior")]
 script = ExtResource("5_7ikco")
 npc_scene = ExtResource("3_x61et")
 npc_container = NodePath("../Customers")
@@ -466,6 +468,7 @@ checkout_line = NodePath("../CheckoutLine")
 exit_approach = NodePath("../EnterStore")
 thief_scene = ExtResource("6_y1t7g")
 traffic_manager = NodePath("../Terrain/TrafficManager")
+store_interior = NodePath("../StoreInterior")
 minimum_spawn_delay = 3.85
 maximum_spawn_delay = 10.095
 loot_scene = ExtResource("7_g1mhy")
@@ -516,6 +519,14 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.23
 
 [node name="CustomerConfrontMarker" type="Marker3D" parent="CustomerConfrontMarker" unique_id=87263980]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.236273e-08, 1.5570886, -2.1024804)
+
+[node name="StoreInterior" type="Area3D" parent="." unique_id=1944855869]
+transform = Transform3D(106.19629, 0, 0, 0, 50, 0, 0, 0, 113.83658, 38.40068, 0.9359031, 9.505066)
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StoreInterior" unique_id=758123322]
+shape = SubResource("BoxShape3D_lvvxn")
 
 [editable path="Terrain"]
 [editable path="Terrain/DayNightCycleNode/SkyDayFair"]

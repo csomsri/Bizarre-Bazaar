@@ -39,7 +39,7 @@ func start_fight(target: CharacterBody3D) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if fight_phase == FightPhase.IDLE:
+	if leaving_for_closing or fight_phase == FightPhase.IDLE:
 		super._physics_process(delta)
 		return
 

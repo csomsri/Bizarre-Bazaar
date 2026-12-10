@@ -313,6 +313,34 @@ func show_customer_dialogue(speaker: String, text: String) -> void:
 	customer_dialogue_active = false
 
 
+var police_notice: Label
+var police_notice_timer: Tween
+
+
+# MADE WITH AI: Notifier for Police noticing you
+func show_police_notice(message: String) -> void:
+	if not is_instance_valid(police_notice):
+		police_notice = Label.new()
+		add_child(police_notice)
+		police_notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+		police_notice.offset_left = -280.0
+		police_notice.offset_right = 280.0
+		police_notice.offset_top = 48.0
+		police_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		police_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		police_notice.add_theme_color_override("font_outline_color", Color.BLACK)
+		police_notice.add_theme_constant_override("outline_size", 6)
+
+	if police_notice_timer != null and police_notice_timer.is_valid():
+		police_notice_timer.kill()
+
+	police_notice.text = message
+	police_notice.show()
+	police_notice_timer = create_tween()
+	police_notice_timer.tween_interval(2.5)
+	police_notice_timer.tween_callback(police_notice.hide)
+
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
