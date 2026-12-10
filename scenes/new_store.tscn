@@ -1,30 +1,6 @@
 [gd_scene format=3 uid="uid://cqtcdnfhsqm0k"]
 
 [ext_resource type="PackedScene" uid="uid://6mu2dt77mpb4" path="res://assets/surrounding/NewLevel.blend" id="1_kfkks"]
-[ext_resource type="Texture2D" uid="uid://drjqwcej2rpoo" path="res://assets/inside_store/structure-ceiling-tiles-texture-background-600nw-1803535174.png" id="2_abv7i"]
-[ext_resource type="Texture2D" uid="uid://cebqtsdfwfufr" path="res://assets/inside_store/ecbc0ce7e144ab4b261c1dab047c1fed.png" id="2_diakl"]
-[ext_resource type="Texture2D" uid="uid://s5whs51g1s43" path="res://assets/inside_store/pngtree-elegant-grey-wooden-wall-parquet-with-plank-wood-texture-on-a-image_13819201.png" id="3_ibbd2"]
-[ext_resource type="Texture2D" uid="uid://s75d8gmcrjo" path="res://assets/inside_store/images.png" id="5_bt5vn"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ibbd2"]
-cull_mode = 1
-albedo_texture = ExtResource("2_abv7i")
-uv1_scale = Vector3(10000, 10000, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgp26"]
-albedo_texture = ExtResource("3_ibbd2")
-uv1_scale = Vector3(0.07, 0.14, 0.14)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h54jp"]
-albedo_texture = ExtResource("2_diakl")
-uv1_scale = Vector3(0.4, 0.5, 0.2)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plsje"]
-albedo_texture = ExtResource("5_bt5vn")
-uv1_scale = Vector3(1.3, 0.1, 0.2)
-uv1_triplanar = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_diakl"]
 size = Vector3(1.7004395, 15.6779785, 73.2768)
@@ -71,13 +47,7 @@ size = Vector3(1, 19.766596, 34.044426)
 [node name="NewLevel" unique_id=1950399335 instance=ExtResource("1_kfkks")]
 transform = Transform3D(1, 5.5947436e-05, -3.4827746e-05, -5.5947436e-05, 1, 3.056422e-05, 3.4827746e-05, -3.056422e-05, 1, 0, 0, 0)
 
-[node name="Cube" parent="." index="0" unique_id=1778160730]
-surface_material_override/0 = SubResource("StandardMaterial3D_ibbd2")
-surface_material_override/1 = SubResource("StandardMaterial3D_hgp26")
-surface_material_override/2 = SubResource("StandardMaterial3D_h54jp")
-surface_material_override/3 = SubResource("StandardMaterial3D_plsje")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube" index="0" unique_id=1078007147]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube" parent_id_path=PackedInt32Array(1632624869) index="0" unique_id=1078007147]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D" index="0" unique_id=580515020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.39579, 7.3389893, -7.201191)
@@ -142,3 +112,6 @@ occluder = SubResource("BoxOccluder3D_nrhin")
 [node name="OccluderInstance3D2" type="OccluderInstance3D" parent="Cube/StaticBody3D" index="15" unique_id=869202821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.64608, 5.064427, -20.770296)
 occluder = SubResource("BoxOccluder3D_nrhin")
+
+[node name="Grid" parent="." index="1" unique_id=158651059]
+visible = false

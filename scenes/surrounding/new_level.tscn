@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://de70a1r73bm85"]
+
+[ext_resource type="PackedScene" uid="uid://6mu2dt77mpb4" path="res://assets/surrounding/NewLevel.blend" id="1_ofbks"]
+[ext_resource type="Texture2D" uid="uid://bbh3un6yqikem" path="res://assets/textures/GrayCeiling.png" id="2_xujcq"]
+[ext_resource type="Texture2D" uid="uid://bn6crumxgeabt" path="res://assets/textures/WoodenGrayWall.png" id="3_4mbd6"]
+[ext_resource type="Texture2D" uid="uid://cnikkykcer5wh" path="res://assets/textures/TiledFloor.png" id="4_krg4s"]
+[ext_resource type="Texture2D" uid="uid://ege4nm64dphx" path="res://assets/surrounding/store/images.jpg" id="5_vo1wk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fa28f"]
+albedo_texture = ExtResource("2_xujcq")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aex53"]
+albedo_texture = ExtResource("3_4mbd6")
+uv1_scale = Vector3(0.1, 0.2, 0.2)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lhla8"]
+albedo_texture = ExtResource("4_krg4s")
+uv1_scale = Vector3(0.5, 1, 0.3)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_td6t3"]
+albedo_texture = ExtResource("5_vo1wk")
+uv1_scale = Vector3(0.3, 0.1, 0.3)
+uv1_triplanar = true
+
+[node name="NewLevel" unique_id=1616004877 instance=ExtResource("1_ofbks")]
+
+[node name="Cube" parent="." index="0" unique_id=1632624869]
+surface_material_override/0 = SubResource("StandardMaterial3D_fa28f")
+surface_material_override/1 = SubResource("StandardMaterial3D_aex53")
+surface_material_override/2 = SubResource("StandardMaterial3D_lhla8")
+surface_material_override/3 = SubResource("StandardMaterial3D_td6t3")

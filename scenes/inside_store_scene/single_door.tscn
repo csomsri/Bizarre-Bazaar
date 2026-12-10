@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b5on6gjm5enmv"]
+
+[ext_resource type="Script" uid="uid://ddnf5ypt0tgsl" path="res://scenes/surrounding/double_swing_door.gd" id="1_prpij"]
+[ext_resource type="PackedScene" uid="uid://u4bq7m7w230t" path="res://scenes/inside_store_scene/other_door_2.tscn" id="3_cjpem"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e0paw"]
+size = Vector3(1, 4.5440674, 2.3591614)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_84dtn"]
+size = Vector3(6.4057226, 1, 1.956047)
+
+[node name="Node3D" type="Node3D" unique_id=45045043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7901287)
+script = ExtResource("1_prpij")
+
+[node name="PivotRight" type="AnimatableBody3D" parent="." unique_id=1805258255]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11, 0.1028354, 2.3899739, -3.1764774)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="PivotRight" unique_id=1209160338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16861106, 0.022550344, 1.2201027)
+shape = SubResource("BoxShape3D_e0paw")
+
+[node name="OtherDoor2" parent="PivotRight" unique_id=1399931665 instance=ExtResource("3_cjpem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35196006, -2.3899739, 1.341887)
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=1478685722]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.2839196, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=1366564502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19392377, 0.5992396, -1.5778174)
+shape = SubResource("BoxShape3D_84dtn")
