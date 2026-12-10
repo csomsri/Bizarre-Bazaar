@@ -3,14 +3,14 @@ extends RefCounted
 
 const State = CustomerStates.State
 
-# Tick == Update
+
 func tick(customer, delta: float) -> void:
 	match customer.state:
 		State.FOLLOWING_ROUTE:
 			customer._follow_route()
 
-		State.WALKING_TO_AISLE_ENTRANCE, State.WALKING_IN_AISLE, \
-		State.RETURNING_FROM_AISLE, State.WALKING_TO_CHECKOUT, \
+		State.WALKING_TO_ENTRANCE, State.WALKING_INTO_STORE, \
+		State.WALKING_TO_SHELF, State.WALKING_TO_CHECKOUT, \
 		State.WALKING_TO_EXIT, State.LEAVING:
 			customer.update_movement()
 
@@ -28,27 +28,15 @@ func tick(customer, delta: float) -> void:
 
 func on_destination_reached(customer) -> void:
 	match customer.state:
-		State.FOLLOWING_ROUTE:
-			var has_next_stop: bool = customer.route_progress.advance(
-				customer.route,
-				customer.shopping_list.is_complete(),
-				customer.max_tour_laps
-			)
-			if has_next_stop:
-				customer._go_to_waypoint()
-			else:
-				customer.finish_shopping()
+		State.WALKING_TO_ENTRANCE:
+			customer._walk_through_entrance()
+		
+		State.WALKING_INTO_STORE:
+			customer._go_to_next_shelf()
 
-		State.WALKING_TO_AISLE_ENTRANCE:
-			customer._go_to_target_shelf()
-
-		State.WALKING_IN_AISLE:
+		State.WALKING_TO_SHELF:
 			customer.wait_remaining = customer.browse_command.execute()
 			customer.state = State.BROWSING
-
-		State.RETURNING_FROM_AISLE:
-			customer.route_progress.rejoining_walkway = true
-			customer._go_to_waypoint()
 
 		State.WALKING_TO_CHECKOUT:
 			customer.checkout_command.on_arrival(customer)
@@ -58,12 +46,8 @@ func on_destination_reached(customer) -> void:
 
 		State.LEAVING:
 			var car_marker: Marker3D = customer.parked_car_marker
-
 			if not customer.heading_to_parked_car and is_instance_valid(car_marker):
 				customer.heading_to_parked_car = true
 				customer.go_to(car_marker.global_position, State.LEAVING)
-				return
-
-			
-
-			customer.finish_exit()
+			else:
+				customer.finish_exit()

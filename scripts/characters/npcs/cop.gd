@@ -38,7 +38,7 @@ func on_destination_reached() -> void:
 		return
 
 	# Finish based on patrol laps, independent of the shopping lis
-	if route_progress.advance(route, false, patrol_laps):
+	if route_progress.advance(route, patrol_laps):
 		_go_to_waypoint()
 	else:
 		finish_shopping()
@@ -140,3 +140,7 @@ func _show_police_notice(suspect_player: CharacterBody3D, message: String) -> vo
 	var hud := suspect_player.get_node_or_null("../GameplayHUD") as GameplayHUD
 	if is_instance_valid(hud):
 		hud.show_police_notice(message)
+		
+
+func _start_store_visit() -> void:
+	_go_to_waypoint()

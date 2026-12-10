@@ -48,6 +48,7 @@ transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0.8989593, 0)
 shape = SubResource("CapsuleShape3D_kg2ys")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=49146654]
+path_desired_distance = 0.35
 
 [node name="ResourceManager" type="Node" parent="." unique_id=1804977897]
 script = ExtResource("9_thisk")

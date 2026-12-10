@@ -39,7 +39,6 @@ viewport_path = NodePath("inventory_display/SubViewport")
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 collision_layer = 256
 script = ExtResource("1_h8lsi")
-aisle_entry_distance = 5.0
 npc_models = Array[PackedScene]([ExtResource("2_3yocs"), ExtResource("3_bnc7v"), ExtResource("4_sahj0"), ExtResource("5_6nwff"), ExtResource("6_f4d2h"), ExtResource("7_7ly1x")])
 
 [node name="ModelHolder" type="Node3D" parent="." unique_id=120436372]
@@ -54,6 +53,7 @@ transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0.8989593, 0)
 shape = SubResource("CapsuleShape3D_kg2ys")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=49146654]
+path_desired_distance = 0.35
 
 [node name="ResourceManager" type="Node" parent="." unique_id=1804977897]
 script = ExtResource("3_2kv2r")

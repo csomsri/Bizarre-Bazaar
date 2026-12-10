@@ -64,6 +64,12 @@ func _on_body_entered(body: Node3D):
 		open_doors()
 
 
-func _on_body_exited(body: Node3D):
-	if body.is_in_group("entity"):
-		close_doors()
+func _on_body_exited(body: Node3D) -> void:
+	if not body.is_in_group("entity"):
+		return
+
+	for other_body in detection_area.get_overlapping_bodies():
+		if other_body != body and other_body.is_in_group("entity"):
+			return
+
+	close_doors()

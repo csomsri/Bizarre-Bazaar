@@ -38,15 +38,6 @@ func _run_robbery(suspect: CharacterBody3D) -> void:
 
 	start_fight(suspect)
 
-
 func end_fight() -> void:
-	super.end_fight()
-
 	is_robbing = false
-	legal_kill = false
-
-	if is_instance_valid(exit_approach):
-		go_to(exit_approach.global_position, State.WALKING_TO_EXIT)
-		return
-
-	go_to(exit_position.global_position, State.LEAVING)
+	super.end_fight()
