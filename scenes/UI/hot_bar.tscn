@@ -48,7 +48,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="SlotWrapper1/Slot1/VBoxContainer/ItemIcon" unique_id=353996574]
 own_world_3d = true
 handle_input_locally = false
-size = Vector2i(2, 2)
+size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -106,7 +106,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="SlotWrapper2/Slot2/VBoxContainer/ItemIcon" unique_id=1719202972]
 own_world_3d = true
 handle_input_locally = false
-size = Vector2i(2, 2)
+size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -164,7 +164,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="SlotWrapper3/Slot3/VBoxContainer/ItemIcon" unique_id=583328186]
 own_world_3d = true
 handle_input_locally = false
-size = Vector2i(2, 2)
+size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -222,7 +222,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="SlotWrapper4/Slot4/VBoxContainer/ItemIcon" unique_id=1930336815]
 own_world_3d = true
 handle_input_locally = false
-size = Vector2i(2, 2)
+size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -280,7 +280,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="SlotWrapper5/Slot5/VBoxContainer/ItemIcon" unique_id=1784764696]
 own_world_3d = true
 handle_input_locally = false
-size = Vector2i(2, 2)
+size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
 render_target_update_mode = 4

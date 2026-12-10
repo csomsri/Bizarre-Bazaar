@@ -10,7 +10,7 @@ var inventory: Inventory
 func _on_customer_health_changed(current_health: float) -> void:
 	health_bar.value = current_health
 	health_value.text = "%d / %d" % [int(current_health), resources.max_health]
-	
+	render_target_update_mode = SubViewport.UPDATE_ONCE
 	
 func update_hotbar() -> void:
 	for i in range(Inventory.MAX_SLOTS):
@@ -25,7 +25,7 @@ func update_hotbar() -> void:
 			item_quantity.text = str(inventory.items[item_id]) + "/15"
 		
 		update_hotbar_icon(i)
-
+	refresh_display()
 
 func update_hotbar_icon(slot_index: int) -> void:
 	var slot_wrapper = hotbar.get_child(slot_index)
@@ -33,11 +33,13 @@ func update_hotbar_icon(slot_index: int) -> void:
 	var viewport: SubViewport = slot.get_node("VBoxContainer/ItemIcon/SubViewport")
 	var preview_root: Node3D = viewport.get_node("PreviewRoot")
 	var camera: Camera3D = preview_root.get_node("Camera3D")
-	
+	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+
 	
 	# Remove previous preview
 	for child in preview_root.get_children():
 		if child is not Camera3D and child is not DirectionalLight3D:
+			preview_root.remove_child(child)
 			child.queue_free()
 	
 	var item_id = inventory.slots[slot_index]
@@ -58,7 +60,6 @@ func update_hotbar_icon(slot_index: int) -> void:
 			
 			# Scale Model
 			preview.scale = Vector3(0.15, 0.15, 0.15)
-			
 			# Find Mesh
 			var meshes = preview.find_children("*", "MeshInstance3D", true, false)
 			if meshes.size() == 0:
@@ -80,8 +81,10 @@ func update_hotbar_icon(slot_index: int) -> void:
 			camera.position = Vector3(distance * 0.8, distance * 0.8, distance * 1.2)
 			camera.look_at(Vector3.ZERO)
 			return
-
-
+	
+func refresh_display() -> void:
+	await RenderingServer.frame_post_draw
+	render_target_update_mode = SubViewport.UPDATE_ONCE
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if not resources.is_node_ready():

@@ -76,7 +76,7 @@ prompt_text = "Open Shop"
 interaction_target = NodePath("..")
 interaction_method = "_open_shop"
 
-[node name="StoreManager" parent="Terrain" index="27" unique_id=1100996459]
+[node name="StoreManager" parent="Terrain" index="26" unique_id=1100996459]
 stock_path = null
 
 [node name="meat_in_a_can" parent="Terrain/DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(981345624, 862730865, 1393077686) index="0" unique_id=2006240251]
@@ -94,31 +94,19 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 18.0
 [node name="choco_pie2" parent="Terrain/DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(981345624, 862730865, 1393077686) index="5" unique_id=630453674]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.749348, -0.17435054, 0)
 
-[node name="cookies" parent="Terrain/DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(981345624, 862730865, 1393077686) index="6" unique_id=252133351]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 43.64296, -0.17435074, 0.004155636)
-
-[node name="ketchup" parent="Terrain/DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(981345624, 862730865, 1393077686) index="8" unique_id=889183741]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 50.813274, -0.17435054, 0)
-
-[node name="ketchup2" parent="Terrain/DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(981345624, 862730865, 1393077686) index="9" unique_id=25808591]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 54.391747, -0.17435054, 0)
-
-[node name="mustard2" parent="Terrain/DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(981345624, 862730865, 1393077686) index="11" unique_id=2076245952]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 61.759106, -0.17435054, 0)
-
 [node name="row8" parent="Terrain/horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6" parent_id_path=PackedInt32Array(981345624, 1651284361, 1438528593, 1257259825) index="2" unique_id=631043426]
 transform = Transform3D(1.3113417e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113417e-07, -0.31606007, -0.1823207, 33.759575)
 
-[node name="stack_of_coffees" parent="Terrain" index="70" unique_id=1495088004]
+[node name="stack_of_coffees" parent="Terrain" index="54" unique_id=1495088004]
 script = null
 
-[node name="stack_of_coffees2" parent="Terrain" index="71" unique_id=1711819380]
+[node name="stack_of_coffees2" parent="Terrain" index="55" unique_id=1711819380]
 script = null
 
-[node name="stack_of_choco_cookies2" parent="Terrain" index="143" unique_id=2096359141]
+[node name="stack_of_choco_cookies2" parent="Terrain" index="121" unique_id=2096359141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.867762, 2.0509982, 51.97675)
 
-[node name="TrafficManager" parent="Terrain" index="184" unique_id=1783671933 node_paths=PackedStringArray("npc_spawner")]
+[node name="TrafficManager" parent="Terrain" index="156" unique_id=1783671933 node_paths=PackedStringArray("npc_spawner")]
 police_car_asset = ExtResource("5_oqp5c")
 npc_spawner = NodePath("../../Spawner")
 
@@ -174,7 +162,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.914658, 0.68370223, 5.7645
 script = ExtResource("2_7ikco")
 start_marker = NodePath("AisleStart")
 end_marker = NodePath("AisleEnd")
-shelves = [NodePath("../../Terrain/DoubleShelfRow2/ShelfRow/cookies"), NodePath("../../Terrain/DoubleShelfRow2/ShelfRow/cookies2"), NodePath("../../Terrain/DoubleShelfRow2/ShelfRow/ketchup"), NodePath("../../Terrain/DoubleShelfRow2/ShelfRow/ketchup2"), NodePath("../../Terrain/DoubleShelfRow2/ShelfRow/mustard"), NodePath("../../Terrain/DoubleShelfRow2/ShelfRow/mustard2")]
+shelves = [null, null, null, null, null, null]
 
 [node name="AisleStart" type="Marker3D" parent="Aisle/AisleD" unique_id=360254391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.148754, 0, 0)
@@ -187,7 +175,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.914658, 0.7308394, 14.9183
 script = ExtResource("2_7ikco")
 start_marker = NodePath("AisleStart")
 end_marker = NodePath("AisleEnd")
-shelves = [NodePath("../../Terrain/DoubleShelfRow2/ShelfRow2/oreos"), NodePath("../../Terrain/DoubleShelfRow2/ShelfRow2/oreos2"), NodePath("../../Terrain/DoubleShelfRow2/ShelfRow2/mint_oreos"), NodePath("../../Terrain/DoubleShelfRow2/ShelfRow2/mint_oreos2"), NodePath("../../Terrain/DoubleShelfRow2/ShelfRow2/crackers"), NodePath("../../Terrain/DoubleShelfRow2/ShelfRow2/crackers2")]
+shelves = [null, null, null, null, null, null]
 
 [node name="AisleStart" type="Marker3D" parent="Aisle/AisleE" unique_id=1254027295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0829086, 0, 0)
@@ -577,13 +565,6 @@ shape = SubResource("BoxShape3D_lvvxn")
 [editable path="Terrain/horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow3"]
 [editable path="Terrain/horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow5"]
 [editable path="Terrain/horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6"]
-[editable path="Terrain/produce_rows"]
-[editable path="Terrain/produce_rows/Fridge3"]
-[editable path="Terrain/produce_rows/Fridge4"]
-[editable path="Terrain/produce_rows/ShelfIce3"]
-[editable path="Terrain/produce_rows/ShelfIce3/Pivot/GlassDoor/Glass"]
-[editable path="Terrain/produce_rows/food_bunch"]
-[editable path="Terrain/christmas_tree_decorated"]
 [editable path="Terrain/LightManager/col_of_lights"]
 [editable path="Terrain/LightManager/col_of_lights/light"]
 [editable path="Terrain/LightManager/col_of_lights/light3"]

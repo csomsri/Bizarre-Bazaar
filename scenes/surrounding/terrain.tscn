@@ -25,38 +25,27 @@
 [ext_resource type="PackedScene" uid="uid://dbbrcoslu7ma3" path="res://assets/inside_store/CRT+Monitor.fbx" id="18_p4kim"]
 [ext_resource type="Script" uid="uid://bsgaccu07db6v" path="res://scripts/player_store/camera_moniter.gd" id="18_pxm62"]
 [ext_resource type="Script" uid="uid://duvj24nul82qf" path="res://scenes/surrounding/convex_mirror.gd" id="19_apva6"]
-[ext_resource type="PackedScene" uid="uid://bt2aec1frokcr" path="res://scenes/inside_store_scene/store_setup/horizontal_row_shelf.tscn" id="20_33h1p"]
 [ext_resource type="Shader" uid="uid://dyq1th4yx3jdv" path="res://scenes/surrounding/convex_mirror.gdshader" id="20_cqq2c"]
 [ext_resource type="PackedScene" uid="uid://bl77oklgtb70a" path="res://scenes/inside_store_scene/store_setup/horz_shelfs_comb.tscn" id="21_noi1k"]
 [ext_resource type="PackedScene" uid="uid://i0243iw06l10" path="res://scenes/inside_store_scene/store_setup/cashier_desk.tscn" id="23_lmnb8"]
 [ext_resource type="PackedScene" uid="uid://cwi6olnvoqjo7" path="res://scenes/inside_store_scene/store_setup/shelves/double_shelf_row_3.tscn" id="23_n45qf"]
 [ext_resource type="PackedScene" uid="uid://b4my1nukb54ly" path="res://scenes/cutscene/cs_mgr.tscn" id="24_csmgr"]
 [ext_resource type="PackedScene" uid="uid://d1forduxlmm6a" path="res://scenes/inside_store_scene/store_setup/shelves/double_shelf_row_2.tscn" id="24_noi1k"]
-[ext_resource type="PackedScene" uid="uid://n43wjlt3o0vv" path="res://assets/inside_store/decorations/ChristmassTree.fbx" id="24_qn42m"]
-[ext_resource type="PackedScene" uid="uid://bxc82ahjwau1j" path="res://scenes/surrounding/produce_rows.tscn" id="25_fw8jo"]
 [ext_resource type="Script" uid="uid://cop70o8f63bbi" path="res://scripts/store/stock/store_manager.gd" id="26_fpnhi"]
 [ext_resource type="PackedScene" uid="uid://b4mcfjpgqasmp" path="res://scenes/cutscene/clock.tscn" id="27_33h1p"]
-[ext_resource type="PackedScene" uid="uid://dhpykxlyuw2eg" path="res://scenes/inside_store_scene/store_setup/furniture_area.tscn" id="29_pakul"]
-[ext_resource type="PackedScene" uid="uid://22rskam8jatr" path="res://scenes/inside_store_scene/store_setup/shelves/camping_stuff_shelf.tscn" id="30_p3uv2"]
 [ext_resource type="PackedScene" uid="uid://q0aqanits6by" path="res://scenes/inside_store_scene/items_for_sale/col_of_some_items/col_of_lights.tscn" id="33_k5vog"]
 [ext_resource type="PackedScene" uid="uid://bulf42ba5082o" path="res://scenes/inside_store_scene/store_setup/row_lights_comb.tscn" id="34_fw8jo"]
 [ext_resource type="PackedScene" uid="uid://chefy6lm4w8k" path="res://scenes/inside_store_scene/Camera/camera_mount.tscn" id="35_fw8jo"]
 [ext_resource type="PackedScene" uid="uid://cqtcdnfhsqm0k" path="res://scenes/new_store.tscn" id="37_pl2k2"]
-[ext_resource type="PackedScene" uid="uid://dilukwdoniv3n" path="res://scenes/inside_store_scene/store_setup/camping_area.tscn" id="41_8xxp6"]
 [ext_resource type="PackedScene" uid="uid://fpvccxlapt6w" path="res://assets/inside_store/camping_supplies/FBX/SM_Apple.fbx" id="41_vfanf"]
 [ext_resource type="PackedScene" uid="uid://b7460r2p3kioh" path="res://scenes/cutscene/now_hiring_sign.tscn" id="42_val52"]
-[ext_resource type="PackedScene" uid="uid://c8yc6v2qogbl5" path="res://scenes/inside_store_scene/items_for_sale/row_cols_for_some/row_col_of_cartons.tscn" id="42_vfanf"]
 [ext_resource type="Script" uid="uid://cfbidppf5pmq7" path="res://scenes/surrounding/light_manager.gd" id="43_u5hqh"]
 [ext_resource type="PackedScene" uid="uid://csue5kxc8jhsd" path="res://scenes/inside_store_scene/phone/phone.tscn" id="43_vqydq"]
 [ext_resource type="AudioStream" uid="uid://dfmbqp2jb33f7" path="res://audio/Fnaf 1 Freddy music box with power outage sound_0_68.mp3" id="46_0pc0c"]
 [ext_resource type="PackedScene" uid="uid://bbbkhu0cac06v" path="res://scenes/inside_store_scene/breaker_box.tscn" id="46_yuj3j"]
 [ext_resource type="AudioStream" uid="uid://ce3g1g3ix43mh" path="res://audio/Fnaf Freddy Laugh!_0_5.mp3" id="47_pl2k2"]
-[ext_resource type="PackedScene" uid="uid://ctn7iv7x7cms6" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_pizzas.tscn" id="48_cvjss"]
-[ext_resource type="PackedScene" uid="uid://dpnh40pbpxqu3" path="res://assets/items/food/Burger.blend" id="49_dy2nq"]
-[ext_resource type="PackedScene" uid="uid://bhvp2y8nbjb2x" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_other_pizzas.tscn" id="50_xu8c3"]
 [ext_resource type="PackedScene" uid="uid://4v4r8hcskbhf" path="res://scenes/inside_store_scene/items_for_sale/individual items/black_coffee.tscn" id="51_1wh1l"]
 [ext_resource type="PackedScene" uid="uid://dx08aydasygse" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_coffees.tscn" id="52_h42ym"]
-[ext_resource type="PackedScene" uid="uid://dvdis7s4grywt" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_burgers_2.tscn" id="53_giu2w"]
 [ext_resource type="PackedScene" uid="uid://dx2wqhoyehhv2" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/shelf_of_radios.tscn" id="53_i0xrs"]
 [ext_resource type="PackedScene" uid="uid://dx6y5wed0crfh" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_radio_2.tscn" id="53_ofltw"]
 [ext_resource type="PackedScene" uid="uid://ciwv6aroyg62v" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_jerry_cans.tscn" id="54_xhgqh"]
@@ -83,57 +72,34 @@
 [ext_resource type="PackedScene" uid="uid://c1gjagmjuntep" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_coolers.tscn" id="65_cme4b"]
 [ext_resource type="PackedScene" uid="uid://cqt6p22ljo6hm" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_tea.tscn" id="66_c5qb7"]
 [ext_resource type="PackedScene" uid="uid://c7hkp8nrtx3c4" path="res://scenes/inside_store_scene/items_for_sale/individual items/chair_stool_2.tscn" id="66_t518t"]
-[ext_resource type="PackedScene" uid="uid://criddfrk6oj78" path="res://scenes/inside_store_scene/store_setup/christmas_tree_decorated.tscn" id="67_5wby1"]
 [ext_resource type="PackedScene" uid="uid://bkmxs7lw35ntj" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_cereal_1.tscn" id="67_cme4b"]
-[ext_resource type="PackedScene" uid="uid://lnf820b7dl0x" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_cereal_two (2).tscn" id="68_2cunl"]
 [ext_resource type="PackedScene" uid="uid://cg70nmclh648b" path="res://scenes/inside_store_scene/store_setup/light.tscn" id="68_b33ps"]
 [ext_resource type="PackedScene" uid="uid://drgumf8f0hhds" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_cooler_box_2.tscn" id="68_lfi6j"]
 [ext_resource type="PackedScene" uid="uid://bym27ss2hbt7p" path="res://scenes/inside_store_scene/items_for_sale/individual items/cereal_1.tscn" id="69_44e8i"]
-[ext_resource type="PackedScene" uid="uid://bgcen2qnlowp2" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_cereal_three.tscn" id="69_w58wy"]
-[ext_resource type="PackedScene" uid="uid://cd485540i4rub" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_nesquik.tscn" id="70_yuu6i"]
-[ext_resource type="PackedScene" uid="uid://pjexid0p3a4s" path="res://scenes/inside_store_scene/items_for_sale/individual items/cereal_two.tscn" id="71_ag43n"]
 [ext_resource type="PackedScene" uid="uid://gix0s4jl3ao5" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_log_benches.tscn" id="71_nddc1"]
-[ext_resource type="PackedScene" uid="uid://c6lxjvaa8jqlm" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_scooby_cereal.tscn" id="72_nddc1"]
 [ext_resource type="PackedScene" uid="uid://dxxmd15swigm7" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_couches.tscn" id="73_ign2b"]
-[ext_resource type="PackedScene" uid="uid://2qpodocdayao" path="res://scenes/inside_store_scene/items_for_sale/individual items/cereal_three.tscn" id="73_kug7w"]
 [ext_resource type="PackedScene" uid="uid://cbpag3t3nl52w" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_orange_tents.tscn" id="74_ljeee"]
 [ext_resource type="PackedScene" uid="uid://cy80ixclxesfv" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_chairs.tscn" id="75_4qs8r"]
-[ext_resource type="PackedScene" uid="uid://bpw655sgjsy1a" path="res://scenes/inside_store_scene/items_for_sale/individual items/nesquick.tscn" id="75_o5f6m"]
 [ext_resource type="PackedScene" uid="uid://dl6vxvf10cn7m" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_dining_tables.tscn" id="76_nuro3"]
-[ext_resource type="PackedScene" uid="uid://5i0u3mo0371r" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_mac_and_cheese.tscn" id="77_xu07i"]
-[ext_resource type="PackedScene" uid="uid://b5r8bw5mp1580" path="res://scenes/inside_store_scene/items_for_sale/individual items/scooby_food.tscn" id="78_kqtwr"]
-[ext_resource type="PackedScene" uid="uid://cw1ymspgrjorl" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_spaghetti.tscn" id="78_pqc8g"]
-[ext_resource type="PackedScene" uid="uid://ycly00pune68" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_spaghetti_in_a_can.tscn" id="79_i0hpd"]
 [ext_resource type="PackedScene" uid="uid://dmydvjjig8r5o" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_log_bench_2.tscn" id="79_j4fpx"]
-[ext_resource type="PackedScene" uid="uid://dsb2df531i00x" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_alfredo_pasta.tscn" id="80_om5ng"]
 [ext_resource type="PackedScene" uid="uid://b858lg6d3y56w" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_penne_pasta.tscn" id="81_nuro3"]
 [ext_resource type="PackedScene" uid="uid://c80hy3c166qoi" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_cup_of_noodles.tscn" id="82_xu07i"]
 [ext_resource type="PackedScene" uid="uid://ci7yd7e5ruavl" path="res://scenes/inside_store_scene/items_for_sale/individual items/couch_2.tscn" id="83_i5ojb"]
 [ext_resource type="PackedScene" uid="uid://bl4alhi4rt4pk" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_spicy_noodles.tscn" id="83_pqc8g"]
-[ext_resource type="PackedScene" uid="uid://dujaqsxeuvmjo" path="res://scenes/inside_store_scene/items_for_sale/individual items/mac_and_cheese.tscn" id="84_kqtwr"]
 [ext_resource type="PackedScene" uid="uid://b48rjqfxs53l3" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_ramen.tscn" id="84_om5ng"]
 [ext_resource type="PackedScene" uid="uid://cl7fsbf22p8cu" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_noodles.tscn" id="85_6xwda"]
 [ext_resource type="PackedScene" uid="uid://bmjf5a6tml1kx" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_tent_orange_2.tscn" id="85_h5qie"]
-[ext_resource type="PackedScene" uid="uid://bljitksr4qn8k" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_mustard.tscn" id="86_83ga0"]
-[ext_resource type="PackedScene" uid="uid://b2fk1f70dvubv" path="res://scenes/inside_store_scene/items_for_sale/individual items/spaghetti.tscn" id="86_wej3r"]
-[ext_resource type="PackedScene" uid="uid://cic80edv0wmho" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_ketchup.tscn" id="87_t3fjy"]
 [ext_resource type="PackedScene" uid="uid://d1vr3q5e1dbl4" path="res://scenes/inside_store_scene/items_for_sale/individual items/chair_b_2.tscn" id="87_v85u3"]
-[ext_resource type="PackedScene" uid="uid://cfid4sov1n20f" path="res://scenes/inside_store_scene/items_for_sale/individual items/spaghetti_in_a_can.tscn" id="88_erva6"]
-[ext_resource type="PackedScene" uid="uid://b4f1p83knlbf8" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_cookies.tscn" id="88_t3fjy"]
 [ext_resource type="PackedScene" uid="uid://bmyxe3nxc1lqg" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_choco_cookies.tscn" id="89_plhhj"]
 [ext_resource type="PackedScene" uid="uid://d0tlclpxrtjvh" path="res://scenes/inside_store_scene/items_for_sale/individual items/table_medium_long_2.tscn" id="89_viimb"]
 [ext_resource type="PackedScene" uid="uid://cw8v1cvo7tayr" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_beans.tscn" id="90_jdrrb"]
-[ext_resource type="PackedScene" uid="uid://bthmsue2ishf5" path="res://scenes/inside_store_scene/items_for_sale/individual items/alfredo_pasta.tscn" id="90_tlwt4"]
 [ext_resource type="PackedScene" uid="uid://0tcmvttwkgkk" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_meat_in_a_can.tscn" id="91_o1bpf"]
 [ext_resource type="PackedScene" uid="uid://d1iakxabefhk6" path="res://scenes/inside_store_scene/items_for_sale/individual items/penne_pasta.tscn" id="92_0qxf2"]
 [ext_resource type="PackedScene" uid="uid://b7ra1e8qubmnr" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_pinapple_in_a_can.tscn" id="92_g5cwk"]
 [ext_resource type="PackedScene" uid="uid://cqwyx33sy57iq" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_sardines.tscn" id="93_an363"]
 [ext_resource type="PackedScene" uid="uid://c15vkikysfrw7" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_tuna.tscn" id="94_57ctj"]
 [ext_resource type="PackedScene" uid="uid://ba4bf16htdfey" path="res://scenes/inside_store_scene/items_for_sale/individual items/cup_of_noodles.tscn" id="94_h70ph"]
-[ext_resource type="PackedScene" uid="uid://dxyetfxoc4qyv" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_oreo.tscn" id="95_4lbus"]
-[ext_resource type="PackedScene" uid="uid://bfy8blfdfft37" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_mint_oreo.tscn" id="96_fpnhi"]
 [ext_resource type="PackedScene" uid="uid://cfgkry41pkmkj" path="res://scenes/inside_store_scene/items_for_sale/individual items/spicy_noodles.tscn" id="96_sfb2u"]
-[ext_resource type="PackedScene" uid="uid://dhg2qdb15g66s" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_crackers.tscn" id="97_an363"]
 [ext_resource type="PackedScene" uid="uid://b6x5hk0sns4qe" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_chest.tscn" id="98_4lbus"]
 [ext_resource type="PackedScene" uid="uid://ch2ylt1lr1dh1" path="res://scenes/inside_store_scene/items_for_sale/individual items/ramen.tscn" id="98_lyv7v"]
 [ext_resource type="PackedScene" uid="uid://0asoecimfmy1" path="res://scenes/inside_store_scene/items_for_sale/stack_or_shelf_of_items/stack_of_folding_chairs.tscn" id="99_4lbus"]
@@ -142,11 +108,8 @@
 [ext_resource type="PackedScene" uid="uid://chbgr7rxv3euw" path="res://scenes/outside_store/street_light.tscn" id="101_riju0"]
 [ext_resource type="PackedScene" uid="uid://bspjoitxkw2lo" path="res://scenes/outside_store/traffic_manager.tscn" id="102_7jib5"]
 [ext_resource type="Script" uid="uid://bfgubwhwi4600" path="res://scripts/characters/inventory.gd" id="102_j8hel"]
-[ext_resource type="PackedScene" uid="uid://b11f0h8wn8n3t" path="res://scenes/inside_store_scene/items_for_sale/individual items/mustard.tscn" id="102_xlmba"]
 [ext_resource type="PackedScene" uid="uid://drpdscq57ok6a" path="res://scenes/UI/InventoryInterface.tscn" id="103_75s2x"]
-[ext_resource type="PackedScene" uid="uid://6tnmfdnh2hxi" path="res://scenes/inside_store_scene/items_for_sale/individual items/ketchup.tscn" id="104_gn52n"]
 [ext_resource type="PackedScene" uid="uid://cvk2asihb27id" path="res://scenes/inside_store_scene/items_for_sale/individual items/beans.tscn" id="106_eewc5"]
-[ext_resource type="PackedScene" uid="uid://bxuwudqjgoxpb" path="res://scenes/inside_store_scene/items_for_sale/individual items/cookies.tscn" id="106_hrdvp"]
 [ext_resource type="PackedScene" uid="uid://ufxfqo66ksqo" path="res://assets/surrounding/Roads/fbx/Road2_T.fbx" id="107_8hxaa"]
 [ext_resource type="PackedScene" uid="uid://6wdjsj4yct8q" path="res://scenes/inside_store_scene/items_for_sale/individual items/meat_in_a_can.tscn" id="107_yrber"]
 [ext_resource type="PackedScene" uid="uid://btetp3w4rpy4t" path="res://scenes/inside_store_scene/items_for_sale/individual items/choco_cookies.tscn" id="108_6m31v"]
@@ -155,10 +118,7 @@
 [ext_resource type="PackedScene" uid="uid://83br3aksqrk8" path="res://assets/surrounding/Roads/fbx/Road1_Curve3.fbx" id="113_kug7w"]
 [ext_resource type="PackedScene" uid="uid://hahs3u024g2p" path="res://scenes/inside_store_scene/items_for_sale/individual items/pinapple_in_a_can.tscn" id="114_ces13"]
 [ext_resource type="PackedScene" uid="uid://b4e1ln8u0uiaw" path="res://scenes/inside_store_scene/items_for_sale/individual items/sardines.tscn" id="116_ilcr7"]
-[ext_resource type="PackedScene" uid="uid://biy7ggah48a3a" path="res://scenes/inside_store_scene/items_for_sale/individual items/oreo.tscn" id="117_6m31v"]
-[ext_resource type="PackedScene" uid="uid://bjdvfft6ctbyb" path="res://scenes/inside_store_scene/items_for_sale/individual items/mint_oreo.tscn" id="118_hrdvp"]
 [ext_resource type="PackedScene" uid="uid://b08j87bgotrp" path="res://scenes/inside_store_scene/items_for_sale/individual items/tuna.tscn" id="118_jkhig"]
-[ext_resource type="PackedScene" uid="uid://c2r65hawofltj" path="res://scenes/inside_store_scene/items_for_sale/individual items/cracker.tscn" id="119_gn52n"]
 [ext_resource type="PackedScene" uid="uid://ckor6qs1sgyjx" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_folding_chair_2.tscn" id="127_u3xoj"]
 [ext_resource type="PackedScene" uid="uid://cdw1ujjrv242q" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_wooden_chest_2.tscn" id="133_ofltw"]
 
@@ -358,7 +318,7 @@ mesh = SubResource("PlaneMesh_6sknb")
 [node name="Player2" parent="." unique_id=802949538 groups=["entity", "player"] instance=ExtResource("1_rbuof")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.327927, 0.38915682, 1.3870258)
 
-[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1783603034) index="0" unique_id=1419184622]
+[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 406184878) index="0" unique_id=1278738672]
 bones/6/rotation = Quaternion(0.03068587, 1.4249504e-06, -5.1671916e-09, 0.9995291)
 bones/7/rotation = Quaternion(-0.024510862, -0.00027539264, 0.00012030272, 0.99969953)
 bones/32/rotation = Quaternion(-0.62687266, -0.30753386, -0.43937656, 0.5651565)
@@ -563,7 +523,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.314393, 0.045807242, -9.7
 [node name="Dumpster3" parent="." unique_id=161248319 instance=ExtResource("16_h2q0o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136.259, 0, 14.52387)
 
-[node name="Light" parent="Dumpster3" index="5" unique_id=11409620]
+[node name="Light" parent="Dumpster3" index="5" unique_id=15390148]
 visible = false
 
 [node name="Camera System" type="Area3D" parent="." unique_id=1320865165]
@@ -703,13 +663,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.099998474)
 fov = 100.0
 far = 38.08
 
-[node name="GunShelf" parent="." unique_id=1442635579 instance=ExtResource("20_33h1p")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.880154, 0, 36.754257)
-
 [node name="StoreManager" type="Node3D" parent="." unique_id=1100996459 node_paths=PackedStringArray("shelves")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.015595436, 0, -1.176163)
 script = ExtResource("26_fpnhi")
-shelves = [NodePath("../DoubleShelfRow3/ShelfRow/tea"), NodePath("../DoubleShelfRow3/ShelfRow/tea2"), NodePath("../DoubleShelfRow3/ShelfRow/coffee_three"), NodePath("../DoubleShelfRow3/ShelfRow/coffee_three2"), NodePath("../DoubleShelfRow3/ShelfRow/coffee_two"), NodePath("../DoubleShelfRow3/ShelfRow/coffee_two2"), NodePath("../DoubleShelfRow3/ShelfRow/coffee"), NodePath("../DoubleShelfRow3/ShelfRow/coffee2"), NodePath("../DoubleShelfRow3/ShelfRow/froot_loops"), NodePath("../DoubleShelfRow3/ShelfRow/froot_loops2"), NodePath("../DoubleShelfRow3/ShelfRow/frosted_flakes"), NodePath("../DoubleShelfRow3/ShelfRow/frosted_flakes2"), NodePath("../DoubleShelfRow3/ShelfRow/corn_flakes"), NodePath("../DoubleShelfRow3/ShelfRow/corn_flakes2"), NodePath("../DoubleShelfRow3/ShelfRow/nesquik"), NodePath("../DoubleShelfRow3/ShelfRow/nesquik2"), NodePath("../DoubleShelfRow3/ShelfRow/scooby_food"), NodePath("../DoubleShelfRow3/ShelfRow/scooby_food2"), NodePath("../DoubleShelfRow3/ShelfRow2/mac_and_cheese"), NodePath("../DoubleShelfRow3/ShelfRow2/mac_and_cheese2"), NodePath("../DoubleShelfRow3/ShelfRow2/spaghetti"), NodePath("../DoubleShelfRow3/ShelfRow2/spaghetti2"), NodePath("../DoubleShelfRow3/ShelfRow2/spaghetti_in_a_can"), NodePath("../DoubleShelfRow3/ShelfRow2/spaghetti_in_a_can2"), NodePath("../DoubleShelfRow3/ShelfRow2/alfredo_pasta"), NodePath("../DoubleShelfRow3/ShelfRow2/alfredo_pasta2"), NodePath("../DoubleShelfRow3/ShelfRow2/penne_pasta"), NodePath("../DoubleShelfRow3/ShelfRow2/penne_pasta2"), NodePath("../DoubleShelfRow3/ShelfRow2/cup_of_noodles"), NodePath("../DoubleShelfRow3/ShelfRow2/cup_of_noodles2"), NodePath("../DoubleShelfRow3/ShelfRow2/spicy_noodles"), NodePath("../DoubleShelfRow3/ShelfRow2/spicy_noodles2"), NodePath("../DoubleShelfRow3/ShelfRow2/ramen"), NodePath("../DoubleShelfRow3/ShelfRow2/ramen2"), NodePath("../DoubleShelfRow3/ShelfRow2/noodles"), NodePath("../DoubleShelfRow3/ShelfRow2/noodles2"), NodePath("../DoubleShelfRow2/ShelfRow/meat_in_a_can"), NodePath("../DoubleShelfRow2/ShelfRow/meat_in_a_can2"), NodePath("../DoubleShelfRow2/ShelfRow/beans"), NodePath("../DoubleShelfRow2/ShelfRow/beans2"), NodePath("../DoubleShelfRow2/ShelfRow/choco_pie"), NodePath("../DoubleShelfRow2/ShelfRow/choco_pie2"), NodePath("../DoubleShelfRow2/ShelfRow/cookies"), NodePath("../DoubleShelfRow2/ShelfRow/cookies2"), NodePath("../DoubleShelfRow2/ShelfRow/ketchup"), NodePath("../DoubleShelfRow2/ShelfRow/ketchup2"), NodePath("../DoubleShelfRow2/ShelfRow/mustard"), NodePath("../DoubleShelfRow2/ShelfRow/mustard2"), NodePath("../DoubleShelfRow2/ShelfRow2/crackers"), NodePath("../DoubleShelfRow2/ShelfRow2/crackers2"), NodePath("../DoubleShelfRow2/ShelfRow2/mint_oreos"), NodePath("../DoubleShelfRow2/ShelfRow2/mint_oreos2"), NodePath("../DoubleShelfRow2/ShelfRow2/oreos"), NodePath("../DoubleShelfRow2/ShelfRow2/oreos2"), NodePath("../DoubleShelfRow2/ShelfRow2/tuna"), NodePath("../DoubleShelfRow2/ShelfRow2/tuna2"), NodePath("../DoubleShelfRow2/ShelfRow2/sardines"), NodePath("../DoubleShelfRow2/ShelfRow2/sardines2"), NodePath("../DoubleShelfRow2/ShelfRow2/pineapple"), NodePath("../DoubleShelfRow2/ShelfRow2/pineapple2"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow5/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow5/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow5/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow2/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow2/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow2/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow4/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow4/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow4/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow3/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow3/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow3/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow3/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow3/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow3/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow4/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow4/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow4/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow2/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow2/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow2/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow5/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow5/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow5/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow6/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow6/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow6/row4")]
+shelves = [NodePath("../DoubleShelfRow3/ShelfRow/tea"), NodePath("../DoubleShelfRow3/ShelfRow/tea2"), NodePath("../DoubleShelfRow3/ShelfRow/coffee_three"), NodePath("../DoubleShelfRow3/ShelfRow/coffee_three2"), NodePath("../DoubleShelfRow3/ShelfRow/coffee_two"), NodePath("../DoubleShelfRow3/ShelfRow/coffee_two2"), NodePath("../DoubleShelfRow3/ShelfRow/coffee"), NodePath("../DoubleShelfRow3/ShelfRow/coffee2"), NodePath("../DoubleShelfRow3/ShelfRow/froot_loops"), NodePath("../DoubleShelfRow3/ShelfRow/froot_loops2"), null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, NodePath("../DoubleShelfRow3/ShelfRow2/penne_pasta"), NodePath("../DoubleShelfRow3/ShelfRow2/penne_pasta2"), NodePath("../DoubleShelfRow3/ShelfRow2/cup_of_noodles"), NodePath("../DoubleShelfRow3/ShelfRow2/cup_of_noodles2"), NodePath("../DoubleShelfRow3/ShelfRow2/spicy_noodles"), NodePath("../DoubleShelfRow3/ShelfRow2/spicy_noodles2"), NodePath("../DoubleShelfRow3/ShelfRow2/ramen"), NodePath("../DoubleShelfRow3/ShelfRow2/ramen2"), NodePath("../DoubleShelfRow3/ShelfRow2/noodles"), NodePath("../DoubleShelfRow3/ShelfRow2/noodles2"), NodePath("../DoubleShelfRow2/ShelfRow/meat_in_a_can"), NodePath("../DoubleShelfRow2/ShelfRow/meat_in_a_can2"), NodePath("../DoubleShelfRow2/ShelfRow/beans"), NodePath("../DoubleShelfRow2/ShelfRow/beans2"), NodePath("../DoubleShelfRow2/ShelfRow/choco_pie"), NodePath("../DoubleShelfRow2/ShelfRow/choco_pie2"), NodePath("../DoubleShelfRow2/ShelfRow2/tuna"), NodePath("../DoubleShelfRow2/ShelfRow2/tuna2"), NodePath("../DoubleShelfRow2/ShelfRow2/sardines"), NodePath("../DoubleShelfRow2/ShelfRow2/sardines2"), NodePath("../DoubleShelfRow2/ShelfRow2/pineapple"), NodePath("../DoubleShelfRow2/ShelfRow2/pineapple2"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow5/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow5/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow5/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow2/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow2/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow2/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow4/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow4/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow4/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow3/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow3/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow3/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow3/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow3/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow3/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow4/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow4/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow4/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow2/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow2/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow2/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow5/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow5/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow5/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow/row4"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow6/row8"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow6/row7"), NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow6/row4")]
 
 [node name="DoubleShelfRow3" parent="." unique_id=1520719494 instance=ExtResource("23_n45qf")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.015595436, 0, -1.176163)
@@ -745,90 +702,34 @@ item_id = "fruit_loops"
 shelf_id = 10
 item_id = "fruit_loops"
 
-[node name="frosted_flakes" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="10" unique_id=1813397354]
-shelf_id = 11
-item_id = "frosted_flakes"
-
-[node name="frosted_flakes2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="11" unique_id=2041054160]
-shelf_id = 12
-item_id = "frosted_flakes"
-
-[node name="corn_flakes" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="12" unique_id=1466168711]
-shelf_id = 13
-item_id = "corn_flakes"
-
-[node name="corn_flakes2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="13" unique_id=2020816821]
-shelf_id = 14
-item_id = "corn_flakes"
-
-[node name="nesquik" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="14" unique_id=1884451478]
-shelf_id = 15
-item_id = "nesquik"
-
-[node name="nesquik2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="15" unique_id=2128002848]
-shelf_id = 16
-item_id = "nesquik"
-
-[node name="scooby_food" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="16" unique_id=1831510149]
-shelf_id = 17
-item_id = "scooby_food"
-
-[node name="scooby_food2" parent="DoubleShelfRow3/ShelfRow" parent_id_path=PackedInt32Array(1520719494, 402206140) index="17" unique_id=876477015]
-shelf_id = 18
-item_id = "scooby_food"
-
-[node name="mac_and_cheese" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="0" unique_id=1595471506]
-shelf_id = 19
-
-[node name="mac_and_cheese2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="1" unique_id=1451476866]
-shelf_id = 20
-
-[node name="spaghetti" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="2" unique_id=971536541]
-shelf_id = 21
-
-[node name="spaghetti2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="3" unique_id=311171010]
-shelf_id = 22
-
-[node name="spaghetti_in_a_can" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="4" unique_id=1013724157]
-shelf_id = 23
-
-[node name="spaghetti_in_a_can2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="5" unique_id=1322518113]
-shelf_id = 24
-
-[node name="alfredo_pasta" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="6" unique_id=1643767201]
-shelf_id = 25
-
-[node name="alfredo_pasta2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="7" unique_id=1251413469]
-shelf_id = 26
-
-[node name="penne_pasta" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="8" unique_id=1371974505]
+[node name="penne_pasta" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="0" unique_id=1371974505]
 shelf_id = 27
 
-[node name="penne_pasta2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="9" unique_id=630000680]
+[node name="penne_pasta2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="1" unique_id=630000680]
 shelf_id = 28
 
-[node name="cup_of_noodles" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="10" unique_id=415898408]
+[node name="cup_of_noodles" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="2" unique_id=415898408]
 shelf_id = 29
 
-[node name="cup_of_noodles2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="11" unique_id=20437876]
+[node name="cup_of_noodles2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="3" unique_id=20437876]
 shelf_id = 30
 
-[node name="spicy_noodles" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="12" unique_id=724574861]
+[node name="spicy_noodles" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="4" unique_id=724574861]
 shelf_id = 31
 
-[node name="spicy_noodles2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="13" unique_id=1112868341]
+[node name="spicy_noodles2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="5" unique_id=1112868341]
 shelf_id = 32
 
-[node name="ramen" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="14" unique_id=2047071831]
+[node name="ramen" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="6" unique_id=2047071831]
 shelf_id = 33
 
-[node name="ramen2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="15" unique_id=694008140]
+[node name="ramen2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="7" unique_id=694008140]
 shelf_id = 34
 
-[node name="noodles" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="16" unique_id=1400150518]
+[node name="noodles" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="8" unique_id=1400150518]
 shelf_id = 35
 
-[node name="noodles2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="17" unique_id=1333227358]
+[node name="noodles2" parent="DoubleShelfRow3/ShelfRow2" parent_id_path=PackedInt32Array(1520719494, 1584364953) index="9" unique_id=1333227358]
 shelf_id = 36
 
 [node name="DoubleShelfRow2" parent="." unique_id=862730865 instance=ExtResource("24_noi1k")]
@@ -852,58 +753,22 @@ shelf_id = 41
 [node name="choco_pie2" parent="DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(862730865, 1393077686) index="5" unique_id=630453674]
 shelf_id = 42
 
-[node name="cookies" parent="DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(862730865, 1393077686) index="6" unique_id=252133351]
-shelf_id = 43
-
-[node name="cookies2" parent="DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(862730865, 1393077686) index="7" unique_id=1639790530]
-shelf_id = 44
-
-[node name="ketchup" parent="DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(862730865, 1393077686) index="8" unique_id=889183741]
-shelf_id = 45
-
-[node name="ketchup2" parent="DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(862730865, 1393077686) index="9" unique_id=25808591]
-shelf_id = 46
-
-[node name="mustard" parent="DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(862730865, 1393077686) index="10" unique_id=1299921292]
-shelf_id = 47
-
-[node name="mustard2" parent="DoubleShelfRow2/ShelfRow" parent_id_path=PackedInt32Array(862730865, 1393077686) index="11" unique_id=2076245952]
-shelf_id = 48
-
-[node name="crackers" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="0" unique_id=2112552850]
-shelf_id = 49
-
-[node name="crackers2" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="1" unique_id=638174112]
-shelf_id = 50
-
-[node name="mint_oreos" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="2" unique_id=83498123]
-shelf_id = 51
-
-[node name="mint_oreos2" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="3" unique_id=630561040]
-shelf_id = 52
-
-[node name="oreos" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="4" unique_id=750619807]
-shelf_id = 53
-
-[node name="oreos2" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="5" unique_id=268501673]
-shelf_id = 54
-
-[node name="tuna" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="6" unique_id=1416824858]
+[node name="tuna" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="0" unique_id=1416824858]
 shelf_id = 55
 
-[node name="tuna2" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="7" unique_id=326694339]
+[node name="tuna2" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="1" unique_id=326694339]
 shelf_id = 56
 
-[node name="sardines" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="8" unique_id=336966868]
+[node name="sardines" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="2" unique_id=336966868]
 shelf_id = 57
 
-[node name="sardines2" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="9" unique_id=1563912127]
+[node name="sardines2" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="3" unique_id=1563912127]
 shelf_id = 58
 
-[node name="pineapple" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="10" unique_id=209984287]
+[node name="pineapple" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="4" unique_id=209984287]
 shelf_id = 60
 
-[node name="pineapple2" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="11" unique_id=350422631]
+[node name="pineapple2" parent="DoubleShelfRow2/ShelfRow2" parent_id_path=PackedInt32Array(862730865, 257862769) index="5" unique_id=350422631]
 shelf_id = 59
 
 [node name="horz_shelfs_comb" parent="." unique_id=1651284361 instance=ExtResource("21_noi1k")]
@@ -1017,40 +882,6 @@ shelf_id = 62
 [node name="row8" parent="horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6" parent_id_path=PackedInt32Array(1651284361, 1438528593, 1257259825) index="2" unique_id=631043426]
 shelf_id = 61
 
-[node name="produce_rows" parent="." unique_id=1065047786 instance=ExtResource("25_fw8jo")]
-transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 76.752, 0, 44.608025)
-
-[node name="ShelfPizza5" parent="produce_rows" index="0" unique_id=1751323588]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 17.832233, 0.12588239, 64.626686)
-
-[node name="ShelfPizza6" parent="produce_rows" index="1" unique_id=1108128201]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.438671, 0.12588239, 64.626686)
-
-[node name="ShelfPizza9" parent="produce_rows" index="2" unique_id=1261628438]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 28.610626, 0.12588239, 64.626686)
-
-[node name="ShelfPizza10" parent="produce_rows" index="5" unique_id=184906330]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 23.217064, 0.12588239, 64.626686)
-
-[node name="ShelfPizza7" parent="produce_rows" index="6" unique_id=216506456]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.0556602, 0.12588239, 64.626686)
-
-[node name="ShelfPizza8" parent="produce_rows" index="7" unique_id=202812741]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.6620979, 0.12588239, 64.626686)
-
-[node name="ShelfIce4" parent="produce_rows" index="13" unique_id=802588534]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.412193, 0.5160905, 64.564384)
-
-[node name="ShelfIce3" parent="produce_rows" index="14" unique_id=526901822]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.718567, 0.5160905, 64.564384)
-
-[node name="CollisionShape3D" parent="produce_rows/ShelfIce3/Area3D" parent_id_path=PackedInt32Array(1065047786, 526901822, 561215578) index="0" unique_id=1524738315]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07786298, 0.19056582, -0.015214443)
-
-[node name="food_bunch" parent="produce_rows" index="15" unique_id=656483919]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00031280518, 0, -2069.57)
-visible = false
-
 [node name="CashierDesk" parent="." unique_id=1946154512 instance=ExtResource("23_lmnb8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.269634, 0.5677569, -15.565404)
 
@@ -1124,26 +955,8 @@ curve = SubResource("Curve3D_vqsrt")
 [node name="PathFollow3D" type="PathFollow3D" parent="ExitWalkPath3" unique_id=1523375900]
 transform = Transform3D(-0.086480744, 0, 0.99625343, 0, 0.99999994, 0, -0.99625355, 0, -0.08648074, 1.47, 2.18, -10.861)
 
-[node name="CashierDesk2" parent="." unique_id=1114712716 instance=ExtResource("23_lmnb8")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 76.39138, 0.56941295, 30.693718)
-
 [node name="NewLevel2" parent="." unique_id=1950399335 instance=ExtResource("37_pl2k2")]
 transform = Transform3D(-1, -5.594744e-05, 3.491517e-05, -5.5947436e-05, 1, 3.056422e-05, -3.491517e-05, 3.0564217e-05, -1, 49.482, -0.16, 22.25)
-
-[node name="ChristmassTree" parent="." unique_id=209154362 instance=ExtResource("24_qn42m")]
-transform = Transform3D(2.8003762, 0, 0, 0, 2.8003762, 0, 0, 0, 2.8003762, 89.05541, 0.023333002, -19.408237)
-
-[node name="furniture_area" parent="." unique_id=1898661078 instance=ExtResource("29_pakul")]
-transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 49.58568, -0.17730184, 22.19178)
-
-[node name="camping_stuff_shelf" parent="." unique_id=988360752 instance=ExtResource("30_p3uv2")]
-transform = Transform3D(-1.3, 0, 1.9629454e-07, 0, 1.3, 0, -1.9629454e-07, 0, -1.3, 47.04538, -0.17730184, 19.707142)
-
-[node name="camping_area" parent="." unique_id=199306502 instance=ExtResource("41_8xxp6")]
-visible = true
-
-[node name="christmas_tree_decorated" parent="." unique_id=2016386931 instance=ExtResource("67_5wby1")]
-transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 41.66202, 0.005000769, 11.345699)
 
 [node name="LightManager" type="Node3D" parent="." unique_id=1276407630]
 script = ExtResource("43_u5hqh")
@@ -1392,267 +1205,6 @@ transform = Transform3D(-0.75, 0, -1.13246855e-07, 0, 0.75, 0, 1.13246855e-07, 0
 [node name="SM_Apple" parent="." unique_id=430434701 instance=ExtResource("41_vfanf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.446503, 0.004999995, -18.810654)
 
-[node name="row_col_stack_of_cartons" type="Node3D" parent="." unique_id=1248636145]
-transform = Transform3D(-4.371139e-09, 0, -0.1, 0, 0.1, 0, 0.1, 0, -4.371139e-09, 33.20294, 2.2559905, -20.233778)
-
-[node name="row_col_of_cartons4" parent="row_col_stack_of_cartons" unique_id=1206083158 instance=ExtResource("42_vfanf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.355277, 0)
-
-[node name="row_col_of_cartons2" parent="row_col_stack_of_cartons" unique_id=204838820 instance=ExtResource("42_vfanf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.3040047, 0)
-
-[node name="row_col_of_cartons" parent="row_col_stack_of_cartons" unique_id=1506231402 instance=ExtResource("42_vfanf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="row_col_of_cartons3" parent="row_col_stack_of_cartons" unique_id=679923999 instance=ExtResource("42_vfanf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.7833233, 0)
-
-[node name="row_col_stack_of_cartons2" type="Node3D" parent="." unique_id=1230890084]
-transform = Transform3D(-4.371139e-09, 0, -0.1, 0, 0.1, 0, 0.1, 0, -4.371139e-09, 36.269844, 2.2559905, -20.233778)
-
-[node name="row_col_of_cartons4" parent="row_col_stack_of_cartons2" unique_id=543893742 instance=ExtResource("42_vfanf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.355277, 0)
-
-[node name="row_col_of_cartons2" parent="row_col_stack_of_cartons2" unique_id=866017167 instance=ExtResource("42_vfanf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.3040047, 0)
-
-[node name="row_col_of_cartons" parent="row_col_stack_of_cartons2" unique_id=2058944504 instance=ExtResource("42_vfanf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="row_col_of_cartons3" parent="row_col_stack_of_cartons2" unique_id=253874413 instance=ExtResource("42_vfanf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.7833233, 0)
-
-[node name="stack_of_pizzas" parent="." unique_id=1071688775 instance=ExtResource("48_cvjss")]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 25.143206, 0.09976652, -20.40174)
-
-[node name="stack_of_pizzas2" parent="." unique_id=512535978 instance=ExtResource("48_cvjss")]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 23.15112, 0.09976652, -20.40174)
-
-[node name="stack_of_burgers" type="Node3D" parent="." unique_id=2099535076]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 39.90792, 0.8533454, -20.29861)
-
-[node name="row_cols_of_burgers4" type="Node3D" parent="stack_of_burgers" unique_id=1328265072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 37.267235, 0)
-
-[node name="row_of_burgers" type="Node3D" parent="stack_of_burgers/row_cols_of_burgers4" unique_id=34170979]
-
-[node name="Burger4" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers" unique_id=1179369471 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers" unique_id=1943406131 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers" unique_id=1279907007 instance=ExtResource("49_dy2nq")]
-
-[node name="Burger5" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers" unique_id=1712423411 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers" unique_id=1401848447 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers2" type="Node3D" parent="stack_of_burgers/row_cols_of_burgers4" unique_id=1022889815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.36557)
-
-[node name="Burger4" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers2" unique_id=488002360 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers2" unique_id=205401591 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers2" unique_id=317309547 instance=ExtResource("49_dy2nq")]
-
-[node name="Burger5" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers2" unique_id=660419465 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers2" unique_id=976161165 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers3" type="Node3D" parent="stack_of_burgers/row_cols_of_burgers4" unique_id=1006212662]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.838959)
-
-[node name="Burger4" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers3" unique_id=237772172 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers3" unique_id=555220266 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers3" unique_id=1997274836 instance=ExtResource("49_dy2nq")]
-
-[node name="Burger5" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers3" unique_id=384055306 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="stack_of_burgers/row_cols_of_burgers4/row_of_burgers3" unique_id=2116294027 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_cols_of_burgers" type="Node3D" parent="stack_of_burgers" unique_id=55949691]
-
-[node name="row_of_burgers" type="Node3D" parent="stack_of_burgers/row_cols_of_burgers" unique_id=1560415041]
-
-[node name="Burger4" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers" unique_id=918416389 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers" unique_id=1248960378 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers" unique_id=508870327 instance=ExtResource("49_dy2nq")]
-
-[node name="Burger5" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers" unique_id=569963158 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers" unique_id=1453991380 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers2" type="Node3D" parent="stack_of_burgers/row_cols_of_burgers" unique_id=1215595092]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.36557)
-
-[node name="Burger4" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers2" unique_id=956926136 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers2" unique_id=99385329 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers2" unique_id=1596596048 instance=ExtResource("49_dy2nq")]
-
-[node name="Burger5" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers2" unique_id=354311848 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers2" unique_id=1377633853 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers3" type="Node3D" parent="stack_of_burgers/row_cols_of_burgers" unique_id=1602752368]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.838959)
-
-[node name="Burger4" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers3" unique_id=449302999 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers3" unique_id=239850303 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers3" unique_id=1652150931 instance=ExtResource("49_dy2nq")]
-
-[node name="Burger5" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers3" unique_id=323279625 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="stack_of_burgers/row_cols_of_burgers/row_of_burgers3" unique_id=1172437474 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_cols_of_burgers2" type="Node3D" parent="stack_of_burgers" unique_id=1990359227]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.234938, 0)
-
-[node name="row_of_burgers" type="Node3D" parent="stack_of_burgers/row_cols_of_burgers2" unique_id=1483952325]
-
-[node name="Burger4" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers" unique_id=255349749 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers" unique_id=292876168 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers" unique_id=1696713017 instance=ExtResource("49_dy2nq")]
-
-[node name="Burger5" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers" unique_id=161014931 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers" unique_id=1814731569 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers2" type="Node3D" parent="stack_of_burgers/row_cols_of_burgers2" unique_id=1672944748]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.36557)
-
-[node name="Burger4" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers2" unique_id=1701731818 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers2" unique_id=742554491 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers2" unique_id=439998545 instance=ExtResource("49_dy2nq")]
-
-[node name="Burger5" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers2" unique_id=989933512 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers2" unique_id=1288274917 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers3" type="Node3D" parent="stack_of_burgers/row_cols_of_burgers2" unique_id=869949919]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.838959)
-
-[node name="Burger4" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers3" unique_id=1417901362 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers3" unique_id=193734442 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers3" unique_id=508698982 instance=ExtResource("49_dy2nq")]
-
-[node name="Burger5" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers3" unique_id=1510497470 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="stack_of_burgers/row_cols_of_burgers2/row_of_burgers3" unique_id=1003454493 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_cols_of_burgers3" type="Node3D" parent="stack_of_burgers" unique_id=856404199]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24.746225, 0)
-
-[node name="row_of_burgers" type="Node3D" parent="stack_of_burgers/row_cols_of_burgers3" unique_id=52393779]
-
-[node name="Burger4" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers" unique_id=633066794 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers" unique_id=733187300 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers" unique_id=708915229 instance=ExtResource("49_dy2nq")]
-
-[node name="Burger5" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers" unique_id=225206736 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers" unique_id=531010021 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers2" type="Node3D" parent="stack_of_burgers/row_cols_of_burgers3" unique_id=888164605]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.36557)
-
-[node name="Burger4" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers2" unique_id=1601949479 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers2" unique_id=482816163 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers2" unique_id=590160913 instance=ExtResource("49_dy2nq")]
-
-[node name="Burger5" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers2" unique_id=519189105 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers2" unique_id=63198733 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="row_of_burgers3" type="Node3D" parent="stack_of_burgers/row_cols_of_burgers3" unique_id=1794249012]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.838959)
-
-[node name="Burger4" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers3" unique_id=1430789774 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger3" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers3" unique_id=1451873282 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.076599, 0, 0)
-
-[node name="Burger" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers3" unique_id=1634625933 instance=ExtResource("49_dy2nq")]
-
-[node name="Burger5" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers3" unique_id=1973395162 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.61499, 0, 0)
-
-[node name="Burger2" parent="stack_of_burgers/row_cols_of_burgers3/row_of_burgers3" unique_id=707467667 instance=ExtResource("49_dy2nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.716309, 0, -0.001159668)
-
-[node name="stack_of_burgers2" parent="." unique_id=713258904 instance=ExtResource("53_giu2w")]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 42.927723, 0.8533454, -20.29861)
-
-[node name="stack_of_other_pizzas" parent="." unique_id=514099890 node_paths=PackedStringArray("store_manager") instance=ExtResource("50_xu8c3")]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, 29.036606, 0.55931294, -19.439346)
-store_manager = NodePath("../StoreManager")
-
-[node name="stack_of_other_pizzas2" parent="." unique_id=1466812753 node_paths=PackedStringArray("store_manager") instance=ExtResource("50_xu8c3")]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, 31.043087, 0.55931294, -19.439346)
-store_manager = NodePath("../StoreManager")
-
 [node name="stack_of_coffees" parent="." unique_id=1495088004 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("52_h42ym")]
 transform = Transform3D(-0.05, 7.54979e-09, 3.3001182e-16, 0, -2.1855695e-09, 0.05, 7.54979e-09, 0.05, 2.1855695e-09, 32.97883, 1.4507077, -1.2079597)
 item_id = "dark_roast_coffee"
@@ -1831,54 +1383,6 @@ shelf = NodePath("../DoubleShelfRow3/ShelfRow/froot_loops2")
 store_manager = NodePath("../StoreManager")
 item_to_hold = ExtResource("69_44e8i")
 
-[node name="stack_of_cereal_two" parent="." unique_id=341257734 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("68_2cunl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.23739, 2.0428164, 42.77275)
-item_id = "frosted_flakes"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow/frosted_flakes")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("71_ag43n")
-scale_item = 0.01
-
-[node name="stack_of_cereal_two2" parent="." unique_id=1129331982 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("68_2cunl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.84391, 2.0428164, 42.77275)
-item_id = "frosted_flakes"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow/frosted_flakes2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("71_ag43n")
-scale_item = 0.01
-
-[node name="stack_of_cereal_three" parent="." unique_id=1720452324 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("69_w58wy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.84391, 2.0428164, 42.77275)
-item_id = "corn_flakes"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow/corn_flakes")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("73_kug7w")
-scale_item = 0.01
-
-[node name="stack_of_cereal_three2" parent="." unique_id=655586050 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("69_w58wy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.365124, 2.0428164, 42.77275)
-item_id = "corn_flakes"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow/corn_flakes2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("73_kug7w")
-scale_item = 0.01
-
-[node name="stack_of_nesquik" parent="." unique_id=1986750440 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("70_yuu6i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.365124, 2.0428164, 42.77275)
-item_id = "nesquik"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow/nesquik")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("75_o5f6m")
-scale_item = 0.01
-
-[node name="stack_of_nesquik2" parent="." unique_id=763325082 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("70_yuu6i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.194016, 2.0428164, 42.77275)
-item_id = "nesquik"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow/nesquik2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("75_o5f6m")
-scale_item = 0.01
-
 [node name="stack_of_log_benches" parent="." unique_id=316891469 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("71_nddc1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.194016, 2.0428164, 42.77275)
 item_id = "bench"
@@ -1899,22 +1403,6 @@ item_id = "bench"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow3/row4")
 store_manager = NodePath("../StoreManager")
 item_to_hold = ExtResource("79_j4fpx")
-
-[node name="stack_of_scooby_cereal" parent="." unique_id=1699306684 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("72_nddc1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.194016, 2.0428164, 52.380867)
-item_id = "scooby_doo"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow/scooby_food")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("78_kqtwr")
-scale_item = 0.01
-
-[node name="stack_of_scooby_cereal2" parent="." unique_id=1404665423 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("72_nddc1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 52.380867)
-item_id = "scooby_doo"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow/scooby_food2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("78_kqtwr")
-scale_item = 0.01
 
 [node name="stack_of_couches" parent="." unique_id=118074904 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("73_ign2b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 52.380867)
@@ -2000,70 +1488,6 @@ shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow5/row4
 store_manager = NodePath("../StoreManager")
 item_to_hold = ExtResource("89_viimb")
 
-[node name="stack_of_mac_and_cheese" parent="." unique_id=2015257019 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("77_xu07i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.927845, 2.0428164, 52.19516)
-item_id = "mac_and_cheese"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow2/mac_and_cheese")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("84_kqtwr")
-scale_item = 0.01
-
-[node name="stack_of_mac_and_cheese2" parent="." unique_id=729107843 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("77_xu07i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.159893, 2.0428164, 52.19516)
-item_id = "mac_and_cheese"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow2/mac_and_cheese2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("84_kqtwr")
-scale_item = 0.01
-
-[node name="stack_of_spaghetti" parent="." unique_id=1891672192 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("78_pqc8g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.159893, 2.0428164, 52.19516)
-item_id = "spaghetti"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow2/spaghetti")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("86_wej3r")
-scale_item = 0.01
-
-[node name="stack_of_spaghetti2" parent="." unique_id=341296297 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("78_pqc8g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.339607, 2.0428164, 52.19516)
-item_id = "spaghetti"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow2/spaghetti2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("86_wej3r")
-scale_item = 0.01
-
-[node name="stack_of_spaghetti_in_a_can" parent="." unique_id=1728041906 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("79_i0hpd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.339607, 2.0428164, 52.19516)
-item_id = "spaghetti_in_a_can"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow2/spaghetti_in_a_can")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("88_erva6")
-scale_item = 0.01
-
-[node name="stack_of_spaghetti_in_a_can2" parent="." unique_id=764171029 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("79_i0hpd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.907993, 2.0428164, 52.19516)
-item_id = "spaghetti_in_a_can"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow2/spaghetti_in_a_can2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("88_erva6")
-scale_item = 0.01
-
-[node name="stack_of_alfredo_pasta" parent="." unique_id=68723830 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("80_om5ng")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.907993, 2.0428164, 52.19516)
-item_id = "alfredo_pasta"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow2/alfredo_pasta")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("90_tlwt4")
-scale_item = 0.01
-
-[node name="stack_of_alfredo_pasta2" parent="." unique_id=2096057889 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("80_om5ng")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.283516, 2.0428164, 52.19516)
-item_id = "alfredo_pasta"
-shelf = NodePath("../DoubleShelfRow3/ShelfRow2/alfredo_pasta2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("90_tlwt4")
-scale_item = 0.01
-
 [node name="stack_of_penne_pasta" parent="." unique_id=1687847434 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("81_nuro3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.283516, 2.0428164, 52.19516)
 item_id = "penne_pasta"
@@ -2142,54 +1566,6 @@ item_id = "noodles"
 shelf = NodePath("../DoubleShelfRow3/ShelfRow2/noodles2")
 store_manager = NodePath("../StoreManager")
 item_to_hold = ExtResource("100_7gei4")
-scale_item = 0.01
-
-[node name="stack_of_mustard" parent="." unique_id=1141873016 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("86_83ga0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.609463, 2.051, 51.979)
-item_id = "mustard"
-shelf = NodePath("../DoubleShelfRow2/ShelfRow/mustard2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("102_xlmba")
-scale_item = 0.01
-
-[node name="stack_of_mustard2" parent="." unique_id=203371960 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("86_83ga0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9929314, 2.051, 51.979)
-item_id = "mustard"
-shelf = NodePath("../DoubleShelfRow2/ShelfRow/mustard")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("102_xlmba")
-scale_item = 0.01
-
-[node name="stack_of_ketchup" parent="." unique_id=1069061705 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("87_t3fjy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9929314, 2.051, 51.979)
-item_id = "ketchup"
-shelf = NodePath("../DoubleShelfRow2/ShelfRow/ketchup2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("104_gn52n")
-scale_item = 0.01
-
-[node name="stack_of_ketchup2" parent="." unique_id=310695788 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("87_t3fjy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7215271, 2.051, 51.979)
-item_id = "ketchup"
-shelf = NodePath("../DoubleShelfRow2/ShelfRow/ketchup")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("104_gn52n")
-scale_item = 0.01
-
-[node name="stack_of_cookies" parent="." unique_id=2080345650 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("88_t3fjy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7215271, 2.051, 51.979)
-item_id = "cookies"
-shelf = NodePath("../DoubleShelfRow2/ShelfRow/cookies2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("106_hrdvp")
-scale_item = 0.01
-
-[node name="stack_of_cookies2" parent="." unique_id=377231894 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("88_t3fjy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1793747, 2.051, 51.979)
-item_id = "cookies"
-shelf = NodePath("../DoubleShelfRow2/ShelfRow/cookies")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("106_hrdvp")
 scale_item = 0.01
 
 [node name="stack_of_choco_cookies" parent="." unique_id=1356503552 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("89_plhhj")]
@@ -2284,54 +1660,6 @@ item_id = "tuna"
 shelf = NodePath("../DoubleShelfRow2/ShelfRow2/tuna")
 store_manager = NodePath("../StoreManager")
 item_to_hold = ExtResource("118_jkhig")
-scale_item = 0.01
-
-[node name="stack_of_oreo" parent="." unique_id=1785516153 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("95_4lbus")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.259406, 2.051, 51.979)
-item_id = "oreo"
-shelf = NodePath("../DoubleShelfRow2/ShelfRow2/oreos2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("117_6m31v")
-scale_item = 0.01
-
-[node name="stack_of_oreo2" parent="." unique_id=350117492 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("95_4lbus")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62408733, 2.051, 51.979)
-item_id = "oreo"
-shelf = NodePath("../DoubleShelfRow2/ShelfRow2/oreos")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("117_6m31v")
-scale_item = 0.01
-
-[node name="stack_of_mint_oreo" parent="." unique_id=941028617 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("96_fpnhi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62408733, 2.051, 51.979)
-item_id = "mint_oreo"
-shelf = NodePath("../DoubleShelfRow2/ShelfRow2/mint_oreos2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("118_hrdvp")
-scale_item = 0.01
-
-[node name="stack_of_mint_oreo2" parent="." unique_id=1025937709 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("96_fpnhi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1740885, 2.051, 51.979)
-item_id = "mint_oreo"
-shelf = NodePath("../DoubleShelfRow2/ShelfRow2/mint_oreos")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("118_hrdvp")
-scale_item = 0.01
-
-[node name="stack_of_crackers" parent="." unique_id=1667185085 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("97_an363")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1740885, 2.051, 51.979)
-item_id = "crackers"
-shelf = NodePath("../DoubleShelfRow2/ShelfRow2/crackers2")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("119_gn52n")
-scale_item = 0.01
-
-[node name="stack_of_crackers2" parent="." unique_id=1742162667 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("97_an363")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.968488, 2.051, 51.979)
-item_id = "crackers"
-shelf = NodePath("../DoubleShelfRow2/ShelfRow2/crackers")
-store_manager = NodePath("../StoreManager")
-item_to_hold = ExtResource("119_gn52n")
 scale_item = 0.01
 
 [node name="stack_of_chest" parent="." unique_id=44710518 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("98_4lbus")]
@@ -2465,27 +1793,14 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 119.
 [editable path="horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow3"]
 [editable path="horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow5"]
 [editable path="horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6"]
-[editable path="produce_rows"]
-[editable path="produce_rows/Fridge3"]
-[editable path="produce_rows/Fridge4"]
-[editable path="produce_rows/ShelfIce3"]
-[editable path="produce_rows/ShelfIce3/Pivot/GlassDoor/Glass"]
-[editable path="produce_rows/food_bunch"]
-[editable path="christmas_tree_decorated"]
 [editable path="LightManager/col_of_lights"]
 [editable path="LightManager/col_of_lights/light"]
 [editable path="LightManager/col_of_lights/light3"]
 [editable path="LightManager/col_of_lights/light6"]
-[editable path="LightManager/col_of_lights/light2"]
-[editable path="LightManager/col_of_lights/light4"]
-[editable path="LightManager/col_of_lights/light5"]
 [editable path="LightManager/col_of_lights4"]
 [editable path="LightManager/col_of_lights4/light"]
 [editable path="LightManager/col_of_lights4/light3"]
 [editable path="LightManager/col_of_lights4/light6"]
-[editable path="LightManager/col_of_lights4/light2"]
-[editable path="LightManager/col_of_lights4/light4"]
-[editable path="LightManager/col_of_lights4/light5"]
 [editable path="LightManager/back_light/light9"]
 [editable path="LightManager/back_light/light8"]
 [editable path="LightManager/back_light/light10"]
@@ -2496,9 +1811,6 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 119.
 [editable path="LightManager/col_of_lights2/light"]
 [editable path="LightManager/col_of_lights2/light3"]
 [editable path="LightManager/col_of_lights2/light6"]
-[editable path="LightManager/col_of_lights2/light2"]
-[editable path="LightManager/col_of_lights2/light4"]
-[editable path="LightManager/col_of_lights2/light5"]
 [editable path="BreakerBox"]
 [editable path="row_lights_comb"]
 [editable path="row_lights_comb/row_lights3/light7"]
