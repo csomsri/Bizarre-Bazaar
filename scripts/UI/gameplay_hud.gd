@@ -3,6 +3,16 @@
 extends CanvasLayer
 class_name GameplayHUD
 
+const FONT := preload("res://assets/fonts/Fredoka-Bold.ttf")
+const INK := Color(0.09, 0.10, 0.17, 0.84)
+const INK_LINE := Color(1, 1, 1, 0.10)
+const TEXT := Color("fff8ef")
+const TEXT_DIM := Color(1, 0.97, 0.93, 0.62)
+const MONEY := Color("ffd166")
+const GO := Color("7be0a5")
+const WARN := Color("ff8f70")
+const KEY_COLOR := Color("ffe7a8")
+
 # HUD Labels and Progress Bars
 @onready var day_label: Label = $HUDRoot/MarginContainer/MainLayout/TopBar/DayPanel/DayLabel
 @onready var time_label: Label = $HUDRoot/MarginContainer/MainLayout/TopBar/TimePanel/TimeLabel
@@ -79,7 +89,29 @@ func _ready() -> void:
 	update_hotbar_selection()
 	
 	inventory.inventory_changed.connect(update_hotbar_selection)
-
+	
+	_style_bar(health_bar, GO)
+	_style_bar(trust_bar, GO)
+	var theme:= Theme.new()
+	theme.default_font = FONT
+	theme.default_font_size = 18
+	$HUDRoot.theme = theme
+	_panel(day_label.get_parent(), INK, 10)
+	_panel(time_label.get_parent(), INK, 10)
+	_panel(money_label.get_parent(), INK, 10)
+	_panel(trust_bar.get_parent().get_parent(), INK, 10)
+	_panel(health_bar.get_parent().get_parent(), INK, 10)
+	_panel(restock_tasks_panel, INK, 10)
+	
+	_panel(thieves_caught_label.get_parent().get_parent(), INK, 10)
+	
+	for i in range(Inventory.MAX_SLOTS):
+		var slot_wrapper = hotbar.get_child(i)
+		var slot = slot_wrapper.get_child(1)
+		
+		if(slot is PanelContainer or slot is Panel):
+			_panel(slot, INK, 6)
+	hotbar.add_theme_constant_override("seperation", 8)
 # FUNC _on_player_health_changed: for updating health bar
 func _on_player_health_changed(current_health: float) -> void:
 	health_bar.value = current_health
@@ -102,7 +134,7 @@ func set_money(amount: float) -> void:
 		money_label.add_theme_color_override("font_color", Color("#ff6666"))
 	else:
 		money_label.text = "$%.2f" % amount
-		money_label.add_theme_color_override("font_color", Color("#72d69a"))
+		money_label.add_theme_color_override("font_color", MONEY)
 
 # FUNC set_boss_trust: Updates boss trust level and progress bar
 func set_boss_trust(amount: int) -> void:
@@ -220,6 +252,7 @@ func update_hotbar_icon(slot_index: int) -> void:
 	var slot_wrapper = hotbar.get_child(slot_index)
 	var slot = slot_wrapper.get_child(1)
 	var viewport: SubViewport = slot.get_node("VBoxContainer/ItemIcon/SubViewport")
+	viewport.transparent_bg = true
 	var preview_root: Node3D = viewport.get_node("PreviewRoot")
 	var camera: Camera3D = preview_root.get_node("Camera3D")
 	
@@ -317,6 +350,7 @@ var police_notice: Label
 var police_notice_timer: Tween
 
 
+
 # MADE WITH AI: Notifier for Police noticing you
 func show_police_notice(message: String) -> void:
 	if not is_instance_valid(police_notice):
@@ -360,3 +394,31 @@ func _input(event: InputEvent) -> void:
 			inventory.select_slot((inventory.selected_slot + 1) % Inventory.MAX_SLOTS) 
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			inventory.select_slot((inventory.selected_slot - 1 + Inventory.MAX_SLOTS) % Inventory.MAX_SLOTS) 
+
+func _panel(panel: Control, color: Color, padding: int) -> void:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.set_corner_radius_all(12)
+	style.set_content_margin_all(padding)
+	style.content_margin_left = padding + 4
+	style.content_margin_right = padding + 4
+	style.border_color = INK_LINE
+	style.set_border_width_all(1)
+	style.shadow_color = Color(0, 0, 0, 0.18)
+	style.shadow_size = 6
+	panel.add_theme_stylebox_override("panel", style)
+
+func _style_bar(bar: ProgressBar, color: Color) -> void:
+	var background := StyleBoxFlat.new()
+	background.bg_color = Color ("20212c")
+	background.set_corner_radius_all(6)
+	
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = color
+	fill.set_corner_radius_all(6)
+	
+	bar.add_theme_stylebox_override("background", background)
+	bar.add_theme_stylebox_override("fill", fill)
+	
+	
+	

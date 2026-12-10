@@ -5,7 +5,7 @@ extends SpotLight3D
 @export var use_lerp: bool = true
 @export var lerp_speed: float = 15.0
 @onready var sound = %ChristmasTreeBulb
-@onready var christmas_jingle = %ChristmasTreeJingle
+#@onready var christmas_jingle = %ChristmasTreeJingle
 
 var target_energy: float
 
