@@ -47,7 +47,7 @@ func fight_sequence() -> void:
 
 
 func walk_towards_player() -> bool:
-	if not _can_fight():
+	if not _can_fight(): 	
 		return false
 
 	var elapsed := 0.0
@@ -170,6 +170,8 @@ func _can_fight() -> bool:
 		and not thief.resources.is_dead
 		and not thief.is_queued_for_deletion()
 		and not reached_low_health()
+		and not thief.leaving_for_closing
+		and not thief.fleeing_from_gunfire
 	)
 
 

@@ -576,7 +576,6 @@ shape = SubResource("BoxShape3D_lvvxn")
 [editable path="Terrain/produce_rows/ShelfIce3"]
 [editable path="Terrain/produce_rows/ShelfIce3/Pivot/GlassDoor/Glass"]
 [editable path="Terrain/produce_rows/food_bunch"]
-[editable path="Terrain/NewLevel"]
 [editable path="Terrain/christmas_tree_decorated"]
 [editable path="Terrain/LightManager/col_of_lights"]
 [editable path="Terrain/LightManager/col_of_lights/light"]
