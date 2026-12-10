@@ -81,17 +81,7 @@ func confrontation() -> void:
 	else:
 		await aggresive_thief()
 
-
-func finish_exit() -> void:
-	if is_queued_for_deletion():
-		return
-
-	if is_instance_valid(store_manager) and resources.inventory.has_unpaid_items():
-		store_manager.record_theft(resources.inventory.items)
-
-	super.finish_exit()
-	
-	
+		
 # Dialogue Options THIEF CACTIONS ADD LATER
 func complacent_thief() -> void:
 	var player := get_tree().get_first_node_in_group("player")
@@ -132,7 +122,7 @@ func complacent_thief() -> void:
 	MoveCameraCommand.new("DialogueShot").execute(dialogue_ctx)
 	await play_confrontation_dialogue(dialog_option)
 
-	state = state_before_confrontation
+	state = State.CONFRONTED
 	player.view_camera.transform = original_camera_transform
 	player.restore_after_confrontation()
 	player.controls_enabled = true
@@ -233,10 +223,31 @@ func aggresive_thief() -> void:
 	run_towards_car()
 
 
+func react_to_player_shot(shooter: CharacterBody3D) -> void:
+	var resume_car_escape := (
+		is_fighting
+		and heading_to_parked_car
+		and not leaving_for_closing
+		and not fleeing_from_gunfire
+	)
+
+	super.react_to_player_shot(shooter)
+
+	if resume_car_escape:
+		heading_to_parked_car = true
+		run_towards_car()
+
+
 func run_towards_car() -> void:
-	movement_speed_multiplier = escape_speed_multiplier
+	movement_speed_multiplier = maxf(movement_speed_multiplier, escape_speed_multiplier)
+
+	if heading_to_parked_car and is_instance_valid(parked_car_marker):
+		go_to(parked_car_marker.global_position, State.LEAVING)
+		return
+
 	heading_to_parked_car = false
-	go_to(exit_position.global_position, State.LEAVING)
+	leave_through_exit()
+
 
 func leave_through_exit() -> void:
 	movement_speed_multiplier = escape_speed_multiplier

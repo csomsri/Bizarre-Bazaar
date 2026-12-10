@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://chplfnsxoanr4" path="res://assets/inside_store/shelves/ShelfBasic.blend" id="1_35oj7"]
 [ext_resource type="Script" uid="uid://bt7qswpddj8od" path="res://scripts/store/shelves/shelf.gd" id="2_xij5k"]
+[ext_resource type="Material" uid="uid://dy8icsu2b5mxi" path="res://assets/materials/MatelicShelf.tres" id="3_kt1sq"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_35oj7"]
 data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
@@ -28,38 +29,57 @@ data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1,
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 script = ExtResource("2_xij5k")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_001" parent_id_path=PackedInt32Array(169161613) index="0" unique_id=303823153]
+[node name="Cube_001" parent="." index="0" unique_id=1795525807]
+material_override = ExtResource("3_kt1sq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_001" index="0" unique_id=303823153]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_001/StaticBody3D" index="0" unique_id=1506840914]
 shape = SubResource("ConcavePolygonShape3D_35oj7")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_002" parent_id_path=PackedInt32Array(485840861) index="0" unique_id=1850831840]
+[node name="Cube_002" parent="." index="1" unique_id=68616836]
+material_override = ExtResource("3_kt1sq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_002" index="0" unique_id=1850831840]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_002/StaticBody3D" index="0" unique_id=469891469]
 shape = SubResource("ConcavePolygonShape3D_igefl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_003" parent_id_path=PackedInt32Array(160542506) index="0" unique_id=1937183632]
+[node name="Cube_003" parent="." index="2" unique_id=540031386]
+material_override = ExtResource("3_kt1sq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_003" index="0" unique_id=1937183632]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_003/StaticBody3D" index="0" unique_id=2084247025]
 shape = SubResource("ConcavePolygonShape3D_vjjid")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_004" parent_id_path=PackedInt32Array(841919040) index="0" unique_id=811777811]
+[node name="Cube_004" parent="." index="3" unique_id=1568880907]
+material_override = ExtResource("3_kt1sq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_004" index="0" unique_id=811777811]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_004/StaticBody3D" index="0" unique_id=1107496325]
 shape = SubResource("ConcavePolygonShape3D_ujqdi")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_007" parent_id_path=PackedInt32Array(1690154184) index="0" unique_id=1500654648]
+[node name="Cube_007" parent="." index="4" unique_id=574348279]
+material_override = ExtResource("3_kt1sq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_007" index="0" unique_id=1500654648]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_007/StaticBody3D" index="0" unique_id=974119173]
 shape = SubResource("ConcavePolygonShape3D_rhwx3")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_008" parent_id_path=PackedInt32Array(2039726354) index="0" unique_id=1903492379]
+[node name="Cube_008" parent="." index="5" unique_id=1591180662]
+material_override = ExtResource("3_kt1sq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_008" index="0" unique_id=1903492379]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_008/StaticBody3D" index="0" unique_id=609763467]
 shape = SubResource("ConcavePolygonShape3D_l0doo")
 
-[node name="Cube_009" parent="." index="6" unique_id=971279344]
+[node name="Cube_009" parent="." index="6" unique_id=1376112269]
 transform = Transform3D(-4.8421835e-08, -0.010651372, -4.6148198e-08, -1.1077625, 4.6558626e-10, 0, -4.2331712e-15, -9.3117253e-10, 0.5278739, -1.6343575, 1.2805185, -0.095671654)
+material_override = ExtResource("3_kt1sq")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cube_009" index="0" unique_id=340244309]
 

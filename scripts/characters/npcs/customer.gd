@@ -101,6 +101,7 @@ var store_manager: StoreManager
 var checkout_line: CheckoutLine
 var checkout_slot: int = -1
 var exit_approach: Marker3D
+var store_interior: Area3D
 var parked_car_marker: Marker3D
 var heading_to_parked_car: bool = false
 signal reached_exit
@@ -369,6 +370,12 @@ func complete_checkout() -> void:
 
 
 func finish_exit() -> void:
+	if is_queued_for_deletion():
+		return
+
+	if is_instance_valid(store_manager) and resources.inventory.has_unpaid_items():
+		store_manager.record_theft(resources.inventory.items)
+
 	print("Customer reached exit: ", name)
 	reached_exit.emit()
 	queue_free()
@@ -482,7 +489,19 @@ func react_to_player_shot(_shooter: CharacterBody3D) -> void:
 	)
 	leave_checkout_line()
 
-	# Keep the current destination if this customer is already heading out.
+	var is_outside := (
+		is_instance_valid(store_interior)
+		and not store_interior.overlaps_body(self)
+	)
+
+	if is_outside:
+		heading_to_parked_car = is_instance_valid(parked_car_marker)
+		if heading_to_parked_car:
+			go_to(parked_car_marker.global_position, State.LEAVING)
+		else:
+			go_to(exit_position.global_position, State.LEAVING)
+		return
+
 	if state == State.WALKING_TO_EXIT or state == State.LEAVING:
 		return
 
@@ -491,7 +510,6 @@ func react_to_player_shot(_shooter: CharacterBody3D) -> void:
 		go_to(exit_approach.global_position, State.WALKING_TO_EXIT)
 	else:
 		go_to(exit_position.global_position, State.LEAVING)
-
 
 func leave_checkout_line() -> void:
 	if is_instance_valid(checkout_line):

@@ -195,7 +195,7 @@ func _assign_exports(customer: Customer):
 	customer.checkout_position = checkout_position
 	customer.exit_position = exit_position
 	customer.checkout_line = checkout_line
-	customer.exit_approach = exit_approach
+	customer.store_interior = store_interior
 	customer.loot_scene = loot_scene
 	customer.wallet_loot_scene = wallet_loot_scene
 	
