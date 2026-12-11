@@ -31,7 +31,7 @@ var clock_running:bool = false
 
 # player stats displayed in on the shift report (placeholder for now)
 var player_stats:Dictionary = {
-	"balance": 42,
+	"balance": 500,
 	"thieves_caught":0,
 	"robbers_defeated":0,
 	"boss_trust":0

@@ -54,6 +54,8 @@ var customer_dialogue_active: bool = false
 
 # FUNCTIONS: Use these in scripts to update HUD
 func _ready() -> void:
+	low_health_material = low_health_material.duplicate()
+	low_health_effect.material = low_health_material
 	# Weapons Controls + Restock Tasks Panel Hidden
 	$HUDRoot/WeaponControls.hide()
 	restock_tasks_panel.hide()
@@ -79,6 +81,7 @@ func _ready() -> void:
 	health_bar.value = player.health
 	health_value.text = "%d / 100" % int(player.health)
 	player.health_changed.connect(_on_player_health_changed)
+	update_low_health(player.health, 100.0)
 	
 	# Shift and Time
 	ShiftMgr.time_changed.connect(_on_time_changed)
@@ -168,7 +171,7 @@ func set_thieves_caught(amount: int) -> void:
 
 # INTERACTION PROMPTS
 # FUNC show_interaction_prompt AND hide_interction_prompt: show/hide prompt
-func show_interaction_prompt(prompt_text: String, key : String = 'E') -> void:
+func show_interaction_prompt(prompt_text: String, key : String = '') -> void:
 	# Prompts that start with their own key hint, like "[R] ...", don't get the E prefix
 	if prompt_text.begins_with("["):
 		interaction_prompt.text = prompt_text
