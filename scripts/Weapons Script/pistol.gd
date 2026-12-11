@@ -2,7 +2,7 @@ class_name Pistol
 extends Gun
 
 func _init() -> void:
-	damage = 12
+	damage = 9
 	mag_size = 11
 	reload_time = 1.3
 	fire_rate = 0.1

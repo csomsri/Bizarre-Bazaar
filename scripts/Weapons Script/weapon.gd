@@ -250,7 +250,7 @@ func pickup() -> void:
 	holder.equipped_gun = self
 	equipped = true
 	# UI/Interaction
-	holder.gameplay_hud.show_weapon_controls()
+	holder.set_weapon_selected(true)
 	
 
 func drop_gun() -> void:
@@ -273,7 +273,7 @@ func drop_gun() -> void:
 	equipped = false
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("drop") && equipped:
+	if event.is_action_pressed("drop") && equipped and holder.weapon_selected:
 		drop_gun()
 		
 	

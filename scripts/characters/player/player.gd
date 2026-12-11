@@ -60,6 +60,10 @@ const BASE_SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 var reserve_ammo : Dictionary[String,int] = {}
 
+
+var weapon_selected := false
+signal weapon_selection_changed(selected: bool)
+
 # Loot, holding cash
 var recovered_wallet_cash: float = 0.0
 
@@ -135,7 +139,7 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	# Drop item
-	if Input.is_action_just_pressed("drop") and is_instance_valid(item_held):
+	if Input.is_action_just_pressed("drop") and is_instance_valid(item_held) and not weapon_selected:
 		drop_held_item()
 	
 	# Gravity applied when not on floor
@@ -206,7 +210,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 
-	if equipped_gun:
+	if equipped_gun and weapon_selected:
 		var try_fire = false
 		
 		if equipped_gun.automatic:
@@ -241,18 +245,15 @@ func set_controls_enabled( enabled: bool) ->void:
 func set_body_visible( can_see: bool) -> void:
 	body_mesh.visible = can_see
 	if equipped_gun:
-		equipped_gun.visible = can_see
+		equipped_gun.visible = can_see and weapon_selected
 	
 
 func take_damage(dmg: float)-> void:
 	health -= dmg
 	health = max(health, 0.0)
 	health_changed.emit(health)
-<<<<<<< HEAD
+
 	if health <= 0.0:
-=======
-	if health <= 0:
->>>>>>> 91f41245b1411d7901b7aac950756bc254a18a56
 		ShiftMgr.lose_game("died")
 
 
@@ -407,6 +408,24 @@ func update_held_item() -> void:
 	if is_instance_valid(item_held):
 		item_held.queue_free()
 		item_held = null
+
+
+func set_weapon_selected(selected: bool) -> void:
+	weapon_selected = selected
+
+	if is_instance_valid(equipped_gun):
+		equipped_gun.visible = selected
+		# Switching away from the gun cancels a reload in progress
+		if not selected:
+			equipped_gun.cancel_reload()
+
+	if selected and is_instance_valid(equipped_gun):
+		gameplay_hud.show_weapon_controls()
+	else:
+		gameplay_hud.hide_weapon_controls()
+
+	weapon_selection_changed.emit(selected)
+
 
 
 # If has a held item, drop it 

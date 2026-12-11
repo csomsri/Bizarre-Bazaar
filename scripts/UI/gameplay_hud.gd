@@ -46,6 +46,7 @@ var objective_panel: PanelContainer
 
 # Hotbar
 @onready var hotbar: HBoxContainer = $HUDRoot/HotBar
+@onready var weapon_slot: Control = hotbar.get_child(hotbar.get_child_count() -1)
 
 # Customer
 @onready var customer_dialogue := get_node_or_null("CustomerDialogue") as DialogueBox
@@ -337,7 +338,7 @@ func update_hotbar_selection() -> void:
 		
 		var item_name = slot_wrapper.get_node("ItemName")
 		
-		if i == inventory.selected_slot:
+		if i == inventory.selected_slot and not player.weapon_selected:
 			item_name.text = item_id.capitalize()
 			item_name.modulate.a = 1.0
 			slot.modulate = Color(1, 1, 0.5)
@@ -345,6 +346,7 @@ func update_hotbar_selection() -> void:
 			item_name.text = " "
 			item_name.modulate.a = 0.0
 			slot.modulate = Color(1, 1, 1)
+			weapon_slot.modulate = Color(1, 1, 0.5) if player.weapon_selected else Color(1.0, 0.584, 0.905, 1.0)
 			
 			
 
@@ -405,22 +407,29 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_1:
-				inventory.select_slot(0)
+				select_hotbar(0)
 			KEY_2:
-				inventory.select_slot(1)
+				select_hotbar(1)
 			KEY_3:
-				inventory.select_slot(2)
+				select_hotbar(2)
 			KEY_4:
-				inventory.select_slot(3)
+				select_hotbar(3)
 			KEY_5:
-				inventory.select_slot(4)
-		
-	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			inventory.select_slot((inventory.selected_slot + 1) % Inventory.MAX_SLOTS) 
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			inventory.select_slot((inventory.selected_slot - 1 + Inventory.MAX_SLOTS) % Inventory.MAX_SLOTS) 
+				select_hotbar(4)
+			KEY_6:
+				select_hotbar(Inventory.MAX_SLOTS)
 
+
+	if event is InputEventMouseButton and event.pressed:
+		# The wheel cycles through the item slots and then the weapon slot
+		var count := Inventory.MAX_SLOTS + 1
+		var current := Inventory.MAX_SLOTS if player.weapon_selected else inventory.selected_slot
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			select_hotbar((current + 1) % count)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			select_hotbar((current - 1 + count) % count)
+		
+	
 func _panel(panel: Control, color: Color, padding: int) -> void:
 	var style := StyleBoxFlat.new()
 	style.bg_color = color
@@ -483,3 +492,12 @@ func create_objective_panel() -> void:
 	layout.add_child(description)
 
 	objective_panel.hide()
+
+
+# 0 to6 slots, 6 is weapon
+func select_hotbar(index: int) -> void:
+	var weapon := index == Inventory.MAX_SLOTS
+	player.set_weapon_selected(weapon)
+	if not weapon:
+		inventory.select_slot(index)
+	update_hotbar_selection()

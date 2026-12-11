@@ -5,7 +5,7 @@
 	  "name": "Pistol",
 	  "category": "Gun",
 	  "price": 350,
-	  "damage": 12,
+	  "damage": 9,
 	  "magazine_size": 11
 	},
 	{
