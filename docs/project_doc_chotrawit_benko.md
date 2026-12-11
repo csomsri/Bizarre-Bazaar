@@ -69,7 +69,7 @@ The script looks at how fast the NPC is moving along the ground. It plays **Idle
 [NPC animation integration commit](https://github.com/csomsri/Bizarre-Bazaar/commit/364b5130b065902409ed1376ebae78fcae71ba7f)
 
 ### Systems Supporting the NPCs
-
+I ended up creating some of the game-logic aspects as that was needed for NPCs to work smoothly and development to be quick. 
 - **Shelves, aisle routes, and store manager:** I used these to give customers places to look for products and to keep track of store stock.
 - **Inventory, wallet, and resource manager:** I split these up so items, money, and character resources each have a place to be handled. The customer can use its wallet to pay while the checkout line tracks the current sale and scanned items.
 - **Customer loots:** I added pickups so the player can collect items and wallet money dropped by NPCs.
