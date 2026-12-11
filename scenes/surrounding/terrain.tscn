@@ -44,6 +44,7 @@
 [ext_resource type="PackedScene" uid="uid://b7460r2p3kioh" path="res://scenes/cutscene/now_hiring_sign.tscn" id="42_val52"]
 [ext_resource type="Script" uid="uid://cfbidppf5pmq7" path="res://scenes/surrounding/light_manager.gd" id="43_u5hqh"]
 [ext_resource type="PackedScene" uid="uid://csue5kxc8jhsd" path="res://scenes/inside_store_scene/phone/phone.tscn" id="43_vqydq"]
+[ext_resource type="AudioStream" uid="uid://d3jmxjp0r4n48" path="res://audio/looperman-l-5656270-0432796-after-hours-e-piano (compressed by happyscribe.com).ogg" id="44_e0bxu"]
 [ext_resource type="AudioStream" uid="uid://dfmbqp2jb33f7" path="res://audio/Fnaf 1 Freddy music box with power outage sound_0_68.mp3" id="46_0pc0c"]
 [ext_resource type="PackedScene" uid="uid://bbbkhu0cac06v" path="res://scenes/inside_store_scene/breaker_box.tscn" id="46_yuj3j"]
 [ext_resource type="AudioStream" uid="uid://ce3g1g3ix43mh" path="res://audio/Fnaf Freddy Laugh!_0_5.mp3" id="47_pl2k2"]
@@ -293,6 +294,9 @@ _data = {
 }
 point_count = 2
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_84dtn"]
+size = Vector3(182.53497, 1, 89.88386)
+
 [node name="Terrain" type="Node3D" unique_id=981345624]
 
 [node name="GameplayHUD" parent="." unique_id=1954678161 node_paths=PackedStringArray("light_manager") instance=ExtResource("17_2xvr7")]
@@ -327,7 +331,7 @@ mesh = SubResource("PlaneMesh_6sknb")
 [node name="Player2" parent="." unique_id=802949538 groups=["entity", "player"] instance=ExtResource("1_rbuof")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.327927, 0.38915682, 1.3870258)
 
-[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1757425343) index="0" unique_id=1251531040]
+[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1783603034) index="0" unique_id=1419184622]
 bones/1/position = Vector3(0.00045321946, 0.82895285, -0.04560568)
 bones/1/rotation = Quaternion(0, 0.23553045, 0, 0.97186697)
 bones/3/rotation = Quaternion(0.047781557, 4.300663e-07, 2.8134373e-08, 0.9988578)
@@ -581,7 +585,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.314393, 0.045807242, -9.7
 [node name="Dumpster3" parent="." unique_id=161248319 instance=ExtResource("16_h2q0o")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 83.215935, 0, 14.52387)
 
-[node name="Light" parent="Dumpster3" index="5" unique_id=1555771906]
+[node name="Light" parent="Dumpster3" index="5" unique_id=11409620]
 visible = false
 
 [node name="Camera System" type="Area3D" parent="." unique_id=1320865165]
@@ -1040,7 +1044,7 @@ transform = Transform3D(0.8115097, 0, 0.58433896, 0, 1, 0, -0.58433896, 0, 0.811
 curve = SubResource("Curve3D_fbwfp")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="ExitWalkPath1" unique_id=506980545]
-transform = Transform3D(-0.10751807, -0.003081639, -0.99419683, 1.1641524e-10, 0.9999936, -0.0030996073, 0.9942025, -0.0003332641, -0.10751745, -3.662, 2.168, -18.9)
+transform = Transform3D(-0.10751807, -0.0030816381, -0.9941965, 1.1641524e-10, 0.99999326, -0.0030996061, 0.9942025, -0.00033326398, -0.107517414, -3.662, 2.168, -18.9)
 
 [node name="ExitWalkPath2" type="Path3D" parent="." unique_id=1165351009]
 curve = SubResource("Curve3D_p4kim")
@@ -1057,10 +1061,15 @@ transform = Transform3D(-0.086480744, 0, 0.99625343, 0, 0.99999994, 0, -0.996253
 [node name="NewLevel" parent="." unique_id=1616004877 instance=ExtResource("35_h70ph")]
 transform = Transform3D(-1, -5.594744e-05, 3.491517e-05, -5.5947436e-05, 1, 3.056422e-05, -3.491517e-05, 3.0564217e-05, -1, 21.400995, -0.15635793, 22.234737)
 
-[node name="LightManager" type="Node3D" parent="." unique_id=1276407630 node_paths=PackedStringArray("player", "player_camera", "breaker_outline")]
+[node name="LightManager" type="Node3D" parent="." unique_id=1276407630 node_paths=PackedStringArray("store_music", "player", "player_camera", "world_environment", "directional_light", "safe_zone", "breaker_outline")]
 script = ExtResource("43_u5hqh")
+store_music = NodePath("StoreMusic")
 player = NodePath("../Player2")
 player_camera = NodePath("../Player2/Camera3D")
+world_environment = NodePath("../DayNightCycleNode/SkyDayFair/WorldEnvironment")
+directional_light = NodePath("../DayNightCycleNode/DirectionalLight3D")
+darkness_speed = 0.02
+safe_zone = NodePath("../SafeZone")
 breaker_outline = NodePath("../BreakerBox/Sketchfab_model/c995c4ae8e93463e8ecd4fdae57592d1_fbx/RootNode/Circuit Breaker Box/Outline")
 eyes_scene = ExtResource("37_sfb2u")
 
@@ -1274,6 +1283,9 @@ unique_name_in_owner = true
 stream = ExtResource("47_pl2k2")
 volume_db = -14.625
 
+[node name="StoreMusic" type="AudioStreamPlayer" parent="LightManager" unique_id=1478039341]
+stream = ExtResource("44_e0bxu")
+
 [node name="BreakerBox" parent="." unique_id=711777894 node_paths=PackedStringArray("panel", "light_manager") instance=ExtResource("46_yuj3j")]
 transform = Transform3D(-3.059797e-06, 0, -70, 0, 70, 0, 70, 0, -3.059797e-06, 50.368343, 0.5247741, -20.995312)
 panel = NodePath("Sketchfab_model/c995c4ae8e93463e8ecd4fdae57592d1_fbx/RootNode/Large Panel")
@@ -1300,7 +1312,7 @@ rotation_mode = 0
 curve = SubResource("Curve3D_vqydq")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="IntroWalkPath" unique_id=1287632918]
-transform = Transform3D(0.1802393, -0.0016870771, -0.9836201, 5.8207654e-11, 0.99999845, -0.0017151647, 0.98362255, 0.00030914048, 0.18023887, -21.495, 2.184, -9.466)
+transform = Transform3D(0.1802393, -0.0016870771, -0.98361963, 5.8207654e-11, 0.99999845, -0.0017151639, 0.98362255, 0.00030914048, 0.18023878, -21.495, 2.184, -9.466)
 
 [node name="Phone" parent="." unique_id=2112466482 instance=ExtResource("43_vqydq")]
 transform = Transform3D(-0.75, 0, -1.13246855e-07, 0, 0.75, 0, 1.13246855e-07, 0, -0.75, -1.4613678, 1.7365592, -15.371751)
@@ -1948,6 +1960,12 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.87
 
 [node name="Marker3D20" type="Marker3D" parent="BoxSpawner" unique_id=212898709]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.874626, 0, -25.204899)
+
+[node name="SafeZone" type="Area3D" parent="." unique_id=1860741778]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SafeZone" unique_id=233928442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3764343, 0, 22.542461)
+shape = SubResource("BoxShape3D_84dtn")
 
 [editable path="DayNightCycleNode/SkyDayFair"]
 [editable path="Player2"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d3jmxjp0r4n48"
+path="res://.godot/imported/looperman-l-5656270-0432796-after-hours-e-piano (compressed by happyscribe.com).ogg-e63e3f01ed1c603dee189edc67efa39f.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/looperman-l-5656270-0432796-after-hours-e-piano (compressed by happyscribe.com).ogg"
+dest_files=["res://.godot/imported/looperman-l-5656270-0432796-after-hours-e-piano (compressed by happyscribe.com).ogg-e63e3f01ed1c603dee189edc67efa39f.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
