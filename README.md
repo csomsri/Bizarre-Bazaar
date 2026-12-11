@@ -1,4 +1,3 @@
-Text tutorial and How to Play:
 # Bizarre Bazaar
 A first-person supermarket simulation game where players take the role of a supermarket employee trying to keep the store running while dealing with bizarre situations.
 
@@ -22,10 +21,12 @@ A first-person supermarket simulation game where players take the role of a supe
 5. Run the main game scene and have fun!
 
 ## Contributor Roles
-text here
-
 
 ### Narrative and Cutscenes (Sasa Antunovic)
 - [Project document](docs/project_doc_sasa.md)
 - [Competency claims](docs/competency-claims-sasa.md)
 - [Credits](docs/credits_sasa.md)
+
+### Game Logic and Playtesting (Gerardo Barriga
+-  [Project document](docs/project_doc-Gerardo.md)
+-  [Competency claims](docs/competency-claims-Gerardo.md)
