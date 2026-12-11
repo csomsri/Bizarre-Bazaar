@@ -18,7 +18,7 @@ extends Node3D
 
 # NPC Type PLESAE CHANGE
 @export var thief_scene: PackedScene
-@export_range(0.0, 1.0, 0.01) var thief_chance: float = 0.8
+@export_range(0.0, 1.0, 0.01) var thief_chance: float = 0.35
 
 # Spawning
 @onready var spawn_point: Marker3D = $SpawnPoint
@@ -48,7 +48,7 @@ var cops_remaining_this_shift: int = 0
 
 # Criminals
 @export var criminal_scene: PackedScene
-@export_range(0.0, 1.0, 0.01) var criminal_chance: float = 1.0
+@export_range(0.0, 1.0, 0.01) var criminal_chance: float = 0.15
 
 func _ready() -> void:
 	# I think imma get rid of these, maybe not
