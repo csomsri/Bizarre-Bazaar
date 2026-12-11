@@ -104,9 +104,6 @@ script = null
 [node name="stack_of_coffees2" parent="Terrain" index="55" unique_id=1711819380]
 script = null
 
-[node name="stack_of_choco_cookies2" parent="Terrain" index="105" unique_id=2096359141]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.867762, 2.0509982, 51.97675)
-
 [node name="TrafficManager" parent="Terrain" index="139" unique_id=1783671933 node_paths=PackedStringArray("npc_spawner")]
 police_car_asset = ExtResource("5_oqp5c")
 npc_spawner = NodePath("../../Spawner")

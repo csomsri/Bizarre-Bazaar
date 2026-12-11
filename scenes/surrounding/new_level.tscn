@@ -27,7 +27,7 @@ uv1_triplanar = true
 
 [node name="NewLevel" unique_id=1616004877 instance=ExtResource("1_ofbks")]
 
-[node name="Cube" parent="." index="0" unique_id=1632624869]
+[node name="Cube" parent="." index="0" unique_id=1322071811]
 surface_material_override/0 = SubResource("StandardMaterial3D_fa28f")
 surface_material_override/1 = SubResource("StandardMaterial3D_aex53")
 surface_material_override/2 = SubResource("StandardMaterial3D_lhla8")
