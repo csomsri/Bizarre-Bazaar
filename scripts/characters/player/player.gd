@@ -14,7 +14,7 @@ var controls_enabled := true
 
 # Money is float
 signal money_changed(current_money: float)
-var money := 9999.0
+var money := 0.00
 
 
 
