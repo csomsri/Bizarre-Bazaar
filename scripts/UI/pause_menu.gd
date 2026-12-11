@@ -10,6 +10,8 @@ extends Control
 @onready var how_to_play_button: Button = $CenterContainer/MenuPanel/MenuLayout/HowToPlayButton
 @onready var quit_button: Button = $CenterContainer/MenuPanel/MenuLayout/QuitButton
 
+# Player crosshair reference
+@onready var crosshair: Label = get_node("../Player2/CanvasLayer/CenterContainer/Label")
 
 func _ready() -> void:
 	# Keep the pause menu even when game is paused
@@ -41,6 +43,8 @@ func pause_game() -> void:
 	get_tree().paused = true
 	# Release mouse so cursor is visible and player can click buttons
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
+	crosshair.hide()
 
 # Close the menu and resume gameplay
 func resume_game() -> void:
@@ -48,6 +52,8 @@ func resume_game() -> void:
 	get_tree().paused = false
 	# Mousse back to gameplay
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	crosshair.show()
 
 # Tutorial pages (added soon)
 func open_how_to_play() -> void:
