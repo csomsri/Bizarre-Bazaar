@@ -1,3 +1,4 @@
+# NPC Logic: Following routes
 class_name FollowRouteCommand
 extends Resource
 

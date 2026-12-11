@@ -1,3 +1,4 @@
+# NPC Logic: All NPCS States
 class_name CustomerStateMachine
 extends RefCounted
 

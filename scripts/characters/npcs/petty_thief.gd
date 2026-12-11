@@ -1,6 +1,9 @@
+# NPC Logic: Petty thief, steals items and runs away
+# Depending on a chance, will also fight the player or just give up
 class_name PettyThief
 extends Customer
 
+# This makes it so that NPCs dont get stuck somewhere
 enum ReturnToCheckout {
 	NONE,
 	WALKING_OUTSIDE,
@@ -32,7 +35,6 @@ func _init()  ->void:
 	is_thief = true
 
 
-
 func _ready() -> void:
 	super._ready()
 
@@ -41,7 +43,8 @@ func _ready() -> void:
 	if skeleton == null:
 		print("Skeleton not found")
 		return
-
+	
+	# Turn elft nad right
 	head_movement = SkeletonModifier3D.new()
 	head_movement.set_script(preload("res://scripts/characters/npcs/head_movement.gd"))
 	head_movement.name = "HeadMovement"
@@ -49,6 +52,7 @@ func _ready() -> void:
 	skeleton.add_child(head_movement)
 
 	print("Head movement added: ", head_movement)
+
 
 func _physics_process(delta: float) -> void:
 	if leaving_for_closing or fleeing_from_gunfire or not is_fighting:
@@ -73,6 +77,8 @@ func _physics_process(delta: float) -> void:
 	if aggressive_behavior.chasing:
 		_update_locomotion_animation()   
 
+
+# No checkout just leave
 func finish_shopping() -> void:
 	# Need to empty out when buying
 	leaving_without_paying = resources.inventory.has_unpaid_items()
@@ -116,20 +122,10 @@ func confrontation() -> void:
 
 		
 # Dialogue Options THIEF CACTIONS ADD LATER
+# Complacent thief: Caught, gives up and goes to checkout
 func complacent_thief() -> void:
 	var player := get_tree().get_first_node_in_group("player")
-	var dialogues: Array[String] = [
-		"Alright, choom. I'll go back and pay.",
-		"Fine. Whatever.",
-		"Man, I almost made it.",
-		"Alright, you got me.",
-		"It was worth a shot.",
-		"Relax, I'm going back inside.",
-		"Can't a man get some free hot fries?",
-		"In this economy? Really?"
-	]
-
-	var dialog_option = dialogues.pick_random()
+	var dialog_option: String = CustomerPersonalities.THIEF_COOPERATIVE.pick_random()
 	original_camera_transform = player.view_camera.transform
 	dialogue_ctx = CutsceneContext.new()
 	dialogue_ctx.player = player
@@ -192,17 +188,7 @@ func on_destination_reached() -> void:
 # for them to drop the item and money
 func aggresive_thief() -> void:
 	var player := get_tree().get_first_node_in_group("player")
-	var dialogues: Array[String] = [
-		"These hotfries are mine!!",
-		"You're gonna make me pay?",
-		"Should've minded your own business.",
-		"Come and take them.",
-		"I ain't paying for anything.",
-		"Minimum wage ain't worth this, buddy.",
-		"You're not getting paid enough for this."
-	]
-
-	var dialog_option = dialogues.pick_random()
+	var dialog_option: String = CustomerPersonalities.THIEF_AGGRESSIVE.pick_random()
 	original_camera_transform = player.view_camera.transform
 	dialogue_ctx = CutsceneContext.new()
 	dialogue_ctx.player = player
@@ -256,6 +242,7 @@ func aggresive_thief() -> void:
 	run_towards_car()
 
 
+# Runs away if shot
 func react_to_player_shot(shooter: CharacterBody3D) -> void:
 	var resume_car_escape := (
 		is_fighting

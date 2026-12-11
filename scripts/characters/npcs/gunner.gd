@@ -1,13 +1,18 @@
+# NPC Logic: Gunner class, fights being handled an aviaalbe for inheritance
+# Inherited customer movement
 class_name Gunner
 extends Customer
 
 signal shot_fired
 
+# Fighting states
 enum FightPhase { IDLE, MOVING, STRAFING, AIMING, RECOVERING, INTRO }
 
+# This multiline got replaced
 @export_multiline var first_fight_dialogue: String
 var _has_started_fight: bool = false
 
+# Attributes
 @export var aim_seconds: float = 0.8
 @export var recovery_seconds: float = 0.6
 @export var strafe_seconds: float = 0.4
@@ -18,6 +23,7 @@ var _has_started_fight: bool = false
 @export var pursuit_sight_range: float = 24.0
 @export var pursuit_speed_multiplier: float = 1.5
 
+# Shooting
 @export var shoot_animation: StringName = &"Idle_Gun_Shoot"
 @export var shot_damage: float = 10.0
 @export var shot_range: float = 12.0
@@ -27,20 +33,24 @@ var _has_started_fight: bool = false
 @onready var shot_ray: RayCast3D = $AimRay
 @onready var gun_shot_sound := get_node_or_null("GunShotSound") as AudioStreamPlayer3D
 
+# Fight
 var fight_phase: FightPhase = FightPhase.IDLE
 var fight_target: CharacterBody3D
 var phase_time_left: float = 0.0
 var shots_left: int = 0
 
+# After a set of time just give up
 var pursuit_deadline: float = 0.0
 var pursuit_grace_seconds: float = 0.0
 var last_seen_position: Vector3 = Vector3.ZERO
 var strafe_direction: Vector3 = Vector3.ZERO
 
+# Place marker on target
 var active_combat_marker: Marker3D
 var blocked_combat_markers: Array[Marker3D] = []
 
 
+# If shooter shoots agunner, the gunner will start fight agaisnt shooter
 func react_to_player_shot(shooter: CharacterBody3D) -> void:
 	if leaving_for_closing or dialogue_in_progress or fight_phase != FightPhase.IDLE:
 		return
@@ -62,7 +72,8 @@ func start_fight(target: CharacterBody3D) -> void:
 	if not is_instance_valid(target) or target.is_queued_for_deletion():
 		state = state_before_confrontation
 		return
-
+	
+	# Start of fight play intor line
 	var intro_line := _get_fight_intro(target)
 	_has_started_fight = true
 	if not intro_line.is_empty():
@@ -79,7 +90,8 @@ func start_fight(target: CharacterBody3D) -> void:
 
 	fight_target = target
 	blocked_combat_markers.clear()
-
+	
+	# End fight if duration s too much
 	var seconds_per_game_hour := (
 		ShiftMgr.shift_duration_seconds / maxf(1.0, float(ShiftMgr.shift_hours))
 	)
@@ -176,7 +188,8 @@ func _physics_process(delta: float) -> void:
 	toward_target.y = 0.0
 	velocity = Vector3.ZERO
 	phase_time_left -= delta
-
+	
+	# Fight cycle
 	match fight_phase:
 		FightPhase.MOVING:
 			_move_during_pursuit()
@@ -204,7 +217,8 @@ func _physics_process(delta: float) -> void:
 				else:
 					fight_phase = FightPhase.AIMING
 					phase_time_left = aim_seconds
-
+	
+	# Try to face the player all time during the fight
 	var facing := toward_target
 	if fight_phase == FightPhase.MOVING and not velocity.is_zero_approx():
 		facing = velocity
@@ -226,6 +240,7 @@ func _physics_process(delta: float) -> void:
 		_update_locomotion_animation()
 
 
+# Chase player, gunner will run towards them
 func _move_during_pursuit() -> void:
 	var next_position := navigation.get_next_path_position()
 
@@ -248,6 +263,8 @@ func _move_during_pursuit() -> void:
 	velocity = direction.normalized() * movement_speed * pursuit_speed_multiplier
 
 
+# Plan was to place markers as points of fighting
+# Currently unused 
 func _choose_fight_position() -> void:
 	active_combat_marker = null
 
@@ -311,6 +328,7 @@ func _check_pursuit_progress(delta: float) -> void:
 		_choose_fight_position()
 
 
+# Strafe
 func _start_strafe() -> void:
 	var toward_target := fight_target.global_position - global_position
 	toward_target.y = 0.0
@@ -350,6 +368,7 @@ func fire_shot() -> bool:
 	shot_fired.emit()
 	if is_instance_valid(gun_shot_sound):
 		gun_shot_sound.play()
+		
 	fight_target.call("take_damage", shot_damage)
 	return true
 

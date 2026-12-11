@@ -1,14 +1,21 @@
+# NPC Logic: Extends Gunners class, now criminal
 class_name Criminal
 extends Gunner
 
 @onready var fight_gun: Node3D = $FightGun
 var is_robbing: bool = false
 
+# On fight start up get the fight dialogue
+func _init() -> void:
+	first_fight_dialogue = CustomerPersonalities.CRIMINAL_FIGHT_INTRO
+
+
 func _ready() -> void:
 	super._ready()
 	shot_ray.set_collision_mask_value(9, true)
 
 
+# Fight police if shot by police
 func react_to_police_shot(officer: CharacterBody3D) -> void:
 	if resources.is_dead or is_queued_for_deletion() or leaving_for_closing:
 		return
@@ -24,6 +31,7 @@ func react_to_police_shot(officer: CharacterBody3D) -> void:
 	start_fight(officer)
 
 
+# At the checkout line, start eh fight
 func begin_robbery() -> bool:
 	if fight_phase != FightPhase.IDLE:
 		return false
@@ -34,7 +42,8 @@ func begin_robbery() -> bool:
 	var suspect := get_tree().get_first_node_in_group("player") as CharacterBody3D
 	if not is_instance_valid(suspect):
 		return false
-
+	
+	# Players can legally kill the mnow
 	is_robbing = true
 	legal_kill = true
 	state_before_confrontation = state
@@ -68,6 +77,7 @@ func leave_for_closing_cutscene() -> void:
 	super.leave_for_closing_cutscene()
 
 
+# Attaches the gun to the right wrist of the model
 func _attach_fight_gun() -> void:
 	if fight_gun.get_parent() != self or not is_instance_valid(current_model):
 		return

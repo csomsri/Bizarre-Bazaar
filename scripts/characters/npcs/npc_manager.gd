@@ -1,3 +1,4 @@
+# NPC Logic: Manages Current NPCS
 class_name NPCManager
 extends Node
 

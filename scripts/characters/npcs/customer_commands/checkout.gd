@@ -50,7 +50,7 @@ func on_arrival(customer) -> void:
 		customer.state = State.CHECKING_OUT
 		return
 	
-	# If 
+	# -1 Means last
 	if customer.checkout_slot == -1:
 		customer.checkout_line.join(customer)
 		update_slot(customer)

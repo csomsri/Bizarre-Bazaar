@@ -1,21 +1,26 @@
+# NPC Logic: Aggresive behavior from petty thief
 class_name PettyAggressiveBehavior
 extends Node3D
 
+# ANiamtons and attacking
 @export var animation_player: AnimationPlayer
 @export var punch_damage: float = 10.0
 @export var attack_range: float = 1.5
 @export var chase_timeout: float = 5.0
 @export_range(0.0, 1.0) var low_health_fraction: float = 0.25
 
+# Punch
 @onready var thief := get_parent() as Customer
 @onready var punch_area: Area3D = $PunchArea
 @onready var punch_flash := punch_area.get_node_or_null("Flash") as MeshInstance3D
 
+# Chasing player
 @export var chase_speed_multiplier: float = 1.5
 var will_run: bool = randf() < 0.5
 var chasing: bool = false
 var chase_timed_out: bool = false
 
+# Player
 var _player: Node3D
 var _hit_window_open: bool = false
 var _hit_player: bool = false
@@ -25,18 +30,23 @@ func _ready() -> void:
 	close_punch_window()
 
 
+# Threshold health
 func reached_low_health() -> bool:
 	var max_health := maxf(1.0, thief.resources.max_health)
 	return float(thief.resources.health) / max_health <= low_health_fraction
 
 
+# Fight Sequence: Left right, roll left irgh
 func fight_sequence() -> void:
 	_player = get_tree().get_first_node_in_group("player") as Node3D
 	chase_timed_out = false
+	
+	# Function pointers????
 	var moves: Array[Callable] = [
 		left_punch, right_punch, roll, left_kick, right_kick
 	]
-
+	
+	# Go thorugh each move
 	while _can_fight():
 		for move in moves:
 			if not (await walk_towards_player()):
@@ -158,12 +168,14 @@ func open_punch_window() -> void:
 		punch_flash.show()
 
 
+# They are so strong they have black flash
 func close_punch_window() -> void:
 	_hit_window_open = false
 	if is_instance_valid(punch_flash):
 		punch_flash.hide()
 
 
+# Fighting conditions
 func _can_fight() -> bool:
 	return (
 		is_instance_valid(_player)
@@ -181,6 +193,7 @@ func _distance_to_player() -> float:
 	return offset.length()
 
 
+# Face Palyer
 func _face_player() -> void:
 	var direction := _player.global_position - thief.global_position
 	direction.y = 0.0

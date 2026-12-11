@@ -1,3 +1,4 @@
+# NPC Logic: All available states of customers
 class_name CustomerStates
 extends RefCounted
 

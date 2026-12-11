@@ -1,6 +1,9 @@
+# NPC Logic: Cop Class, the law enforcement of the game
+# This class extends the gunner class
 class_name Cop
 extends Gunner
 
+# Police will patrol the store
 var patrol_laps: int = 1
 
 # Vision
@@ -10,15 +13,19 @@ var patrol_laps: int = 1
 @onready var vision_ray: RayCast3D = $VisionRay
 
 # Dialogue
-@export_multiline var first_weapon_warning: String = "You! Put that weapn away!"
-@export_multiline var second_weapon_warning: String = "You're lucky I'm going to go see my AI girlfriend"
-@export_multiline var third_weapon_warning: String = "Last warning! Or else I won't be so nice!"
-@export_multiline var ignored_weapon_warning_dialogue: String = "Thats it! To the gulag!"
-@export_multiline var cops_help_layer_dialogue: String = "Not in my town!"
+@export_multiline var first_weapon_warning: String = CustomerPersonalities.POLICE_FIRST_WARNING
+@export_multiline var second_weapon_warning: String = CustomerPersonalities.POLICE_SECOND_WARNING
+@export_multiline var third_weapon_warning: String = CustomerPersonalities.POLICE_THIRD_WARNING
+@export_multiline var ignored_weapon_warning_dialogue: String = CustomerPersonalities.POLICE_FINAL_WARNING_IGNORED
+@export_multiline var cops_help_layer_dialogue: String = CustomerPersonalities.POLICE_CONFRONT_CRIMINAL
 
 # If cops catches you doing semi things they will warn you
 const WARNINGS = 3
 const WARNING_COOLDOWN_MS: int = 4000
+
+func _init() -> void:
+	first_fight_dialogue = CustomerPersonalities.POLICE_FIGHT_INTRO
+
 
 func _ready() -> void:
 	patrol_laps = randi_range(1, 2)
@@ -28,6 +35,7 @@ func _ready() -> void:
 	shot_ray.set_collision_mask_value(9, true)
 
 
+# Catches a suspect and confronts them by starting fight agaisnt suspect
 func player_caught(suspect: CharacterBody3D) -> void:
 	if resources.is_dead or is_queued_for_deletion():
 		return
@@ -40,7 +48,7 @@ func player_caught(suspect: CharacterBody3D) -> void:
 	start_fight(suspect)
 
 
-
+# Follow routes
 func on_destination_reached() -> void:
 	if state != State.FOLLOWING_ROUTE or leaving_for_closing:
 		super.on_destination_reached()
@@ -53,6 +61,7 @@ func on_destination_reached() -> void:
 		finish_shopping()
 
 
+# Cops don't really shop they jsut patrol
 func finish_shopping() -> void:
 	# The inherited exit states handle the outside marker and parked car
 	if is_instance_valid(exit_approach):
@@ -63,6 +72,8 @@ func finish_shopping() -> void:
 	
 
 
+# This function can see the target by using a vision raycast that sweeps horizontally
+# and also vertically
 func can_see(target: CharacterBody3D) -> bool:
 	if not is_instance_valid(target) or target == self:
 		return false
@@ -89,6 +100,7 @@ func can_see(target: CharacterBody3D) -> bool:
 	return vision_ray.get_collider() == target
 
 
+# If killed a player, play custscene
 func fire_shot() -> bool:
 	var target := fight_target
 	var criminal := target as Criminal
@@ -151,6 +163,7 @@ func _follow_route() -> void:
 	update_movement()
 
 
+# Play dialogue on fight startup
 func _get_fight_intro(target: CharacterBody3D) -> String:
 	if target is Criminal:
 		return cops_help_layer_dialogue
@@ -158,6 +171,7 @@ func _get_fight_intro(target: CharacterBody3D) -> String:
 	return super._get_fight_intro(target)
 
 
+# Go back to normal, no more running and fighting
 func end_fight() -> void:
 	if leaving_for_closing or state_before_confrontation != State.FOLLOWING_ROUTE:
 		super.end_fight()
@@ -177,6 +191,8 @@ func end_fight() -> void:
 func _check_drawn_gun(suspect_player: CharacterBody3D) -> bool:
 	if not suspect_player.controls_enabled:
 		return false
+	if not suspect_player.get("weapon_selected"):
+		return false
 	if not is_instance_valid(suspect_player.get("equipped_gun")):
 		return false
 	if Time.get_ticks_msec() < ShiftMgr.next_gun_warning_at:
@@ -190,6 +206,7 @@ func _check_drawn_gun(suspect_player: CharacterBody3D) -> bool:
 	return true
 
 
+# Three warnings for players to put away weapons
 func _play_weapon_warning(suspect_player: CharacterBody3D, final_warning_ignored: bool) -> void:
 	var line := ignored_weapon_warning_dialogue
 	if not final_warning_ignored:

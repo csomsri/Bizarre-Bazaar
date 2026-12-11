@@ -1,43 +1,18 @@
+# NPC Logic: General Class for all Customers including regular clustomers
+# Able to be inherited by different types of customers.
 class_name Customer
 extends CharacterBody3D
-
-var customer_names: Array[String] = [
-	"Arthur Morgan",
-	"Bob Baboy",
-	"Emily Winters",
-	"Walter White",
-	"Freddy Harar",
-	"Susan Miller",
-	"Greg Normalman",
-	"Barry Flashmann",
-	"Kanna Beans",
-	"Bean San Toast",
-	"David Martinez",
-	"Margaret Ta",
-	"Peter Pancakes",
-	"George Ordinary",
-	"Frank Nobody",
-	"Todd Mahkar",
-	"Ronald Burger",
-	"Jerry Milkman",
-	"Eugene Butterscotch",
-	"Steve Stevenson",
-	"Sir Loin",
-	"Al B. Back",
-	"Bill O'Rights",
-	"Hugh Mann",
-	"Anita Discount",
-	"Chick N. Joe Key",
-	"Unpaid Intern"
-]
 
 # for dialogue
 var customer_name: String
 var original_camera_transform: Transform3D
 var dialogue_ctx: CutsceneContext
-@onready var dialogue_shot: Marker3D = %CustomerConfrontMarker
-var player: CharacterBody3D
 @onready var customer_confr_area: Area3D = $Confront_Zone
+@onready var dialogue_shot: Marker3D = %CustomerConfrontMarker
+
+# interaction
+var player: CharacterBody3D
+
 
 # State defined
 const State = CustomerStates.State
@@ -56,7 +31,6 @@ var fleeing_from_gunfire: bool = false
 @export var movement_speed: float = 3.0
 @export var turn_speed: float = 10.0
 @export var run_animation_threshold: float = 4.0
-
 var movement_speed_multiplier: float = 1.0
 var locomotion_player: AnimationPlayer
 
@@ -76,10 +50,9 @@ var identity: String = "Outstanding_Citizen"
 var is_thief := false
 var engaged := false
 
-
+# Find the model in the scene tree
 @onready var model_holder: Node3D = get_node_or_null("ModelHolder")
-
-var current_model: Node3D
+var current_model: Node3D		# Instantiate diff models
 
 # Instantiate
 @onready var navigation: NavigationAgent3D = $NavigationAgent3D
@@ -132,12 +105,14 @@ var wallet_loot_scene: PackedScene
 var legal_kill: bool = false
 
 
+# Check if all needed configs are available
+# Then create a shopping list
 func _ready() -> void:
 	randomize_model()
 	if is_instance_valid(model_holder):
 		locomotion_player = model_holder.find_child("AnimationPlayer", true, false) as AnimationPlayer
 
-	customer_name = customer_names.pick_random()
+	customer_name = CustomerPersonalities.NAMES.pick_random()
 	if route == null or route.waypoints.is_empty():
 		_stop_with_error("Customer: Customer needs route waypoints.")
 		return
@@ -166,10 +141,12 @@ func _ready() -> void:
 		store_manager,
 		resources.wallet.check_balance()
 	)
+	
 	print(name, " wants: ", shopping_list.get_remaining_items())
 	_start_store_visit()
 
 
+# Updates of movement and animation is here
 func _physics_process(delta: float) -> void:
 	if dialogue_in_progress:
 		return
@@ -197,6 +174,9 @@ func go_to(destination: Vector3, next_state: CustomerStates.State) -> void:
 	last_position = global_position
 
 
+
+# Movement by increasing velocity
+# Also check when leaving for a special case
 func update_movement() -> void:
 	if state == State.LEAVING:
 		var offset := navigation.target_position - global_position
@@ -204,7 +184,8 @@ func update_movement() -> void:
 		if offset.length() <= 0.4:
 			on_destination_reached()
 			return
-
+	
+	# Next desired location
 	var next_position := navigation.get_next_path_position()
 	if navigation.is_navigation_finished():
 		if state == State.CONFRONTED:
@@ -225,14 +206,18 @@ func update_movement() -> void:
 	velocity = direction.normalized() * movement_speed * movement_speed_multiplier
 
 
+# Callng state machine
 func on_destination_reached() -> void:
 	state_machine.on_destination_reached(self)
 
 
+# First path in order to not get stuck
+# Go to the exit position and change states
 func _start_store_visit() -> void:
 	go_to(exit_position.global_position, State.WALKING_TO_ENTRANCE)
 
 
+# Walking through entrance by exit appraoch marker, making sure not to get stuck
 func _walk_through_entrance() -> void:
 	if not is_instance_valid(exit_approach):
 		_go_to_next_shelf()
@@ -241,6 +226,7 @@ func _walk_through_entrance() -> void:
 	go_to(exit_approach.global_position, State.WALKING_INTO_STORE)
 
 
+# Check for waypoints then go ahead and go
 func _go_to_waypoint() -> void:
 	var marker := route_progress.get_waypoint(route)
 	if not is_instance_valid(marker):
@@ -250,38 +236,48 @@ func _go_to_waypoint() -> void:
 	go_to(marker.global_position, State.FOLLOWING_ROUTE)
 
 
+# Anytime we are changingroutes we have to update the movement
+# Also called in physics process
 func _follow_route() -> void:
 	update_movement()
 
 
+# Update pathining by shelfs
 func _go_to_next_shelf() -> void:
 	target_shelf = null
 	var next_position := Vector3.ZERO
 	var best_distance := INF
-
+	
+	# For each aisle in in the list of aisle
 	for aisle in route.aisles:
 		if not is_instance_valid(aisle):
 			continue
 		if not is_instance_valid(aisle.start_marker) or not is_instance_valid(aisle.end_marker):
 			continue
-
+		
 		var shelf := browse_command.find_wanted_shelf(aisle, shopping_list, skipped_shelves)
 		if not is_instance_valid(shelf):
 			continue
-
+		
+		# Get the location to start your browsing
 		var browse_position := aisle.get_browse_position(shelf)
 		var distance := global_position.distance_squared_to(browse_position)
+		
+		# Makes sure if distance is not too high, otherwise next position is browse
 		if distance < best_distance:
 			best_distance = distance
 			target_shelf = shelf
 			next_position = browse_position
-
+	
+	# If no more shelves, finish shopping
 	if is_instance_valid(target_shelf):
 		go_to(next_position, State.WALKING_TO_SHELF)
 	else:
 		finish_shopping()
 
 
+# Finish shopping at browse location
+# After waiting some times (to make it look like
 func _finish_browse_stop() -> void:
 	if shelf_reach_playing:
 		return
@@ -291,13 +287,14 @@ func _finish_browse_stop() -> void:
 
 	if state != State.BROWSING or is_queued_for_deletion():
 		return
-
+	
 	if shopping_list.get_remaining_items().size() == items_before:
 		_skip_target_shelf()
 	else:
 		_go_to_next_shelf()
 
 
+# Skip shelf
 func _skip_target_shelf() -> void:
 	if is_instance_valid(target_shelf):
 		skipped_shelves.append(target_shelf)
@@ -305,6 +302,7 @@ func _skip_target_shelf() -> void:
 	_go_to_next_shelf()
 
 
+# Connection between shelfs and browse command
 func _collect_wanted_item() -> void:
 	var item_id := browse_command.collect_wanted_item(
 		target_shelf, shopping_list, resources.inventory
@@ -313,12 +311,14 @@ func _collect_wanted_item() -> void:
 		return
 
 	var stock_after: int = target_shelf.shelf_items.get(item_id, 0)
+	
 	print(
 		name, " picked up ", item_id, " from ", target_shelf.get_path(),
 		" == shelf stock: ", stock_after + 1, " -> ", stock_after
 	)
 
 
+# Walking to shop is true if you are doing this
 func is_walking_to_shop() -> bool:
 	return (
 		state == State.WALKING_TO_ENTRANCE
@@ -327,6 +327,8 @@ func is_walking_to_shop() -> bool:
 		or state == State.FOLLOWING_ROUTE
 	)
 
+
+# Wait a few seconds to declare stuck
 func check_if_stuck(delta: float) -> void:
 	if not is_walking_to_shop():
 		stuck_elapsed = 0.0
@@ -346,6 +348,8 @@ func check_if_stuck(delta: float) -> void:
 		_recover_shopping_path()
 
 
+# If stuck try to get it unstuck, by updating path
+# If unable to, delete 
 func _recover_shopping_path() -> void:
 	match state:
 		State.WALKING_TO_SHELF:
@@ -408,6 +412,8 @@ func confront() -> void:
 	confrontation()
 
 
+# Unused: Code exist for customers asked to leave
+# did not have time to implement but looking to add in the future
 func can_be_asked_to_leave() -> bool:
 	if leaving_for_closing:
 		return false
@@ -415,6 +421,8 @@ func can_be_asked_to_leave() -> bool:
 	return state == State.WAITING or state == State.BROWSING or is_walking_to_shop()
 
 
+# Unused: Code exist for customers asked to leave
+# did not have time to implement but looking to add in the future
 func ask_to_leave() -> void:
 	leave_for_closing_cutscene()
 
@@ -424,25 +432,9 @@ func can_pickup() -> bool:
 	return state != State.CONFRONTED and not is_queued_for_deletion()
 
 
+# Once confronted, get a random dialogue and paly it
 func confrontation() -> void:
-	var customer_dialogues: Array[String] = [
-		"Is there a problem?",
-		"Can I help you?",
-		"You come here often?",
-		"Do you work here?",
-		"I haven't done anything wrong.",
-		"Is this about the expired coupon?",
-		"Ya'll heard about the Hamburgler?",
-		"I would like to speak to your manager.",
-		"Is staring at customers part of your job?",
-		"I have places to be.",
-		"This is why I usually shop online.",
-		"It wasn't me who parked sideways, trust me please",
-		"Can we make this quick?",
-		"You met me at a very chinese time in my life.",
-		"I literally just got here."
-	]
-	var dialog_option = customer_dialogues.pick_random()
+	var dialog_option: String = CustomerPersonalities.CUSTOMER_CONFRONTATION.pick_random()
 	original_camera_transform = player.view_camera.transform
 	dialogue_ctx = CutsceneContext.new()
 	dialogue_ctx.player = player
@@ -487,6 +479,7 @@ func show_dialogue(speaker: String, text: String) -> void:
 		dialogue_in_progress = false
 
 
+# If NPC gets hit, they will run out
 func react_to_player_shot(_shooter: CharacterBody3D) -> void:
 	if leaving_for_closing or fleeing_from_gunfire:
 		return
@@ -520,6 +513,8 @@ func react_to_player_shot(_shooter: CharacterBody3D) -> void:
 	else:
 		go_to(exit_position.global_position, State.LEAVING)
 
+
+# Remove customre from checkout list
 func leave_checkout_line() -> void:
 	if is_instance_valid(checkout_line):
 		checkout_line.remove_customer(self)
@@ -599,6 +594,7 @@ func _stop_with_error(message: String) -> void:
 	state = State.WAITING
 
 
+# Play animations based on character attributue such as speed
 func _update_locomotion_animation() -> void:
 	if shelf_reach_playing or not is_instance_valid(locomotion_player):
 		return
@@ -620,6 +616,7 @@ func _update_locomotion_animation() -> void:
 		locomotion_player.play(clip, 0.12)
 
 
+# Turning around while browsing, also if its a snowman it wobbles
 func _update_orientation(delta: float) -> void:
 	var travel := get_real_velocity()
 	var facing := travel
@@ -666,7 +663,7 @@ func randomize_model() -> void:
 	model_holder.add_child(current_model)
 
 
-# 
+# Users have to wait for a set amount of time then leave
 func _update_checkout_patience(delta: float) -> void:
 	var waiting_in_line := checkout_slot >= 0 and (
 		state == State.WALKING_TO_CHECKOUT
@@ -683,7 +680,8 @@ func _update_checkout_patience(delta: float) -> void:
 		return
 
 	leave_checkout_line()
-
+	
+	# Player will get penalized if they leave with item
 	var inventory := resources.inventory
 	if is_instance_valid(store_manager) and inventory.has_unpaid_items():
 		for item_id in inventory.items.keys():
@@ -698,6 +696,10 @@ func _update_checkout_patience(delta: float) -> void:
 		go_to(exit_position.global_position, State.LEAVING)
 
 
+# Despawn customers during closing
+# I tried to make it look like they are leaving
+# But this does not work as intended and just
+# despawns
 func leave_for_closing_cutscene() -> void:
 	if resources.is_dead or is_queued_for_deletion():
 		return

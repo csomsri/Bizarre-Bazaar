@@ -1,3 +1,4 @@
+# NPC Logic: Randomly generate a shopping list based on a budget and aisles 
 class_name ShoppingList
 extends RefCounted
 
@@ -59,6 +60,7 @@ func find_match(shelf_items: Dictionary[String, int]) -> String:
 			return item_id
 
 	return ""
+
 
 # Remove from vector
 func mark_collected(item_id: String) -> void:

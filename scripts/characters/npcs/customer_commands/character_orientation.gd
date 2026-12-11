@@ -1,5 +1,4 @@
-# This is used to make the wobble and turning logic
-# Made with ChatGPT
+# NPC Animations: This is used to make the wobble and turning logic
 class_name CharacterOrientation
 extends RefCounted
 
@@ -15,6 +14,7 @@ func _init(body: Node3D, mesh: Node3D) -> void:
 	_rest_roll = mesh.rotation.z
 
 
+# Turn towards a target
 func turn_toward(direction: Vector3, turn_speed: float, delta: float) -> void:
 	direction.y = 0.0
 	if direction.length_squared() < 0.01:

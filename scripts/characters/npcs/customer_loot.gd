@@ -1,10 +1,11 @@
+# NPC Logic: Customers loot as they drop on death
 class_name CustomerLoot
 extends Area3D
 
 var items: Dictionary[String, int] = {}
 var money: float = 0.0
 
-
+# There is loot of there is money and itmes
 func can_pickup() -> bool:
 	return money > 0.0 or not items.is_empty()
 

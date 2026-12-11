@@ -1,10 +1,12 @@
+# NPC Logic: Handles the customers' queue in checkout line
 class_name CheckoutLine
 extends StaticBody3D
 
-# Store
-@export var store_manager: StoreManager
+signal scanning_changed
+signal paid(amount: float)
 
-# Queue Entry Spot
+# Exports
+@export var store_manager: StoreManager
 @export var counter: Marker3D
 @export var queue_entry: Marker3D
 @export var spacing: float = 1.5
@@ -13,18 +15,16 @@ extends StaticBody3D
 @export var register_position: Marker3D
 @export var item_spacing: float = -0.25
 
+# Line attributes
 var line: Array[Node3D] = []
 var leaving_customer: Node3D
-
-signal scanning_changed
-signal paid(amount: float)
-
 var current_customer: Node3D
 var items_on_counter: Array[String] = []
 var item_nodes: Array[Node3D] = []
 var scanned: int = 0
 var total: float = 0.0
 
+# Join a line by adding to the customer queue
 func join(customer: Node3D) -> void:
 	if line.has(customer):
 		return
@@ -52,7 +52,8 @@ func _physics_process(_delta: float) -> void:
 	if offset.length() >= clear_distance:
 		remove_customer(leaving_customer)
 
-# 
+
+# Serve customers in the front of the line
 func _can_serve_customer() -> bool:
 	if not is_instance_valid(counter) or line.is_empty():
 		return false
@@ -64,6 +65,7 @@ func _can_serve_customer() -> bool:
 	return is_instance_valid(customer) and customer.call("is_ready_for_checkout") == true
 
 
+# Player select wallet
 func _selected_wallet_amount() -> float:
 	if not is_instance_valid(store_manager):
 		return 0.0
@@ -75,26 +77,28 @@ func _selected_wallet_amount() -> float:
 	return float(player.call("get_wallet_amount"))
 
 
-# sdasdas
+# Can pickup money if serve customer or wallet
 func can_pickup() -> bool:
 	return _selected_wallet_amount() > 0.0 or _can_serve_customer()
 
 
+# Interaction handeling for checkout
 func get_interaction_prompt() -> String:
 	var amount := _selected_wallet_amount()
 	if amount > 0.0:
 		return "Deposit $%.2f" % amount
 
-	if(not _can_serve_customer()):
+	if not _can_serve_customer():
 		return ""
-	if(current_customer != line[0]):
+	if current_customer != line[0]:
 		return "Begin Checkout"
-	if(scanned < items_on_counter.size()):
+	if scanned < items_on_counter.size():
 		return "Scan %s (%d/%d) | $%.2f" % [items_on_counter[scanned],
 		scanned, items_on_counter.size(), total]
 	return "Complete Payment"
 
 
+# Update queue
 func serve_next_customer() -> void:
 	if _selected_wallet_amount() > 0.0:
 		var player := get_tree().get_first_node_in_group("player")
@@ -126,6 +130,7 @@ func serve_next_customer() -> void:
 	paid.emit(total)
 	reset()
 	
+	
 func remove_customer(customer: Node3D) -> void:
 	line.erase(customer)
 	
@@ -138,6 +143,7 @@ func remove_customer(customer: Node3D) -> void:
 		
 func get_entry_position() -> Vector3:
 	return get_spot_position(line.size())
+	
 	
 func start(customer: Node3D) -> void:
 	current_customer = customer
@@ -159,6 +165,9 @@ func start(customer: Node3D) -> void:
 		spawn_item(items_on_counter[i],i)
 		
 	scanning_changed.emit()
+	
+
+# Player manual scanning of items
 func scan_item() -> bool:
 	if not is_instance_valid(current_customer):
 		return false
@@ -173,13 +182,16 @@ func scan_item() -> bool:
 	if scanned < item_nodes.size():
 		if is_instance_valid(item_nodes[scanned]):
 			item_animation(item_nodes[scanned])
+	
 	total += price
 	scanned += 1
+	
 	print("Scanned: ", item_id)
 	print("Progress: ", scanned, "/", items_on_counter.size())
 	print("Total: $%.2f" % total)
 	scanning_changed.emit()
 	return true
+	
 	
 func reset() -> void:
 	current_customer = null
@@ -192,13 +204,15 @@ func reset() -> void:
 			item.queue_free()
 	
 	item_nodes.clear()
-	
 	scanning_changed.emit()
 
+
+# Move items one position to another
 func item_animation(item: Node3D) -> void:
 	var tween := item.create_tween()
 	tween.tween_property(item,"global_position",register_position.global_position,0.3)
 	tween.tween_callback(item.queue_free)
+	
 	
 func spawn_item(item_id: String, index: int) -> void:
 	for product in get_tree().get_nodes_in_group("products"):

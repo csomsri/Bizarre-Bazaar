@@ -39,7 +39,6 @@ viewport_path = NodePath("inventory_display/SubViewport")
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 collision_layer = 256
 script = ExtResource("1_gc14u")
-first_fight_dialogue = "Hand it over, Gonk!"
 npc_models = Array[PackedScene]([ExtResource("2_nj4dq"), ExtResource("3_2ohin"), ExtResource("4_6hyrr"), ExtResource("5_vl4eg")])
 
 [node name="ModelHolder" type="Node3D" parent="." unique_id=120436372]

@@ -1,3 +1,4 @@
+# NPC LOGIC: Spawning NPCS
 class_name NPCSpawner
 extends Node3D
 
@@ -71,6 +72,7 @@ func _ready() -> void:
 	spawn_timer = Timer.new()
 	spawn_timer.one_shot = true
 	spawn_timer.timeout.connect(_on_spawn_timeout)
+	
 	add_child(spawn_timer)
 	if is_instance_valid(traffic_manager):
 		traffic_manager.connect("car_parked", _car_parked)
@@ -78,7 +80,7 @@ func _ready() -> void:
 		_schedule_next_spawn()
 
 
-
+# Spawn delay based on a random set of time
 func _schedule_next_spawn() -> void:
 	var minimum := maxf(0.1, minimum_spawn_delay)
 	var maximum := maxf(minimum, maximum_spawn_delay)
@@ -181,6 +183,8 @@ func spawn_npc(arrival_marker: Marker3D = null) -> Customer:
 		
 	return customer
 
+
+# Assign exports in script
 func _assign_exports(customer: Customer):
 	# Routes
 	customer.route = routes.pick_random()
@@ -210,6 +214,7 @@ func _assign_exports(customer: Customer):
 	return
 	
 	
+# Stop spawning and relaese the cars
 func _on_closing_started() -> void:
 	spawn_timer.stop()
 
@@ -253,8 +258,4 @@ func reserve_police_arrival() -> bool:
 func _release_waiting_car(marker: Marker3D) -> void:
 	if is_instance_valid(traffic_manager) and is_instance_valid(marker):
 		traffic_manager.call("free_parked_car", marker)
-		
-
-
-		
 		

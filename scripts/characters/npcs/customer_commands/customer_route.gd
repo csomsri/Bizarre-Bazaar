@@ -1,3 +1,4 @@
+# NPC Logic: Handeling routes and counter
 class_name CustomerRoute
 extends RefCounted
 

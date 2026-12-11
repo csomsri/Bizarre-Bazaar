@@ -1,3 +1,4 @@
+# NPC Animation: Thiefs will look left and right 
 extends SkeletonModifier3D
 
 var head_angle := 0.0
