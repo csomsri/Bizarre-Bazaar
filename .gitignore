@@ -2,3 +2,7 @@
 .godot/
 /android/
 *.avi
+
+# Restricted third-party assets
+/assets/inside_store/CRT+Monitor.fbx
+/assets/surrounding/parking/env_parking.fbx
