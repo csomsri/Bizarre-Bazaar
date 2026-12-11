@@ -23,7 +23,7 @@ var thieves_caught: int = 0
 #Handleing the boss trust
 signal boss_trust_change(trust: int)
 
-@export var boss_trust : int = 87
+@export var boss_trust : int = 75
 @export var trust_change_innocent_killed: int = -15
 @export var trust_change_thief_killed: int = 1
 @export var trust_change_thief_escaped: int = -10
@@ -73,6 +73,8 @@ func _ready() -> void:
 			var price := float(raw_price)
 			if is_finite(price) and price >= 0.0:
 				prices[item_id] = price
+				
+
 
 func find_shelf(shelf_id: int) -> Shelf:
 	for current_shelf in shelves:
@@ -162,6 +164,9 @@ func get_max_amount(id: String) -> int:
 func trust_change(amount: int) -> void:
 	boss_trust = clampi(boss_trust + amount,0,100)
 	boss_trust_change.emit(boss_trust)
+	
+	if boss_trust <=  0 :
+		ShiftMgr.lose_game("arrested")
 	
 func innocent_killed() -> void:
 	trust_change(trust_change_innocent_killed)

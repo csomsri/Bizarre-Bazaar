@@ -155,8 +155,10 @@ func set_boss_trust(amount: int) -> void:
 	# Make sure trust stays between 0,100
 	var trust: int = clampi(amount, 0, 100)
 	
+	
 	trust_value.text = str(trust) + " / 100"
 	trust_bar.value = trust
+
 
 # FUNC set_thieves_caught: Updates number of thieves caught
 func set_thieves_caught(amount: int) -> void:
@@ -166,9 +168,14 @@ func set_thieves_caught(amount: int) -> void:
 
 # INTERACTION PROMPTS
 # FUNC show_interaction_prompt AND hide_interction_prompt: show/hide prompt
-func show_interaction_prompt(prompt_text: String, key: String = "E") -> void:
-	interaction_prompt.text = "%s - %s" % [key, prompt_text]
+func show_interaction_prompt(prompt_text: String) -> void:
+	# Prompts that start with their own key hint, like "[R] ...", don't get the E prefix
+	if prompt_text.begins_with("["):
+		interaction_prompt.text = prompt_text
+	else:
+		interaction_prompt.text = "E - " + prompt_text
 	interaction_prompt.show()
+	
 
 func hide_interaction_prompt() -> void:
 	interaction_prompt.hide()
