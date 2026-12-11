@@ -1,10 +1,14 @@
+# Filename: inventory.gd
+# Inventory: Handles all the items the player may have
 # inventory.gd
 class_name Inventory
 extends Node
 
+# Signals needed to update inventory
 signal inventory_changed
 signal selection_changed
 
+# Toolbar 
 const MAX_SLOTS: int = 5
 const MAX_STACK_SIZE: int = 15
 
@@ -23,7 +27,7 @@ var basket_paid: bool = false
 # Loot
 const RECOVERED_WALLET_ID: String = "stolen_wallet"
 
-
+# Add item logic by ID and Quantity
 func add_item(item_id: String, quantity: int = 1) -> bool:
 	if item_id.is_empty() or quantity <= 0:
 		return false
@@ -55,6 +59,7 @@ func add_item(item_id: String, quantity: int = 1) -> bool:
 	return true
 
 
+# Remove item via item ID and quantity
 func remove_item(item_id: String, quantity: int = 1) -> bool:
 	if item_id.is_empty() or quantity <=0:
 		return false
@@ -64,7 +69,7 @@ func remove_item(item_id: String, quantity: int = 1) -> bool:
 	
 	items[item_id] -= quantity
 	
-	#emove from slot when stack reaches 0
+	# Remove from slot when stack reaches 0
 	if items[item_id] == 0:
 		items.erase(item_id)
 		
@@ -77,6 +82,7 @@ func remove_item(item_id: String, quantity: int = 1) -> bool:
 	return true
 
 
+# Select slot via index and send a signal
 func select_slot(slot_index: int) -> void:
 	if slot_index < 0 or slot_index >= MAX_SLOTS:
 		return
@@ -85,12 +91,16 @@ func select_slot(slot_index: int) -> void:
 	selection_changed.emit()
 
 
+# Selected item from the toolbar
 func get_selected_item_id() -> String:
 	return slots[selected_slot]
 
 
+# If NPC has items that they have not paid
 func has_unpaid_items() -> bool:
 	return not basket_paid and not items.is_empty()
-	
+
+
+# All slots are empty
 func is_empty() ->bool:
 	return true if slots ==["", "", "", "", ""] else false

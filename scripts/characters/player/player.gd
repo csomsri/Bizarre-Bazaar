@@ -1,37 +1,41 @@
+# Filename: Player.gd
+# This file handles the player logic, animations, and resources
 extends CharacterBody3D
 
-@export var mouse_sensitivity: float = 0.004
+# Money update
+signal money_changed(current_money: float)
 
+# Camera Logic
+@export var mouse_sensitivity: float = 0.004
 @onready var camera_move: Camera3D = $Camera3D
-#@onready var gun_holder: Marker3D = $Casual_2/CharacterArmature/Camera3D/GunHolder
+
+# Animation
 @onready var gun_holder: Marker3D = $Camera3D/Gun # added thi intead above, it was breaking cutscene debug input
 @onready var animation_player: AnimationPlayer = $Casual_2/AnimationPlayer
 @onready var grocery_hold: Marker3D = $Casual_2/CharacterArmature/Skeleton3D/GroceryHandAttachment/GroceryHold
-#for camera system
+@onready var box_holder: Marker3D = $Casual_2/CharacterArmature/Skeleton3D/BoxAttachment/BoxHold
+
+# Camera System
 @onready var body_mesh: Node3D = $Casual_2
 @onready var view_camera: Camera3D = $Camera3D
-@export var confront_range : float = 10.0
-var controls_enabled := true
 
-@onready var box_holder: Marker3D = $Casual_2/CharacterArmature/Skeleton3D/BoxAttachment/BoxHold
+# Able to confront, make longer perhaps
+@export var confront_range : float = 10.0
+
+var controls_enabled := true
 var held_box: RestockBox = null
 
-# Money is float
-signal money_changed(current_money: float)
-var money := 0.00
-
-
+# Currency in the game is a float, calculated via ints
+var money := 0.0
 
 # UI/Interaction: Interaction Ray + HUD
 var held_interaction_target: Node = null
-@onready var interaction_ray: RayCast3D = $Camera3D/InteractionRay
 var current_interactable: InteractableObject = null
-
+@onready var interaction_ray: RayCast3D = $Camera3D/InteractionRay
 @onready var gameplay_hud: CanvasLayer = $"../GameplayHUD"
-
 @onready var inventory: Inventory = get_parent().get_node("Inventory")
 
-
+# Player Attributes 
 var health = 100.0
 var stamina = 100.0
 var max_stamina = 100.0
@@ -58,6 +62,8 @@ const JUMP_VELOCITY = 4.5
 # Loot, holding cash
 var recovered_wallet_cash: float = 0.0
 
+
+# Ready
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	add_to_group("player")
@@ -65,6 +71,8 @@ func _ready() -> void:
 	inventory.selection_changed.connect(update_held_item)
 	inventory.inventory_changed.connect(update_held_item)
 
+
+# Inpts
 func _unhandled_input(event: InputEvent) -> void:
 	# recapture mouse on player click
 	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -74,6 +82,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not controls_enabled:
 		return
 		
+	# Confrontation
 	if event.is_action_pressed("confront"):
 		var customer := get_confrontation_target()
 		if customer != null:
@@ -81,6 +90,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			customer.confront()
 		return
 	
+	# Clicking
 	if event is InputEventMouseMotion:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			rotate_y(-event.relative.x * mouse_sensitivity)
@@ -95,14 +105,18 @@ func _unhandled_input(event: InputEvent) -> void:
 				deg_to_rad(min_angle),
 				deg_to_rad(60)
 			)
+			
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		return
+		
+		
 func _physics_process(delta: float) -> void:
 	# UI/Interaction: Checking for if object is interactable
 	# 				  also checks if already in dialogue or not
 	if gameplay_hud.customer_dialogue_active:
 		return
+		
 	check_for_interactable()
 	if Input.is_action_just_pressed("interact") and current_interactable != null:
 		print("Interacting with: ", current_interactable.interaction_target)
@@ -110,27 +124,29 @@ func _physics_process(delta: float) -> void:
 		if gameplay_hud.customer_dialogue_active:
 			return
 	
+	# Holding Interaction
 	handle_held_interaction(delta)
+	
 	# UI/Interaction: TEMP: Testing if player health bar works
 	if Input.is_action_just_pressed("test_damage"):
 		take_damage(10)
 	if not controls_enabled:
 		return
-		
+	
+	# Drop item
 	if Input.is_action_just_pressed("drop") and is_instance_valid(item_held):
 		drop_held_item()
-		
 	
-	# Add the gravity.
-	
+	# Gravity applied when not on floor
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
-	# Handle jump.
+	# Interaction
 	if Input.is_action_just_pressed("interact"):
 		if not is_instance_valid(held_box):
 			animation_player.play("Interact")
-
+	
+	# ui_accept == SPACE_BUTTON
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 	
@@ -140,10 +156,14 @@ func _physics_process(delta: float) -> void:
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	#
 	running = Input.is_action_pressed("sprint") and stamina > 0 and depleted == false and input_dir.length() > 0
+	
+	# If no stamina, stamina depleted
 	if(stamina <= 0.0):
 		depleted = true
 	elif(stamina >= min_stamina):
 		depleted = false
+	
+	# While running double speed
 	if(running):
 		SPEED = SPRINT_SPEED
 		stamina = maxf(stamina - 1 * delta, 0.0)
@@ -216,19 +236,23 @@ func set_controls_enabled( enabled: bool) ->void:
 	controls_enabled = enabled
 	velocity = Vector3.ZERO
 	
+	
 func set_body_visible( can_see: bool) -> void:
 	body_mesh.visible = can_see
 	if equipped_gun:
 		equipped_gun.visible = can_see
 	
+
 func take_damage(dmg: float)-> void:
 	health -= dmg
 	health = max(health, 0.0)
 	health_changed.emit(health)
 
+
 func spend_money(amount: int)-> void:
 	money -= amount
 	money_changed.emit(money)
+
 
 func add_money(amount: float) -> void:
 	money += amount
@@ -300,6 +324,8 @@ func show_item(item_scene: PackedScene, scale_multiplier: float = 1.0,return_to_
 	if found_mesh:
 		item_held.global_position += hold_position - bounds.get_center()
 
+
+# 
 func handle_held_interaction(delta: float) -> void:
 	var target: Node = null
 
@@ -324,6 +350,7 @@ func handle_held_interaction(delta: float) -> void:
 		target.release_interact()
 
 
+# Once already held release
 func cancel_held_interaction() -> void:
 	if is_instance_valid(held_interaction_target):
 		if held_interaction_target.has_method("release_interact"):
@@ -331,6 +358,8 @@ func cancel_held_interaction() -> void:
 
 	held_interaction_target = null
 	
+	
+# Check for selected item and hold it
 func update_held_item() -> void:
 	if is_instance_valid(held_box):
 		return
@@ -357,6 +386,7 @@ func update_held_item() -> void:
 		item_held = null
 
 
+# If has a held item, drop it 
 func drop_held_item() -> void:
 	if not is_instance_valid(item_held) or not return_held_item.is_valid():
 		return
@@ -375,6 +405,8 @@ func drop_held_item() -> void:
 	if is_instance_valid(item_to_drop):
 		item_to_drop.queue_free()
 		
+
+# Pick up wallet bh adding money
 func pick_up_wallet(amount: float) -> bool:
 	if not is_finite(amount) or amount <= 0.0:
 		return false
@@ -385,6 +417,7 @@ func pick_up_wallet(amount: float) -> bool:
 	var total_cents := roundi(recovered_wallet_cash * 100.0)
 	total_cents += roundi(amount * 100.0)
 	recovered_wallet_cash = float(total_cents) / 100.0
+	
 	return true
 
 

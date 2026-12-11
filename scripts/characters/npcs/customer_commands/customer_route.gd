@@ -4,12 +4,10 @@ extends RefCounted
 # The first waypoint is the outside approachthen when enter do loops
 const FIXED_START_COUNT: int = 1
 
-
 # Counting
 var waypoint_index: int = 0
 var completed_laps: int = 0
 var reverse_order: bool = false
-
 
 # Get way points
 func get_waypoint(route: AisleRoute) -> Marker3D:

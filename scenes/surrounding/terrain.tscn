@@ -327,7 +327,7 @@ mesh = SubResource("PlaneMesh_6sknb")
 [node name="Player2" parent="." unique_id=802949538 groups=["entity", "player"] instance=ExtResource("1_rbuof")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.327927, 0.38915682, 1.3870258)
 
-[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1783603034) index="0" unique_id=1419184622]
+[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1757425343) index="0" unique_id=1251531040]
 bones/1/position = Vector3(0.00045321946, 0.82895285, -0.04560568)
 bones/1/rotation = Quaternion(0, 0.23553045, 0, 0.97186697)
 bones/3/rotation = Quaternion(0.047781557, 4.300663e-07, 2.8134373e-08, 0.9988578)
@@ -581,7 +581,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.314393, 0.045807242, -9.7
 [node name="Dumpster3" parent="." unique_id=161248319 instance=ExtResource("16_h2q0o")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 83.215935, 0, 14.52387)
 
-[node name="Light" parent="Dumpster3" index="5" unique_id=11409620]
+[node name="Light" parent="Dumpster3" index="5" unique_id=1555771906]
 visible = false
 
 [node name="Camera System" type="Area3D" parent="." unique_id=1320865165]
@@ -1040,7 +1040,7 @@ transform = Transform3D(0.8115097, 0, 0.58433896, 0, 1, 0, -0.58433896, 0, 0.811
 curve = SubResource("Curve3D_fbwfp")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="ExitWalkPath1" unique_id=506980545]
-transform = Transform3D(-0.10751807, -0.0030816393, -0.9941969, 1.1641524e-10, 0.9999937, -0.0030996075, 0.9942025, -0.00033326412, -0.10751746, -3.662, 2.168, -18.9)
+transform = Transform3D(-0.10751807, -0.003081639, -0.99419683, 1.1641524e-10, 0.9999936, -0.0030996073, 0.9942025, -0.0003332641, -0.10751745, -3.662, 2.168, -18.9)
 
 [node name="ExitWalkPath2" type="Path3D" parent="." unique_id=1165351009]
 curve = SubResource("Curve3D_p4kim")
@@ -1300,7 +1300,7 @@ rotation_mode = 0
 curve = SubResource("Curve3D_vqydq")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="IntroWalkPath" unique_id=1287632918]
-transform = Transform3D(0.1802393, -0.0016870771, -0.98362017, 5.8207654e-11, 0.99999845, -0.0017151649, 0.98362255, 0.00030914048, 0.18023887, -21.495, 2.184, -9.466)
+transform = Transform3D(0.1802393, -0.0016870771, -0.9836201, 5.8207654e-11, 0.99999845, -0.0017151647, 0.98362255, 0.00030914048, 0.18023887, -21.495, 2.184, -9.466)
 
 [node name="Phone" parent="." unique_id=2112466482 instance=ExtResource("43_vqydq")]
 transform = Transform3D(-0.75, 0, -1.13246855e-07, 0, 0.75, 0, 1.13246855e-07, 0, -0.75, -1.4613678, 1.7365592, -15.371751)

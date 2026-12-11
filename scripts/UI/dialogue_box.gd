@@ -1,3 +1,6 @@
+# UI Logic: 
+# This Class handles dialogue 
+# Lets it be easier to call and create dialogue
 class_name DialogueBox
 extends Control
 
@@ -11,6 +14,7 @@ var dialogue_hint:Label # e.g. 'press E to...'
 
 # to prevent interact during typing tween
 var typing_tween:Tween
+
 
 func _ready() -> void:
 	dialogue_name = $NameTag/Name
@@ -28,6 +32,7 @@ func show_box() -> void:
 func hide_box() -> void:
 	self.visible = false
 	$TypingSound.stop()
+
 
 func show_line(name_tag_in:String, text_in:String) -> void:
 	dialogue_name.text = name_tag_in
@@ -49,6 +54,7 @@ func show_line(name_tag_in:String, text_in:String) -> void:
 	
 	await typing_tween.finished
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
@@ -61,6 +67,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	
 	continue_pressed.emit()
+	
 	
 func _on_typing_done() -> void:
 	dialogue_hint.visible = true

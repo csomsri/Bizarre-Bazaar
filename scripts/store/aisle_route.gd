@@ -1,17 +1,20 @@
+# This file contains information of aisle
 class_name AisleRoute
 extends Node3D
 
-
+# Waypoints
 @export var waypoints: Array[Marker3D] = []
 
 # Aisles
 @export var aisles: Array[Aisle] = []
 
-
+# Find consecutive wapoints in a route
+# Returns Aisle if found consec aisles
+# Returns null otherwise
 func get_aisle_for_leg(destination_index: int) -> Aisle:
 	if destination_index <= 0 or destination_index >= waypoints.size():
 		return null
-
+	
 	var from := waypoints[destination_index - 1]
 	var to := waypoints[destination_index]
 

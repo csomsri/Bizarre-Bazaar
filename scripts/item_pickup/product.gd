@@ -1,3 +1,4 @@
+# Shelve Logic: Handles Interaction and Item pdates
 extends Node3D
 
 @export var item_id: String
@@ -10,15 +11,10 @@ extends Node3D
 # R only restocks while the player is within this distance of the stack
 @export var restock_range := 5.0
 
-
 # Range is measured from the stack's collider (what the player aims at), not the node's origin
 var _range_point: Node3D = null
 
-
-
-
 # UI/Interactions: products need access to inventory node
-
 # Inventory is a direct child of Terrain (not Player)
 @onready var inventory: Inventory = _find_player_inventory()
 
@@ -95,12 +91,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+# Player in range at set distance
 func _player_in_range() -> bool:
 	return _range_origin().distance_squared_to(_get_player().global_position) <= restock_range * restock_range
 
 
-
-
+# Update prompt for interaction
 func _shelf_stock_changed(changed_item_id: String) -> void:
 	if changed_item_id == item_id:
 		_set_stock_visible()
@@ -135,8 +131,7 @@ func _model_capacity() -> int:
 	return stock_visuals.size()
 
 
-
-
+# Player ivnentory as a child of parent
 func _find_player_inventory() -> Inventory:
 	var player_parent := get_parent()
 
@@ -189,6 +184,9 @@ func restock() -> bool:
 	inventory.remove_item(item_id, amount)
 	return true
 
+
+# Up date shelf stock ammount 
+# Restock from player box
 func restock_from_box() -> bool:
 	var player := _get_player()
 	if not is_instance_valid(player) or not is_instance_valid(shelf):
@@ -219,6 +217,7 @@ func restock_from_box() -> bool:
 	return true
 	
 
+# Find interactable object as as child and setup the intearction
 func setup_interaction() -> void:
 	for child in get_children():
 		if child is InteractableObject:
@@ -265,10 +264,13 @@ func update_prompt() -> void:
 	_interactable.prompt_text = "\n".join(lines)
 
 
+# Self Explanitory
 func hide_product() -> void:
 	_set_stock_visible()
 
 
+# If there are no store manager, tell missing
+# Print all avialable stock initially
 func initial_stock() -> void:
 	if store_manager == null or shelf == null:
 		print("missing",get_path())

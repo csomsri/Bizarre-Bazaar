@@ -4,6 +4,7 @@ extends RefCounted
 const State = CustomerStates.State
 
 
+# Update function for customer states
 func tick(customer, delta: float) -> void:
 	match customer.state:
 		State.FOLLOWING_ROUTE:
@@ -26,6 +27,7 @@ func tick(customer, delta: float) -> void:
 			customer.checkout_command.tick(customer, delta)
 
 
+# When reaching a destination, match states
 func on_destination_reached(customer) -> void:
 	match customer.state:
 		State.WALKING_TO_ENTRANCE:
