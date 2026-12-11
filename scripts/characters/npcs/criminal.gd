@@ -5,7 +5,6 @@ extends Gunner
 var is_robbing: bool = false
 
 
-
 func begin_robbery() -> bool:
 	if is_robbing or resources.is_dead or is_queued_for_deletion():
 		return false
@@ -24,26 +23,14 @@ func begin_robbery() -> bool:
 		checkout_line.remove_customer(self)
 
 	checkout_slot = -1
-	_run_robbery(suspect)
+	start_fight(suspect)
 	return true
 
 
-func _run_robbery(suspect: CharacterBody3D) -> void:
-	await show_dialogue(customer_name, "Open the register. Now.")
-
-	if resources.is_dead or is_queued_for_deletion():
-		return
-
-	if not is_instance_valid(suspect):
-		end_fight()
-		return
-
-	start_fight(suspect)
-
 func start_fight(target: CharacterBody3D) -> void:
-	super.start_fight(target)
+	await super.start_fight(target)
 
-	if fight_phase != FightPhase.IDLE:
+	if fight_phase != FightPhase.IDLE and fight_phase != FightPhase.INTRO:
 		_attach_fight_gun()
 		fight_gun.show()
 

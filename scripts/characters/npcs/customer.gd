@@ -175,7 +175,9 @@ func _physics_process(delta: float) -> void:
 		return
 
 	velocity = Vector3.ZERO
+	_update_checkout_patience(delta)
 	state_machine.tick(self, delta)
+	
 
 	# Don't process
 	if is_queued_for_deletion():
@@ -572,8 +574,7 @@ func report_exit() -> void:
 		store_manager.thief_escaped()
 
 
-
-
+# On Deat, spawn loot
 func _spawn_loot(scene: PackedScene, offset: Vector3) -> CustomerLoot:
 	var container := get_parent() as Node3D
 	if scene == null or container == null:
@@ -663,6 +664,38 @@ func randomize_model() -> void:
 
 	current_model = selected_model.instantiate() as Node3D
 	model_holder.add_child(current_model)
+
+
+# 
+func _update_checkout_patience(delta: float) -> void:
+	var waiting_in_line := checkout_slot >= 0 and (
+		state == State.WALKING_TO_CHECKOUT
+		or state == State.WAITING_IN_CHECKOUT_LINE
+		or state == State.CHECKING_OUT
+	)
+
+	if not waiting_in_line:
+		checkout_wait_elapsed = 0.0
+		return
+
+	checkout_wait_elapsed += delta
+	if checkout_wait_elapsed < checkout_patience_seconds:
+		return
+
+	leave_checkout_line()
+
+	var inventory := resources.inventory
+	if is_instance_valid(store_manager) and inventory.has_unpaid_items():
+		for item_id in inventory.items.keys():
+			var quantity: int = inventory.items[item_id]
+			if store_manager.add_stock(item_id, quantity):
+				inventory.remove_item(item_id, quantity)
+
+	heading_to_parked_car = false
+	if is_instance_valid(exit_approach):
+		go_to(exit_approach.global_position, State.WALKING_TO_EXIT)
+	else:
+		go_to(exit_position.global_position, State.LEAVING)
 
 
 func leave_for_closing_cutscene() -> void:

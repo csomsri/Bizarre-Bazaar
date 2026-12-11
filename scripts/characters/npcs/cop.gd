@@ -9,6 +9,12 @@ var patrol_laps: int = 1
 @export_range(1.0, 179.0, 1.0) var vision_angle_degrees: float = 90.0
 @onready var vision_ray: RayCast3D = $VisionRay
 
+# Dialogue
+@export_multiline var first_weapon_warning: String = "You! Put that weapn away!"
+@export_multiline var second_weapon_warning: String = "You're lucky I'm going to go see my AI girlfriend"
+@export_multiline var third_weapon_warning: String = "Last warning! Or else I won't be so nice!"
+@export_multiline var ignored_weapon_warning_dialogue: String = "Thats it! To the gulag!"
+
 # If cops catches you doing semi things they will warn you
 const WARNINGS = 3
 const WARNING_COOLDOWN_MS: int = 4000
@@ -17,6 +23,8 @@ func _ready() -> void:
 	patrol_laps = randi_range(1, 2)
 	add_to_group("police")
 	super._ready()
+	vision_ray.set_collision_mask_value(9, true)
+	shot_ray.set_collision_mask_value(9, true)
 
 
 func player_caught(suspect: CharacterBody3D) -> void:
@@ -82,6 +90,7 @@ func can_see(target: CharacterBody3D) -> bool:
 
 # Follow the route but only sstop if there is a sussy
 func _follow_route() -> void:
+	var suspect_player := get_tree().get_first_node_in_group("player") as CharacterBody3D
 	var gun_is_warranted := false
 
 	for entity in get_tree().get_nodes_in_group("entity"):
@@ -91,16 +100,26 @@ func _follow_route() -> void:
 		if suspect.resources.is_dead or suspect.is_queued_for_deletion():
 			continue
 
-		var is_robbing := suspect is Criminal and (suspect as Criminal).is_robbing
-		var is_fleeing := suspect is PettyThief and (suspect as PettyThief).leaving_without_paying
-		var is_fighting := suspect is PettyThief and (suspect as PettyThief).is_fighting
-		gun_is_warranted = gun_is_warranted or is_robbing or is_fighting
+		var criminal := suspect as Criminal
+		var attacking_player := is_instance_valid(criminal) and (
+			criminal.is_robbing
+			or (is_instance_valid(suspect_player) and criminal.fight_target == suspect_player)
+		)
+		var thief := suspect as PettyThief
+		var is_fleeing := is_instance_valid(thief) and thief.leaving_without_paying
+		var is_fighting := is_instance_valid(thief) and thief.is_fighting
 
-		if (is_robbing or is_fleeing) and can_see(suspect):
+		if not (attacking_player or is_fleeing or is_fighting):
+			continue
+		if not can_see(suspect):
+			continue
+
+		if attacking_player or is_fleeing:
 			player_caught(suspect)
 			return
 
-	var suspect_player := get_tree().get_first_node_in_group("player") as CharacterBody3D
+		gun_is_warranted = true
+
 	if is_instance_valid(suspect_player) and can_see(suspect_player):
 		if ShiftMgr.player_wanted_level > 0:
 			player_caught(suspect_player)
@@ -115,31 +134,36 @@ func _follow_route() -> void:
 # Cops warning system
 # Please replace this wit dialogue!!!!
 func _check_drawn_gun(suspect_player: CharacterBody3D) -> bool:
+	if not suspect_player.controls_enabled:
+		return false
 	if not is_instance_valid(suspect_player.get("equipped_gun")):
 		return false
-
-	var now := Time.get_ticks_msec()
-	if now < ShiftMgr.next_gun_warning_at:
+	if Time.get_ticks_msec() < ShiftMgr.next_gun_warning_at:
 		return false
 
-	if ShiftMgr.player_gun_warnings >= WARNINGS:
-		_show_police_notice(suspect_player, "Police: Final warning ignored!")
+	var final_warning_ignored := ShiftMgr.player_gun_warnings >= WARNINGS
+	if not final_warning_ignored:
+		ShiftMgr.player_gun_warnings += 1
+
+	_play_weapon_warning(suspect_player, final_warning_ignored)
+	return true
+
+
+func _play_weapon_warning(suspect_player: CharacterBody3D, final_warning_ignored: bool) -> void:
+	var line := ignored_weapon_warning_dialogue
+	if not final_warning_ignored:
+		var warning_lines: Array[String] = [
+			first_weapon_warning,
+			second_weapon_warning,
+			third_weapon_warning,
+		]
+		line = warning_lines[ShiftMgr.player_gun_warnings - 1]
+
+	await _play_combat_cutscene(line)
+	ShiftMgr.next_gun_warning_at = Time.get_ticks_msec() + WARNING_COOLDOWN_MS
+
+	if final_warning_ignored and is_instance_valid(suspect_player):
 		player_caught(suspect_player)
-		return true
-
-	ShiftMgr.player_gun_warnings += 1
-	ShiftMgr.next_gun_warning_at = now + WARNING_COOLDOWN_MS
-	_show_police_notice(suspect_player, "Police: Put the gun away! (%d/%d)" % [
-		ShiftMgr.player_gun_warnings,
-		WARNINGS,
-	])
-	return false
-
-
-func _show_police_notice(suspect_player: CharacterBody3D, message: String) -> void:
-	var hud := suspect_player.get_node_or_null("../GameplayHUD") as GameplayHUD
-	if is_instance_valid(hud):
-		hud.show_police_notice(message)
 		
 
 func _start_store_visit() -> void:
