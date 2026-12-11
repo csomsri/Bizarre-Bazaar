@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://djo5x3wx387qy"]
+
+[ext_resource type="Shader" uid="uid://b47a6rqioo18j" path="res://scenes/inside_store_scene/floating_eyes.gdshader" id="1_pyled"]
+[ext_resource type="Script" uid="uid://bfnhk7lntv82j" path="res://scenes/inside_store_scene/floating_eyes.gd" id="2_4rkda"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_jt6w0"]
+size = Vector2(0.4, 0.2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ik1eg"]
+render_priority = 0
+shader = ExtResource("1_pyled")
+
+[node name="FloatingEyes" type="MeshInstance3D" unique_id=1205615793]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_jt6w0")
+surface_material_override/0 = SubResource("ShaderMaterial_ik1eg")
+script = ExtResource("2_4rkda")
