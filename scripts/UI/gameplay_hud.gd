@@ -168,10 +168,12 @@ func set_thieves_caught(amount: int) -> void:
 
 # INTERACTION PROMPTS
 # FUNC show_interaction_prompt AND hide_interction_prompt: show/hide prompt
-func show_interaction_prompt(prompt_text: String) -> void:
-	# Prompts that start with their own key hint, like "[R] ...", don't get the E prefix
+func show_interaction_prompt(prompt_text: String, key = "") -> void:
 	if prompt_text.begins_with("["):
 		interaction_prompt.text = prompt_text
+	elif key:
+		interaction_prompt.text = ("%s - " + prompt_text) % key
+		
 	else:
 		interaction_prompt.text = "E - " + prompt_text
 	interaction_prompt.show()
