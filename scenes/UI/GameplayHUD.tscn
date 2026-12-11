@@ -377,7 +377,7 @@ handle_input_locally = false
 size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
-render_target_update_mode = 4
+render_target_update_mode = 1
 
 [node name="PreviewRoot" type="Node3D" parent="HUDRoot/HotBar/SlotWrapper1/Slot1/VBoxContainer/ItemIcon/SubViewport" unique_id=564136636]
 
@@ -435,7 +435,7 @@ handle_input_locally = false
 size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
-render_target_update_mode = 4
+render_target_update_mode = 1
 
 [node name="PreviewRoot" type="Node3D" parent="HUDRoot/HotBar/SlotWrapper2/Slot2/VBoxContainer/ItemIcon/SubViewport" unique_id=1922245002]
 
@@ -493,7 +493,7 @@ handle_input_locally = false
 size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
-render_target_update_mode = 4
+render_target_update_mode = 1
 
 [node name="PreviewRoot" type="Node3D" parent="HUDRoot/HotBar/SlotWrapper3/Slot3/VBoxContainer/ItemIcon/SubViewport" unique_id=2130709813]
 
@@ -551,7 +551,7 @@ handle_input_locally = false
 size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
-render_target_update_mode = 4
+render_target_update_mode = 1
 
 [node name="PreviewRoot" type="Node3D" parent="HUDRoot/HotBar/SlotWrapper4/Slot4/VBoxContainer/ItemIcon/SubViewport" unique_id=666259647]
 
@@ -609,7 +609,7 @@ handle_input_locally = false
 size = Vector2i(50, 42)
 size_2d_override = Vector2i(128, 128)
 size_2d_override_stretch = true
-render_target_update_mode = 4
+render_target_update_mode = 1
 
 [node name="PreviewRoot" type="Node3D" parent="HUDRoot/HotBar/SlotWrapper5/Slot5/VBoxContainer/ItemIcon/SubViewport" unique_id=2074635005]
 

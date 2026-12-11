@@ -75,8 +75,7 @@ func _ready() -> void:
 	store_manager.thieves_caught_changed.connect(set_thieves_caught)
 	set_thieves_caught(store_manager.thieves_caught)
 	
-	store_manager.thieves_caught_changed.connect(set_thieves_caught)
-	set_thieves_caught(store_manager.thieves_caught)
+
 	
 	# Player Health
 	health_bar.value = player.health
@@ -219,6 +218,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func refresh_restock_tasks() -> void:
+	if not restock_tasks_panel.visible:
+		return
 	# Remove Old Task Entries
 	for child in task_list.get_children():
 		child.queue_free()
@@ -284,10 +285,13 @@ func update_hotbar_icon(slot_index: int) -> void:
 	var camera: Camera3D = preview_root.get_node("Camera3D")
 	
 	
-	# Remove previous preview
+# Remove previous preview
 	for child in preview_root.get_children():
 		if child is not Camera3D and child is not DirectionalLight3D:
+			preview_root.remove_child(child)
 			child.queue_free()
+
+	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	
 	var item_id = inventory.slots[slot_index]
 	

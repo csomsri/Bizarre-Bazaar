@@ -243,7 +243,7 @@ Just recently I had a fix for some code but my teammate also patched that exact 
 
 #### Your Contribution
 
-AI usage: I used Ai to help me understand git commands, resolve merge conflict and identify differences between my work and my teammates when happing overlap[[s. This was done to insure I did not remove any work done by my teammates.
+AI usage: I used Ai to help me understand git commands, resolve merge conflict and identify differences between my work and my teammates when happing overlaps. This was done to insure I did not remove any work done by my teammates.
 
 #### Supporting Evidence
 

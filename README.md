@@ -120,7 +120,7 @@ areas for extended periods.
 - Created and edited the official gameplay trailer.
 - Organized layout of store
 - Fixed HUD and added GUI to other parts of codes
-
+- Created trailer
 #### Joint Contributions
 
 - Worked with Samar on MultiMesh rendering
