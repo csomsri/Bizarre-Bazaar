@@ -1864,6 +1864,8 @@ testing position
 above register"
 script = ExtResource("124_sfb2u")
 
+[node name="BalanceLabel" type="Label3D" parent="StoreFundsSign" unique_id=184572114]
+
 [editable path="DayNightCycleNode/SkyDayFair"]
 [editable path="Player2"]
 [editable path="Player2/Casual_2"]
