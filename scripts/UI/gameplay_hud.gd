@@ -17,6 +17,8 @@ const KEY_COLOR := Color("ffe7a8")
 # low health stuff
 @onready var low_health_effect: ColorRect = $LowHealthEffect
 @onready var low_health_material := low_health_effect.material as ShaderMaterial
+var objective_panel: PanelContainer
+@export var light_manager: LightManager
 
 # HUD Labels and Progress Bars
 @onready var day_label: Label = $HUDRoot/MarginContainer/MainLayout/TopBar/DayPanel/DayLabel
@@ -70,8 +72,6 @@ func _ready() -> void:
 	store_manager.thieves_caught_changed.connect(set_thieves_caught)
 	set_thieves_caught(store_manager.thieves_caught)
 	
-	
-	
 	store_manager.thieves_caught_changed.connect(set_thieves_caught)
 	set_thieves_caught(store_manager.thieves_caught)
 	
@@ -107,6 +107,8 @@ func _ready() -> void:
 	theme.default_font = FONT
 	theme.default_font_size = 18
 	$HUDRoot.theme = theme
+	create_objective_panel()
+	light_manager.power_changed.connect(show_blackout_objective)
 	_panel(day_label.get_parent(), INK, 10)
 	_panel(time_label.get_parent(), INK, 10)
 	_panel(money_label.get_parent(), INK, 10)
@@ -442,3 +444,30 @@ func update_low_health(health: float, max_health: float) -> void:
 	var intensity := clampf((0.35 - health_ratio) / 0.35, 0.0, 1.0)
 
 	low_health_material.set_shader_parameter("intensity", intensity)
+	
+func create_objective_panel() -> void:
+	objective_panel = PanelContainer.new()
+	$HUDRoot.add_child(objective_panel)
+	objective_panel.position = Vector2(15, 80)
+	_panel(objective_panel, INK, 10)
+
+	var layout = VBoxContainer.new()
+	objective_panel.add_child(layout)
+
+	var heading = Label.new()
+	heading.text = "URGENT OBJECTIVE"
+	heading.add_theme_color_override("font_color", WARN)
+	layout.add_child(heading)
+
+	var objective = Label.new()
+	objective.text = "Restore the power"
+	objective.add_theme_color_override("font_color", TEXT)
+	layout.add_child(objective)
+
+	var description = Label.new()
+	description.text = "Locate the glowing breaker box\nand restore the lights."
+	description.add_theme_color_override("font_color", TEXT_DIM)
+	description.add_theme_font_size_override("font_size", 14)
+	layout.add_child(description)
+
+	objective_panel.hide()
