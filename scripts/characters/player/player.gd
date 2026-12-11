@@ -216,6 +216,10 @@ func spend_money(amount: int)-> void:
 	money -= amount
 	money_changed.emit(money)
 
+func add_money(amount: float) -> void:
+	money += amount
+	money_changed.emit(money)
+
 
 # UI/Interaction
 # FUNC check_for_interaction: check if object is interactble when player looks at it
