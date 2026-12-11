@@ -18,7 +18,7 @@ extends Node3D
 
 # NPC Type PLESAE CHANGE
 @export var thief_scene: PackedScene
-@export_range(0.0, 1.0, 0.01) var thief_chance: float = 0.0
+@export_range(0.0, 1.0, 0.01) var thief_chance: float = 0.8
 
 # Spawning
 @onready var spawn_point: Marker3D = $SpawnPoint

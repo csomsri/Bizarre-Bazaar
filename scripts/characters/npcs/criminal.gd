@@ -5,6 +5,7 @@ extends Gunner
 var is_robbing: bool = false
 
 
+
 func begin_robbery() -> bool:
 	if is_robbing or resources.is_dead or is_queued_for_deletion():
 		return false

@@ -27,6 +27,12 @@ var has_confronted: bool = false
 var is_fighting: bool = false
 var counted_as_caught: bool = false
 
+
+func _init()  ->void:
+	is_thief = true
+
+
+
 func _ready() -> void:
 	super._ready()
 

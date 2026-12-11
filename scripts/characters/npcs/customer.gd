@@ -73,6 +73,9 @@ var use_walk_wobble: bool = false
 var identity: String = "Outstanding_Citizen"
 @export_group("Character Models")
 @export var npc_models: Array[PackedScene] = []
+var is_thief := false
+var engaged := false
+
 
 @onready var model_holder: Node3D = get_node_or_null("ModelHolder")
 
@@ -177,19 +180,6 @@ func _physics_process(delta: float) -> void:
 		return
 
 	move_and_slide()
-	
-	if state == State.WALKING_INTO_STORE or state == State.WALKING_TO_SHELF:
-		for index in range(get_slide_collision_count()):
-			var hit := get_slide_collision(index)
-			var body := hit.get_collider() as CollisionObject3D
-			if not is_instance_valid(body):
-				continue
-
-			var owner_id := body.shape_find_owner(hit.get_collider_shape_index())
-			var shape_node := body.shape_owner_get_owner(owner_id) as Node
-			if is_instance_valid(shape_node):
-				print("NPC blocked by: ", shape_node.get_path())
-				
 	_update_locomotion_animation()
 	check_if_stuck(delta)
 	_update_orientation(delta)
@@ -388,7 +378,8 @@ func finish_exit() -> void:
 
 	if is_instance_valid(store_manager) and resources.inventory.has_unpaid_items():
 		store_manager.record_theft(resources.inventory.items)
-
+		report_exit()
+	
 	print("Customer reached exit: ", name)
 	reached_exit.emit()
 	queue_free()
@@ -402,6 +393,7 @@ func confront() -> void:
 	if state == State.CONFRONTED or resources.is_dead or is_queued_for_deletion():
 		return
 
+	engaged = true
 	if ShiftMgr.is_closing and can_be_asked_to_leave():
 		ask_to_leave()
 		return
@@ -531,11 +523,13 @@ func leave_checkout_line() -> void:
 
 
 func take_damage(damage: float) -> void:
+	engaged = true
 	if resources.is_dead or damage <= 0.0:
 		return
 
 	resources._take_damage(ceili(damage))
 	if resources.is_dead:
+		report_death()
 		drop_loot_and_despawn()
 
 
@@ -552,6 +546,30 @@ func drop_loot_and_despawn() -> void:
 			wallet_drop.money = resources.wallet.give_all_balance()
 
 	queue_free()
+
+
+func _count_as_thief() -> bool:
+	return is_thief or legal_kill or identity == "Thief" or get("counted_as_caught") == true
+#boost trust if thief else decrease
+func report_death() -> void:
+	tree_exiting.connect(_apply_death_trust, CONNECT_ONE_SHOT)
+	
+
+func _apply_death_trust() -> void:
+	if not is_instance_valid(store_manager):
+		return
+
+	if _count_as_thief():
+		store_manager.thief_stopped()
+	else:
+		store_manager.innocent_killed()
+		
+		
+func report_exit() -> void:
+	if is_instance_valid(store_manager) and _count_as_thief() and not engaged:
+		store_manager.thief_escaped()
+
+
 
 
 func _spawn_loot(scene: PackedScene, offset: Vector3) -> CustomerLoot:
@@ -615,21 +633,6 @@ func _update_orientation(delta: float) -> void:
 			travel, walk_wobble_degrees, walk_wobble_cycles_per_meter, delta
 		)
 
-
-# Unused, delete
-#func _input(event: InputEvent) -> void:
-	#if event.is_action_pressed("confront"):
-		#player = get_tree().get_first_node_in_group("player")
-#
-		#if player == null:
-			#return
-#
-		#if not player.controls_enabled:
-			#return
-#
-		#if customer_confr_area.overlaps_body(player):
-			#confront()
-			#get_viewport().set_input_as_handled()
 
 
 func play_confrontation_dialogue(dialog_option: String) -> void:

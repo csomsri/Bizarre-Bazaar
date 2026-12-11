@@ -19,6 +19,21 @@ var store_wallet := Wallet.new()
 # Thieves
 var thieves_caught: int = 0
 
+
+#Handleing the boss trust
+signal boss_trust_change(trust: int)
+
+@export var boss_trust : int = 87
+@export var trust_change_innocent_killed: int = -15
+@export var trust_change_thief_killed: int = 1
+@export var trust_change_thief_escaped: int = -10
+
+
+
+
+
+
+
 func _ready() -> void:
 	if not FileAccess.file_exists(stock_path):
 		push_error("Stock File Not Found " + stock_path)
@@ -140,3 +155,19 @@ func record_theft(items: Dictionary[String, int]) -> void:
 
 func get_max_amount(id: String) -> int:
 	return max_amounts.get(id,0)
+
+
+# ------------------------------------------
+#boss trust functions
+func trust_change(amount: int) -> void:
+	boss_trust = clampi(boss_trust + amount,0,100)
+	boss_trust_change.emit(boss_trust)
+	
+func innocent_killed() -> void:
+	trust_change(trust_change_innocent_killed)
+	
+func thief_stopped() -> void:
+	trust_change(trust_change_thief_killed)
+
+func thief_escaped() -> void:
+	trust_change(trust_change_thief_escaped)
