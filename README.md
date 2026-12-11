@@ -156,8 +156,3 @@ Pixabay assets are subject to the [Pixabay Content License](https://pixabay.com/
 
 ---
 
-Special thanks to all the independent artists, developers,
-and creators whose work helped bring Bizarre Bazaar to life.
-
-Bizarre Bazaar is a non-commercial student game project.
-
