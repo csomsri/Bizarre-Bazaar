@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cv2p62sl6u7i5" path="res://scenes/characters/NPCs/PettyThief.tscn" id="6_y1t7g"]
 [ext_resource type="PackedScene" uid="uid://43i8nmak6nov" path="res://scenes/characters/NPCs/Loot.tscn" id="7_g1mhy"]
 [ext_resource type="Script" uid="uid://cop70o8f63bbi" path="res://scripts/store/stock/store_manager.gd" id="7_hm3k6"]
+[ext_resource type="PackedScene" uid="uid://doqqft4h6jxcl" path="res://scenes/UI/pause_menu.tscn" id="7_o7xl0"]
 [ext_resource type="PackedScene" uid="uid://cwo6vr36v3ru1" path="res://scenes/characters/NPCs/Criminal.tscn" id="8_02t7c"]
 [ext_resource type="Script" uid="uid://bn0ey25wb32bt" path="res://scripts/characters/npcs/checkout_line.gd" id="8_j7fdp"]
 [ext_resource type="PackedScene" uid="uid://c6juu3wtie5im" path="res://scenes/characters/NPCs/WalletLoot.tscn" id="8_wl2e7"]
@@ -101,13 +102,13 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.7
 transform = Transform3D(1.3113417e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113417e-07, -0.31606007, -0.1823207, 33.759575)
 
 [node name="PathFollow3D" parent="Terrain/ExitWalkPath1" parent_id_path=PackedInt32Array(981345624, 1752194319) index="0" unique_id=506980545]
-transform = Transform3D(-0.10751807, -0.0030816386, -0.99419665, 1.1641524e-10, 0.99999344, -0.0030996068, 0.9942025, -0.00033326403, -0.107517436, -3.662, 2.168, -18.9)
+transform = Transform3D(-0.10751807, -0.0030816384, -0.99419653, 1.1641524e-10, 0.9999933, -0.0030996064, 0.9942025, -0.000333264, -0.10751742, -3.662, 2.168, -18.9)
 
 [node name="NewLevel" parent="Terrain" index="47" unique_id=1616004877]
 transform = Transform3D(-1, -5.594744e-05, 3.491517e-05, -5.5947436e-05, 1, 3.056422e-05, -3.491517e-05, 3.0564217e-05, -1, 21.400995, -0.15635794, 22.234737)
 
 [node name="PathFollow3D" parent="Terrain/IntroWalkPath" parent_id_path=PackedInt32Array(981345624, 79154393) index="0" unique_id=1287632918]
-transform = Transform3D(0.1802393, -0.0016870771, -0.9836198, 5.8207654e-11, 0.99999845, -0.0017151643, 0.98362255, 0.00030914048, 0.18023881, -21.495, 2.184, -9.466)
+transform = Transform3D(0.1802393, -0.0016870771, -0.9836197, 5.8207654e-11, 0.99999845, -0.001715164, 0.98362255, 0.00030914048, 0.1802388, -21.495, 2.184, -9.466)
 
 [node name="stack_of_coffees" parent="Terrain" index="57" unique_id=1495088004]
 script = null
@@ -133,6 +134,8 @@ font_size = 15
 
 [node name="sk_pos_till2" parent="Terrain" unique_id=1765067002 instance=ExtResource("6_pcfi0")]
 transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, -5.879752, 1.1304623, -15.539322)
+
+[node name="PauseMenu" parent="Terrain" unique_id=791971104 instance=ExtResource("7_o7xl0")]
 
 [node name="Aisle" type="Node3D" parent="." unique_id=96945283]
 

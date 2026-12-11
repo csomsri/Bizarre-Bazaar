@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://doqqft4h6jxcl"]
+
+[ext_resource type="FontFile" uid="uid://3rslrmsrjlrb" path="res://assets/fonts/Bangers-Regular.ttf" id="1_bl585"]
+[ext_resource type="Script" uid="uid://0jhqem7c3aix" path="res://scripts/UI/pause_menu.gd" id="1_mko1u"]
+[ext_resource type="FontFile" uid="uid://uojn3jj8im18" path="res://assets/fonts/Fredoka-Bold.ttf" id="2_mko1u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_is2hq"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.09019608, 0.09411765, 0.14117648, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 0.81960785, 0.4, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="PauseMenu" type="Control" unique_id=791971104]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mko1u")
+
+[node name="Background" type="ColorRect" parent="." unique_id=100646554]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03529412, 0.039215688, 0.07058824, 0.8)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=362502344]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuPanel" type="PanelContainer" parent="CenterContainer" unique_id=1170728717]
+custom_minimum_size = Vector2(470, 350)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_is2hq")
+
+[node name="MenuLayout" type="VBoxContainer" parent="CenterContainer/MenuPanel" unique_id=1974721739]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MenuPanel/MenuLayout" unique_id=2067693636]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.81960785, 0.4, 1)
+theme_override_fonts/font = ExtResource("1_bl585")
+theme_override_font_sizes/font_size = 70
+text = "BIZARRE BAZAAR"
+horizontal_alignment = 1
+
+[node name="SubtitileLabel" type="Label" parent="CenterContainer/MenuPanel/MenuLayout" unique_id=1580212599]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.81960785, 0.4, 0.6156863)
+theme_override_fonts/font = ExtResource("2_mko1u")
+theme_override_font_sizes/font_size = 25
+text = "EMPLOYEE BREAK MENU"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/MenuPanel/MenuLayout" unique_id=558612262]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/MenuPanel/MenuLayout" unique_id=869717442]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_mko1u")
+theme_override_font_sizes/font_size = 30
+text = "RESUME"
+
+[node name="HowToPlayButton" type="Button" parent="CenterContainer/MenuPanel/MenuLayout" unique_id=189677673]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_mko1u")
+theme_override_font_sizes/font_size = 30
+text = "HOW TO PLAY"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/MenuPanel/MenuLayout" unique_id=140288521]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_mko1u")
+theme_override_font_sizes/font_size = 30
+text = "QUIT GAME"
