@@ -23,3 +23,9 @@ A first-person supermarket simulation game where players take the role of a supe
 
 ## Contributor Roles
 text here
+
+
+### Narrative and Cutscenes (Sasa Antunovic)
+- [Project document](docs/project_doc_sasa.md)
+- [Competency claims](docs/competency-claims-sasa.md)
+- [Credits](docs/credits_sasa.md)
