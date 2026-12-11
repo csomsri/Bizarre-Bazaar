@@ -60,6 +60,24 @@ and monitoring suspicious activity. During power outages,
 prioritize restoring electricity and avoid remaining in dangerous
 areas for extended periods.
 
+### Who Comes Into the Store?
+
+- **Customers** want to find the items on their shopping list, pay at the register, and head out. You scan their items and keep the line moving.
+- **Shoplifters** want to get out without paying. If you confront one, they might go back to the register or get aggressive.
+- **Robbers** can turn checkout into a deadly situation. A sale may cost you, your life.
+- **Cops** patrol the store and respond to trouble. They can step in when they see a criminal fighting or warn you to put your weapon away. Watch out for yourself as well.
+
+### How a Customer Visit Works
+
+![Flowchart showing how NPCs enter, shop, check out, and leave](/evidence/NPC_Behavior_Diagram_Simple.png)
+
+### How the Shift Ends
+
+Make it through all five night shifts to win. Each night, you have to keep the store running while dealing with customers, shoplifters, and the occasional robbery. If your health reaches zero or you lose all of your boss's trust, your shift can end early.
+
+Whatever happens to you, the store is always hiring.
+![Flowchart showing how shifts progress and what triggers each ending](/evidence/Cutscene.png)
+
 ## Running the Project
 
 1. Download or clone the project repository.
@@ -95,58 +113,22 @@ areas for extended periods.
 - [Project document](docs/project_doc-Gerardo.md)
 - [Competency claims](docs/competency-claims-Gerardo.md)
 
+
+### NPC and Animation (Chotrawit Benko)
+
+- [Project document](docs/project_doc_chotrawit_benko.md)
+- [Competency claims](docs/competency-claims-chotrawit-benko.md)
+
+
 ### Game Logic and Game Feel (Hugo Alvarado)
 
-**GitHub Username:** hugoaalvarado
-
-#### Main Role — Game Logic
-
-- Developed product script and shelf inventory systems
-- Added product pickup and shelf capacity limits
-- integrated scripts and nodes togeteher such as StoreManager, Shelf and items
-- Adapted a cash register and the checkout system
-- implemented sprinting, weapon.gd and stamina.
-#### Sub-Role — Game Feel
-- Added a dynamic FOV when moving/sprinting
-- Added scanning animations using tweens.
-- Made product dissapear from shelves when collected
-- placed shelfs in a way to allow for players to navigate the strore and observe any task required 
-
-#### Contributions Outside of Roles
-
-- Optimized the game for web compatibility and performance.
-- Investigated and resolved WebAssembly memory crashes.
-- Fixed asset dependencies and texture filename issues.
-- Created and edited the official gameplay trailer.
-- Organized layout of store
-- Fixed HUD and added GUI to other parts of codes
-- Created trailer
-#### Joint Contributions
-
-- Worked with Samar on MultiMesh rendering
-- worked with Chotrawait's existing systems to add product and shelf inventories.
-- worked with teammates to integrate gamemplayer and resolved merge conflicts.
-
-#### Competency Claims
-
+- [Project document](docs/project_doc_hugo_alvarado.md)
 - [Competency Claims](docs/Hugo_Competency_Claims.md)
 
 
 ### UI/Interactions and Tutorial (Adaluz Henriquez Zetino)
-GitHub User: ahenrizet001
 
-**Main Role: UI and Interaction**
-- Implemented the gameplay HUD which includes player money, health, boss trust, and thieves caught.
-- Developed the inventory hotbar for grocery items and interaction prompts.
-- Created the pause menu and connected it to player input.
-- Connected UI elements to existing gameplay systems so information updates during gameplay.
-
-**Sub-Role: Tutorial and Player Onboarding**
-- Created a tutorial panel with four pages explaining the main gameplay features.
-- Added access to the tutorial through the pause menu's How to Play option.
-- Organized tutorial information to help players understand the game's objectives and mechanics.
-
-**Competency Claims:**
+- [Project document](docs/project_doc_adaluz_henriquez_zentino.md)
 - [Competency Claims](docs/competency-claims-Adaluz.md)
 
 
@@ -192,5 +174,11 @@ GitHub User: ahenrizet001
 - [M1 Garand Rifle](https://pixabay.com/sound-effects/search/freesound_community-m1-garand-rifle-80192/) by freesound_community — Assault rifle sound effect
 - [Pistol Shot](https://pixabay.com/sound-effects/search/pistol%20shot/) — Pistol sound effect
 - **Power Outage Sequence Audio** — Five Nights at Freddy's by Scott Cawthon, featuring the Toreador March by Georges Bizet
+
+### Trailer 
+**Hugo Alvarado**
+
+###  Flow charts
+**Chotrawit Benko**
 
 Pixabay assets are subject to the [Pixabay Content License](https://pixabay.com/service/license-summary/).

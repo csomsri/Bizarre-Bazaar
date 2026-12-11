@@ -1,5 +1,7 @@
 ## NPC and Animation (Chotrawit Benko)
 
+Github User: csomsri
+
 ### Overview
 
 My main role in Bizarre Bazaar was NPCs. I worked on the regular customers, petty thieves, criminals, and cops. I wanted them to share the same basic behavior where it made sense, like entering the store and moving through it, while still letting each type do its own thing. I also worked on the systems the NPCs use to shop, pay, and drop loot. To which was also used as game logic as a whole.
