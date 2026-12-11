@@ -88,32 +88,17 @@ grow_vertical = 2
 [node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper1/Slot1/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 1887153619) index="0" unique_id=309176089]
 stretch = false
 
-[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper1/Slot1/VBoxContainer/ItemIcon" index="0" unique_id=353996574]
-size = Vector2i(50, 42)
-
 [node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper2/Slot2/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 1532189223) index="0" unique_id=481870786]
 stretch = false
-
-[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper2/Slot2/VBoxContainer/ItemIcon" index="0" unique_id=1719202972]
-size = Vector2i(50, 42)
 
 [node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper3/Slot3/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 1138460691) index="0" unique_id=584445046]
 stretch = false
 
-[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper3/Slot3/VBoxContainer/ItemIcon" index="0" unique_id=583328186]
-size = Vector2i(50, 42)
-
 [node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper4/Slot4/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 197940502) index="0" unique_id=1886591620]
 stretch = false
 
-[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper4/Slot4/VBoxContainer/ItemIcon" index="0" unique_id=1930336815]
-size = Vector2i(50, 42)
-
 [node name="ItemIcon" parent="inventory_display/SubViewport/HotBar/SlotWrapper5/Slot5/VBoxContainer" parent_id_path=PackedInt32Array(2141379013, 808179314) index="0" unique_id=134145754]
 stretch = false
-
-[node name="SubViewport" parent="inventory_display/SubViewport/HotBar/SlotWrapper5/Slot5/VBoxContainer/ItemIcon" index="0" unique_id=1784764696]
-size = Vector2i(50, 42)
 
 [node name="WeaponSlot" parent="inventory_display/SubViewport/HotBar" index="5" unique_id=2112399311]
 visible = false
@@ -176,9 +161,10 @@ shape = SubResource("SphereShape3D_6ego1")
 [node name="FightGun" type="Node3D" parent="." unique_id=2087666689]
 
 [node name="Wep_Pistol" parent="FightGun" unique_id=1143106920 instance=ExtResource("11_7x4i0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3575338, 0.66947, 0)
+visible = false
 
 [node name="GunShotSound" type="AudioStreamPlayer3D" parent="." unique_id=155183220]
+visible = false
 stream = ExtResource("12_nj4dq")
 
 [editable path="inventory_display/SubViewport/HotBar"]

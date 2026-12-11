@@ -177,6 +177,19 @@ func _physics_process(delta: float) -> void:
 		return
 
 	move_and_slide()
+	
+	if state == State.WALKING_INTO_STORE or state == State.WALKING_TO_SHELF:
+		for index in range(get_slide_collision_count()):
+			var hit := get_slide_collision(index)
+			var body := hit.get_collider() as CollisionObject3D
+			if not is_instance_valid(body):
+				continue
+
+			var owner_id := body.shape_find_owner(hit.get_collider_shape_index())
+			var shape_node := body.shape_owner_get_owner(owner_id) as Node
+			if is_instance_valid(shape_node):
+				print("NPC blocked by: ", shape_node.get_path())
+				
 	_update_locomotion_animation()
 	check_if_stuck(delta)
 	_update_orientation(delta)

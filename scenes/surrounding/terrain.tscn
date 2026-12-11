@@ -1492,14 +1492,14 @@ store_manager = NodePath("../StoreManager")
 item_to_hold = ExtResource("83_i5ojb")
 
 [node name="stack_of_couches2" parent="." unique_id=1972950418 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("73_ign2b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.7, 2.0428164, 41.600353)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.7, 2.043, 41.76)
 item_id = "couch"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow3/row7")
 store_manager = NodePath("../StoreManager")
 item_to_hold = ExtResource("83_i5ojb")
 
 [node name="stack_of_couches3" parent="." unique_id=1262671273 node_paths=PackedStringArray("shelf", "store_manager") instance=ExtResource("73_ign2b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.7, 2.0428164, 36.66754)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.7, 2.043, 37)
 item_id = "couch"
 shelf = NodePath("../horz_shelfs_comb/all_horizontal_shelfs/horizontalRow3/row4")
 store_manager = NodePath("../StoreManager")
