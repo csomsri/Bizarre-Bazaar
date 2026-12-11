@@ -4,10 +4,9 @@
 	  "id": "pistol",
 	  "name": "Pistol",
 	  "category": "Gun",
-	  "quantity": 10,
 	  "price": 350,
-	  "damage": 25,
-	  "magazine_size": 12
+	  "damage": 12,
+	  "magazine_size": 11
 	},
 	{
 	  "id": "m14",

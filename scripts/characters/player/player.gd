@@ -58,6 +58,7 @@ var SPEED = 5.0
 const SPRINT_SPEED = BASE_SPEED * 2.0
 const BASE_SPEED = 5.0
 const JUMP_VELOCITY = 4.5
+var reserve_ammo : Dictionary[String,int] = {}
 
 # Loot, holding cash
 var recovered_wallet_cash: float = 0.0
@@ -247,11 +248,29 @@ func take_damage(dmg: float)-> void:
 	health -= dmg
 	health = max(health, 0.0)
 	health_changed.emit(health)
+	if health <= 0.0:
+		ShiftMgr.lose_game("died")
 
 
 func spend_money(amount: int)-> void:
 	money -= amount
 	money_changed.emit(money)
+
+func get_reserve(weapon_id: String) -> int:
+	return reserve_ammo.get(weapon_id, 0)
+
+
+func add_reserve(weapon_id: String, amount: int) -> void:
+	reserve_ammo[weapon_id] = get_reserve(weapon_id) + amount
+
+
+# Takes up to `amount` rounds out of the reserve and returns how many were actually taken
+func take_reserve(weapon_id: String, amount: int) -> int:
+	var taken := mini(amount, get_reserve(weapon_id))
+	reserve_ammo[weapon_id] = get_reserve(weapon_id) - taken
+	return taken
+
+
 
 
 func add_money(amount: float) -> void:

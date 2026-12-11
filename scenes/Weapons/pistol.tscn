@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://b8pcbkpx35gij" path="res://audio/pistol_reload.wav" id="4_bg28x"]
 [ext_resource type="PackedScene" uid="uid://gq3judosud1u" path="res://scenes/UI/InteractableObject.tscn" id="5_fa1dx"]
 [ext_resource type="Texture2D" uid="uid://crhdap7wynogw" path="res://scenes/Weapons/Muzzle_flash.png" id="6_xpsin"]
+[ext_resource type="AudioStream" uid="uid://4wqog6ubjg88" path="res://audio/Empty_mag.wav" id="7_dccii"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cin22"]
 size = Vector3(0.17651367, 0.73895264, 1.0163193)
@@ -13,7 +14,7 @@ size = Vector3(0.17651367, 0.73895264, 1.0163193)
 [sub_resource type="BoxShape3D" id="BoxShape3D_04n6q"]
 size = Vector3(1, 1, 2.2755127)
 
-[node name="Wep_Pistol" type="RigidBody3D" unique_id=1225429796 groups=["entity"]]
+[node name="Pistol" type="RigidBody3D" unique_id=1225429796 groups=["entity"]]
 script = ExtResource("2_dnjcd")
 
 [node name="Wep_Pistol" parent="." unique_id=1259215083 instance=ExtResource("1_5j60x")]
@@ -43,6 +44,9 @@ interaction_method = "pickup"
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.02552924, 0.2893181, -0.9811301)
 visible = false
 texture = ExtResource("6_xpsin")
+
+[node name="Empty_mag" type="AudioStreamPlayer3D" parent="." unique_id=896915564]
+stream = ExtResource("7_dccii")
 
 [connection signal="body_entered" from="Pickup" to="." method="_on_pickup_body_entered"]
 [connection signal="body_exited" from="Pickup" to="." method="_on_pickup_body_exited"]

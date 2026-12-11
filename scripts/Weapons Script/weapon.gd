@@ -5,9 +5,11 @@ extends RigidBody3D
 signal fired
 signal reload_started
 signal reload_finished
+signal out_of_ammo
 @onready var shot_sound: AudioStreamPlayer3D = get_node_or_null("Shot_sound")
 @onready var reload_sound: AudioStreamPlayer3D = get_node_or_null("reload_sound")
 @onready var muzzle_flash : Sprite3D = get_node_or_null("MuzzleFlash")
+@onready var empty_mag: AudioStreamPlayer3D = get_node_or_null("Empty_mag")
 
 #use for hud changed if we dispaly ammo/mag size
 signal current_ammo(current:int, mag_size: int)
@@ -21,6 +23,7 @@ signal current_ammo(current:int, mag_size: int)
 @export var bullets := 1
 @export var spread_deg := 0.0
 @export var pickup_range := 5.0
+@export var weapon_id: String = ""
 
 var ammo:= 0
 var reloading := false
@@ -79,6 +82,12 @@ func shoot(camera: Camera3D, exclude: Array[RID] = []) -> bool:
 	return true
 
 
+
+func ammo_id() -> String:
+	if not weapon_id.is_empty():
+		return weapon_id
+	return scene_file_path.get_file().get_basename()
+
 func _play_muzzle_flash() -> void:
 	if muzzle_flash == null:
 		return
@@ -107,25 +116,30 @@ func _play_reload_sound()-> void:
 
 #begins relaod if allowed
 func reload() -> void:
-	if reloading or ammo== mag_size:
+	if reloading or ammo == mag_size or holder == null:
 		return
-	
+
+	# No spare ammo
+	if holder.get_reserve(ammo_id()) <= 0:
+		out_of_ammo.emit()
+		empty_mag.play()
+		return
+
 	reloading = true
 	_reload_id += 1
-	
 	var id := _reload_id
 	reload_started.emit()
 	await get_tree().create_timer(reload_time).timeout
-	
-	#if player canceled the reload
+
+	# If player canceled the reload
 	if id != _reload_id:
 		return
-	
-	ammo = mag_size
+
+	# Only load what the reserve can cover
+	ammo += holder.take_reserve(ammo_id(), mag_size - ammo)
 	reloading = false
 	reload_finished.emit()
 	current_ammo.emit(ammo, mag_size)
-	
 	
 	
 func cancel_reload() -> void:

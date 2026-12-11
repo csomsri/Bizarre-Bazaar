@@ -13,8 +13,3 @@ func _init() -> void:
 	bullets = 1
 	spread_deg = 0
 	
-#func _ready() -> void:
-	#super._ready()
-	#world_parent = get_parent()
-	#org_collision_layer = collision_layer
-	#org_collision_mask = collision_mask

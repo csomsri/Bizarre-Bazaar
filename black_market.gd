@@ -14,11 +14,16 @@ const weapon_scene_folder := "res://scenes/Weapons"
 
 @export_group("Weapons")
 @export_group("Upgrades")
+@export_group("Ammo")
+
 
 @export var drop_distance := 2.0
 @export var mirrors: Array[Node3D] = []
 @export var cams_for_sale : Array[Camera3D] = []
 @export var moniter: Cam_moniter
+#m14 / shotgun / pistol
+@export var ammo_prices : Array = [150, 100, 0]
+@export var ammo_weapon_ids : Array[String] = ["m14", "shotgun", "pistol"]
 
 
 var _player: Node3D = null
@@ -40,6 +45,7 @@ var _buttons: Dictionary = {}
 func _ready() -> void:
 	_player = get_tree().get_first_node_in_group("player") as Node3D
 	_add_items(_read_json(weapon_file, "weapons"), "weapon")
+	_add_ammo_items()
 	_add_items(_read_json(upgrade_file, "store_upgrades"), "upgrade")
 	_build_ui()
 	
@@ -79,7 +85,32 @@ func _add_items(list: Array, kind: String)-> void:
 		
 		if kind == "upgrade":
 			_stock[item["id"]] = int(item.get("quantity",0))
+
+
+func _add_ammo_items() ->void:
+	for weapon in _items.duplicate():
+		if weapon["kind"] != "weapon" or not weapon.has("magazine_size"):
+			continue
 		
+		var index := ammo_weapon_ids.find(weapon["id"])
+		if index == -1 or index >= ammo_prices.size():
+			continue
+			
+		var rounds := int(weapon["magazine_size"])
+		_items.append({
+			"id": weapon["id"] + "_ammo",
+			"weapon_id": weapon["id"],
+			"name": weapon["name"] + " Ammo",
+			"category": "Ammo",
+			"price": int(ammo_prices[index]),
+			"amount": rounds,
+			"kind": "ammo",
+			"description": "One magazine (%d rounds) for the %s." % [rounds, weapon["name"]]
+		})
+
+
+
+
 #all cams/mirrors are invisible until bought
 func _lock_world_items() -> void:
 	for m in mirrors:
@@ -88,21 +119,6 @@ func _lock_world_items() -> void:
 	for c in cams_for_sale:
 		c.visible = false
 	
-
-# Delete: Inputs handle elsewear
-#func _unhandled_input(event: InputEvent) -> void:
-	#
-	#if _open:
-		#if event.is_action_pressed("interact"):
-			#_close_shop()
-			#print(_player.money)
-			#get_viewport().set_input_as_handled()
-		#return
-	#
-	#if event.is_action_pressed("interact") and _player != null and overlaps_body(_player):
-		#_open_shop()
-		#get_viewport().set_input_as_handled()
-		#
 
 func _open_shop()-> void:
 	_open = true
@@ -124,7 +140,10 @@ func _restore_player() ->void:
 	
 
 func _in_stock(item: Dictionary) -> bool:
-	return item["kind"] == "weapon" or _stock[item["id"]] >0
+	if item["kind"] != "upgrade":
+		return true
+	return _stock.get(item["id"], 0) > 0
+	
 
 func _buy(item: Dictionary) -> void:
 	var id: String = item["id"]
@@ -136,20 +155,24 @@ func _buy(item: Dictionary) -> void:
 		_message_label.text = "Not enough money!"
 		return
 
+	_player.spend_money(int(item["price"]))
 	match id:
 		"security_camera":
 			var cam := cams_for_sale[_cams_bought]
 			cam.visible = true
 			moniter.add_camera(cam)
 			_cams_bought += 1
-			item["price"] = str(int(item["price"]) * 1.3 ** _cams_bought)
+			item["price"] = int(item["price"] * 1.3)
 
 		"security_mirror":
 			_set_mirror_active(mirrors[_mirrors_bought], true)
 			_mirrors_bought += 1
 
 		_:
-			_spawn_weapon(item)
+			if item["kind"] == "ammo":
+				_player.add_reserve(item["weapon_id"], item["amount"])
+			else:
+				_spawn_weapon(item)
 
 	if item["kind"] == "upgrade":
 		_stock[id] -= 1
@@ -164,6 +187,7 @@ func _spawn_weapon(item: Dictionary) -> void:
 	
 	gun.damage = float(item["damage"]) / maxi(gun.bullets,1)
 	gun.mag_size = int(item.get("magazine_size", gun.mag_size))
+	gun.weapon_id = item["id"]
 	
 	get_tree().current_scene.add_child(gun)
 	var forward := -_player.global_transform.basis.z
@@ -240,11 +264,12 @@ func _tooltip_for(item: Dictionary)-> String:
 func _refresh_ui() -> void:
 	_money_label.text = "Money $%d" %_player.money
 	for item in _items:
-		var button: Button = _buttons[item["id"]]
-		if item["kind"] == "weapon":
-			# No stock shown for weapons
-			button.text = "%s - $%d" % [item["name"], int(item["price"])]
-		else:
-			button.text = "%s - $%d (%d left)" % [item["name"], int(item["price"]), _stock[item["id"]]]
-		button.disabled = not _in_stock(item)
 		
+		var button: Button = _buttons[item["id"]]
+		if item["kind"] == "upgrade":
+			# Only mirrors and cameras have limited stock
+			button.text = "%s - $%d (%d left)" % [item["name"], int(item["price"]), _stock[item["id"]]]
+		else:
+			button.text = "%s - $%d" % [item["name"], int(item["price"])]
+		
+		button.disabled = not _in_stock(item)
