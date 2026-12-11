@@ -44,6 +44,9 @@ const KEY_COLOR := Color("ffe7a8")
 @onready var customer_dialogue := get_node_or_null("CustomerDialogue") as DialogueBox
 var customer_dialogue_active: bool = false
 
+# Objective + Lights
+var objective_panel: PanelContainer
+@export var light_manager: LightManager
 
 # FUNCTIONS: Use these in scripts to update HUD
 func _ready() -> void:
@@ -112,6 +115,12 @@ func _ready() -> void:
 		if(slot is PanelContainer or slot is Panel):
 			_panel(slot, INK, 6)
 	hotbar.add_theme_constant_override("seperation", 8)
+	
+	# light functionality
+	create_objective_panel()
+	create_objective_panel()
+	light_manager.power_changed.connect(show_blackout_objective)
+	show_blackout_objective(light_manager.power_on)
 # FUNC _on_player_health_changed: for updating health bar
 func _on_player_health_changed(current_health: float) -> void:
 	health_bar.value = current_health
@@ -420,5 +429,39 @@ func _style_bar(bar: ProgressBar, color: Color) -> void:
 	bar.add_theme_stylebox_override("background", background)
 	bar.add_theme_stylebox_override("fill", fill)
 	
+# this is the objective function, might change, currently for lighting
+func create_objective_panel() -> void:
+	objective_panel = PanelContainer.new()
+	$HUDRoot.add_child(objective_panel)
+
+	objective_panel.position = Vector2(15, 80)
+	objective_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	_panel(objective_panel, INK, 10)
+
+	var layout = VBoxContainer.new()
+	layout.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	objective_panel.add_child(layout)
+
+	var title = Label.new()
+	title.text = "URGENT OBJECTIVE"
+	title.add_theme_color_override("font_color", MONEY)
+	title.add_theme_font_size_override("font_size", 16)
+	layout.add_child(title)
+
+	var objective = Label.new()
+	objective.text = "Restore the power"
+	objective.add_theme_font_size_override("font_size", 24)
+	objective.add_theme_color_override("font_color", TEXT)
+	layout.add_child(objective)
+
+	var description = Label.new()
+	description.text = "Locate the glowing breaker box\nand restore the lights."
+	description.add_theme_font_size_override("font_size", 18)
+	description.add_theme_color_override("font_color", TEXT_DIM)
+	layout.add_child(description)
+
+	objective_panel.hide()
 	
-	
+func show_blackout_objective(power_on: bool) -> void:
+	objective_panel.visible = not power_on

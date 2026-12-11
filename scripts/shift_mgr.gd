@@ -130,7 +130,6 @@ func start_shift(shift_no:int, hour:float=-1.0) -> void:
 	player_gun_warnings = 0
 	next_gun_warning_at = 0
 	shift_started.emit(shift_no)
-	shift_started.emit(shift_no)
 	
 func end_shift() -> void:
 	if not clock_running:

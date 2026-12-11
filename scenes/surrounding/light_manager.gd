@@ -5,10 +5,18 @@ signal power_changed(power_on: bool)
 
 var audio_tweens: Dictionary = {}
 
+var outage_times: Array[float] = []
+var next_outage: int = 0
+
+var nightly_limit: int = 1
+var outage_timer: float = 0.0
+
 @export var max_outages: int = 2
 @onready var lights_off_sound: AudioStreamPlayer = %LightsOffSound
 @onready var lights_on_sound: AudioStreamPlayer = %LightsOnSound
 @onready var laugh: AudioStreamPlayer = %Laugh
+
+@export var breaker_outline: MeshInstance3D
 
 var lights: Array[SpotLight3D] = []
 var power_on: bool = true
@@ -17,8 +25,26 @@ var outage_count: int = 0
 
 func _ready() -> void:
 	collect_lights(self)
+	ShiftMgr.shift_started.connect(reset_night)
 	print("Spotlights found: ", lights.size())
+	breaker_outline.hide()
 
+
+func _process(delta: float) -> void:
+	if not ShiftMgr.clock_running or ShiftMgr.is_closing:
+		return
+
+	if ShiftMgr.get_hour() < 3 or ShiftMgr.get_hour() >= 6:
+		return
+
+	if not power_on or outage_count >= nightly_limit:
+		return
+
+	outage_timer -= delta
+
+	if outage_timer <= 0:
+		blackout()
+		outage_timer = randf_range(30.0, 60.0)
 
 func collect_lights(node: Node) -> void:
 	for child in node.get_children():
@@ -47,6 +73,7 @@ func blackout() -> void:
 	for light in lights:
 		light.hide()
 	
+	breaker_outline.show()
 
 	power_changed.emit(false)
 
@@ -59,14 +86,27 @@ func restore_lights() -> void:
 
 	for light in lights:
 		light.show()
+	breaker_outline.hide()
 	stop_with_fade(lights_off_sound, 1.5)
 	play_with_fade(laugh, 1.0)
 	power_changed.emit(true)
 
 
-func reset_night() -> void:
+func reset_night(_shift_no: int = 0) -> void:
 	outage_count = 0
+	nightly_limit = randi_range(1, max_outages)
+	outage_timer = randf_range(10.0, 40.0)
 	restore_lights()
+	
+func update_outages(delta: float) -> void:
+	if not power_on or outage_count >= nightly_limit:
+		return
+
+	outage_timer -= delta
+
+	if outage_timer <= 0:
+		blackout()
+		outage_timer = randf_range(30.0, 60.0)
 	
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
