@@ -48,7 +48,7 @@ var cops_remaining_this_shift: int = 0
 
 # Criminals
 @export var criminal_scene: PackedScene
-@export_range(0.0, 1.0, 0.01) var criminal_chance: float = 0.2
+@export_range(0.0, 1.0, 0.01) var criminal_chance: float = 1.0
 
 func _ready() -> void:
 	# I think imma get rid of these, maybe not

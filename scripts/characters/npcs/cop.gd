@@ -101,21 +101,17 @@ func _follow_route() -> void:
 		if suspect.resources.is_dead or suspect.is_queued_for_deletion():
 			continue
 
-		var criminal := suspect as Criminal
-		var attacking_player := is_instance_valid(criminal) and (
-			criminal.is_robbing
-			or (is_instance_valid(suspect_player) and criminal.fight_target == suspect_player)
-		)
+		var is_criminal := suspect is Criminal
 		var thief := suspect as PettyThief
 		var is_fleeing := is_instance_valid(thief) and thief.leaving_without_paying
 		var is_fighting := is_instance_valid(thief) and thief.is_fighting
 
-		if not (attacking_player or is_fleeing or is_fighting):
+		if not (is_criminal or is_fleeing or is_fighting):
 			continue
 		if not can_see(suspect):
 			continue
 
-		if attacking_player or is_fleeing:
+		if is_criminal or is_fleeing:
 			player_caught(suspect)
 			return
 
@@ -133,15 +129,24 @@ func _follow_route() -> void:
 
 
 func _get_fight_intro(target: CharacterBody3D) -> String:
-	var criminal := target as Criminal
-	if is_instance_valid(criminal):
-		var player_target := get_tree().get_first_node_in_group("player")
-		if criminal.is_robbing or (
-			is_instance_valid(player_target) and criminal.fight_target == player_target
-		):
-			return cops_help_layer_dialogue
+	if target is Criminal:
+		return cops_help_layer_dialogue
 
 	return super._get_fight_intro(target)
+
+
+func end_fight() -> void:
+	if leaving_for_closing or state_before_confrontation != State.FOLLOWING_ROUTE:
+		super.end_fight()
+		return
+
+	fight_phase = FightPhase.IDLE
+	fight_target = null
+	active_combat_marker = null
+	velocity = Vector3.ZERO
+
+	state = State.FOLLOWING_ROUTE
+	on_destination_reached()
 
 
 # Cops warning system
