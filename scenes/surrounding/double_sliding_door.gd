@@ -22,11 +22,18 @@ var right_closed: Vector3
 var is_open := false
 var tween: Tween
 
+# set by cutscenes
+var held_open := false 
+
 func _ready():
 	left_closed = left_door.position
 	right_closed = right_door.position
 
 func _physics_process(_delta: float) -> void:
+	# for OpenDoorCommand
+	if held_open:
+		return
+		
 	for body in detection_area.get_overlapping_bodies():
 		if body.is_in_group("entity"):
 			open_doors()
@@ -43,6 +50,13 @@ func open_doors():
 		door_sound.play(0.7)
 	move_doors(true)
 
+# used by OpenDoorCommand
+func set_held_open(hold: bool) -> void:
+	held_open = hold
+	if hold:
+		open_doors()
+	else:
+		close_doors()
 
 func close_doors():
 	if not is_open:

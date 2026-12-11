@@ -37,7 +37,7 @@ func execute(ctx: CutsceneContext) -> void:
 	tween.tween_callback(func(): music.volume_db = start_db)
 
 func skip(ctx: CutsceneContext) -> void:
-	var music: AudioStreamPlayer = ctx.host.get_node("Sounds/TitleMusic")
+	var music: AudioStreamPlayer = ctx.host.get_node("Sounds/" + music_name)
 	if play:
 		set_muffled(muffled)
 		music.play()

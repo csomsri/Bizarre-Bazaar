@@ -11,10 +11,7 @@ func execute(ctx: CutsceneContext) -> void:
 	if door == null:
 		push_error("[OpenDoor] cannot find door")
 		return
-	if open:
-		door.open_doors()
-	else:
-		door.close_doors()
+	door.set_held_open(open)
 	
 func skip(ctx: CutsceneContext) -> void:
 	execute(ctx)

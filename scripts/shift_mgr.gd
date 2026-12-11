@@ -80,6 +80,10 @@ func _process(delta: float) -> void:
 		print("debugging FIRED")
 		lose_game("fired")	
 		
+	if Input.is_action_just_pressed("debug_arrested"):
+		print("debugging ARRESTED")
+		lose_game("arrested")
+		
 	if not clock_running or is_closing:
 		return
 
