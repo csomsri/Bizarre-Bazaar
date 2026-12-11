@@ -158,14 +158,14 @@ func update_outages(delta: float) -> void:
 		outage_timer = randf_range(30.0, 60.0)
 
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventKey:
-		if event.pressed and not event.echo:
-			if event.keycode == KEY_P:
-				if power_on:
-					blackout()
-				else:
-					restore_lights()
+#func _input(event: InputEvent) -> void:
+	#if event is InputEventKey:
+		#if event.pressed and not event.echo:
+			#if event.keycode == KEY_P:
+				#if power_on:
+					#blackout()
+				#else:
+					#restore_lights()
 
 
 func play_with_fade(audio: AudioStreamPlayer, fade_duration: float = 2.0) -> void:
