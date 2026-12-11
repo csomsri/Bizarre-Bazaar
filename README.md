@@ -2,19 +2,43 @@
 
 ## Summary
 
-**Bizarre Bazaar** is a first-person supermarket simulation and horror game set in the fictional city of San Davistan. Players take the role of a supermarket employee responsible for serving customers, restocking shelves, catching shoplifters, and maintaining their boss's trust. As the shifts progress, players must manage their time and resources while dealing with increasingly bizarre and dangerous situations.
+Bizarre Bazaar is a first-person game set in the fictional city of San Davistan. Players work as supermarket employees, responsible for helping customers, catching shoplifters, and maintaining a good relationship with their boss. Players must manage their time and resources to keep the store profitable and avoid getting fired.
 
 ## Project Resources
 
 - [Web-playable version](INSERT_ITCH_IO_LINK)
 - [Official Gameplay Trailer](https://youtu.be/oEpEHQ2hs8g)
-- [Press Kit](INSERT_PRESS_KIT_LINK)
+- [Press Kit](PressKit/readme.md)
 - [Project Proposal](https://docs.google.com/document/d/1ZGOA7WqOnM00kLB2W8CK70zk6eW1_mD6IOL7pF2ZcvU/edit?usp=sharing)
 
 ## Gameplay Explanation
 
 The player's objective is to complete their shifts while keeping
 the supermarket operational and maintaining their boss's trust.
+
+
+### Controls
+
+| Key / Input | Action |
+|---|---|
+| W / Up Arrow | Move forward |
+| S / Down Arrow | Move backward |
+| A / Left Arrow | Move left |
+| D / Right Arrow | Move right |
+| Mouse Movement | Look around |
+| Shift | Sprint |
+| E | Interact with objects and customers |
+| F | Confront customers |
+| G | Drop held item |
+| I | Toggle inventory |
+| T | Toggle restocking tasks |
+| Left Mouse Button | Shoot |
+| R | Reload weapon |
+| Mouse Wheel Up | Zoom in |
+| Mouse Wheel Down | Zoom out |
+| Space | Skip cutscene |
+| Esc | Release mouse cursor |
+
 
 ### Gameplay Features
 
@@ -80,7 +104,7 @@ areas for extended periods.
 - Added product pickup and shelf capacity limits
 - integrated scripts and nodes togeteher such as StoreManager, Shelf and items
 - Adapted a cash register and the checkout system
-
+- implemented sprinting, weapon.gd and stamina.
 #### Sub-Role — Game Feel
 - Added a dynamic FOV when moving/sprinting
 - Added scanning animations using tweens.
@@ -100,7 +124,7 @@ areas for extended periods.
 
 - Worked with Samar on MultiMesh rendering
 - worked with Chotrawait's existing systems to add product and shelf inventories.
-- worked with teammates to integrate gamemplayer and mergesd.
+- worked with teammates to integrate gamemplayer and resolved merge conflicts.
 
 #### Competency Claims
 
@@ -153,6 +177,3 @@ areas for extended periods.
 - **Power Outage Sequence Audio** — Five Nights at Freddy's by Scott Cawthon, featuring the Toreador March by Georges Bizet
 
 Pixabay assets are subject to the [Pixabay Content License](https://pixabay.com/service/license-summary/).
-
----
-
