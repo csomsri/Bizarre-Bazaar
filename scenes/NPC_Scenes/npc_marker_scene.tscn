@@ -49,8 +49,8 @@ navigation_mesh = SubResource("NavigationMesh_lvvxn")
 [node name="Terrain" parent="." unique_id=981345624 groups=["store_nav"] instance=ExtResource("1_5277d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6105617, 0.519933, -0.859699)
 
-[node name="InteractionRay" parent="Terrain/Player2/Camera3D" parent_id_path=PackedInt32Array(981345624, 802949538, 1472944107) index="1" unique_id=1506812518]
-target_position = Vector3(0, 0, -10)
+[node name="Player2" parent="Terrain" index="4" unique_id=802949538]
+mouse_sensitivity = 0.004
 
 [node name="DoubleSlidingDoor" parent="Terrain" index="7" unique_id=1777015012 groups=["store_nav"]]
 

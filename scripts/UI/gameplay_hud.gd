@@ -168,14 +168,15 @@ func set_thieves_caught(amount: int) -> void:
 
 # INTERACTION PROMPTS
 # FUNC show_interaction_prompt AND hide_interction_prompt: show/hide prompt
-func show_interaction_prompt(prompt_text: String, key = "") -> void:
+func show_interaction_prompt(prompt_text: String, key : String = 'E') -> void:
+	# Prompts that start with their own key hint, like "[R] ...", don't get the E prefix
 	if prompt_text.begins_with("["):
 		interaction_prompt.text = prompt_text
 	elif key:
 		interaction_prompt.text = ("%s - " + prompt_text) % key
 		
 	else:
-		interaction_prompt.text = "E - " + prompt_text
+		interaction_prompt.text = key + " - " + prompt_text
 	interaction_prompt.show()
 	
 
@@ -233,14 +234,13 @@ func refresh_restock_tasks() -> void:
 		var backroom_quantity = store_manager.get_stock(item_id)
 		
 		var task_label = Label.new()
-		task_label.text = "%s (Shelf %d)\nShelf: %d / %d\nNeeds: %d\nInventory: %d\nBackroom: %d" % [
+		task_label.text = "%s (Shelf %d)\nShelf: %d / %d\nNeeds: %d\nInventory: %d\nBackroom: Unlimited" % [
 			item_id.capitalize(),
 			shelf.shelf_id,
 			shelf_quantity,
 			shelf.shelf_capacity,
 			items_needed,
-			inventory_quantity,
-			backroom_quantity
+			inventory_quantity
 		]
 		task_list.add_child(task_label)
 		

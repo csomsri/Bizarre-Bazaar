@@ -7,7 +7,6 @@
 [ext_resource type="Animation" uid="uid://bjg375tv5e38c" path="res://Idle_Box_Mirrored.tres" id="4_5bpmk"]
 [ext_resource type="Animation" path="res://Walk_Box.tres" id="4_ofvhd"]
 [ext_resource type="Animation" uid="uid://clht87ac66pke" path="res://Walk_Box_Final.tres" id="6_5bpmk"]
-[ext_resource type="PackedScene" uid="uid://ckr8qfn0t5yka" path="res://scenes/inside_store_scene/restock_box.tscn" id="7_lsr6x"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lpr2q"]
 _data = {
@@ -121,10 +120,7 @@ bone_name = "Torso"
 bone_idx = 4
 
 [node name="BoxHold" type="Marker3D" parent="Casual_2/CharacterArmature/Skeleton3D/BoxAttachment" unique_id=236704794]
-transform = Transform3D(-0.3387376, -0.21644928, -0.9156453, 0, 0.97317874, -0.2300497, 0.9408803, -0.07792655, -0.3296525, 0.15521353, 0.17539072, 0.3530359)
-
-[node name="RestockBox" parent="Casual_2/CharacterArmature/Skeleton3D/BoxAttachment/BoxHold" unique_id=353111110 instance=ExtResource("7_lsr6x")]
-transform = Transform3D(0.09651228, -0.0029684363, 0.026010983, -0.0023487154, 0.09797269, 0.019895647, -0.02607426, -0.019812666, 0.094485946, 0.13822524, 0.19959927, 0.11458248)
+transform = Transform3D(-3.7252903e-09, 1.7462298e-10, 0.99999964, 6.519258e-09, 0.9999998, -4.4237822e-09, -0.9999991, 0, 2.9802322e-08, 0.010908108, 0.3950398, 0.53062516)
 
 [node name="AnimationPlayer" parent="Casual_2" index="1" unique_id=1604871210]
 libraries/custom = SubResource("AnimationLibrary_lpr2q")

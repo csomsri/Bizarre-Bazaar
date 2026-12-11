@@ -77,17 +77,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	var player := _get_player()
-	if player == null:
+	if not is_instance_valid(player):
 		return
 
-	var distance := _range_origin().distance_to(player.global_position)
+	if is_instance_valid(player.held_box):
+		if not is_instance_valid(player.current_interactable):
+			return
 
-	# Temporary debug: only nearby stacks report. Delete once it works
-	if distance < 15.0:
-		print("[R] ", item_id,
-			" | distance: ", snappedf(distance, 0.1), " (range ", restock_range, ")",
-			" | carrying: ", inventory.items.get(item_id, 0) if inventory != null else -1,
-			" | inventory: ", inventory.items if inventory != null else "none")
+		if player.current_interactable.interaction_target != self:
+			return
+
+		if restock_from_box():
+			get_viewport().set_input_as_handled()
+		return
 
 	if _player_in_range() and restock():
 		get_viewport().set_input_as_handled()
@@ -117,8 +119,6 @@ func _set_stock_visible() -> void:
 	else:
 		for index in range(stock_visuals.size()):
 			stock_visuals[index].visible = index < models
-
-	visible = quantity > 0
 
 
 # How many models this stack shows when completely full
@@ -152,18 +152,20 @@ func _find_player_inventory() -> Inventory:
 
 # E: takes one item from the shelf into the player's inventory
 func pickup() -> void:
+	var player := _get_player()
+
+	if is_instance_valid(player) and is_instance_valid(player.held_box):
+		return
+
 	if inventory == null:
 		return
 
-	# Nothing on the shelf to take
 	if shelf.shelf_items.get(item_id, 0) <= 0:
 		return
 
-	# Inventory full or stack limit reached
 	if not inventory.add_item(item_id, 1):
 		return
 
-	# Undo the add if the shelf couldn't give it up
 	if not shelf.take_item(item_id, 1):
 		inventory.remove_item(item_id, 1)
 
@@ -187,6 +189,35 @@ func restock() -> bool:
 	inventory.remove_item(item_id, amount)
 	return true
 
+func restock_from_box() -> bool:
+	var player := _get_player()
+	if not is_instance_valid(player) or not is_instance_valid(shelf):
+		return false
+
+	var box = player.held_box
+
+	if not is_instance_valid(box):
+		return false
+
+	if box.item_id != item_id:
+		return false
+
+	if not _player_in_range():
+		return false
+
+	var space := shelf.shelf_capacity - shelf.items_on_shelf
+	var amount := space
+
+	if amount <= 0:
+		return false
+
+	if not shelf.add_item(item_id, amount):
+		return false
+
+	box.take_items(amount)
+	print("Restocked: ", item_id, " x", amount)
+	return true
+	
 
 func setup_interaction() -> void:
 	for child in get_children():
@@ -208,6 +239,21 @@ func update_prompt() -> void:
 	if _interactable == null:
 		return
 
+	var player := _get_player()
+
+	if is_instance_valid(player) and is_instance_valid(player.held_box):
+		var box = player.held_box
+
+		if box.is_empty():
+			_interactable.prompt_text = "Box is empty"
+		elif box.item_id != item_id:
+			_interactable.prompt_text = "Wrong product"
+		elif shelf.is_full():
+			_interactable.prompt_text = "Shelf is full"
+		else:
+			_interactable.prompt_text = "[R] - Restock Shelf"
+		return
+
 	var lines := PackedStringArray()
 
 	if shelf.shelf_items.get(item_id, 0) > 0:
@@ -216,12 +262,11 @@ func update_prompt() -> void:
 	if inventory != null and not shelf.is_full() and inventory.items.get(item_id, 0) > 0:
 		lines.append("[R] - Restock Shelf")
 
-	# Empty text means there's nothing to offer
 	_interactable.prompt_text = "\n".join(lines)
 
 
-func hide_product():
-	hide()
+func hide_product() -> void:
+	_set_stock_visible()
 
 
 func initial_stock() -> void:

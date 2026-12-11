@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-@export var mouse_sensitivity = 0.004
+@export var mouse_sensitivity: float = 0.004
 
 @onready var camera_move: Camera3D = $Camera3D
 #@onready var gun_holder: Marker3D = $Casual_2/CharacterArmature/Camera3D/GunHolder
@@ -12,6 +12,9 @@ extends CharacterBody3D
 @onready var view_camera: Camera3D = $Camera3D
 @export var confront_range : float = 10.0
 var controls_enabled := true
+
+@onready var box_holder: Marker3D = $Casual_2/CharacterArmature/Skeleton3D/BoxAttachment/BoxHold
+var held_box: RestockBox = null
 
 # Money is float
 signal money_changed(current_money: float)
@@ -82,15 +85,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			rotate_y(-event.relative.x * mouse_sensitivity)
 
+			var min_angle := -89.0
+
+			if is_instance_valid(held_box):
+				min_angle = -10.0
+
 			camera_move.rotation.x = clampf(
 				camera_move.rotation.x - event.relative.y * mouse_sensitivity,
-				deg_to_rad(-89),
+				deg_to_rad(min_angle),
 				deg_to_rad(60)
 			)
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		return
-
 func _physics_process(delta: float) -> void:
 	# UI/Interaction: Checking for if object is interactable
 	# 				  also checks if already in dialogue or not
@@ -98,6 +105,7 @@ func _physics_process(delta: float) -> void:
 		return
 	check_for_interactable()
 	if Input.is_action_just_pressed("interact") and current_interactable != null:
+		print("Interacting with: ", current_interactable.interaction_target)
 		current_interactable.interact()
 		if gameplay_hud.customer_dialogue_active:
 			return
@@ -120,7 +128,8 @@ func _physics_process(delta: float) -> void:
 	
 	# Handle jump.
 	if Input.is_action_just_pressed("interact"):
-		animation_player.play("Interact")
+		if not is_instance_valid(held_box):
+			animation_player.play("Interact")
 
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
@@ -152,19 +161,21 @@ func _physics_process(delta: float) -> void:
 			regen = true
 		if(regen):
 			stamina = minf(stamina + stamina_recovery * delta, max_stamina)
-	if(is_on_floor()):
-		if animation_player.current_animation != "Interact" or not animation_player.is_playing():
+	if is_on_floor():
+		if is_instance_valid(held_box):
+			animation_player.play("custom/Idle_Box")
+
+		elif animation_player.current_animation != "Interact" or not animation_player.is_playing():
 			if input_dir.length() > 0:
-				
-				if(is_instance_valid(item_held)):
+				if is_instance_valid(item_held):
 					animation_player.play("Run_Shoot")
 				else:
 					animation_player.play("Walk")
 			else:
-				if(is_instance_valid(item_held)):
+				if is_instance_valid(item_held):
 					animation_player.play("Idle_Gun_Pointing")
 				else:
-					animation_player.play("Idle")	
+					animation_player.play("Idle")
 			
 	if direction:
 		velocity.x = direction.x * SPEED
@@ -240,7 +251,7 @@ func check_for_interactable() -> void:
 		elif customer is PettyThief:
 			prompt = "Confront about unpaid items"
 
-		gameplay_hud.show_interaction_prompt(prompt, "F")
+		gameplay_hud.show_interaction_prompt(prompt)
 		return
 	
 
@@ -321,6 +332,8 @@ func cancel_held_interaction() -> void:
 	held_interaction_target = null
 	
 func update_held_item() -> void:
+	if is_instance_valid(held_box):
+		return
 	var selected_item_id := inventory.get_selected_item_id()
 	
 	# Empty slot: hide held item

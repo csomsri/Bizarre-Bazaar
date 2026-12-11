@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://ckr8qfn0t5yka"]
 
+[ext_resource type="Script" uid="uid://dtg0sb3nw4nbf" path="res://scenes/inside_store_scene/restock_box.gd" id="1_kdiw7"]
 [ext_resource type="PackedScene" uid="uid://ch34u6l5utlfg" path="res://assets/store_shelves/box.blend" id="1_vimum"]
 [ext_resource type="Texture2D" uid="uid://xtarqltl3cjg" path="res://assets/store_shelves/Paper005.png" id="2_vimum"]
+[ext_resource type="Script" uid="uid://cenqe01flanni" path="res://scripts/UI/interactable_object.gd" id="4_j1d1g"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3m0aq"]
 cull_mode = 2
@@ -21,14 +23,26 @@ cull_mode = 2
 albedo_texture = ExtResource("2_vimum")
 albedo_texture_force_srgb = true
 
+[sub_resource type="QuadMesh" id="QuadMesh_84dtn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e0paw"]
+albedo_color = Color(0.8624266, 0.82459664, 0.7267801, 1)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_84dtn"]
-size = Vector3(3.1533813, 2.1684036, 3.1624756)
+size = Vector3(3.1533813, 2.1684036, 3.126648)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kdiw7"]
+radius = 14.478
 
 [node name="RestockBox" type="RigidBody3D" unique_id=353111110]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9085634, 0)
 mass = 2.0
+script = ExtResource("1_kdiw7")
+floor_scale = 0.5
+held_scale = 0.15
 
 [node name="box" parent="." unique_id=806382233 instance=ExtResource("1_vimum")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="Cube" parent="box" index="0" unique_id=1697265791]
 material_override = SubResource("StandardMaterial3D_3m0aq")
@@ -47,8 +61,38 @@ material_override = SubResource("StandardMaterial3D_7nkh1")
 transform = Transform3D(0.9999916, 0, 0, 0, 0.99999964, 0, 0, 0, 0.9999916, -0.11982323, 0.0026994348, 0.8727218)
 mesh = SubResource("BoxMesh_e0paw")
 
+[node name="ProductLabel" type="Label3D" parent="box" unique_id=757222060]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5900997, 0.40576613, -0.06109613)
+shaded = true
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0.71210295, 0.37926403, 0, 1)
+text = "rwsfhsiuf"
+font_size = 40
+outline_size = 0
+
+[node name="Background" type="MeshInstance3D" parent="box/ProductLabel" unique_id=270119853]
+transform = Transform3D(2.0344553, 0, 0, 0, 1.1525385, 0, 0, 0, 1, -0.0014471989, -0.2919304, -0.016207693)
+mesh = SubResource("QuadMesh_84dtn")
+surface_material_override/0 = SubResource("StandardMaterial3D_e0paw")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1409982663]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0033874512, -0.0008907318, 0.004211426)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.0033874512, -0.0008907318, 0.18708715)
 shape = SubResource("BoxShape3D_84dtn")
+
+[node name="InteractableObject" type="Node3D" parent="." unique_id=1984840364 node_paths=PackedStringArray("interaction_target")]
+script = ExtResource("4_j1d1g")
+prompt_text = "Pick Up"
+interaction_target = NodePath("..")
+interaction_method = "pickup"
+metadata/_custom_type_script = "uid://cenqe01flanni"
+
+[node name="Pickup" type="Area3D" parent="." unique_id=147729846]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pickup" unique_id=1549680228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22166058, 2.7818055, -0.36722767)
+shape = SubResource("SphereShape3D_kdiw7")
+
+[connection signal="body_entered" from="Pickup" to="." method="_on_pickup_body_entered"]
+[connection signal="body_exited" from="Pickup" to="." method="_on_pickup_body_exit"]
 
 [editable path="box"]
