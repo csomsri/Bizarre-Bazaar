@@ -27,6 +27,6 @@ A first-person supermarket simulation game where players take the role of a supe
 - [Competency claims](docs/competency-claims-sasa.md)
 - [Credits](docs/credits_sasa.md)
 
-### Game Logic and Playtesting (Gerardo Barriga
+### Game Logic and Playtesting (Gerardo Barriga)
 -  [Project document](docs/project_doc-Gerardo.md)
 -  [Competency claims](docs/competency-claims-Gerardo.md)
