@@ -90,9 +90,16 @@ func can_see(target: CharacterBody3D) -> bool:
 
 
 func fire_shot() -> bool:
-	var criminal := fight_target as Criminal
+	var target := fight_target
+	var criminal := target as Criminal
+	var hit_player := is_instance_valid(target) and target.is_in_group("player")
+	var player_was_alive = hit_player and target.get("health") > 0.0
+
 	if not super.fire_shot():
 		return false
+
+	if player_was_alive and is_instance_valid(target) and target.get("health") <= 0.0:
+		ShiftMgr.lose_game("arrested")
 
 	if is_instance_valid(criminal) and not criminal.is_queued_for_deletion():
 		criminal.react_to_police_shot(self)

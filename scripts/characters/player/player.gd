@@ -247,6 +247,8 @@ func take_damage(dmg: float)-> void:
 	health -= dmg
 	health = max(health, 0.0)
 	health_changed.emit(health)
+	if health <= 0:
+		ShiftMgr.lose_game("died")
 
 
 func spend_money(amount: int)-> void:

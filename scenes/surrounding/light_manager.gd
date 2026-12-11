@@ -186,7 +186,7 @@ func update_insanity(delta: float) -> void:
 
 	insanity_timer += delta
 
-	if insanity_timer >= 5.0:
+	if insanity_timer >= 3.0:
 		insanity_timer = 0.0
 		player.take_damage(5)
 
