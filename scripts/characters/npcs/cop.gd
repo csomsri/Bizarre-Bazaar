@@ -14,6 +14,7 @@ var patrol_laps: int = 1
 @export_multiline var second_weapon_warning: String = "You're lucky I'm going to go see my AI girlfriend"
 @export_multiline var third_weapon_warning: String = "Last warning! Or else I won't be so nice!"
 @export_multiline var ignored_weapon_warning_dialogue: String = "Thats it! To the gulag!"
+@export_multiline var cops_help_layer_dialogue: String = "Not in my town!"
 
 # If cops catches you doing semi things they will warn you
 const WARNINGS = 3
@@ -129,6 +130,18 @@ func _follow_route() -> void:
 			return
 
 	update_movement()
+
+
+func _get_fight_intro(target: CharacterBody3D) -> String:
+	var criminal := target as Criminal
+	if is_instance_valid(criminal):
+		var player_target := get_tree().get_first_node_in_group("player")
+		if criminal.is_robbing or (
+			is_instance_valid(player_target) and criminal.fight_target == player_target
+		):
+			return cops_help_layer_dialogue
+
+	return super._get_fight_intro(target)
 
 
 # Cops warning system

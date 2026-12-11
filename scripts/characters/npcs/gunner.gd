@@ -63,11 +63,11 @@ func start_fight(target: CharacterBody3D) -> void:
 		state = state_before_confrontation
 		return
 
-	var is_first_fight := not _has_started_fight
+	var intro_line := _get_fight_intro(target)
 	_has_started_fight = true
-	if is_first_fight and not first_fight_dialogue.is_empty():
+	if not intro_line.is_empty():
 		fight_phase = FightPhase.INTRO
-		await _play_combat_cutscene(first_fight_dialogue)
+		await _play_combat_cutscene(intro_line)
 		fight_phase = FightPhase.IDLE
 
 		if resources.is_dead or is_queued_for_deletion() or leaving_for_closing:
@@ -88,6 +88,12 @@ func start_fight(target: CharacterBody3D) -> void:
 	last_seen_position = target.global_position
 
 	_choose_fight_position()
+
+
+func _get_fight_intro(_target: CharacterBody3D) -> String:
+	if _has_started_fight:
+		return ""
+	return first_fight_dialogue
 
 
 func _play_combat_cutscene(line: String) -> void:
