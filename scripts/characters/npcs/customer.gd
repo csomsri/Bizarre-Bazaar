@@ -101,6 +101,8 @@ var shopping_list := ShoppingList.new()
 var store_manager: StoreManager
 
 # Exting
+@export var checkout_patience_seconds: float = 20.0
+var checkout_wait_elapsed: float = 0.0
 var checkout_line: CheckoutLine
 var checkout_slot: int = -1
 var exit_approach: Marker3D
