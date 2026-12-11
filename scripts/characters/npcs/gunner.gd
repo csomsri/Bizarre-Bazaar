@@ -3,7 +3,10 @@ extends Customer
 
 signal shot_fired
 
-enum FightPhase { IDLE, MOVING, STRAFING, AIMING, RECOVERING }
+enum FightPhase { IDLE, MOVING, STRAFING, AIMING, RECOVERING, INTRO }
+
+@export_multiline var first_fight_dialogue: String
+var _has_started_fight: bool = false
 
 @export var aim_seconds: float = 0.8
 @export var recovery_seconds: float = 0.6
@@ -39,8 +42,9 @@ var blocked_combat_markers: Array[Marker3D] = []
 
 
 func react_to_player_shot(shooter: CharacterBody3D) -> void:
-	if leaving_for_closing or fight_phase != FightPhase.IDLE:
+	if leaving_for_closing or dialogue_in_progress or fight_phase != FightPhase.IDLE:
 		return
+
 
 	leave_checkout_line()
 	state_before_confrontation = state
@@ -51,10 +55,27 @@ func react_to_player_shot(shooter: CharacterBody3D) -> void:
 func start_fight(target: CharacterBody3D) -> void:
 	if leaving_for_closing or fight_phase != FightPhase.IDLE:
 		return
+		
+	if resources.is_dead or is_queued_for_deletion():
+		return
 
 	if not is_instance_valid(target) or target.is_queued_for_deletion():
 		state = state_before_confrontation
 		return
+
+	var intro_line := _get_fight_intro(target)
+	_has_started_fight = true
+	if not intro_line.is_empty():
+		fight_phase = FightPhase.INTRO
+		await _play_combat_cutscene(intro_line)
+		fight_phase = FightPhase.IDLE
+
+		if resources.is_dead or is_queued_for_deletion() or leaving_for_closing:
+			return
+			
+		if not is_instance_valid(target) or target.is_queued_for_deletion():
+			end_fight()
+			return
 
 	fight_target = target
 	blocked_combat_markers.clear()
@@ -69,12 +90,49 @@ func start_fight(target: CharacterBody3D) -> void:
 	_choose_fight_position()
 
 
+func _get_fight_intro(_target: CharacterBody3D) -> String:
+	if _has_started_fight:
+		return ""
+	return first_fight_dialogue
+
+
+func _play_combat_cutscene(line: String) -> void:
+	var fight_player := get_tree().get_first_node_in_group("player") as CharacterBody3D
+	if not is_instance_valid(fight_player) or not fight_player.controls_enabled:
+		return
+
+	var ctx := CutsceneContext.new()
+	ctx.cutscene_ui = get_tree().root.find_child("CutsceneUI", true, false) as CanvasLayer
+	if ctx.cutscene_ui == null or not ctx.cutscene_ui.has_node("DialogueBox"):
+		return
+
+	ctx.player = fight_player
+	ctx.camera = fight_player.view_camera
+	ctx.camera_shots = {"DialogueShot": dialogue_shot}
+	var saved_camera_transform := ctx.camera.transform
+
+	dialogue_in_progress = true
+	velocity = Vector3.ZERO
+	fight_player.controls_enabled = false
+	fight_player.hide_for_confrontation()
+
+	MoveCameraCommand.new("DialogueShot").execute(ctx)
+	await DialogueCommand.new(customer_name, line).execute(ctx)
+
+	if is_instance_valid(fight_player):
+		ctx.camera.transform = saved_camera_transform
+		fight_player.restore_after_confrontation()
+		fight_player.controls_enabled = true
+
+	dialogue_in_progress = false
+
+
 func _physics_process(delta: float) -> void:
 	if leaving_for_closing or fight_phase == FightPhase.IDLE:
 		super._physics_process(delta)
 		return
 
-	if resources.is_dead or is_queued_for_deletion():
+	if fight_phase == FightPhase.INTRO or resources.is_dead or is_queued_for_deletion():
 		return
 
 	if not is_instance_valid(fight_target) or fight_target.is_queued_for_deletion():
