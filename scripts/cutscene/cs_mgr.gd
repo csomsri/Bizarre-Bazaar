@@ -42,6 +42,10 @@ var play_button:Button
 # part of FIRED cutscene
 @export var light_manager: LightManager
 
+# part of the ARRESTED cutscene
+@export var cop_shot: Marker3D
+@export var cop: Node3D
+@export var cop_car: Node3D
 
 var bars_slide_time:float
 
@@ -79,6 +83,8 @@ func _ready() -> void:
 	cutscene_ui.get_node("BloodDrops").modulate.a = 0.0
 	cutscene_ui.get_node("DiedText").modulate.a = 0.0
 	cutscene_ui.get_node("FiredText").modulate.a = 0.0
+	cutscene_ui.get_node("PoliceLights").modulate.a = 0.0
+	cutscene_ui.get_node("ArrestedText").modulate.a = 0.0
 	
 	# load from json settings fole
 	bars_slide_time = GameSettings.get_value("cutscene", "bars_slide_time")
@@ -175,6 +181,8 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 		"SlidingDoor": sliding_door,
 		"Phone":phone,
 		"NewEmployee":new_employee,
+		"Cop": cop,
+		"CopCar": cop_car,
 	}
 	ctx.camera_shots ={
 		"ClockShot":clock_shot,
@@ -185,6 +193,7 @@ func _build_ctx(shift_no:int) -> CutsceneContext:
 		"ExitWalkP1": exit_walk_p1,
 		"ExitWalkP2":exit_walk_p2,
 		"ClockTurnShot":clock_turn_shot,
+		"CopShot": cop_shot,
 	}
 	ctx.fog_volumes = fog_volumes
 	ctx.fog_densities = fog_densities
@@ -244,6 +253,8 @@ func _title_screen_cs_commands() ->Array[CutsceneCommand]:
 		MovePlayerCommand.new("DoorShot"),
 		SetVisibleCommand.new("NowHiringSign", true),
 		SetVisibleCommand.new("NewEmployee", false),
+		SetVisibleCommand.new("Cop", false),
+		SetVisibleCommand.new("CopCar", false),
 		FadeFogCommand.new(false, 0),
 		MoveCameraCommand.new("TimeLapseShot"),
 		FadeUICommand.new("TitleScreen", true, 1.5),
@@ -317,6 +328,7 @@ func _died_cs_commands() -> Array[CutsceneCommand]:
 		CameraFallCommand.new(0.7),
 		PlaySoundCommand.new("Heartbeat"),
 		FadeUICommand.new("DeathRedScreen", true, 0.6),
+		PlaySoundCommand.new("TitleSound"),
 		SetUITextCommand.new("DiedText/Subtitle","NIGHT %d · %s" % [ShiftMgr.current_shift, ShiftMgr.get_time_str()]),
 		FadeUICommand.new("DiedText", true, 0.8),
 		StubCommand.new("lying there", 2),
@@ -344,6 +356,7 @@ func _fired_cs_commands() -> Array[CutsceneCommand]:
 		DialogueCommand.new("BOSS", "Don't bother clocking out."),
 		LightsOutCommand.new(0.1),
 		StubCommand.new("dark", 1.0),
+		PlaySoundCommand.new("TitleSound"),
 		SetUITextCommand.new("FiredText/Subtitle","NIGHT %d · %s" % [ShiftMgr.current_shift, ShiftMgr.get_time_str()]),
 		FadeUICommand.new("FiredText", true, 0.8),
 		StubCommand.new("read", 3.0),
@@ -352,6 +365,37 @@ func _fired_cs_commands() -> Array[CutsceneCommand]:
 		# cleanup
 		FadeCommand.new(true, fade_time),
 		FadeUICommand.new("FiredText", false, 0.2),
+	]
+	
+# player got arrested, end of the game cutscene
+func _arrested_cs_commands() -> Array[CutsceneCommand]:
+	return [
+		LockPlayerCommand.new(true),
+		FadeCommand.new(true, fade_time),
+		SetPlayerVisibleCommand.new(false),
+		SetVisibleCommand.new("Cop", true),
+		SetVisibleCommand.new("CopCar", true),
+		MoveCameraCommand.new("CopShot"),
+		CinemaBarsCommand.new(true, 0),
+		MusicCommand.new("PoliceSiren", true, true),   
+		FadeUICommand.new("PoliceLights", true, 0),
+		FadeCommand.new(false, fade_time),
+		DialogueCommand.new("POLICE", "Hands where I can see them!"),
+		DialogueCommand.new("POLICE", "You have the right to remain silent."),
+		#PlaySoundCommand.new("Handcuffs"),
+		StubCommand.new("cuffed", 0.5),
+		SetUITextCommand.new("ArrestedText/Subtitle", "NIGHT %d · %s" % [ShiftMgr.current_shift, ShiftMgr.get_time_str()]),
+		PlaySoundCommand.new("TitleSound"),
+		FadeUICommand.new("ArrestedText", true, 0.8),
+		StubCommand.new("read", 3.0),
+		FadeUICommand.new("PoliceLights", false, 0),
+		FadeCommand.new(true, fade_time),
+		MusicCommand.new("PoliceSiren", false, false, 1.0),  
+
+		# cleanup
+		SetVisibleCommand.new("Cop", false),
+		SetVisibleCommand.new("CopCar", false),
+		FadeUICommand.new("ArrestedText", false, 0.2),
 	]
 	
 # shared end of the game cutscene (before return to title)
@@ -381,10 +425,11 @@ func play_ending(reason: String) ->void:
 		cmds = _died_cs_commands()
 	elif reason == "fired":
 		cmds = _fired_cs_commands()
+	elif reason == "arrested":
+		cmds = _arrested_cs_commands()
 	else:
 		push_error("[CutsceneManager] unknown ending: %s" % reason)
 		return
-	# TODO: arrested
 		
 	await runner.run(cmds, ctx)
 	await runner.run(_always_hiring_cs_commands(), ctx)
