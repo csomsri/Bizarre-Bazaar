@@ -10,6 +10,7 @@ extends CharacterBody3D
 #for camera system
 @onready var body_mesh: Node3D = $Casual_2
 @onready var view_camera: Camera3D = $Camera3D
+@export var confront_range : float = 10.0
 var controls_enabled := true
 
 # Money is float
@@ -407,27 +408,27 @@ func get_confrontation_target() -> Customer:
 	while target != null:
 		if target is Customer:
 			var customer := target as Customer
-			
+
+			if (
+				customer.state == Customer.State.CONFRONTED
+				or customer.resources.is_dead
+				or customer.is_queued_for_deletion()
+				or global_position.distance_squared_to(customer.global_position) > confront_range * confront_range
+			):
+				return null
+
 			# Confrontation of a Thief during closing
 			if customer is PettyThief:
 				var thief := customer as PettyThief
 				var can_ask_to_leave := ShiftMgr.is_closing and thief.can_be_asked_to_leave()
 				if not can_ask_to_leave and not thief.can_confront_theft():
 					return null
-					
-			# Customer Confrontation
-			if (
-				customer.customer_confr_area.overlaps_body(self)
-				and not customer.resources.is_dead
-				and not customer.is_queued_for_deletion()
-			):
-				return customer
-			return null
+
+			return customer
 
 		target = target.get_parent()
 
-	return null
-	
+	return null	
 
 func hide_for_confrontation() -> void:
 	if not confrontation_visibility.is_empty():
