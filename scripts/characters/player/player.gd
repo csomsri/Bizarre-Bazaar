@@ -13,7 +13,11 @@ extends CharacterBody3D
 var controls_enabled := true
 
 # Money is float
+signal money_changed(current_money: float)
 var money := 9999.0
+
+
+
 # UI/Interaction: Interaction Ray + HUD
 var held_interaction_target: Node = null
 @onready var interaction_ray: RayCast3D = $Camera3D/InteractionRay
@@ -210,6 +214,7 @@ func take_damage(dmg: float)-> void:
 
 func spend_money(amount: int)-> void:
 	money -= amount
+	money_changed.emit(money)
 
 
 # UI/Interaction

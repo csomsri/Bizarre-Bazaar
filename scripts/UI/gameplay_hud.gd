@@ -59,8 +59,8 @@ func _ready() -> void:
 	set_time(ShiftMgr.get_time_str())
 	
 	# Money
-	store_manager.store_wallet.balance_changed.connect(set_money)
-	set_money(store_manager.store_wallet.check_balance())
+	player.money_changed.connect(set_money)
+	set_money(player.money)
 	
 	# Status
 	set_boss_trust(87)
