@@ -37,6 +37,7 @@
 [ext_resource type="PackedScene" uid="uid://bulf42ba5082o" path="res://scenes/inside_store_scene/store_setup/row_lights_comb.tscn" id="34_fw8jo"]
 [ext_resource type="PackedScene" uid="uid://chefy6lm4w8k" path="res://scenes/inside_store_scene/Camera/camera_mount.tscn" id="35_fw8jo"]
 [ext_resource type="PackedScene" uid="uid://de70a1r73bm85" path="res://scenes/surrounding/new_level.tscn" id="35_h70ph"]
+[ext_resource type="PackedScene" uid="uid://djo5x3wx387qy" path="res://scenes/inside_store_scene/floating_eyes.tscn" id="37_sfb2u"]
 [ext_resource type="PackedScene" uid="uid://fpvccxlapt6w" path="res://assets/inside_store/camping_supplies/FBX/SM_Apple.fbx" id="41_vfanf"]
 [ext_resource type="PackedScene" uid="uid://b7460r2p3kioh" path="res://scenes/cutscene/now_hiring_sign.tscn" id="42_val52"]
 [ext_resource type="Script" uid="uid://cfbidppf5pmq7" path="res://scenes/surrounding/light_manager.gd" id="43_u5hqh"]
@@ -1038,9 +1039,12 @@ transform = Transform3D(-0.086480744, 0, 0.99625343, 0, 0.99999994, 0, -0.996253
 [node name="NewLevel" parent="." unique_id=1616004877 instance=ExtResource("35_h70ph")]
 transform = Transform3D(-1, -5.594744e-05, 3.491517e-05, -5.5947436e-05, 1, 3.056422e-05, -3.491517e-05, 3.0564217e-05, -1, 21.400995, -0.15635793, 22.234737)
 
-[node name="LightManager" type="Node3D" parent="." unique_id=1276407630 node_paths=PackedStringArray("breaker_outline")]
+[node name="LightManager" type="Node3D" parent="." unique_id=1276407630 node_paths=PackedStringArray("player", "player_camera", "breaker_outline")]
 script = ExtResource("43_u5hqh")
+player = NodePath("../Player2")
+player_camera = NodePath("../Player2/Camera3D")
 breaker_outline = NodePath("../BreakerBox/Sketchfab_model/c995c4ae8e93463e8ecd4fdae57592d1_fbx/RootNode/Circuit Breaker Box/Outline")
+eyes_scene = ExtResource("37_sfb2u")
 
 [node name="col_of_lights" parent="LightManager" unique_id=1550590380 instance=ExtResource("33_k5vog")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.625296, 1.9885366, 6.962386)

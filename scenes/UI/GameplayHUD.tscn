@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ccmhox0inw3l6"]
 
 [ext_resource type="Script" uid="uid://cjvdi8lno211g" path="res://scripts/UI/gameplay_hud.gd" id="1_30e7d"]
+[ext_resource type="Shader" uid="uid://ciupr3bu2rc4a" path="res://scenes/UI/low_health_effect.gdshader" id="2_lsar0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_is2hq"]
 content_margin_left = 12.0
@@ -67,6 +68,12 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.23921569, 0.2784314, 0.30980393, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_84dtn"]
+shader = ExtResource("2_lsar0")
+shader_parameter/intensity = 0.0
+shader_parameter/pulse_speed = 3.5
+shader_parameter/blood_color = Color(0.65, 0, 0, 1)
 
 [node name="GameplayHUD" type="CanvasLayer" unique_id=1954678161]
 follow_viewport_enabled = true
@@ -647,3 +654,12 @@ layout_mode = 2
 layout_mode = 2
 text = "Weapon"
 horizontal_alignment = 1
+
+[node name="LowHealthEffect" type="ColorRect" parent="." unique_id=604603227]
+material = SubResource("ShaderMaterial_84dtn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

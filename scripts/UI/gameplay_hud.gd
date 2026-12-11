@@ -13,6 +13,10 @@ const GO := Color("7be0a5")
 const WARN := Color("ff8f70")
 const KEY_COLOR := Color("ffe7a8")
 
+# low health stuff
+@onready var low_health_effect: ColorRect = $LowHealthEffect
+@onready var low_health_material := low_health_effect.material as ShaderMaterial
+
 # HUD Labels and Progress Bars
 @onready var day_label: Label = $HUDRoot/MarginContainer/MainLayout/TopBar/DayPanel/DayLabel
 @onready var time_label: Label = $HUDRoot/MarginContainer/MainLayout/TopBar/TimePanel/TimeLabel
@@ -122,6 +126,7 @@ func _ready() -> void:
 func _on_player_health_changed(current_health: float) -> void:
 	health_bar.value = current_health
 	health_value.text = "%d / 100" % int(current_health)
+	update_low_health(current_health, 100.0)
 
 
 # FUNC set_day: Updates current in-game day
@@ -427,4 +432,12 @@ func _style_bar(bar: ProgressBar, color: Color) -> void:
 	bar.add_theme_stylebox_override("fill", fill)
 	
 	
-	
+func show_blackout_objective(power_on: bool) -> void:
+	objective_panel.visible = not power_on
+
+# low health stuff
+func update_low_health(health: float, max_health: float) -> void:
+	var health_ratio := health / max_health
+	var intensity := clampf((0.35 - health_ratio) / 0.35, 0.0, 1.0)
+
+	low_health_material.set_shader_parameter("intensity", intensity)

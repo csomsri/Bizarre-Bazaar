@@ -78,12 +78,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	
 	if event is InputEventMouseMotion:
-		if(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED):
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			rotate_y(-event.relative.x * mouse_sensitivity)
-			camera_move.rotate_x(event.relative.y * mouse_sensitivity)
-			
-			camera_move.rotation.x = clampf(camera_move.rotation.x,deg_to_rad(-64),deg_to_rad(56))
-				
+
+			camera_move.rotation.x = clampf(
+				camera_move.rotation.x - event.relative.y * mouse_sensitivity,
+				deg_to_rad(-89),
+				deg_to_rad(60)
+			)
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		return
