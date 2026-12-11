@@ -132,6 +132,10 @@ Whatever happens to you, the store is always hiring.
 - [Competency Claims](docs/competency-claims-Adaluz.md)
 
 
+### Level Design and Audio (Samarjeet Singh Ahuja)
+
+- [Project document](docs/project-doc-samarjeet.md)
+- [Competency claims](docs/competency_claims_samarjeet.md)
 
 ## Asset Credits
 
