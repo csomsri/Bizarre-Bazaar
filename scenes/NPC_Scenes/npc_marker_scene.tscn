@@ -110,6 +110,11 @@ npc_spawner = NodePath("../../Spawner")
 [node name="Road1_Curve3" parent="Terrain" index="143" unique_id=58757494]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 63.913006, -0.14315955, -26.508505)
 
+[node name="StoreFundsSign" parent="Terrain" index="144" unique_id=970795695]
+transform = Transform3D(-1, 0, 8.742278e-08, 1.1860338e-08, 0.99075454, 0.13566644, -8.661451e-08, 0.13566644, -0.99075454, -5.869448, 2.0006545, -15.377451)
+text = ""
+font_size = 15
+
 [node name="sk_pos_till2" parent="Terrain" unique_id=1765067002 instance=ExtResource("6_pcfi0")]
 transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, -5.879752, 1.1304623, -15.539322)
 

@@ -122,6 +122,7 @@
 [ext_resource type="Script" uid="uid://cuak53avfnbr8" path="res://scenes/inside_store_scene/single_door.gd" id="114_h70ph"]
 [ext_resource type="PackedScene" uid="uid://b4e1ln8u0uiaw" path="res://scenes/inside_store_scene/items_for_sale/individual items/sardines.tscn" id="116_ilcr7"]
 [ext_resource type="PackedScene" uid="uid://b08j87bgotrp" path="res://scenes/inside_store_scene/items_for_sale/individual items/tuna.tscn" id="118_jkhig"]
+[ext_resource type="Script" uid="uid://rvy8cob8uf02" path="res://scripts/UI/store_funds_sign.gd" id="124_sfb2u"]
 [ext_resource type="PackedScene" uid="uid://ckor6qs1sgyjx" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_folding_chair_2.tscn" id="127_u3xoj"]
 [ext_resource type="PackedScene" uid="uid://cdw1ujjrv242q" path="res://scenes/inside_store_scene/items_for_sale/individual items/sm_wooden_chest_2.tscn" id="133_ofltw"]
 
@@ -290,8 +291,7 @@ point_count = 2
 
 [node name="Terrain" type="Node3D" unique_id=981345624]
 
-[node name="GameplayHUD" parent="." unique_id=1954678161 node_paths=PackedStringArray("light_manager") instance=ExtResource("17_2xvr7")]
-light_manager = NodePath("../LightManager")
+[node name="GameplayHUD" parent="." unique_id=1954678161 instance=ExtResource("17_2xvr7")]
 
 [node name="DayNightCycleNode" type="Node3D" parent="." unique_id=2062739702]
 script = ExtResource("2_lmnb8")
@@ -322,7 +322,7 @@ mesh = SubResource("PlaneMesh_6sknb")
 [node name="Player2" parent="." unique_id=802949538 groups=["entity", "player"] instance=ExtResource("1_rbuof")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.327927, 0.38915682, 1.3870258)
 
-[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1783603034) index="0" unique_id=1419184622]
+[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1046181657) index="0" unique_id=1236035886]
 bones/1/position = Vector3(0.00045321946, 0.82895285, -0.04560568)
 bones/1/rotation = Quaternion(0, 0.23553045, 0, 0.97186697)
 bones/3/rotation = Quaternion(0.047781557, 4.300663e-07, 2.8134373e-08, 0.9988578)
@@ -576,7 +576,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.314393, 0.045807242, -9.7
 [node name="Dumpster3" parent="." unique_id=161248319 instance=ExtResource("16_h2q0o")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 83.215935, 0, 14.52387)
 
-[node name="Light" parent="Dumpster3" index="5" unique_id=11409620]
+[node name="Light" parent="Dumpster3" index="5" unique_id=439340747]
 visible = false
 
 [node name="Camera System" type="Area3D" parent="." unique_id=1320865165]
@@ -1855,6 +1855,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.926407, -0.12617445, -14.5
 
 [node name="Road1_Curve3" parent="." unique_id=58757494 instance=ExtResource("113_kug7w")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 63.96342, -0.14315955, -30.616144)
+
+[node name="StoreFundsSign" type="Label3D" parent="." unique_id=970795695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.947799, 2.3874183, -20.508226)
+text = "Store Funds
+testing position
+above register"
+script = ExtResource("124_sfb2u")
 
 [editable path="DayNightCycleNode/SkyDayFair"]
 [editable path="Player2"]

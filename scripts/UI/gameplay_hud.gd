@@ -1,5 +1,6 @@
-# UI/Input: Adaluz Henriquez Zetino
 # gameplay_hud.gd
+# UI/Interaction
+
 extends CanvasLayer
 class_name GameplayHUD
 
