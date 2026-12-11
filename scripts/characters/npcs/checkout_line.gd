@@ -151,10 +151,6 @@ func start(customer: Node3D) -> void:
 	items_on_counter.clear()
 	scanned = 0
 	total = 0.0
-
-	
-
-	print("starting checkout for", customer.name)
 	var inventory: Inventory = customer.resources.inventory
 	
 	for item_id in inventory.items:
@@ -186,9 +182,6 @@ func scan_item() -> bool:
 	total += price
 	scanned += 1
 	
-	print("Scanned: ", item_id)
-	print("Progress: ", scanned, "/", items_on_counter.size())
-	print("Total: $%.2f" % total)
 	scanning_changed.emit()
 	return true
 	

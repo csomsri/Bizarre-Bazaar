@@ -134,8 +134,6 @@ func _ready() -> void:
 
 	if leaving_for_closing or is_queued_for_deletion():
 		return
-
-	print(name, " budget: $%.2f" % resources.wallet.check_balance())
 	shopping_list.generate(
 		route.aisles,
 		store_manager,
@@ -311,11 +309,6 @@ func _collect_wanted_item() -> void:
 		return
 
 	var stock_after: int = target_shelf.shelf_items.get(item_id, 0)
-	
-	print(
-		name, " picked up ", item_id, " from ", target_shelf.get_path(),
-		" == shelf stock: ", stock_after + 1, " -> ", stock_after
-	)
 
 
 # Walking to shop is true if you are doing this

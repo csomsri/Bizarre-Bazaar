@@ -30,7 +30,6 @@ func check_identity() -> String:
 
 func _add_money(amount: float) -> bool:
 	if (amount < 0 or not is_finite(amount)):
-		print("Wallet: Cannot add negative or infinite money.")
 		return false
 		
 	balance_in_cents += _to_cents(amount)

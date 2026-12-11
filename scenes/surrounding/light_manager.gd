@@ -57,7 +57,7 @@ func _ready() -> void:
 	ShiftMgr.shift_ended.connect(_on_shift_ended)
 	ShiftMgr.game_ended.connect(store_music.stop)
 	ShiftMgr.game_lost.connect(_on_game_lost)
-	print("Spotlights found: ", lights.size())
+
 	breaker_outline.hide()
 
 	original_fov = player_camera.fov

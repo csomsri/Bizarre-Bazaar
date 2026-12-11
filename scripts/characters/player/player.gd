@@ -123,7 +123,6 @@ func _physics_process(delta: float) -> void:
 		
 	check_for_interactable()
 	if Input.is_action_just_pressed("interact") and current_interactable != null:
-		print("Interacting with: ", current_interactable.interaction_target)
 		current_interactable.interact()
 		if gameplay_hud.customer_dialogue_active:
 			return

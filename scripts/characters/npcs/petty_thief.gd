@@ -41,7 +41,6 @@ func _ready() -> void:
 	var skeleton = model_holder.find_child("Skeleton3D", true, false)
 
 	if skeleton == null:
-		print("Skeleton not found")
 		return
 	
 	# Turn elft nad right
@@ -50,8 +49,6 @@ func _ready() -> void:
 	head_movement.name = "HeadMovement"
 
 	skeleton.add_child(head_movement)
-
-	print("Head movement added: ", head_movement)
 
 
 func _physics_process(delta: float) -> void:
@@ -63,7 +60,6 @@ func _physics_process(delta: float) -> void:
 		if previous_state != State.BROWSING and state == State.BROWSING:
 			if is_instance_valid(head_movement):
 				head_movement.look_around()
-				print("Thief looking around")
 
 		return
 

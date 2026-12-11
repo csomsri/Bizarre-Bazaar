@@ -22,7 +22,6 @@ func _run() -> void:
 		if convert_scene(FOLDER + file):
 			converted += 1
 
-	print("Finished converting ", converted, " stack scenes.")
 	EditorInterface.get_resource_filesystem().scan()
 
 

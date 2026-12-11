@@ -213,7 +213,6 @@ func restock_from_box() -> bool:
 		return false
 
 	box.take_items(amount)
-	print("Restocked: ", item_id, " x", amount)
 	return true
 	
 
@@ -273,22 +272,11 @@ func hide_product() -> void:
 # Print all avialable stock initially
 func initial_stock() -> void:
 	if store_manager == null or shelf == null:
-		print("missing",get_path())
 		return
 	var quantity := mini(store_manager.get_stock(item_id), initial_shelf_quantity)
 
-	print("Product: ", item_id)
-	print("Backroom quantity: ", quantity)
-	print("Shelf ID: ", shelf.shelf_id)
-	print("Shelf found: ", store_manager.find_shelf(shelf.shelf_id))
-	print("Shelf capacity: ", shelf.shelf_capacity)
-	print("Items on shelf: ", shelf.items_on_shelf)
-
-	if store_manager.player_restock(item_id, quantity, shelf.shelf_id):
-		print("Initial stock: ", item_id, " = ", quantity)
-	else:
+	if not store_manager.player_restock(item_id, quantity, shelf.shelf_id):
 		hide_product()
-		print("Failed to stock: ", item_id)
 
 
 func _return_to_backroom() -> bool:

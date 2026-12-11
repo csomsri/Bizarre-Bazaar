@@ -62,7 +62,7 @@ func spawn_car():
 			selected_path = spot
 			occupied_spots.append(spot)
 			is_parking = true
-			print("Reserved: ", spot.name)
+	
 
 	# Otherwise, select a straight path.
 	if selected_path == null:
@@ -149,7 +149,6 @@ func park_car(data):
 
 	parked_cars[marker] = data
 	car_parked.emit(marker)
-	print("Parked at: ", data["path"].name)
 	
 func free_parked_car(marker: Marker3D) -> void:
 	if not is_instance_valid(marker) or not parked_cars.has(marker):
@@ -163,5 +162,4 @@ func free_parked_car(marker: Marker3D) -> void:
 	if is_instance_valid(follower):
 		follower.queue_free()
 
-	print("Parking spot released: ", data["path"].name)
 	

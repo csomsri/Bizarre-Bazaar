@@ -101,12 +101,10 @@ func has_line(customer) -> bool:
 # Customer now has to pay
 func pay(customer) -> bool:
 	if not is_ready(customer):
-		print("Checkout: Customer not ready.")
 		return false
 		
 	var inventory: Inventory = customer.resources.inventory
 	if inventory.basket_paid:
-		print("Checkout: Customer already paid.")
 		return false
 	
 	# Maybe should be false
@@ -122,7 +120,6 @@ func pay(customer) -> bool:
 	for item_id in inventory.items:
 		var price = store_manager.get_price(item_id)
 		if price < 0.0:
-			push_warning("Checkout: Invalid item price, less than 0.0.")
 			return false
 			
 		total_price += price * inventory.items[item_id]
@@ -130,15 +127,9 @@ func pay(customer) -> bool:
 	
 	var wallet: Wallet = customer.resources.wallet
 	if not wallet._give_money(total_price):
-		print("%s cannot afford the $%.2f basket." % [customer.name, total_price])
 		return false	 	
 	
 	store_manager.store_wallet._add_money(total_price)
 	inventory.basket_paid = true
-	
-	print("%s paid $%.2f | Wallet: $%.2f | Store Cash: $%.2f" %
-		  [customer.name, total_price, wallet.check_balance(), 
-		   store_manager.store_wallet.check_balance()]
-		  )
 	
 	return true

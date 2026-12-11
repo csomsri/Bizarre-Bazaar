@@ -7,4 +7,3 @@ extends Camera3D
 
 func zoom(direction: float) -> void:
 	fov = clampf(fov - direction * zoom_speed, min_fov, max_fov)
-	print(fov)

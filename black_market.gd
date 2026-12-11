@@ -55,7 +55,6 @@ func _ready() -> void:
 
 func _read_json(path: String, key: String)-> Array:
 	if not FileAccess.file_exists(path):
-		print("wrong path")
 		push_error("check paths")
 		return[]
 	
@@ -76,7 +75,6 @@ func _add_items(list: Array, kind: String)-> void:
 	
 	for entry in list:
 		if not entry.has("id") or not entry.has("name") or not entry.has("price"):
-			print("incomplete json, check and fix")
 			continue
 		
 		var item: Dictionary = entry.duplicate()
