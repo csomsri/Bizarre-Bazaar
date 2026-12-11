@@ -16,6 +16,9 @@ extends Control
 # INteraction Prompts Reference
 @onready var interaction_prompt: Control = get_node("../GameplayHUD/HUDRoot/InteractionPrompt")
 
+# Tutorial Reference
+@onready var tutorial_panel: Control = get_node("../TutorialPanel")
+
 func _ready() -> void:
 	# Keep the pause menu even when game is paused
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -62,7 +65,7 @@ func resume_game() -> void:
 
 # Tutorial pages (added soon)
 func open_how_to_play() -> void:
-	print("How to play will be added with tutorial")
+	tutorial_panel.start_tutorial()
 
 # Exit the game
 func quit_game() -> void:
