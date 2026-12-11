@@ -40,7 +40,7 @@ and resources to keep the store profitable and avoid getting fired.
 ## Play the Game
 
 
-[Play Bizarre Bazaar on itch.io](YOUR_ITCH_IO_URL)
+[Play Bizarre Bazaar on itch.io](https://fatedsilky.itch.io/bizzare-bazzar)
 
 ## Project Repository
 

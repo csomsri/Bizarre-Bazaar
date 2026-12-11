@@ -6,7 +6,7 @@ Bizarre Bazaar is a first-person game set in the fictional city of San Davistan.
 
 ## Project Resources
 
-- [Web-playable version](INSERT_ITCH_IO_LINK)
+- [Web-playable version](https://fatedsilky.itch.io/bizzare-bazzar)
 - [Official Gameplay Trailer](https://youtu.be/oEpEHQ2hs8g)
 - [Press Kit](PressKit/readme.md)
 - [Project Proposal](https://docs.google.com/document/d/1ZGOA7WqOnM00kLB2W8CK70zk6eW1_mD6IOL7pF2ZcvU/edit?usp=sharing)
@@ -34,8 +34,9 @@ the supermarket operational and maintaining their boss's trust.
 | T | Toggle restocking tasks |
 | Left Mouse Button | Shoot |
 | R | Reload weapon |
-| Mouse Wheel Up | Zoom in |
-| Mouse Wheel Down | Zoom out |
+| Mouse Wheel | Cycle inventory and weapon slots |
+| 1–5 | Select inventory slot |
+| 6 | Select weapon |
 | Space | Skip cutscene |
 | Esc | Release mouse cursor |
 
