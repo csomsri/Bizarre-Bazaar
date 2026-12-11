@@ -291,7 +291,8 @@ point_count = 2
 
 [node name="Terrain" type="Node3D" unique_id=981345624]
 
-[node name="GameplayHUD" parent="." unique_id=1954678161 instance=ExtResource("17_2xvr7")]
+[node name="GameplayHUD" parent="." unique_id=1954678161 node_paths=PackedStringArray("light_manager") instance=ExtResource("17_2xvr7")]
+light_manager = NodePath("../LightManager")
 
 [node name="DayNightCycleNode" type="Node3D" parent="." unique_id=2062739702]
 script = ExtResource("2_lmnb8")
@@ -322,7 +323,7 @@ mesh = SubResource("PlaneMesh_6sknb")
 [node name="Player2" parent="." unique_id=802949538 groups=["entity", "player"] instance=ExtResource("1_rbuof")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.327927, 0.38915682, 1.3870258)
 
-[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1046181657) index="0" unique_id=1236035886]
+[node name="Skeleton3D" parent="Player2/Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(802949538, 588809117, 1783603034) index="0" unique_id=1419184622]
 bones/1/position = Vector3(0.00045321946, 0.82895285, -0.04560568)
 bones/1/rotation = Quaternion(0, 0.23553045, 0, 0.97186697)
 bones/3/rotation = Quaternion(0.047781557, 4.300663e-07, 2.8134373e-08, 0.9988578)
@@ -576,7 +577,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.314393, 0.045807242, -9.7
 [node name="Dumpster3" parent="." unique_id=161248319 instance=ExtResource("16_h2q0o")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 83.215935, 0, 14.52387)
 
-[node name="Light" parent="Dumpster3" index="5" unique_id=439340747]
+[node name="Light" parent="Dumpster3" index="5" unique_id=11409620]
 visible = false
 
 [node name="Camera System" type="Area3D" parent="." unique_id=1320865165]
