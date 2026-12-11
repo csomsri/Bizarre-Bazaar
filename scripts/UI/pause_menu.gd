@@ -10,8 +10,11 @@ extends Control
 @onready var how_to_play_button: Button = $CenterContainer/MenuPanel/MenuLayout/HowToPlayButton
 @onready var quit_button: Button = $CenterContainer/MenuPanel/MenuLayout/QuitButton
 
-# Player crosshair reference
+# Player Crosshair Reference
 @onready var crosshair: Label = get_node("../Player2/CanvasLayer/CenterContainer/Label")
+
+# INteraction Prompts Reference
+@onready var interaction_prompt: Control = get_node("../GameplayHUD/HUDRoot/InteractionPrompt")
 
 func _ready() -> void:
 	# Keep the pause menu even when game is paused
@@ -45,6 +48,7 @@ func pause_game() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
 	crosshair.hide()
+	interaction_prompt.hide()
 
 # Close the menu and resume gameplay
 func resume_game() -> void:
@@ -54,6 +58,7 @@ func resume_game() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 	crosshair.show()
+	interaction_prompt.show()
 
 # Tutorial pages (added soon)
 func open_how_to_play() -> void:
