@@ -89,6 +89,17 @@ func can_see(target: CharacterBody3D) -> bool:
 	return vision_ray.get_collider() == target
 
 
+func fire_shot() -> bool:
+	var criminal := fight_target as Criminal
+	if not super.fire_shot():
+		return false
+
+	if is_instance_valid(criminal) and not criminal.is_queued_for_deletion():
+		criminal.react_to_police_shot(self)
+
+	return true
+
+
 # Follow the route but only sstop if there is a sussy
 func _follow_route() -> void:
 	var suspect_player := get_tree().get_first_node_in_group("player") as CharacterBody3D
@@ -101,17 +112,22 @@ func _follow_route() -> void:
 		if suspect.resources.is_dead or suspect.is_queued_for_deletion():
 			continue
 
-		var is_criminal := suspect is Criminal
+		var criminal := suspect as Criminal
+		var criminal_is_fighting := (
+			is_instance_valid(criminal)
+			and is_instance_valid(criminal.fight_target)
+			and not criminal.fight_target.is_queued_for_deletion()
+		)
 		var thief := suspect as PettyThief
 		var is_fleeing := is_instance_valid(thief) and thief.leaving_without_paying
 		var is_fighting := is_instance_valid(thief) and thief.is_fighting
 
-		if not (is_criminal or is_fleeing or is_fighting):
+		if not (criminal_is_fighting or is_fleeing or is_fighting):
 			continue
 		if not can_see(suspect):
 			continue
 
-		if is_criminal or is_fleeing:
+		if criminal_is_fighting or is_fleeing:
 			player_caught(suspect)
 			return
 

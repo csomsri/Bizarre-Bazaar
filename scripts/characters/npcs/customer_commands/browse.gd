@@ -1,3 +1,6 @@
+# NPC Logic:
+# This file handles the browing logic of customers. 
+ 
 class_name BrowseCommand
 extends Resource
 
@@ -16,17 +19,21 @@ func execute() -> float:
 
 	return duration
 
+
 # Find the item in the aisle and shelf
 func wants_to_browse(aisle: Aisle, shopping_list: ShoppingList) -> bool:
 	if aisle == null:
 		return false
-
+	
+	# For each shelves available the in the list of aisles,
+	# Find the item from the shopping list
 	for shelf in aisle.shelves:
 		if (shelf != null and 
 			shopping_list.find_match(shelf.shelf_items) != ""):
 			return true
 
 	return false
+
 
 # Find the shelf in shopping list
 func find_wanted_shelf(
@@ -36,7 +43,8 @@ func find_wanted_shelf(
 ) -> Shelf:
 	if not is_instance_valid(aisle):
 		return null
-
+	
+	# Through shopping_list find item_id
 	for item_id in shopping_list.get_remaining_items():
 		for shelf in aisle.shelves:
 			if not is_instance_valid(shelf) or attempted_shelves.has(shelf):
@@ -46,6 +54,7 @@ func find_wanted_shelf(
 				return shelf
 
 	return null
+
 
 # Once finding the item, collect it
 func collect_wanted_item(
@@ -59,15 +68,20 @@ func collect_wanted_item(
 	var item_id := shopping_list.find_match(shelf.shelf_items)
 	if item_id.is_empty() or not shelf.take_item(item_id, 1):
 		return ""
-
+	
+	# If the item is not already in inventory
 	if not inventory.add_item(item_id, 1):
 		shelf.add_item(item_id, 1)
 		push_warning("Browse: Customer inventory rejected " + item_id + ". Returned to shelf.")
 		return ""
-
+	
+	# Mark as collect
 	shopping_list.mark_collected(item_id)
 	return item_id
 	
+
+# This function takes a customer and plays the reach animation
+# to show that they are 
 func collect_with_reach(customer) -> void:
 	var animation_player: AnimationPlayer = customer.locomotion_player
 	if customer.use_walk_wobble or not is_instance_valid(animation_player):

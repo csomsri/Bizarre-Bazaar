@@ -4,8 +4,30 @@ extends Gunner
 @onready var fight_gun: Node3D = $FightGun
 var is_robbing: bool = false
 
+func _ready() -> void:
+	super._ready()
+	shot_ray.set_collision_mask_value(9, true)
+
+
+func react_to_police_shot(officer: CharacterBody3D) -> void:
+	if resources.is_dead or is_queued_for_deletion() or leaving_for_closing:
+		return
+	if fight_target == officer or fight_phase == FightPhase.INTRO:
+		return
+
+	if fight_phase == FightPhase.IDLE:
+		state_before_confrontation = state
+		leave_checkout_line()
+
+	state = State.CONFRONTED
+	fight_phase = FightPhase.IDLE
+	start_fight(officer)
+
 
 func begin_robbery() -> bool:
+	if fight_phase != FightPhase.IDLE:
+		return false
+		
 	if is_robbing or resources.is_dead or is_queued_for_deletion():
 		return false
 

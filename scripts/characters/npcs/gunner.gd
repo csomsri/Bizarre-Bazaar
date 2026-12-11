@@ -101,28 +101,53 @@ func _play_combat_cutscene(line: String) -> void:
 	if not is_instance_valid(fight_player) or not fight_player.controls_enabled:
 		return
 
-	var ctx := CutsceneContext.new()
-	ctx.cutscene_ui = get_tree().root.find_child("CutsceneUI", true, false) as CanvasLayer
-	if ctx.cutscene_ui == null or not ctx.cutscene_ui.has_node("DialogueBox"):
+	var tree := get_tree()
+	var cutscene_ui := tree.root.find_child("CutsceneUI", true, false) as CanvasLayer
+	if cutscene_ui == null or not cutscene_ui.visible:
 		return
 
-	ctx.player = fight_player
-	ctx.camera = fight_player.view_camera
-	ctx.camera_shots = {"DialogueShot": dialogue_shot}
-	var saved_camera_transform := ctx.camera.transform
+	var box := cutscene_ui.get_node_or_null("DialogueBox") as DialogueBox
+	var camera := fight_player.view_camera as Camera3D
+	if box == null or box.visible or camera == null or not is_instance_valid(dialogue_shot):
+		return
+
+	var saved_camera_transform := camera.transform
+	var close_dialogue := box.hide_box
+
+	# This callback can restore the player even if the speaker is killed
+	var restore_player := func() -> void:
+		if is_instance_valid(box):
+			if box.continue_pressed.is_connected(close_dialogue):
+				box.continue_pressed.disconnect(close_dialogue)
+			box.hide_box()
+
+		if is_instance_valid(fight_player):
+			if is_instance_valid(camera):
+				camera.transform = saved_camera_transform
+			fight_player.restore_after_confrontation()
+			fight_player.controls_enabled = true
+
+	tree_exiting.connect(restore_player, CONNECT_ONE_SHOT)
+	box.continue_pressed.connect(close_dialogue, CONNECT_ONE_SHOT)
 
 	dialogue_in_progress = true
 	velocity = Vector3.ZERO
 	fight_player.controls_enabled = false
 	fight_player.hide_for_confrontation()
 
-	MoveCameraCommand.new("DialogueShot").execute(ctx)
-	await DialogueCommand.new(customer_name, line).execute(ctx)
+	camera.global_transform = dialogue_shot.global_transform
+	camera.make_current()
+	box.show_box()
+	box.show_line(customer_name, line)
 
-	if is_instance_valid(fight_player):
-		ctx.camera.transform = saved_camera_transform
-		fight_player.restore_after_confrontation()
-		fight_player.controls_enabled = true
+	while is_instance_valid(box) and box.is_visible_in_tree():
+		await tree.process_frame
+		if Input.is_action_just_pressed("skip_cutscene"):
+			break
+
+	if tree_exiting.is_connected(restore_player):
+		tree_exiting.disconnect(restore_player)
+		restore_player.call()
 
 	dialogue_in_progress = false
 

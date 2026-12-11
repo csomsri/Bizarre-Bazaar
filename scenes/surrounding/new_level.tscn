@@ -5,6 +5,18 @@
 [ext_resource type="Texture2D" uid="uid://bn6crumxgeabt" path="res://assets/textures/WoodenGrayWall.png" id="3_4mbd6"]
 [ext_resource type="Texture2D" uid="uid://cnikkykcer5wh" path="res://assets/textures/TiledFloor.png" id="4_krg4s"]
 [ext_resource type="Texture2D" uid="uid://ege4nm64dphx" path="res://assets/surrounding/store/images.jpg" id="5_vo1wk"]
+[ext_resource type="Texture2D" uid="uid://ch3l4mm8e3yeo" path="res://assets/items/textures/posters/WeAreWitnesses.jpg" id="6_4mbd6"]
+[ext_resource type="Texture2D" uid="uid://ctl80wht4p2i5" path="res://assets/items/textures/posters/EinsteinSilly.png" id="7_vo1wk"]
+[ext_resource type="Texture2D" uid="uid://boeosfu666mkm" path="res://assets/items/textures/posters/Genius.png" id="8_486pt"]
+[ext_resource type="Texture2D" uid="uid://c5u18vsw4iqhx" path="res://assets/items/textures/posters/LebronWade.png" id="9_486pt"]
+[ext_resource type="Texture2D" uid="uid://cxt5prurdu1j8" path="res://assets/items/textures/posters/Puppies1.png" id="10_n1yn4"]
+[ext_resource type="Texture2D" uid="uid://cjmao1i4j6flr" path="res://assets/items/textures/posters/Puppies2.png" id="11_5rki2"]
+[ext_resource type="Texture2D" uid="uid://bth8bqgtj4ho" path="res://assets/items/textures/posters/Puppies5.png" id="12_dettm"]
+[ext_resource type="Texture2D" uid="uid://djw2qthy2owvw" path="res://assets/items/textures/posters/Puppies6.png" id="13_82khw"]
+[ext_resource type="Texture2D" uid="uid://cicqhbv8gtypk" path="res://assets/items/textures/posters/FNAF.png" id="14_5rki2"]
+[ext_resource type="Texture2D" uid="uid://4a4jcihs5l2p" path="res://assets/items/textures/posters/Napoleon.png" id="15_dettm"]
+[ext_resource type="Texture2D" uid="uid://b0qja6r5ujl2w" path="res://assets/items/textures/posters/Puppies7.png" id="16_82khw"]
+[ext_resource type="Texture2D" uid="uid://c1lf3a8hbpeah" path="res://assets/items/textures/posters/Bizzare.png" id="17_ga6k0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fa28f"]
 albedo_texture = ExtResource("2_xujcq")
@@ -21,6 +33,7 @@ uv1_scale = Vector3(0.5, 1, 0.3)
 uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_td6t3"]
+albedo_color = Color(0.23855966, 0.2772432, 0.3353861, 1)
 albedo_texture = ExtResource("5_vo1wk")
 uv1_scale = Vector3(0.3, 0.1, 0.3)
 uv1_triplanar = true
@@ -54,7 +67,7 @@ size = Vector3(0.30395508, 14.414276, 127.490234)
 
 [node name="NewLevel" unique_id=1616004877 instance=ExtResource("1_ofbks")]
 
-[node name="Cube" parent="." index="0" unique_id=1632624869]
+[node name="Cube" parent="." index="0" unique_id=1322071811]
 surface_material_override/0 = SubResource("StandardMaterial3D_fa28f")
 surface_material_override/1 = SubResource("StandardMaterial3D_aex53")
 surface_material_override/2 = SubResource("StandardMaterial3D_lhla8")
@@ -114,5 +127,53 @@ shape = SubResource("BoxShape3D_esb60")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.35032687, 7.1081657, 43.421383)
 shape = SubResource("BoxShape3D_otuuq")
 
-[node name="Light" parent="." index="9" unique_id=1539653696]
+[node name="WeAreWitnesses" type="Sprite3D" parent="Cube" index="1" unique_id=1181149538]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 64.19426, 6.7368307, -5.2294803)
+texture = ExtResource("6_4mbd6")
+
+[node name="Einstein" type="Sprite3D" parent="Cube" index="2" unique_id=126616659]
+transform = Transform3D(0.522751, 0, 0, 0, 0.32769012, 0, 0, 0, 1, 26.446636, 3.1757987, 43.358807)
+texture = ExtResource("7_vo1wk")
+
+[node name="Einstein2" type="Sprite3D" parent="Cube" index="3" unique_id=874501790]
+transform = Transform3D(1.8344842, 0, 0, 0, 1.0537232, 0, 0, 0, 1, 1.2866378, 3.1757987, 43.358807)
+texture = ExtResource("8_486pt")
+
+[node name="Lebron" type="Sprite3D" parent="Cube" index="4" unique_id=79451025]
+transform = Transform3D(1.197371, 0, 0, 0, 0.547094, 0, 0, 0, 1, -23.522404, 3.2314742, 43.358807)
+texture = ExtResource("9_486pt")
+
+[node name="Puppies" type="Sprite3D" parent="Cube" index="5" unique_id=1525146183]
+transform = Transform3D(0.38246506, 0, 0, 0, 0.21820414, 0, 0, 0, 1, -25.644295, 3.3022268, -15.375006)
+texture = ExtResource("10_n1yn4")
+
+[node name="Puppies2" type="Sprite3D" parent="Cube" index="6" unique_id=1707374060]
+transform = Transform3D(2.3489168, 0, 0, 0, 1.3283811, 0, 0, 0, 1, -2.3496401, 3.3022268, -15.375006)
+texture = ExtResource("11_5rki2")
+
+[node name="Puppies3" type="Sprite3D" parent="Cube" index="7" unique_id=810168113]
+transform = Transform3D(2.2442536, 0, 0, 0, 1.2404141, 0, 0, 0, 1, 21.128757, 3.3022268, -15.375006)
+texture = ExtResource("12_dettm")
+
+[node name="Puppies4" type="Sprite3D" parent="Cube" index="8" unique_id=293067305]
+transform = Transform3D(0.3824651, 0, 0, 0, 0.23335938, 0, 0, 0, 1, 45.177483, 3.3022268, -15.375006)
+texture = ExtResource("13_82khw")
+
+[node name="Fnaf" type="Sprite3D" parent="Cube" index="9" unique_id=152753405]
+transform = Transform3D(2.993161, 0, 0, 0, 2.6560473, 0, 0, 0, 1, -52.091217, 9.466054, 12.166592)
+texture = ExtResource("14_5rki2")
+
+[node name="Napoleon" type="Sprite3D" parent="Cube" index="10" unique_id=1216648815]
+transform = Transform3D(1.083282, 0, 0, 0, 0.69996125, 0, 0, 0, 1, 50.089928, 3.1757987, 43.358807)
+texture = ExtResource("15_dettm")
+
+[node name="Puppies7" type="Sprite3D" parent="Cube" index="11" unique_id=1252113546]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 62.328434, 3.0559058, -4.364864)
+texture = ExtResource("16_82khw")
+
+[node name="WeAreWitnesses2" type="Sprite3D" parent="Cube" index="12" unique_id=767580793]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 64.19426, 9.760035, 31.642633)
+texture = ExtResource("17_ga6k0")
+
+[node name="Light" parent="." index="9" unique_id=294984226]
 visible = false

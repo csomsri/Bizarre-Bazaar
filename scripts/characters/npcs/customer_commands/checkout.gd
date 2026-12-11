@@ -1,3 +1,4 @@
+# NPC Logic: Puts customers into the checkout line
 class_name CheckoutCommand
 extends Resource
 
@@ -23,12 +24,14 @@ func update_slot(customer) -> void:
 	var next_slot: int = customer.checkout_line.get_spot(customer)
 	if next_slot < 0 or next_slot == customer.checkout_slot:
 		return
-
+	
+	# Check out slots and place customer at the slot behind
 	customer.checkout_slot = next_slot
 	var destination: Vector3 = customer.checkout_line.get_spot_position(next_slot)
 	customer.go_to(destination, State.WALKING_TO_CHECKOUT)
 
 
+# Customer goes to the checkout position and also joins the line
 func start_checkout(customer) -> void:
 	var destination: Vector3 = customer.checkout_position.global_position
 	if has_line(customer):
@@ -39,21 +42,27 @@ func start_checkout(customer) -> void:
 	customer.go_to(destination, State.WALKING_TO_CHECKOUT)
 
 
+# On arrival
 func on_arrival(customer) -> void:
+	# If no line, check out
 	if not has_line(customer):
 		customer.wait_remaining = execute()
 		customer.state = State.CHECKING_OUT
 		return
-
+	
+	# If 
 	if customer.checkout_slot == -1:
 		customer.checkout_line.join(customer)
 		update_slot(customer)
 		return
-
+	
+	# Front of line = 0
 	if customer.checkout_slot == 0:
 		customer.state = State.CHECKING_OUT
 	else:
 		customer.state = State.WAITING_IN_CHECKOUT_LINE
+
+
 # Update
 func tick(customer, delta: float) -> void:
 	if has_line(customer):
