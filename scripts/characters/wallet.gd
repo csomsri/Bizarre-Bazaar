@@ -5,7 +5,7 @@ extends RefCounted
 signal balance_changed(amount: float)
 var balance_in_cents: int
 
-# Once
+# Unused
 var identity: String = ""
 const VALID_IDENTITIES := [
 	"Criminal",
@@ -50,6 +50,8 @@ func _give_money(amount: float, allow_negative_balance: bool = false) -> bool:
 	balance_changed.emit(check_balance())
 	return true
 		
+
+# Balance stored as INTS in this class but given as floats
 func check_balance() -> float:
 	return float(balance_in_cents) / 100.0
 	

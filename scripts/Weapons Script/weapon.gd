@@ -52,6 +52,7 @@ func _ready() -> void:
 	fired.connect(_play_shot_sound)
 	reload_started.connect(_play_reload_sound)
 	
+	
 #handels shooting logic by checking the gun the gets player cam info to fire a ray
 func shoot(camera: Camera3D, exclude: Array[RID] = []) -> bool:
 	if reloading:
@@ -82,12 +83,13 @@ func shoot(camera: Camera3D, exclude: Array[RID] = []) -> bool:
 	return true
 
 
-
 func ammo_id() -> String:
 	if not weapon_id.is_empty():
 		return weapon_id
 	return scene_file_path.get_file().get_basename()
 
+
+# Play Muzzle image
 func _play_muzzle_flash() -> void:
 	if muzzle_flash == null:
 		return
@@ -109,12 +111,13 @@ func _play_shot_sound() -> void:
 	if shot_sound:
 		shot_sound.play()
 
+
 func _play_reload_sound()-> void:
 	if reload_sound:
 		reload_sound.play()
 
 
-#begins relaod if allowed
+# begins relaod if allowed
 func reload() -> void:
 	if reloading or ammo == mag_size or holder == null:
 		return
@@ -145,6 +148,7 @@ func reload() -> void:
 func cancel_reload() -> void:
 	_reload_id +=1
 	reloading = false
+	
 	
 #fire a ray per bullet/ multiple for shotguns
 func _cast_ray(cam: Camera3D, exclude: Array[RID]) -> void:
@@ -272,14 +276,16 @@ func drop_gun() -> void:
 	
 	equipped = false
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("drop") && equipped and holder.weapon_selected:
 		drop_gun()
 		
-	
+
 func _on_pickup_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		nearby_player = body
+	
 	
 func _on_pickup_body_exit(body: Node3D) -> void:
 	if body == nearby_player:

@@ -1,3 +1,4 @@
+# Aisle class, assign start points and shelves associated with aisles
 class_name Aisle
 extends Node3D
 
@@ -10,6 +11,7 @@ func get_sideways_direction() -> Vector3:
 	var along_aisle := end_marker.global_position - start_marker.global_position
 	along_aisle.y = 0.0
 	return along_aisle.normalized().cross(Vector3.UP)
+
 
 # Stop logcation based on shelf position
 func get_browse_position(shelf: Shelf) -> Vector3:
