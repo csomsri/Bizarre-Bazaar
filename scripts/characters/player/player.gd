@@ -60,13 +60,11 @@ const BASE_SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 var reserve_ammo : Dictionary[String,int] = {}
 
-
 var weapon_selected := false
 signal weapon_selection_changed(selected: bool)
 
 # Loot, holding cash
 var recovered_wallet_cash: float = 0.0
-
 
 # Ready
 func _ready() -> void:
@@ -94,6 +92,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			customer.confront()
 		return
+	
 	
 	# Clicking
 	if event is InputEventMouseMotion:
@@ -236,6 +235,7 @@ func _physics_process(delta: float) -> void:
 		#print("Player Y: ", global_position.y)
 		
 
+
 #unbind the player movement and sets body invisible for when they enter cams
 func set_controls_enabled( enabled: bool) ->void:
 	controls_enabled = enabled
@@ -261,6 +261,7 @@ func spend_money(amount: int)-> void:
 	money -= amount
 	money_changed.emit(money)
 
+
 func get_reserve(weapon_id: String) -> int:
 	return reserve_ammo.get(weapon_id, 0)
 
@@ -274,8 +275,6 @@ func take_reserve(weapon_id: String, amount: int) -> int:
 	var taken := mini(amount, get_reserve(weapon_id))
 	reserve_ammo[weapon_id] = get_reserve(weapon_id) - taken
 	return taken
-
-
 
 
 func add_money(amount: float) -> void:
@@ -349,7 +348,6 @@ func show_item(item_scene: PackedScene, scale_multiplier: float = 1.0,return_to_
 		item_held.global_position += hold_position - bounds.get_center()
 
 
-# 
 func handle_held_interaction(delta: float) -> void:
 	var target: Node = null
 
@@ -517,6 +515,7 @@ func get_confrontation_target() -> Customer:
 		target = target.get_parent()
 
 	return null	
+
 
 func hide_for_confrontation() -> void:
 	if not confrontation_visibility.is_empty():

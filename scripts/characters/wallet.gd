@@ -65,4 +65,3 @@ func give_all_balance() -> float:
 func _to_cents(amount: float) -> int:
 	return roundi(amount * 100.0)
 	
-		

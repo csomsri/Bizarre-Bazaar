@@ -26,9 +26,11 @@ func _on_body_enter(body:Node) -> void:
 	if body.is_in_group("player"):
 		_player=body
 		
+		
 func _on_body_exit(body: Node)-> void:
 	if body == _player and not _active:
 		_player = null
+		
 		
 #reads inputs and does thier function within cams only
 func _unhandled_input(event: InputEvent) -> void:
@@ -63,11 +65,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	
 	
-	
-	
-	
-		
-			
 func _process(delta: float) -> void:
 	if not _active:
 		return
@@ -94,12 +91,14 @@ func _enter_moniter() -> void :
 	_player.set_body_visible(false)
 	_swap_cam(_index)
 
+
 #rebinds movement adn makes body visible 
 func _exit_moniter() -> void:
 	_active = false
 	_player.set_body_visible(true)
 	_player.set_controls_enabled(true)
 	_player.view_camera.make_current()
+	
 	
 #swaps the cameras and wraps from start to end 
 func _swap_cam(i: int) -> void:
@@ -115,6 +114,3 @@ func add_camera(cam: Camera3D) -> void:
 	_base_y.append(cam.rotation.y)
 	_pan_offset.append(0.0)
 		
-		
-	
-	

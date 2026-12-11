@@ -6,13 +6,16 @@
 class_name PlayerResource
 extends ResourceManager
 
-
+# Inventory Class
 @export var player_inventory: Inventory
+
 func player_buy_weapon() -> bool:
 	return true
 
+
 func player_buy_upgrade() -> bool:
 	return true
+
 
 func player_buy_bmarket() -> bool:
 	return true

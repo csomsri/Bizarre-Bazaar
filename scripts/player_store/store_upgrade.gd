@@ -17,6 +17,7 @@ func _ready() -> void:
 	if store_upgrades == null:
 		push_error("Failed to parse grocery items JSON.")
 
+
 func upgrade_bought():
 	return
 	

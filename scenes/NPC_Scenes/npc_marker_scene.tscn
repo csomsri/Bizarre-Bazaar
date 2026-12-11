@@ -102,14 +102,8 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.7
 [node name="row8" parent="Terrain/horz_shelfs_comb/all_horizontal_shelfs2/horizontalRow6" parent_id_path=PackedInt32Array(981345624, 1651284361, 1438528593, 1257259825) index="2" unique_id=631043426]
 transform = Transform3D(1.3113417e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113417e-07, -0.31606007, -0.1823207, 33.759575)
 
-[node name="PathFollow3D" parent="Terrain/ExitWalkPath1" parent_id_path=PackedInt32Array(981345624, 1752194319) index="0" unique_id=506980545]
-transform = Transform3D(-0.10751807, -0.003081638, -0.9941964, 1.1641524e-10, 0.9999932, -0.0030996061, 0.9942025, -0.00033326395, -0.10751741, -3.662, 2.168, -18.9)
-
 [node name="NewLevel" parent="Terrain" index="47" unique_id=1616004877]
 transform = Transform3D(-1, -5.594744e-05, 3.491517e-05, -5.5947436e-05, 1, 3.056422e-05, -3.491517e-05, 3.0564217e-05, -1, 21.400995, -0.15635794, 22.234737)
-
-[node name="PathFollow3D" parent="Terrain/IntroWalkPath" parent_id_path=PackedInt32Array(981345624, 79154393) index="0" unique_id=1287632918]
-transform = Transform3D(0.1802393, -0.0016870771, -0.9836196, 5.8207654e-11, 0.99999845, -0.0017151639, 0.98362255, 0.00030914048, 0.18023877, -21.495, 2.184, -9.466)
 
 [node name="stack_of_coffees" parent="Terrain" index="57" unique_id=1495088004]
 script = null
