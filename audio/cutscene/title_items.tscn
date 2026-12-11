@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b1ui2ppl1gjpq" path="res://scripts/cutscene/title_items.gd" id="1_q66pi"]
 [ext_resource type="PackedScene" uid="uid://dff7765qj74r" path="res://assets/items/LP_WeaponsPack (GODOT)/Wep_M16.fbx" id="2_tp2pa"]
-[ext_resource type="PackedScene" uid="uid://ypspb2ocgf1g" path="res://scenes/inside_store_scene/christmas_tree_decorated.tscn" id="3_lkyrg"]
 [ext_resource type="PackedScene" uid="uid://dd8be2enwnvgj" path="res://assets/outside_store/cars/Car 05/Car5_Police.blend" id="4_xn07x"]
 [ext_resource type="PackedScene" uid="uid://cbg102oeha62m" path="res://assets/inside_store/christams/KayKit_Holiday_Bits_1.0_FREE/Assets/fbx/gingerbread_man.fbx" id="5_eqhsv"]
 
@@ -11,9 +10,6 @@ script = ExtResource("1_q66pi")
 
 [node name="Wep_M16" parent="." unique_id=878422585 instance=ExtResource("2_tp2pa")]
 transform = Transform3D(0.15128553, -0.42786106, -0.20987515, -0.0531911, 0.20366065, -0.45353395, 0.47358567, 0.15955323, 0.016105015, 3.7853303, -1.7750597, 3.817029)
-
-[node name="christmas_tree_decorated" parent="." unique_id=2016386931 instance=ExtResource("3_lkyrg")]
-transform = Transform3D(0.27749583, -0.11351808, 0.0104746455, 0.11400031, 0.27632198, -0.025497038, -1.1175871e-09, 0.02756478, 0.29873097, 3.7167783, 1.0327916, 4.4248004)
 
 [node name="Car5_Police2" parent="." unique_id=480501280 instance=ExtResource("4_xn07x")]
 transform = Transform3D(-0.025912363, 0.06070494, -0.075122945, 0.0054222737, 0.078571215, 0.061621096, 0.09643208, 0.011894111, -0.023651253, -1.5913731, -0.67689824, 6.3387723)
